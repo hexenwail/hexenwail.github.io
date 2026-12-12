@@ -60,22 +60,13 @@ branch") for the workflow's deployment to be the one served.
 
 ### Where it is served from
 
-The site is served from the root of `https://hexenwail.github.io/`. The workflow's
-`SITE_BASE_URL` sets that address, so feeds, sitemap, canonical tags, the legacy
-redirect pages and the `/blog/` stubs all point at it.
-
-`hugo.toml` still names `hexenworld.org` as canonical. That was the community hub's
-planned end state, from before the site carried Hexenwail's name, and whether a
-Hexenwail-branded site should move to that domain is a decision for the maintainer, not
-something this merge settled. The two ways out:
-
-- **Move to hexenworld.org:** point the domain at GitHub Pages, add `static/CNAME`
-  containing `hexenworld.org`, and delete the `SITE_BASE_URL` override. Be aware that a
-  custom domain on an organisation's user site applies to its project sites too, so the
-  engine's browser build would move from `hexenwail.github.io/hexenwail/` to
-  `hexenworld.org/hexenwail/` (GitHub redirects the old address).
-- **Stay here:** set `baseURL` in `hugo.toml` to `https://hexenwail.github.io/` and
-  delete the override, so a local `make build` produces the same URLs as the deploy.
+The site is served from the root of `https://hexenwail.github.io/`, and it stays there:
+the maintainer decided on 2026-12-12 not to move it to `hexenworld.org`. `baseURL` in
+`hugo.toml` and the workflow's `SITE_BASE_URL` both name that address, so a local
+`make build` produces the same URLs as the deploy, and feeds, sitemap, canonical tags,
+the legacy redirect pages and the `/blog/` stubs all point at it. (A custom domain on an
+organisation's user site would also move its project sites, the engine's browser build at
+`/hexenwail/` included, which is one reason not to add one.)
 
 A subdirectory deployment is a genuinely different build from a root one (every
 internal link gains the prefix), so CI still builds one and `check-links.py
@@ -190,12 +181,11 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
 
 ## Search engines
 
-`noindex = true` in `hugo.toml` puts `<meta name="robots" content="noindex, nofollow">`
-on every page; it was added while the content was placeholder. The content has since
-been written for real (blog pull requests #1 to #14), so whether to delete that line is
-a decision for the maintainer. The **home page is the exception**: it sets
-`noindex: false` in `content/_index.md`, because it is the Hexenwail landing page, which
-was indexed before the merge and must stay that way.
+The site is indexed. The site-wide `noindex = true` that was in `hugo.toml` while the
+content was placeholder was removed on 2026-12-12, at the maintainer's request, once the
+content was real (blog pull requests #1 to #14). A single page can still opt out with
+`noindex: true` in its front matter (`layouts/baseof.html`). Redirect pages (Hugo
+aliases and the `/blog/` stubs) always carry `noindex`, so only the real pages are listed.
 
 Note that `robots.txt` is *not* the mechanism and must not become one. It now sits at
 the root of `hexenwail.github.io`, so it governs every project site on the host, the

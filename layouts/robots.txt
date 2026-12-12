@@ -1,16 +1,13 @@
-{{- /* Crawling is deliberately allowed, including while the site is noindexed. */ -}}
+{{- /* Crawling is deliberately allowed. */ -}}
 # Crawling is allowed on purpose. Please do not add Disallow rules here to keep
 # this site out of search results — it would have the opposite effect.
 #
-# While the content is still placeholder, every page carries
-# <meta name="robots" content="noindex, nofollow">. A crawler has to fetch a
-# page to see that tag. Disallowing a path hides the tag rather than the page,
-# and a URL that is blocked but linked from somewhere else can still be listed
-# in results — as a bare URL with no description, which is worse. Blocking here
-# would produce more indexing, not less.
-#
-# The switch is `noindex` in hugo.toml. Remove it when the prose is real. The
-# home page, the Hexenwail landing page, overrides it and is indexed.
+# To keep a page out of results, give it `noindex: true` front matter; it then
+# carries <meta name="robots" content="noindex, nofollow">. A crawler has to
+# fetch a page to see that tag. Disallowing a path hides the tag rather than
+# the page, and a URL that is blocked but linked from somewhere else can still
+# be listed in results, as a bare URL with no description. Blocking here would
+# produce more indexing, not less.
 #
 # This file is served at the root of hexenwail.github.io, so it is read for the
 # whole host, including the project sites under it such as the engine's
