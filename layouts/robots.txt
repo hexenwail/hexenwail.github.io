@@ -9,10 +9,11 @@
 # in results — as a bare URL with no description, which is worse. Blocking here
 # would produce more indexing, not less.
 #
-# The switch is `noindex` in hugo.toml. Remove it when the prose is real.
+# The switch is `noindex` in hugo.toml. Remove it when the prose is real. The
+# home page, the Hexenwail landing page, overrides it and is indexed.
 #
-# Note also that this file does nothing at all while the site is served from a
-# subdirectory: robots.txt is only honoured at a domain root. It starts
-# mattering when hexenworld.org points here.
+# This file is served at the root of hexenwail.github.io, so it is read for the
+# whole host, including the project sites under it such as the engine's
+# browser build at /hexenwail/. A Disallow here would reach those too.
 User-agent: *
 Disallow:

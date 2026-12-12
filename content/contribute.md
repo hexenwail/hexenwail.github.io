@@ -12,8 +12,8 @@ you are not imposing.
 ## If you do use git
 
 ```sh
-git clone https://github.com/hexenwail/blog
-cd blog
+git clone https://github.com/hexenwail/hexenwail.github.io
+cd hexenwail.github.io
 hugo server        # http://localhost:1313
 ```
 
@@ -27,7 +27,7 @@ hugo new content modding/my-tutorial.md    # a tutorial
 
 Before you open the pull request, run `make check`: it builds the site and checks every
 internal link and data file. You do not need an account on our server — a GitHub fork and a
-pull request is the whole path in. [CONTRIBUTING.md](https://github.com/hexenwail/blog/blob/main/CONTRIBUTING.md)
+pull request is the whole path in. [CONTRIBUTING.md](https://github.com/hexenwail/hexenwail.github.io/blob/main/CONTRIBUTING.md)
 has the details.
 
 ## Adding a release to the database

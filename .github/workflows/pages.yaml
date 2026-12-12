@@ -21,16 +21,23 @@ concurrency:
 
 env:
   HUGO_VERSION: 0.163.3
-  # The address the built site will be served from.
+  # The address the built site will be served from: the root of the
+  # organisation's user site. (Before the blog repository was merged in here
+  # it was https://hexenwail.github.io/blog/; every page there now has a
+  # redirect stub under /blog/, see layouts/_partials/blog-stubs.html.)
   #
-  # hugo.toml names hexenworld.org as canonical, which is the end state. Until
-  # that domain resolves to GitHub Pages this overrides it, so feeds, sitemap,
-  # canonical tags and the legacy redirect pages all point at the address the
-  # site is actually reachable at rather than one that is not live yet.
+  # hugo.toml still names hexenworld.org as canonical, the community hub's
+  # planned end state. This overrides it, so feeds, sitemap, canonical tags and
+  # the legacy redirect pages all point at the address the site is actually
+  # reachable at rather than one that is not live.
   #
-  # CUTOVER: delete this override (and add static/CNAME) when hexenworld.org
-  # is pointed at GitHub. Nothing else needs to change.
-  SITE_BASE_URL: https://hexenwail.github.io/blog/
+  # CUTOVER, if the maintainer decides to move the site to hexenworld.org:
+  # point the domain at GitHub Pages, add static/CNAME containing
+  # hexenworld.org, and delete this override. Note that a custom domain on a
+  # user site also moves every project site of the organisation (the engine's
+  # browser build at /hexenwail/ included) to that domain. If the site stays
+  # here instead, set baseURL in hugo.toml to this value and drop the override.
+  SITE_BASE_URL: https://hexenwail.github.io/
 
 jobs:
   build:
@@ -62,8 +69,9 @@ jobs:
       # rather than replacing a working site with a broken one.
       #
       # The checker needs the subdirectory the site is served from, which is
-      # just the path component of the baseURL — derived rather than written
-      # out again, so the cutover stays a one-line change to SITE_BASE_URL.
+      # just the path component of the baseURL (empty now that the site is
+      # served from the root), derived rather than written out again, so the
+      # cutover stays a one-line change to SITE_BASE_URL.
       - name: Link and consistency check
         run: |
           BASE_PATH=$(printf '%s' "$SITE_BASE_URL" | sed -E 's#^[a-z]+://[^/]+##; s#/$##')

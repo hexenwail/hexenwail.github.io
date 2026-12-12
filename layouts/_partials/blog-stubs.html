@@ -1,0 +1,41 @@
+{{- /*
+  Redirect stubs for the site's old address.
+
+  Until the merge into this repository the site was a project Pages site at
+  https://hexenwail.github.io/blog/, so every page it ever had lived under
+  /blog/. It is served from the root now, and links to the old address are all
+  over forums, chat logs and bookmarks. This writes, for the page being
+  rendered, public/blog/<its path>, a page that sends the visitor on to where
+  the page lives now. Each of the page's aliases (the legacy hexenworld paths
+  from data/oldlinks.yaml) gets one too, pointing straight at the final page
+  rather than at another redirect.
+
+  It runs from baseof.html, so it covers every page that renders HTML,
+  including generated ones (reference entities, /moved/ pages, tags), without
+  a list that could fall out of date. The stubs are plain HTML for the same
+  reason the alias pages are: GitHub Pages reads no redirect rules, and a stub
+  works on any host. scripts/check-links.py asserts that every page has its
+  stub and that every stub lands on a page that exists.
+
+  Nothing here may depend on /blog/ being served by this site: while the old
+  hexenwail/blog repository still has Pages enabled, GitHub serves that
+  repository at /blog/ instead, and these files are simply shadowed.
+*/ -}}
+{{- if ne .Kind "404" -}}
+  {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+  {{- $paths := slice (strings.TrimPrefix $base .RelPermalink) -}}
+  {{- range .Aliases -}}
+    {{- $paths = $paths | append (printf "/%s" (strings.TrimPrefix "/" .)) -}}
+  {{- end -}}
+  {{- $ctx := dict "target" .Permalink "title" .Title -}}
+  {{- range $paths -}}
+    {{- /* Hugo hands aliases back without their trailing slash (/walk), and
+           writes any alias without an extension as a directory, so do the same. */ -}}
+    {{- $file := printf "blog%s" . -}}
+    {{- if and (not (hasSuffix $file "/")) (not (path.Ext $file)) -}}{{- $file = printf "%s/" $file -}}{{- end -}}
+    {{- if hasSuffix $file "/" -}}{{- $file = printf "%sindex.html" $file -}}{{- end -}}
+    {{- with resources.FromString $file (partial "blog-stub-page.html" $ctx) -}}
+      {{- .Publish -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

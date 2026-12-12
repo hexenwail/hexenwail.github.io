@@ -35,6 +35,7 @@ check: build
 	python3 scripts/check-links.py --public $(PUBLIC)
 	python3 scripts/check-feeds.py --public $(PUBLIC)
 	python3 scripts/test_check_feeds.py
+	python3 scripts/test_check_links.py
 
 # HTML5 validation of every built page with the Nu validator (validator.w3.org's
 # engine).  Needs `vnu` on PATH: nixpkgs#validator-nu, or the vnu-jar npm package

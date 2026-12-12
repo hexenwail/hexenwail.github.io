@@ -1,5 +1,9 @@
 # Contributing
 
+This repository is the whole of <https://hexenwail.github.io/>: the Hexenwail landing
+page and the Hexen II community site behind it. (The community site used to be the
+separate `hexenwail/blog` repository, served from `/blog/`; old links there redirect.)
+
 Corrections, news, maps for the database and tutorials are all welcome. If you do not use
 git, open an issue or say so on the Discord and someone will do the git part: that is a
 normal way to contribute here. The page for readers is
@@ -32,6 +36,11 @@ hugo new content maps/my-map.md            # a map or mod for the database
 hugo new content modding/my-tutorial.md    # a tutorial
 ```
 
+The home page is the Hexenwail landing page, in `layouts/home.html` (markup) and
+`content/_index.md` (title, description, link-preview image). Engine facts there (versions,
+platforms, features) should match the engine repository,
+[hexenwail/hexenwail](https://github.com/hexenwail/hexenwail).
+
 Downloads live in `data/files.yaml` and community links in `data/community.yaml`. Each
 download needs a real SHA-256 of the file it links to; each community link needs a
 `verified:` date, the day someone last opened it, and `make check` fails a record older
@@ -43,7 +52,8 @@ than 180 days.
 make check          # build, then every internal link and data file
 ```
 
-It must end `no failures`. Then open the pull request against `main`. Someone reviews it;
+It must end `no failures`. Then open the pull request against `main` of
+[hexenwail/hexenwail.github.io](https://github.com/hexenwail/hexenwail.github.io). Someone reviews it;
 merging does not publish anything, since the site is published by running the **publish**
 workflow by hand.
 

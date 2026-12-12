@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   Thyrion — a Hexen II community
+   Hexenwail, and the Hexen II community site that shares its pages
    One stylesheet, no build step, no external fonts, no trackers.
 
    The look deliberately imitates the old Hammer of Thyrion home page: a navy
@@ -120,6 +120,12 @@ main .wrap { padding-block: 1.5rem 2rem; }
 .nav li::after  { content: " ]"; }
 .nav a { font-style: italic; }
 .nav a[aria-current] { color: var(--gold); font-weight: 700; }
+/* Group headings: Hexenwail, Hexen II, Hammer of Thyrion. */
+.nav-head {
+  margin: 1.1rem 0 .3rem; color: var(--ink-3);
+  font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.nav-head:first-child { margin-top: 0; }
 
 /* --- headings & prose ------------------------------------------------------ */
 
@@ -309,6 +315,7 @@ pre code { background: none; padding: 0; }
 .foot-grid p { margin: 0 0 .3rem; }
 .foot-legal { padding-bottom: 2rem; }
 .foot-legal p { margin: 0; max-width: 78ch; }
+.foot-legal p + p { margin-top: .5rem; }
 
 /* --- search ---------------------------------------------------------------- */
 
@@ -330,6 +337,28 @@ pre code { background: none; padding: 0; }
   padding: 0; margin: -1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* --- home ----------------------------------------------------------------- */
+
+/* The Hexenwail landing page, carried over from the hand-written index.html it
+   replaced, with that page's own rules scoped here so the rest of the site is
+   unaffected. */
+.home p { margin-bottom: 0; }
+.home .lede, .home .playnote { color: var(--ink-2); margin: .3rem 0; max-width: var(--measure); }
+.home .playnote { font-size: .92rem; }
+.cta-row { margin-block: 1.2rem 1.6rem; }
+.cta { display: inline; padding: 0; margin-right: .9rem; background: none; border: 0; border-radius: 0; color: var(--link); font: inherit; font-weight: 400; text-decoration: underline; }
+.cta:hover { color: var(--link-hover); }
+.cta.play { color: var(--gold); font-weight: 700; }
+.home figure { margin: 1.4rem 0; max-width: var(--measure); }
+.home figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.home figcaption { color: var(--ink-2); font-size: .88rem; margin-top: .3rem; }
+.home .grid { display: block; }
+.home .grid > div { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+.home .grid h3 { margin-top: 0; font-style: italic; }
+.lineage { border: 1px solid var(--rule); padding: .8rem 1rem; max-width: var(--measure); color: var(--ink-2); }
+.lineage strong { color: var(--ink); }
+.lineage .now { color: var(--gold); }
 
 /* --- utilities ------------------------------------------------------------- */
 
@@ -391,6 +420,7 @@ a.card:hover h3 { color: var(--link-hover); text-decoration: underline; }
   .nav { margin-top: .9rem; }
   .nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem .8rem; }
   .nav li { margin: 0; }
+  .nav-head { text-align: center; margin: .6rem 0 .15rem; }
   .content { min-height: 0; }
   .wrap { padding-inline: 1.5rem; }
   .file-row, .foot-grid { grid-template-columns: 1fr; }

@@ -43,7 +43,9 @@ jobs:
       # Offline checks: internal links, redirect targets, checksum presence,
       # and the age of every `verified:` date. Fails the build on any of them.
       - name: Link and consistency check
-        run: python3 scripts/check-links.py --public public --max-age 180
+        run: |
+          python3 scripts/test_check_links.py
+          python3 scripts/check-links.py --public public --max-age 180
 
       # RSS, Atom and sitemap: well-formed, required elements, date formats,
       # unique ids.  Standard library only.
@@ -64,16 +66,23 @@ jobs:
           HUGO_RELATIVEURLS=true hugo --gc --cleanDestinationDir
           python3 scripts/check-links.py --public public --max-age 180
 
-      # What actually ships. Pages serves this from /blog until hexenworld.org
-      # is pointed at it, and a subdirectory baseURL is a genuinely different
-      # build from either mode above — every internal link gains the prefix.
-      # Note relativeURLs is NOT used here: combined with a subdirectory
-      # baseURL, Hugo emits the prefix twice (../blog/moved/ from /blog/files/)
-      # and every link breaks. Absolute is correct when the path is known.
-      - name: Published build (subdirectory baseURL)
+      # What actually ships: the same baseURL as SITE_BASE_URL in pages.yaml,
+      # the root of the user site. The /blog/ redirect stubs carry that host in
+      # every target, so check them against the real address.
+      - name: Published build (https://hexenwail.github.io/)
         run: |
-          hugo --gc --cleanDestinationDir --baseURL "https://hexenwail.github.io/blog/"
-          python3 scripts/check-links.py --public public --max-age 180 --base-path /blog
+          hugo --gc --cleanDestinationDir --baseURL "https://hexenwail.github.io/"
+          python3 scripts/check-links.py --public public --max-age 180
+          python3 scripts/check-feeds.py --public public
+
+      # The checker's --base-path mode still has to work, for whoever serves
+      # the site from a subdirectory of their own. Note relativeURLs is NOT
+      # used here: combined with a subdirectory baseURL, Hugo emits the prefix
+      # twice and every link breaks. Absolute is correct when the path is known.
+      - name: Subdirectory baseURL still works
+        run: |
+          hugo --gc --cleanDestinationDir --baseURL "https://example.org/sub/"
+          python3 scripts/check-links.py --public public --max-age 180 --base-path /sub
 
   external-links:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

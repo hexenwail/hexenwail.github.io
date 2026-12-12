@@ -12,9 +12,16 @@ Checks:
      site is designed around; letting it go unmeasured defeats the point.
   5. --external additionally HEADs every outbound URL. Off by default so the
      fast check stays offline and hermetic.
+  6. Every built page has a redirect stub under /blog/ (the site's address
+     before it moved to the root of hexenwail.github.io), and every stub lands
+     on a page that exists. See layouts/_partials/blog-stubs.html.
+  7. Nothing is built under a reserved path: /hexenwail/ is the engine
+     repository's own Pages site (the browser build), which GitHub serves in
+     place of anything this site puts there.
 
 Usage:
   scripts/check-links.py [--public public] [--max-age 180] [--external]
+                         [--base-path /sub]
 """
 
 import argparse
@@ -27,6 +34,13 @@ import urllib.error
 import urllib.request
 
 HREF = re.compile(r'href="([^"]+)"')
+CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"')
+REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)"')
+
+# Old address of the whole site, now a directory of redirect stubs.
+STUB_DIR = "blog"
+# Paths another Pages site owns on this host. A file built here is shadowed.
+RESERVED = ("/hexenwail/",)
 # Inline <script>/<style> bodies contain string literals that look like markup
 # (the search page builds result HTML in JS). Strip them before scanning.
 SCRIPTISH = re.compile(r"(?is)<(script|style)\b.*?</\1>")
@@ -71,7 +85,7 @@ def strip_base(path: str, base_path: str) -> str:
     """Map a site-absolute URL onto its path inside public/.
 
     When the site is served from a subdirectory its baseURL carries that prefix,
-    so Hugo emits /blog/play/ for a file that lives at play/. Without this the
+    so Hugo emits /sub/play/ for a file that lives at play/. Without this the
     checker would call every link on the site broken.
     """
     if not base_path:
@@ -163,6 +177,81 @@ def check_aliases(oldlinks_yaml, routes: set[str]) -> int:
     return n
 
 
+def _html_files(public: str):
+    for dirpath, _, filenames in os.walk(public):
+        for fn in filenames:
+            if fn.endswith(".html"):
+                full = os.path.join(dirpath, fn)
+                yield full, "/" + os.path.relpath(full, public).replace(os.sep, "/")
+
+
+def _url_path(url: str) -> str:
+    """Path component of an absolute or root-relative URL."""
+    return re.sub(r"^[a-z][a-z0-9+.-]*://[^/]+", "", url) or "/"
+
+
+def _redirect_target(html: str):
+    """Where a redirect page sends the visitor, or None for a real page."""
+    m = REFRESH.search(html)
+    return m.group(1) if m else None
+
+
+def check_blog_stubs(public: str, routes: set[str], base_path: str = "") -> int:
+    """/blog/<path> must forward to /<path>, for every page the site builds.
+
+    The stubs are generated per page by the templates, so a page whose layout
+    stops calling the partial, or a stub whose target drifts, would only show
+    up as a dead bookmark months later. Both directions are checked: coverage
+    (each page has its stub) and soundness (each stub lands on a page).
+    """
+    prefix = "/" + STUB_DIR + "/"
+    n = 0
+    for full, rel in _html_files(public):
+        with open(full, encoding="utf-8") as fh:
+            html = fh.read()
+        if rel.startswith(prefix):
+            n += 1
+            target = _redirect_target(html)
+            canon = CANONICAL.search(html)
+            if not target or not canon or canon.group(1) != target:
+                fail(f"blog stub {rel}: needs a refresh and a canonical link to the same URL")
+                continue
+            if "location.replace(" not in html:
+                fail(f"blog stub {rel}: missing the location.replace script")
+            dest = strip_base(_url_path(target), base_path)
+            dest_file = dest + "index.html" if dest.endswith("/") else dest
+            if dest not in routes:
+                fail(f"blog stub {rel} points at a page that does not exist: {target}")
+            elif dest.startswith(prefix):
+                fail(f"blog stub {rel} points back into /{STUB_DIR}/: {target}")
+            else:
+                with open(os.path.join(public, dest_file.lstrip("/")), encoding="utf-8") as fh:
+                    if _redirect_target(fh.read()):
+                        fail(f"blog stub {rel} points at another redirect: {target}")
+            continue
+        if rel == "/404.html":
+            continue
+        stub = os.path.join(public, STUB_DIR, rel.lstrip("/"))
+        if not os.path.exists(stub):
+            fail(f"page {rel} has no redirect stub at {prefix}{rel.lstrip('/')}")
+            continue
+        with open(stub, encoding="utf-8") as fh:
+            got = _redirect_target(fh.read())
+        # A legacy alias page forwards to its final page; so must its stub.
+        own = _redirect_target(html)
+        want = strip_base(_url_path(own), base_path) if own else rel.removesuffix("index.html")
+        if not got or strip_base(_url_path(got), base_path) != want:
+            fail(f"stub {prefix}{rel.lstrip('/')} -> {got}, expected the page at {want}")
+    return n
+
+
+def check_reserved(routes: set[str]) -> None:
+    for r in sorted(routes):
+        for res in RESERVED:
+            if r == res or r.startswith(res):
+                fail(f"built {r}, but {res} belongs to another Pages site on this host")
+
+
 def check_downloads(files_yaml) -> int:
     if not files_yaml:
         return 0
@@ -245,8 +334,9 @@ def main() -> int:
     ap.add_argument(
         "--base-path",
         default="",
-        help="Subdirectory the site is served from, e.g. /blog. Must match the "
-        "path component of the build's baseURL.",
+        help="Subdirectory the site is served from, e.g. /sub. Empty for a root "
+        "build, which is what ships. Must match the path component of the "
+        "build's baseURL.",
     )
     args = ap.parse_args()
 
@@ -259,6 +349,8 @@ def main() -> int:
     routes = build_route_set(args.public)
     n_links = check_internal_links(args.public, routes, base_path)
     n_redir = check_redirects(args.public, routes, base_path)
+    n_stubs = check_blog_stubs(args.public, routes, base_path)
+    check_reserved(routes)
 
     files_yaml = load_yaml("data/files.yaml") if os.path.exists("data/files.yaml") else None
     community_yaml = load_yaml("data/community.yaml") if os.path.exists("data/community.yaml") else None
@@ -272,6 +364,7 @@ def main() -> int:
     print(f"routes:            {len(routes)}")
     print(f"internal links:    {n_links}")
     print(f"redirect rules:    {n_redir}")
+    print(f"/{STUB_DIR}/ stubs:       {n_stubs}")
     print(f"legacy aliases:    {n_alias}")
     print(f"downloads:         {n_dl}")
     print(f"verified records:  {n_ver} (max age {args.max_age}d)")
