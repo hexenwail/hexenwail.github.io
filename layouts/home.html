@@ -1,0 +1,43 @@
+{{ define "main" }}
+<div class="wrap">
+  <article class="doc">
+    <header class="doc-head">
+      <h1>Hammer of Thyrion</h1>
+      <p class="kicker">a cross-platform port of Hexen II and HexenWorld</p>
+    </header>
+
+    <div class="prose">
+      <p>Hammer of Thyrion (uHexen2) takes the Hexen II and HexenWorld source Raven released in 2000 and keeps it running — on Linux, FreeBSD and the other unices, on Mac OS X and Windows, and on a long tail of platforms nobody else builds for. Same game, fixed.</p>
+      <p>The current release is <strong>1.5.9</strong>, dated 6 June 2018, with game data <strong>1.29b</strong>. You still need <code>pak0.pak</code> and <code>pak1.pak</code> from a retail copy of the game — the port supplies the engine, not the data.</p>
+    </div>
+
+    <h2 class="sec-head">News</h2>
+    {{ range first 8 (where .Site.RegularPages "Section" "news") }}
+      <article class="news-row">
+        <h3>
+          <time class="news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> &mdash;
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+        <p>{{ .Summary | plainify | truncate 200 }}</p>
+      </article>
+    {{ end }}
+    <p><a href="{{ "news/" | relURL }}">All news &amp; archive</a></p>
+
+    <h2 class="sec-head">Get it</h2>
+    <ul class="tight">
+      <li><a href="{{ "download/" | relURL }}">What to download</a> — sources, per-platform binaries and game data.</li>
+      <li><a href="https://sourceforge.net/projects/uhexen2/files/">All files on SourceForge</a> — every release, including the old ones.</li>
+    </ul>
+
+    <h2 class="sec-head">Project</h2>
+    <ul class="tight">
+      <li><a href="https://sourceforge.net/projects/uhexen2/">Project page</a></li>
+      <li><a href="https://sourceforge.net/projects/uhexen2/screenshots">Screenshots</a></li>
+      <li><a href="https://sourceforge.net/p/uhexen2/discussion/">Forums</a></li>
+      <li><a href="https://sourceforge.net/p/uhexen2/_list/tickets">Tracker</a></li>
+      <li><a href="https://sourceforge.net/p/uhexen2/uhexen2/">Git repository</a></li>
+      <li><a href="{{ "links/" | relURL }}">Every link we have</a></li>
+    </ul>
+  </article>
+</div>
+{{ end }}

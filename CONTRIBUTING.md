@@ -1,0 +1,58 @@
+# Contributing
+
+Corrections, news, maps for the database and tutorials are all welcome. If you do not use
+git, open an issue or say so on the Discord and someone will do the git part: that is a
+normal way to contribute here. The page for readers is
+[/contribute/](content/contribute.md); this file is the working detail.
+
+## What you need
+
+- [Hugo](https://gohugo.io/installation/) (extended edition). CI pins the version in
+  `.github/workflows/ci.yaml`; anything at least that new works.
+- Python 3 with PyYAML, for `make check`. Without PyYAML the link checks still run but the
+  checks on `data/*.yaml` are skipped with a warning, so install it
+  (`pip install pyyaml`, or your distribution's `python3-yaml`).
+- `make`.
+
+No npm, no theme module, no other dependency.
+
+## Preview
+
+```sh
+make serve          # http://localhost:1313, rebuilds as you save
+```
+
+## Add something
+
+`hugo new` creates the page with every field the section needs, from `archetypes/`:
+
+```sh
+hugo new content news/my-release.md        # a news post
+hugo new content maps/my-map.md            # a map or mod for the database
+hugo new content modding/my-tutorial.md    # a tutorial
+```
+
+Downloads live in `data/files.yaml` and community links in `data/community.yaml`. Each
+download needs a real SHA-256 of the file it links to; each community link needs a
+`verified:` date, the day someone last opened it, and `make check` fails a record older
+than 180 days.
+
+## Before you open a pull request
+
+```sh
+make check          # build, then every internal link and data file
+```
+
+It must end `no failures`. Then open the pull request against `main`. Someone reviews it;
+merging does not publish anything, since the site is published by running the **publish**
+workflow by hand.
+
+## Style
+
+- Plain sentences. This is documentation, not marketing.
+- Date anything that can go stale (`updated:`, `verified:`), and for tutorials say which
+  engine and tool versions you tested on (`verifiedAgainst:`).
+- Screenshots: 1600×900 or wider, JPEG, under 400 KB.
+- Credit authors by the name they use, and link their own site over ours.
+- Third-party maps, mods and tools keep their own terms: the site indexes them and does not
+  relicense them.

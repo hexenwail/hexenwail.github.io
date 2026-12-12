@@ -1,0 +1,8 @@
+{{- /* The posts a feed carries.  The home feeds are the site's news: a
+       subscriber to the front page wants "something was released", not every
+       reference page that was edited.  A section's feed carries its own pages,
+       a tag's feed the pages with that tag.  Newest first, all of them
+       ([services.rss] limit = -1). */ -}}
+{{- $pages := .RegularPages -}}
+{{- if .IsHome -}}{{- $pages = where site.RegularPages "Section" "news" -}}{{- end -}}
+{{- return $pages.ByDate.Reverse -}}

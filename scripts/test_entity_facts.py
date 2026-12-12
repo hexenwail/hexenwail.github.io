@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Tests for entity-facts.py on a synthetic pak and game-code tree.
+
+Run: python3 scripts/test_entity_facts.py   (needs PyYAML)
+"""
+import importlib.util
+import io
+import os
+import struct
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("entity_facts", os.path.join(HERE, "entity-facts.py"))
+ef = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ef)
+
+
+def make_bsp(entities: str) -> bytes:
+    """A BSP29 header with only lump 0 (entities) filled in."""
+    ents = entities.encode("latin1")
+    header_len = 4 + 15 * 8
+    header = struct.pack("<i", 29) + struct.pack("<ii", header_len, len(ents)) + b"\0" * 14 * 8
+    return header + ents
+
+
+def make_pak(path: str, files: dict) -> None:
+    body, dirents, ofs = b"", b"", 12
+    for name, data in files.items():
+        dirents += struct.pack("<56sii", name.encode(), ofs + len(body), len(data))
+        body += data
+    with open(path, "wb") as f:
+        f.write(struct.pack("<4sii", b"PACK", 12 + len(body), len(dirents)) + body + dirents)
+
+
+DOOR = '/*QUAKED func_door (0 .5 .8) ? START_OPEN x DONT_LINK\nA door.\n*/\n'
+TRAIN = '/*QUAKED func_train_mp (0 .5 .8) ? invisible\nA train.\n*/\n'
+
+
+class EntityFacts(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = self.tmp.name
+        for sub, text in (("h2", DOOR), ("portals", DOOR + TRAIN), ("hw", "")):
+            os.makedirs(os.path.join(d, "hc", sub))
+            with open(os.path.join(d, "hc", sub, "a.hc"), "w") as f:
+                f.write(text)
+        ents = lambda n: "".join('{\n"classname" "func_door"\n}\n' for _ in range(n))
+        self.pak = os.path.join(d, "pak0.pak")
+        make_pak(self.pak, {"maps/a.bsp": make_bsp(ents(3)), "maps/b.bsp": make_bsp(ents(5)),
+                            "maps/c.bsp": make_bsp(ents(1)), "maps/d.bsp": make_bsp(ents(1)),
+                            "gfx/x.lmp": b"junk"})
+        self.data = os.path.join(d, "entities.yaml")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_tool(self, records, *extra):
+        with open(self.data, "w") as f:
+            f.write("# header\n")
+            yaml.safe_dump(records, f)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = ef.main(["--hc", os.path.join(self.tmp.name, "hc"), "--pak", self.pak,
+                          "--data", self.data, *extra])
+        return rc, out.getvalue()
+
+    def test_counts_per_map(self):
+        c = ef.read_counts([self.pak])
+        self.assertEqual(dict(c["func_door"]), {"a.bsp": 3, "b.bsp": 5, "c.bsp": 1, "d.bsp": 1})
+
+    def test_quaked_games_and_flags_skip_x(self):
+        q = ef.read_quaked(os.path.join(self.tmp.name, "hc"))
+        self.assertEqual(q["func_door"]["games"], ["Hexen II", "Portal of Praevus"])
+        self.assertEqual(q["func_train_mp"]["games"], ["Portal of Praevus"])
+        want = ef.derive("func_door", q["func_door"], ef.read_counts([self.pak]), [])
+        self.assertEqual([(f["value"], f["name"]) for f in want["spawnflags"]],
+                         [("1", "START_OPEN"), ("4", "DONT_LINK")])
+        # top three, highest first, ties by name
+        self.assertEqual([(r["map"], r["count"]) for r in want["ravenMaps"]],
+                         [("b.bsp", 5), ("a.bsp", 3), ("c.bsp", 1)])
+
+    def test_wrong_flag_value_is_reported(self):
+        rec = {"name": "func_door", "games": ["Hexen II", "Portal of Praevus"],
+               "spawnflags": [{"value": "1", "name": "START_OPEN"}, {"value": "32", "name": "DONT_LINK"}],
+               "ravenMaps": [{"map": "b.bsp", "count": 5}, {"map": "a.bsp", "count": 3}, {"map": "c.bsp", "count": 1}]}
+        rc, out = self.run_tool([rec])
+        self.assertEqual(rc, 1)
+        self.assertIn("spawnflags", out)
+
+    def test_unknown_entity_is_reported(self):
+        rc, out = self.run_tool([{"name": "trigger_secret"}])
+        self.assertEqual(rc, 1)
+        self.assertIn("trigger_secret: no QUAKED definition", out)
+
+    def test_write_then_check_is_clean_and_keeps_desc(self):
+        rec = {"name": "func_door", "summary": "s", "body": "line one\nline two\n",
+               "spawnflags": [{"value": "9", "name": "START_OPEN", "desc": "keep me"}]}
+        rc, _ = self.run_tool([rec], "--write")
+        self.assertEqual(rc, 0)
+        with open(self.data) as f:
+            text = f.read()
+        self.assertTrue(text.startswith("# header\n"))
+        self.assertIn("body: |", text)
+        written = yaml.safe_load(text)[0]
+        self.assertEqual(written["spawnflags"][0]["desc"], "keep me")
+        self.assertEqual(written["spawnflags"][1]["desc"], "")
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc = ef.main(["--hc", os.path.join(self.tmp.name, "hc"), "--pak", self.pak, "--data", self.data])
+        self.assertEqual(rc, 0, out.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

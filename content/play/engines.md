@@ -1,0 +1,69 @@
+---
+title: "Pick an engine"
+description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is for, and how to install it."
+weight: 20
+updated: "2026-12-11"
+verified: "2026-12-11"
+---
+
+The 1997 executable does not work well on modern systems. Every engine below is a descendant
+of the source code Raven released under the GPL in 2000, and all of them read the same game
+data.
+
+| Engine | Best for | State |
+|---|---|---|
+| [**Hexenwail**](https://github.com/hexenwail/hexenwail) | modern PCs and the Steam Deck: OpenGL 4.3, gamepads, high resolutions | active |
+| [**uHexen2 / Hammer of Thyrion**](https://sourceforge.net/projects/uhexen2/) | the reference engine: most faithful to the original, runs almost anywhere | last release 1.5.9, 2018 |
+| [**Shanjaq's uHexen2 fork**](https://github.com/shanjaq/uhexen2) | the classic community mods built and tested against it | final build `uhexen2-r6303` |
+| [**FTEQW**](https://www.fteqw.org/) | a multi-game engine that also plays Hexen II and HexenWorld | active |
+| [Hexenwail in the browser](https://hexenwail.github.io/hexenwail/) | trying it without installing anything | active |
+
+The rest of this page installs Hexenwail. The other engines carry their own instructions.
+
+## Windows
+
+1. Download `hexenwail-<version>-windows-x86_64.zip` from the
+   [releases page](https://github.com/hexenwail/hexenwail/releases).
+2. Extract it into your Hexen II folder, the one that holds `data1`. It does not replace
+   anything: Raven's `glh2.exe` stays where it is. Keep the bundled DLLs and the `gamecode`
+   folder beside `hexenwail.exe`.
+3. Run `hexenwail.exe`.
+
+No Hexen II yet? Run `get_demo.cmd`, in the same folder, for the free demo.
+
+## Linux
+
+Pick one:
+
+- **AppImage**: one file. `chmod +x` it and put it in your Hexen II folder, beside `data1`,
+  or keep the game data in `~/.hexen2/data1/`. `--get-demo` fetches the free demo.
+- **Flatpak**: the `.flatpak` bundle from the releases page,
+  `flatpak install hexenwail-<version>.flatpak`.
+- **Zip**: `hexenwail-<version>-linux-x86_64.zip`, extracted into your Hexen II folder. The
+  engine is `linux-x86_64/bin/hexenwail`; start it from the Hexen II folder,
+  `./linux-x86_64/bin/hexenwail`, because it reads game data from the folder it is started
+  in, not the one it sits in (or pass `-basedir <folder>`).
+
+All three need an OpenGL 4.3 driver and the usual desktop libraries (X11 or Wayland, audio).
+
+## macOS
+
+Hexenwail has no macOS build. The options are the browser version, which needs nothing
+installed, or uHexen2, whose last release (1.5.9, 2018) includes a macOS build,
+`Hexen_II-osx-1.5.9.zip`. That build predates current macOS; whether it still runs there is
+untested here.
+
+## Where the files go
+
+```
+Hexen II/                ← start the engine from here
+├── hexenwail.exe        ← Windows; on Linux, linux-x86_64/bin/hexenwail
+├── data1/
+│   ├── pak0.pak
+│   └── pak1.pak
+└── portals/             ← Portal of Praevus, optional
+    └── pak3.pak
+```
+
+Saves and settings go to your user directory, not here: see
+[Installing mods](/play/installing-mods/#where-your-saves-go).
