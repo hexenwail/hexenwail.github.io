@@ -2,12 +2,9 @@
 # sitemap entry, canonical tag and generated redirect resolves against this one,
 # so it is the address the site claims as its own.
 #
-# This still names hexenworld.org because that was the community hub's planned
-# end state. The site is served from https://hexenwail.github.io/ for now, and
-# the publish workflow's SITE_BASE_URL overrides this value on every deploy.
-# Whether a Hexenwail-branded site should move to hexenworld.org at all is an
-# open decision for the maintainer: see "Where it is served from" in README.md.
-baseURL = "https://hexenworld.org/"
+# The maintainer decided on 2026-12-12 that the site stays here rather than
+# moving to hexenworld.org. The publish workflow's SITE_BASE_URL must match.
+baseURL = "https://hexenwail.github.io/"
 locale = "en-us"
 title = "Hexenwail"
 enableRobotsTXT = true
@@ -17,14 +14,9 @@ enableGitInfo = false
 uglyURLs = false
 
 [params]
-  # Keep the site out of search results while the prose is lorem ipsum, the
-  # checksums are dummies and the download URLs say EXAMPLE. Being the top
-  # result for "hexen 2 downloads" with placeholder data would be worse than
-  # not being found at all — and the two hubs this replaces are remembered
-  # partly for what stopped being true on them.
-  #
-  # Delete this line when the content is real. That is the whole switch.
-  noindex = true
+  # The site is indexed (the maintainer lifted the placeholder-era site-wide
+  # noindex on 2026-12-12). Setting `noindex = true` here would hide every page
+  # again; a single page can still opt out with `noindex: true` front matter.
   description = "Hexenwail, a modern Hexen II engine, with news, maps, mods, mapping documentation and preserved history for Hexen II."
   # Sidebar brand line under the site title.
   subtitle = "A modern Hexen II engine"

@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Title | default .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-  {{/* The site-wide switch is `noindex` in hugo.toml; a page can override it
-       with its own `noindex:` front matter. The home page does, because it is
-       the Hexenwail landing page that was indexed before the community site
-       moved in, and merging the two must not drop it from search results.
+  {{/* Pages are indexed. `noindex = true` in hugo.toml would hide the whole
+       site; a page's own `noindex:` front matter overrides it either way.
        robots.txt is not the mechanism: see layouts/robots.txt. */}}
   {{ $noindex := .Site.Params.noindex }}
   {{ if isset .Params "noindex" }}{{ $noindex = .Params.noindex }}{{ end }}

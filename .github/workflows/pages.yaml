@@ -26,17 +26,9 @@ env:
   # it was https://hexenwail.github.io/blog/; every page there now has a
   # redirect stub under /blog/, see layouts/_partials/blog-stubs.html.)
   #
-  # hugo.toml still names hexenworld.org as canonical, the community hub's
-  # planned end state. This overrides it, so feeds, sitemap, canonical tags and
-  # the legacy redirect pages all point at the address the site is actually
-  # reachable at rather than one that is not live.
-  #
-  # CUTOVER, if the maintainer decides to move the site to hexenworld.org:
-  # point the domain at GitHub Pages, add static/CNAME containing
-  # hexenworld.org, and delete this override. Note that a custom domain on a
-  # user site also moves every project site of the organisation (the engine's
-  # browser build at /hexenwail/ included) to that domain. If the site stays
-  # here instead, set baseURL in hugo.toml to this value and drop the override.
+  # It matches baseURL in hugo.toml: the maintainer decided on 2026-12-12 that
+  # the site stays at hexenwail.github.io rather than moving to hexenworld.org.
+  # The check step derives the base path from it, so keep the two in step.
   SITE_BASE_URL: https://hexenwail.github.io/
 
 jobs:
