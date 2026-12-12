@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Title | default .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{/* The site-wide switch is `noindex` in hugo.toml; a page can override it
+       with its own `noindex:` front matter. The home page does, because it is
+       the Hexenwail landing page that was indexed before the community site
+       moved in, and merging the two must not drop it from search results.
+       robots.txt is not the mechanism: see layouts/robots.txt. */}}
+  {{ $noindex := .Site.Params.noindex }}
+  {{ if isset .Params "noindex" }}{{ $noindex = .Params.noindex }}{{ end }}
+  {{ if $noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
+  {{ with .OutputFormats.Get "atom" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
+  <meta property="og:title" content="{{ .Title | default .Site.Title }}">
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{/* Link previews (Discord, forums, chat): a site name and an image, which
+       without og:image show as bare text.  The logo is the one image every
+       page has; twitter:card asks for the small layout that suits it.  A page
+       can name a larger picture with `ogImage` (the home page uses the
+       screenshot, as the old hand-written landing page did). */}}
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  {{ with .Params.ogImage }}
+  <meta property="og:image" content="{{ .src | absURL }}">
+  <meta property="og:image:width" content="{{ .width }}">
+  <meta property="og:image:height" content="{{ .height }}">
+  <meta property="og:image:alt" content="{{ .alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ else }}
+  <meta property="og:image" content="{{ "images/hex2logo.jpg" | absURL }}">
+  <meta property="og:image:width" content="174">
+  <meta property="og:image:height" content="61">
+  <meta property="og:image:alt" content="Hexen II">
+  <meta name="twitter:card" content="summary">
+  {{ end }}
+  {{ if and .IsPage (not .Date.IsZero) }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{/* Two frames, as the old site had them: a left column that stays put and a
+     right column that scrolls. One <div> deep so the whole thing collapses to a
+     stacked top bar on narrow screens with a single display change. */}}
+<div class="frameset">
+
+  <aside class="sidebar">
+    <a class="brand" href="{{ "/" | relURL }}">
+      <img class="brand-logo" src="{{ "images/hex2logo.jpg" | relURL }}" alt="Hexen II" width="174" height="61">
+      <span class="brand-text">
+        <strong>{{ .Site.Title }}</strong>
+        <em>{{ .Site.Params.subtitle }}</em>
+      </span>
+    </a>
+    {{/* Three groups, menus defined in hugo.toml: the engine's own links,
+         the Hexen II community sections, and the Hammer of Thyrion home
+         page's entries. */}}
+    <nav class="nav" aria-label="Main">
+      {{ range slice (dict "menu" "engine" "head" "Hexenwail") (dict "menu" "main" "head" "Hexen II") (dict "menu" "thyrion" "head" "Hammer of Thyrion") }}
+        {{ $menu := .menu }}
+        <p class="nav-head" id="nav-{{ $menu }}">{{ .head }}</p>
+        <ul aria-labelledby="nav-{{ $menu }}">
+          {{ range index site.Menus $menu }}
+            <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent $menu . }} aria-current="page"{{ else if $.HasMenuCurrent $menu . }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </nav>
+  </aside>
+
+  <div class="content">
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap foot-grid">
+        <div>
+          <p class="foot-title">{{ .Site.Title }}</p>
+          <p class="muted">{{ .Site.Params.tagline }}</p>
+          <p class="muted small">Outbound links last verified {{ .Site.Params.linksVerified }}.</p>
+        </div>
+        <div>
+          <p class="foot-title">Site</p>
+          <ul class="bare">
+            {{ range .Site.Menus.footer }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+            <li><a href="{{ "index.xml" | relURL }}">RSS</a> · <a href="{{ "atom.xml" | relURL }}">Atom</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot-title">Elsewhere</p>
+          <ul class="bare">
+            <li><a href="https://github.com/hexenwail/hexenwail">Hexenwail on GitHub</a></li>
+            <li><a href="{{ .Site.Params.discord }}">Discord</a></li>
+            <li><a href="{{ .Site.Params.repo }}">Source (this site)</a></li>
+            <li><a href="http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/">Inky's Mapping Corner</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap foot-legal">
+        <p class="muted small">
+          Hexenwail is GPL-2.0-or-later, built on
+          <a href="https://github.com/sezero/uhexen2">uHexen2 / Hammer of Thyrion</a> by O. Sezer and
+          contributors, and incorporates work from
+          <a href="https://github.com/andrei-drexler/ironwail">Ironwail</a>,
+          <a href="https://github.com/sezero/quakespasm">QuakeSpasm</a>, and
+          <a href="https://github.com/Shpoike/Quakespasm">QuakeSpasm-Spiked</a>.
+        </p>
+        <p class="muted small">
+          A fan project, not affiliated with Raven Software or id Software.
+          Hexen and Quake are trademarks of their respective owners.
+          Hexen II is &copy; Raven Software / id Software. Third-party mods and maps remain the property of their authors.
+        </p>
+        <p class="muted small">
+          Static site, no database, no trackers. Content in git — fork it and it survives us.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+</div>
+{{- partial "blog-stubs.html" . -}}
+</body>
+</html>

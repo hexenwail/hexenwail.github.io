@@ -1,0 +1,114 @@
+name: build-and-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Outbound link rot is swept weekly rather than per-commit, so a third-party
+  # host being down never blocks a typo fix from merging.
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+env:
+  HUGO_VERSION: 0.163.3
+
+jobs:
+  build:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hugo (extended)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL -o /tmp/hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf /tmp/hugo.tar.gz -C "$HOME/.local/bin" hugo
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - run: hugo version
+
+      - name: Install checker deps
+        run: pip install --quiet pyyaml
+
+      - name: Build
+        run: hugo --gc --cleanDestinationDir --printPathWarnings
+
+      # Offline checks: internal links, redirect targets, checksum presence,
+      # and the age of every `verified:` date. Fails the build on any of them.
+      - name: Link and consistency check
+        run: |
+          python3 scripts/test_check_links.py
+          python3 scripts/check-links.py --public public --max-age 180
+
+      # RSS, Atom and sitemap: well-formed, required elements, date formats,
+      # unique ids.  Standard library only.
+      - name: Feed and sitemap check
+        run: |
+          python3 scripts/test_check_feeds.py
+          python3 scripts/check-feeds.py --public public
+
+      # Every page through the Nu HTML validator.  Pinned npm release; the
+      # runner image already has Java and Node.
+      - name: HTML validation
+        run: |
+          npm install --no-save --silent vnu-jar@26.11.20
+          java -jar node_modules/vnu-jar/build/dist/vnu.jar --skip-non-html --errors-only public
+
+      - name: Portable build still works from a subdirectory
+        run: |
+          HUGO_RELATIVEURLS=true hugo --gc --cleanDestinationDir
+          python3 scripts/check-links.py --public public --max-age 180
+
+      # What actually ships: the same baseURL as SITE_BASE_URL in pages.yaml,
+      # the root of the user site. The /blog/ redirect stubs carry that host in
+      # every target, so check them against the real address.
+      - name: Published build (https://hexenwail.github.io/)
+        run: |
+          hugo --gc --cleanDestinationDir --baseURL "https://hexenwail.github.io/"
+          python3 scripts/check-links.py --public public --max-age 180
+          python3 scripts/check-feeds.py --public public
+
+      # The checker's --base-path mode still has to work, for whoever serves
+      # the site from a subdirectory of their own. Note relativeURLs is NOT
+      # used here: combined with a subdirectory baseURL, Hugo emits the prefix
+      # twice and every link breaks. Absolute is correct when the path is known.
+      - name: Subdirectory baseURL still works
+        run: |
+          hugo --gc --cleanDestinationDir --baseURL "https://example.org/sub/"
+          python3 scripts/check-links.py --public public --max-age 180 --base-path /sub
+
+  external-links:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Hugo (extended)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSL -o /tmp/hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf /tmp/hugo.tar.gz -C "$HOME/.local/bin" hugo
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install checker deps
+        run: pip install --quiet pyyaml
+
+      # The checker reads the built site, so this job has to build too — it is
+      # not a bare checkout-and-run.
+      - name: Build
+        run: hugo --gc --cleanDestinationDir
+
+      - name: Sweep outbound links
+        run: python3 scripts/check-links.py --public public --max-age 180 --external

@@ -1,0 +1,36 @@
+{{- /* Atom 1.0, full content, beside the RSS feed (GitHub #196).  Same pages
+       as rss.xml, from feed-pages.html. */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.Language.LanguageCode }}">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{- with .Description }}
+  <subtitle>{{ . }}</subtitle>
+  {{- end }}
+  <id>{{ .Permalink }}</id>
+  <link rel="alternate" type="text/html" href="{{ .Permalink }}" />
+  {{- with .OutputFormats.Get "atom" }}
+  <link rel="self" type="application/atom+xml" href="{{ .Permalink }}" />
+  {{- end }}
+  {{- $pages := partial "feed-pages.html" . }}
+  <updated>{{ with $pages }}{{ (index . 0).Lastmod.Format "2006-01-02T15:04:05Z07:00" }}{{ else }}{{ now.Format "2006-01-02T15:04:05Z07:00" }}{{ end }}</updated>
+  <author><name>{{ site.Title }}</name></author>
+  {{- range $pages }}
+  <entry>
+    <title>{{ .Title }}</title>
+    <link rel="alternate" type="text/html" href="{{ .Permalink }}" />
+    <id>{{ .Permalink }}</id>
+    <published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</published>
+    <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+    {{- with .Params.author }}
+    <author><name>{{ . }}</name></author>
+    {{- end }}
+    {{- range .Params.tags }}
+    <category term="{{ . }}" />
+    {{- end }}
+    {{- with .Description }}
+    <summary>{{ . }}</summary>
+    {{- end }}
+    <content type="html">{{ .Content | transform.XMLEscape | safeHTML }}</content>
+  </entry>
+  {{- end }}
+</feed>

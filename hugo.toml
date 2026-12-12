@@ -1,0 +1,182 @@
+# Canonical home. The site is reachable at other names, but every feed link,
+# sitemap entry, canonical tag and generated redirect resolves against this one,
+# so it is the address the site claims as its own.
+#
+# This still names hexenworld.org because that was the community hub's planned
+# end state. The site is served from https://hexenwail.github.io/ for now, and
+# the publish workflow's SITE_BASE_URL overrides this value on every deploy.
+# Whether a Hexenwail-branded site should move to hexenworld.org at all is an
+# open decision for the maintainer: see "Where it is served from" in README.md.
+baseURL = "https://hexenworld.org/"
+locale = "en-us"
+title = "Hexenwail"
+enableRobotsTXT = true
+enableGitInfo = false
+
+# Durability: no extension-less rot, no dates in evergreen paths.
+uglyURLs = false
+
+[params]
+  # Keep the site out of search results while the prose is lorem ipsum, the
+  # checksums are dummies and the download URLs say EXAMPLE. Being the top
+  # result for "hexen 2 downloads" with placeholder data would be worse than
+  # not being found at all — and the two hubs this replaces are remembered
+  # partly for what stopped being true on them.
+  #
+  # Delete this line when the content is real. That is the whole switch.
+  noindex = true
+  description = "Hexenwail, a modern Hexen II engine, with news, maps, mods, mapping documentation and preserved history for Hexen II."
+  # Sidebar brand line under the site title.
+  subtitle = "A modern Hexen II engine"
+  tagline = "The Serpent Riders are dead. The community is not."
+  # Rendered in the footer so link-rot sweeps have a visible deadline.
+  linksVerified = "2026-08-13"
+  discord = "https://discord.gg/nC848XavDQ"
+  repo = "https://github.com/hexenwail/hexenwail.github.io"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  noClasses = false
+  style = "dracula"
+  lineNos = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[taxonomies]
+  tag = "tags"
+  author = "authors"
+
+# The sidebar has three groups, rendered in this order by baseof.html. The
+# group headings are there because the site now carries two engines: the
+# Hexenwail links point at the engine repo and its browser build, while About,
+# Features, Downloads and Links are the old Hammer of Thyrion home page's
+# entries (blog PRs #1 to #14 made the community sections real).
+#
+# "Play in browser" is an absolute URL on purpose: /hexenwail/ is the engine
+# repository's own Pages site, and nothing in this build may generate that path.
+[menus]
+  [[menus.engine]]
+    name = "Play in browser"
+    url = "https://hexenwail.github.io/hexenwail/"
+    weight = 10
+  [[menus.engine]]
+    name = "Download"
+    url = "https://github.com/hexenwail/hexenwail/releases/latest"
+    weight = 20
+  [[menus.engine]]
+    name = "Source"
+    url = "https://github.com/hexenwail/hexenwail"
+    weight = 30
+  [[menus.engine]]
+    name = "Bugs"
+    url = "https://github.com/hexenwail/hexenwail/issues"
+    weight = 40
+
+  [[menus.main]]
+    name = "News"
+    pageRef = "/news"
+    weight = 10
+  [[menus.main]]
+    name = "Play"
+    pageRef = "/play"
+    weight = 12
+  [[menus.main]]
+    name = "Maps"
+    pageRef = "/maps"
+    weight = 14
+  [[menus.main]]
+    name = "Modding"
+    pageRef = "/modding"
+    weight = 16
+  [[menus.main]]
+    name = "Reference"
+    pageRef = "/reference"
+    weight = 18
+  [[menus.main]]
+    name = "Community"
+    pageRef = "/community"
+    weight = 52
+  [[menus.main]]
+    name = "Archive"
+    pageRef = "/archive"
+    weight = 54
+  [[menus.main]]
+    name = "Search"
+    pageRef = "/search"
+    weight = 60
+
+  [[menus.thyrion]]
+    name = "About"
+    pageRef = "/about"
+    weight = 20
+  [[menus.thyrion]]
+    name = "Features"
+    pageRef = "/features"
+    weight = 30
+  [[menus.thyrion]]
+    name = "Downloads"
+    pageRef = "/download"
+    weight = 40
+  [[menus.thyrion]]
+    name = "Links"
+    pageRef = "/links"
+    weight = 50
+
+[[menus.footer]]
+  name = "About Hammer of Thyrion"
+  pageRef = "/about"
+  weight = 10
+[[menus.footer]]
+  name = "Contribute"
+  pageRef = "/contribute"
+  weight = 20
+[[menus.footer]]
+  name = "News archive"
+  pageRef = "/news"
+  weight = 30
+[[menus.footer]]
+  name = "Old hexenworld links"
+  pageRef = "/moved"
+  weight = 40
+
+# Build-time search index + server redirect rules, emitted from the home page.
+[mediaTypes."text/netlify"]
+  suffixes = []
+[mediaTypes."text/apache"]
+  suffixes = []
+
+# Atom beside RSS, both full content (GitHub #196).
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+[outputFormats.Atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  isPlainText = false
+  rel = "alternate"
+
+[outputFormats.SearchIndex]
+  mediaType = "application/json"
+  baseName = "search-index"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.Redirects]
+  mediaType = "text/netlify"
+  baseName = "_redirects"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.Htaccess]
+  mediaType = "text/apache"
+  baseName = ".htaccess"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "atom", "SearchIndex", "Redirects", "Htaccess"]
+  section = ["html", "rss", "atom"]
+
+[services.rss]
+  limit = -1

@@ -1,0 +1,1077 @@
+# One record per entity. These generate /reference/<name>/ pages via
+# content/reference/_content.gotmpl — no hand-written HTML, no 150 orphan files.
+# Prose is written from each entity's /*QUAKED*/ definition in the game code.
+# games, spawnflags and ravenMaps are derived: refresh them with
+# scripts/entity-facts.py, never by hand.
+
+- name: func_door
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A brush that moves along `angle` when touched, shot or triggered, waits, and returns.
+  body: |
+    The workhorse brush entity. It moves its own size along `angle` (less `lip`), or `level` units if set, waits `wait` seconds and returns.
+
+    Two doors that touch link and move as one unit; `DOOR_DONT_LINK` stops that. A door with a `targetname` spawns no touch field and opens only when triggered. Hexen II locks doors with puzzle pieces, not Quake's keys: set `puzzle_piece_1` to `puzzle_piece_4` to the `puzzle_id` of the pieces the player must carry (see [Hubs and puzzle pieces](/modding/hubs-and-puzzle-pieces/)).
+  keys:
+  - key: angle
+    type: float
+    default: '0'
+    desc: Direction of travel. -1 is up, -2 is down.
+  - key: level
+    type: float
+    default: ''
+    desc: Distance to move, in units. Default is the door's own size.
+  - key: speed
+    type: float
+    default: '100'
+    desc: Units per second.
+  - key: wait
+    type: float
+    default: '3'
+    desc: Seconds before returning. -1 never returns.
+  - key: lip
+    type: float
+    default: '8'
+    desc: Units left showing at the end of the move.
+  - key: dmg
+    type: float
+    default: '2'
+    desc: Damage when blocked. 666 gibs anything it touches.
+  - key: health
+    type: float
+    default: '0'
+    desc: If set, the door must be shot open.
+  - key: targetname
+    type: string
+    default: ''
+    desc: 'If set, no touch field: a button or trigger opens it.'
+  - key: message
+    type: integer
+    default: '0'
+    desc: Line of strings.txt printed when touched, if it is a trigger door not yet fired.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 'Sound set: 0 none, 1 big metal swinging, 2 big stone sliding, 3 big wood swinging, 4 wood swinging,
+      5 big wood sliding, 6 drawbridge, 7 rotating walkway, 8 big metal sliding, 9 pendulum.'
+  - &id001
+    key: puzzle_piece_1
+    type: string
+    default: ''
+    desc: puzzle_id of a piece the player must carry; also puzzle_piece_2 to _4.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: START_OPEN
+    desc: Moves to its destination on spawn and works in reverse, to close an area off when triggered.
+  - bit: '1'
+    value: '2'
+    name: REVERSE
+    desc: Moves opposite to `angle`.
+  - bit: '2'
+    value: '4'
+    name: DOOR_DONT_LINK
+    desc: Do not link with touching doors.
+  - bit: '3'
+    value: '8'
+    name: TOGGLE
+    desc: Waits in both the open and closed states for a trigger.
+  - bit: '4'
+    value: '16'
+    name: SLIDE
+    desc: Eases into its closing move instead of moving at constant speed.
+  - bit: '5'
+    value: '32'
+    name: NORMAL_MOVE
+    desc: Constant-speed move both ways; needed for a `v_angle` turn.
+  - bit: '6'
+    value: '64'
+    name: remove_pp
+    desc: Takes the puzzle pieces from the player when it opens.
+  - bit: '7'
+    value: '128'
+    name: no_pp
+    desc: 'Inverts the puzzle check: opens only for a player without the pieces.'
+  related:
+  - func_door_rotating
+  - func_door_secret
+  - func_button
+  - puzzle_piece
+  example: |
+    {
+    "classname" "func_door"
+    "angle" "-1"
+    "wait" "4"
+    "targetname" "gate_courtyard"
+    }
+  ravenMaps:
+  - map: tibet6.bsp
+    count: 34
+  - map: egypt5.bsp
+    count: 26
+  - map: keep1.bsp
+    count: 23
+- name: func_door_rotating
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A door that swings about an origin brush instead of sliding.
+  body: |
+    Needs an origin brush: the centre of that brush is the hinge. Without one the door turns about the world origin and swings across the map. It turns about the vertical axis unless `X_AXIS` or `Y_AXIS` is set.
+
+    The angle to turn is in `flags`, in degrees. Touching rotating doors link like sliding ones. See [Rotating doors](/modding/rotating-doors/).
+  keys:
+  - key: flags
+    type: float
+    default: '0'
+    desc: Degrees to turn when opening.
+  - key: speed
+    type: float
+    default: '100'
+    desc: Degrees per second.
+  - key: wait
+    type: float
+    default: '3'
+    desc: Seconds before returning. -1 never returns.
+  - key: dmg
+    type: float
+    default: '2'
+    desc: Damage when blocked.
+  - key: health
+    type: float
+    default: '0'
+    desc: If set, the door must be shot open.
+  - key: targetname
+    type: string
+    default: ''
+    desc: 'If set, no touch field: a button or trigger opens it.'
+  - key: strength
+    type: float
+    default: '0'
+    desc: 1 throws whatever is in the way.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 'Sound set: 0 none, 1 big metal swinging, 2 big stone sliding, 3 big wood swinging, 4 wood swinging,
+      5 big wood sliding, 6 drawbridge, 7 rotating walkway, 8 big metal sliding, 9 pendulum.'
+  - *id001
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: START_OPEN
+    desc: Starts open and works in reverse.
+  - bit: '1'
+    value: '2'
+    name: REVERSE
+    desc: Turns the other way.
+  - bit: '2'
+    value: '4'
+    name: DOOR_DONT_LINK
+    desc: Do not link with touching doors.
+  - bit: '3'
+    value: '8'
+    name: remove_pp
+    desc: Takes the puzzle pieces when it opens.
+  - bit: '4'
+    value: '16'
+    name: no_pp
+    desc: Opens only for a player without the pieces.
+  - bit: '5'
+    value: '32'
+    name: TOGGLE
+    desc: Waits in both states for a trigger.
+  - bit: '6'
+    value: '64'
+    name: X_AXIS
+    desc: Turn about the X axis.
+  - bit: '7'
+    value: '128'
+    name: Y_AXIS
+    desc: Turn about the Y axis.
+  related:
+  - func_door
+  - func_rotating
+  - func_angletrigger
+  example: |
+    {
+    "classname" "func_door_rotating"
+    "flags" "90"
+    "speed" "60"
+    "targetname" "chapel_doors"
+    }
+  ravenMaps:
+  - map: romeric3.bsp
+    count: 19
+  - map: village1.bsp
+    count: 17
+  - map: romeric1.bsp
+    count: 14
+- name: func_door_secret
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A door that slides back, then to the side, for hidden passages.
+  body: |
+    Two moves: back by its width, then sideways by its length, in the direction of `angle`. It opens when shot unless it has a `targetname`, in which case only its button or trigger opens it (`always_shoot` keeps it shootable). `t_width` and `t_length` override the two distances.
+  keys:
+  - key: angle
+    type: float
+    default: '0'
+    desc: Direction of the door's front.
+  - key: wait
+    type: float
+    default: '5'
+    desc: Seconds before coming back.
+  - key: t_width
+    type: float
+    default: ''
+    desc: Distance of the first move (back, or down with 1st_down).
+  - key: t_length
+    type: float
+    default: ''
+    desc: Distance of the sideways move.
+  - key: dmg
+    type: float
+    default: '2'
+    desc: Damage when blocked.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 'Sound set: 0 none, 1 big metal swinging, 2 big stone sliding, 3 big wood swinging, 4 wood swinging,
+      5 big wood sliding, 6 drawbridge, 7 rotating walkway, 8 big metal sliding, 9 pendulum.'
+  - *id001
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: open_once
+    desc: Stays open.
+  - bit: '1'
+    value: '2'
+    name: 1st_left
+    desc: First move is to the left of the arrow.
+  - bit: '2'
+    value: '4'
+    name: 1st_down
+    desc: First move is down.
+  - bit: '3'
+    value: '8'
+    name: no_shoot
+    desc: Cannot be opened by shooting it.
+  - bit: '4'
+    value: '16'
+    name: always_shoot
+    desc: Stays shootable even when it has a targetname.
+  - bit: '6'
+    value: '64'
+    name: remove_pp
+    desc: Takes the puzzle pieces when it opens.
+  - bit: '7'
+    value: '128'
+    name: no_pp
+    desc: Opens only for a player without the pieces.
+  related:
+  - func_door
+  - func_button
+  example: |
+    {
+    "classname" "func_door_secret"
+    "angle" "90"
+    "spawnflags" "1"
+    }
+  ravenMaps:
+  - map: tibet1.bsp
+    count: 8
+  - map: castle4.bsp
+    count: 3
+  - map: egypt7.bsp
+    count: 3
+- name: func_train_mp
+  category: brush
+  games:
+  - Portal of Praevus
+  - HexenWorld
+  summary: 'Portal of Praevus''s train: a platform that follows path_corners, with turning and stop control.'
+  body: |
+    The mission pack's train. It spawns at the first `path_corner` it targets and, if a button or trigger targets it, waits to be activated. Angles are 'pitch yaw roll'; corners can change its speed and turn it, and a rotating train needs an origin brush.
+
+    `wait` -1 stops it for good, -2 blows it up at the end of its path (set `thingtype`), -3 stops it until the next trigger. It is defined in Portal of Praevus's and HexenWorld's game code, not the original game's.
+  keys:
+  - key: target
+    type: string
+    default: ''
+    desc: First path_corner.
+  - key: speed
+    type: float
+    default: '100'
+    desc: Units per second.
+  - key: anglespeed
+    type: float
+    default: '100'
+    desc: Turning speed.
+  - key: wait
+    type: float
+    default: '0'
+    desc: -1 stop forever, -2 blow up, -3 wait for the next trigger.
+  - key: dmg
+    type: float
+    default: '2'
+    desc: Damage when blocked.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 0 none, 1 ratchet metal, 2 pulleys, 3 sliding, 8 rolling boulder, 9 prayer wheel.
+  - key: weaponmodel
+    type: string
+    default: ''
+    desc: A model drawn instead of the brushes; use forward slashes.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: invisible
+    desc: Not drawn.
+  - bit: '1'
+    value: '2'
+    name: TOGGLE
+    desc: Each trigger starts or stops it.
+  - bit: '2'
+    value: '4'
+    name: RETURN
+    desc: Goes back along its path.
+  - bit: '3'
+    value: '8'
+    name: TRANSLUCENT
+    desc: Drawn translucent.
+  - bit: '4'
+    value: '16'
+    name: SLOPE
+    desc: Tilts to follow the slope between corners.
+  - bit: '5'
+    value: '32'
+    name: ANGLEMATCH
+    desc: Takes each corner's angles.
+  - bit: '6'
+    value: '64'
+    name: USE_ORIGIN
+    desc: Positions by its origin brush, not its minimum corner.
+  - bit: '7'
+    value: '128'
+    name: ANGLEWAIT
+    desc: Finishes turning before moving on.
+  related:
+  - path_corner
+  - func_train
+  example: |
+    {
+    "classname" "func_train_mp"
+    "target" "barge_corner_1"
+    "speed" "64"
+    }
+  ravenMaps:
+  - map: thomas.bsp
+    count: 9
+  - map: tibet4.bsp
+    count: 6
+  - map: tibet9.bsp
+    count: 5
+- name: func_illusionary
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A brush that looks solid but can be walked through.
+  body: |
+    Drawn but never collided with. Like every brush entity it does not seal the map: a leak can pass straight through it (see [Fixing a leak](/modding/fixing-leaks/)).
+  keys: []
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: TRANSLUCENT
+    desc: Drawn translucent.
+  - bit: '1'
+    value: '2'
+    name: LIGHT
+    desc: Drawn at a fixed light level.
+  related:
+  - func_wall
+  example: |
+    {
+    "classname" "func_illusionary"
+    "spawnflags" "1"
+    }
+  ravenMaps:
+  - map: keep5.bsp
+    count: 22
+  - map: tibet4.bsp
+    count: 9
+  - map: cath.bsp
+    count: 5
+- name: breakable_brush
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A window or wall that breaks into chunks when damaged.
+  body: |
+    Breaks into chunks of its `thingtype` when its health runs out; health defaults by material (glass 25, grey stone 75, wood 50, metal 100, flesh 30). Touching breakables link, and the spawnflags choose how a group breaks: all at once (`KILLALL`), in priority order set in `frags` (`HIERARCH`, `ORDERED`), or only by manual targeting (`NOLINK`). Targeting a light turns it off when the brush breaks.
+  keys:
+  - key: thingtype
+    type: integer
+    default: '0'
+    desc: 'Chunk material: 0 glass, 1 grey stone, 2 wood, 3 metal, 4 flesh, and more up to 20 red glass.'
+  - key: health
+    type: float
+    default: ''
+    desc: Damage it takes; default depends on thingtype.
+  - key: frags
+    type: float
+    default: '0'
+    desc: Break order for HIERARCH and ORDERED.
+  - key: netname
+    type: string
+    default: ''
+    desc: Link name for CHECKNAME.
+  - key: abslight
+    type: float
+    default: ''
+    desc: Absolute light level.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: KILLALL
+    desc: Breaking one breaks every linked brush.
+  - bit: '1'
+    value: '2'
+    name: HIERARCH
+    desc: Linked brushes break by priority in `frags`; lower kills higher.
+  - bit: '2'
+    value: '4'
+    name: NOLINK
+    desc: Never link automatically; link by targeting only.
+  - bit: '3'
+    value: '8'
+    name: CHECKNAME
+    desc: Link only to touching brushes with the same `netname`.
+  - bit: '4'
+    value: '16'
+    name: ORDERED
+    desc: Linked brushes always break in `frags` order, whichever is hit.
+  - bit: '5'
+    value: '32'
+    name: TRANSLUCENT
+    desc: Drawn translucent.
+  - bit: '6'
+    value: '64'
+    name: INVINCIBLE
+    desc: Cannot be shot, but breaks through its links.
+  - bit: '7'
+    value: '128'
+    name: INVISIBLE
+    desc: Not drawn.
+  related:
+  - func_wall
+  example: |
+    {
+    "classname" "breakable_brush"
+    "thingtype" "2"
+    "health" "30"
+    }
+  ravenMaps:
+  - map: village1.bsp
+    count: 140
+  - map: village2.bsp
+    count: 100
+  - map: tower.bsp
+    count: 95
+- name: func_button
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A brush that moves when touched or shot and fires its targets.
+  body: |
+    Moves along `angle`, fires its targets, waits and returns. With `health` it can be shot as well as touched; `FIREONLY` makes shooting the only way.
+  keys:
+  - key: angle
+    type: float
+    default: '0'
+    desc: Direction it moves when pressed.
+  - key: target
+    type: string
+    default: ''
+    desc: Fired when pressed.
+  - key: speed
+    type: float
+    default: '40'
+    desc: Units per second.
+  - key: wait
+    type: float
+    default: '1'
+    desc: Seconds before returning. -1 stays pressed.
+  - key: lip
+    type: float
+    default: '4'
+    desc: Units left showing.
+  - key: health
+    type: float
+    default: '0'
+    desc: If set, it can be shot.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 0 steam metal, 1 wooden clunk, 2 metallic click, 3 in-out.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: deactivated
+    desc: Does nothing until triggered itself.
+  - bit: '1'
+    value: '2'
+    name: FIREONLY
+    desc: Must be shot; touching does nothing.
+  - bit: '2'
+    value: '4'
+    name: FIRE_MULTIPLE
+    desc: Can be shot again and again (give it high health).
+  related:
+  - func_pressure
+  - func_angletrigger
+  - trigger_once
+  example: |
+    {
+    "classname" "func_button"
+    "angle" "90"
+    "target" "chain_step_2"
+    }
+  ravenMaps:
+  - map: castle5.bsp
+    count: 13
+  - map: egypt2.bsp
+    count: 13
+  - map: romeric3.bsp
+    count: 13
+- name: func_angletrigger
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A brush that turns a set amount each time it is triggered and fires at a set angle.
+  body: |
+    Each use turns it `cnt` degrees. When a turn ends at `mangle` (world angles, 'pitch yaw roll') it fires its targets, and it fires them again when it next turns away. It turns about the vertical axis unless `X_AXIS` or `Y_AXIS` is set, and needs an origin brush. See [Chaining events, part 1](/modding/chaining-events/).
+  keys:
+  - key: cnt
+    type: float
+    default: '0'
+    desc: Degrees to turn on each use.
+  - key: mangle
+    type: vector
+    default: ''
+    desc: Angle at which it fires, relative to the world.
+  - key: speed
+    type: float
+    default: '100'
+    desc: Degrees per second.
+  - key: dmg
+    type: float
+    default: '2'
+    desc: Damage when blocked.
+  - key: target
+    type: string
+    default: ''
+    desc: Fired at the angle.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: REVERSE
+    desc: Turns the other way.
+  - bit: '1'
+    value: '2'
+    name: X_AXIS
+    desc: Turn about the X axis.
+  - bit: '2'
+    value: '4'
+    name: Y_AXIS
+    desc: Turn about the Y axis.
+  related:
+  - func_button
+  - func_rotating
+  - func_door_rotating
+  example: |
+    {
+    "classname" "func_angletrigger"
+    "targetname" "statue"
+    "cnt" "90"
+    "mangle" "0 180 0"
+    "target" "portcullis_raise"
+    }
+  ravenMaps:
+  - map: romeric4.bsp
+    count: 3
+  - map: egypt2.bsp
+    count: 1
+  - map: egypt3.bsp
+    count: 1
+- name: func_pressure
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A pressure plate that fires when enough mass rests on it.
+  body: |
+    A button pressed by weight: it fires when the things on it weigh at least `mass`, and the weight adds up, so two objects can press a plate one cannot. A player weighs about 60 to 80, a barrel 75 to 95.
+  keys:
+  - key: mass
+    type: float
+    default: '0'
+    desc: Total mass needed.
+  - key: target
+    type: string
+    default: ''
+    desc: Fired when pressed.
+  - key: angle
+    type: float
+    default: '0'
+    desc: Direction it moves.
+  - key: speed
+    type: float
+    default: '40'
+    desc: Units per second.
+  - key: wait
+    type: float
+    default: '1'
+    desc: Seconds before returning. -1 stays down.
+  - key: lip
+    type: float
+    default: '4'
+    desc: Units left showing.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 0 steam metal, 1 wooden clunk, 2 metallic click, 3 in-out.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: ACTIVATE
+    desc: Starts inactive; does nothing until triggered itself.
+  related:
+  - func_button
+  example: |
+    {
+    "classname" "func_pressure"
+    "mass" "75"
+    "target" "bridge_extend"
+    }
+  ravenMaps:
+  - map: egypt5.bsp
+    count: 2
+- name: func_rotating
+  category: brush
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A brush that spins about an origin brush.
+  body: |
+    Spins about the centre of its origin brush, about the vertical axis unless `X_AXIS` or `Y_AXIS` is set. `lifetime` makes it stop after a while and restart after `wait`; `GRADUAL` eases it up and down at `anglespeed`; `BREAK` makes it breakable.
+  keys:
+  - key: speed
+    type: float
+    default: '100'
+    desc: Degrees per second.
+  - key: dmg
+    type: float
+    default: '2'
+    desc: Damage when blocked.
+  - key: lifetime
+    type: float
+    default: ''
+    desc: Seconds before it stops; default is to keep turning.
+  - key: wait
+    type: float
+    default: '3'
+    desc: Seconds stopped before restarting, with lifetime.
+  - key: anglespeed
+    type: float
+    default: '10'
+    desc: 'With GRADUAL, how fast it speeds up and slows down: 1 slow, 100 instant.'
+  - key: thingtype
+    type: integer
+    default: '2'
+    desc: Chunk material if breakable (default wood).
+  - key: health
+    type: float
+    default: '25'
+    desc: Health if breakable.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: START_ON
+    desc: Spins from the start.
+  - bit: '1'
+    value: '2'
+    name: REVERSE
+    desc: Spins the other way.
+  - bit: '2'
+    value: '4'
+    name: X_AXIS
+    desc: Spin about the X axis.
+  - bit: '3'
+    value: '8'
+    name: Y_AXIS
+    desc: Spin about the Y axis.
+  - bit: '4'
+    value: '16'
+    name: BREAK
+    desc: Can be broken.
+  - bit: '5'
+    value: '32'
+    name: GRADUAL
+    desc: Speeds up and slows down gradually.
+  - bit: '6'
+    value: '64'
+    name: TOGGLE_REVERSE
+    desc: Reverses direction each time it is triggered.
+  - bit: '7'
+    value: '128'
+    name: KEEP_START
+    desc: Returns to its starting position when turned off.
+  related:
+  - func_door_rotating
+  - func_angletrigger
+  example: |
+    {
+    "classname" "func_rotating"
+    "speed" "45"
+    "spawnflags" "1"
+    }
+  ravenMaps:
+  - map: demo3.bsp
+    count: 10
+  - map: keep1.bsp
+    count: 3
+  - map: village2.bsp
+    count: 2
+- name: path_corner
+  category: point
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A waypoint for trains and walking monsters.
+  body: |
+    Corners chain through `target`; a monster walks on toward the next one, and a train moves to it. For trains a corner can also set a new speed and turn the train.
+  keys:
+  - key: targetname
+    type: string
+    default: ''
+    desc: Its name.
+  - key: target
+    type: string
+    default: ''
+    desc: The next corner.
+  - key: wait
+    type: float
+    default: '0'
+    desc: Seconds to pause here.
+  - key: speed
+    type: float
+    default: '0'
+    desc: New train speed from here; 0 keeps the last.
+  - key: angles
+    type: vector
+    default: 0 0 0
+    desc: How much to turn the train by.
+  - key: anglespeed
+    type: float
+    default: '0'
+    desc: New turning speed.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: SYNCH
+    desc: Pick the turning speed so the turn ends with the move.
+  related:
+  - func_train
+  - func_train_mp
+  example: |
+    {
+    "classname" "path_corner"
+    "targetname" "barge_corner_1"
+    "target" "barge_corner_2"
+    }
+  ravenMaps:
+  - map: thomas.bsp
+    count: 78
+  - map: tibet4.bsp
+    count: 77
+  - map: castle5.bsp
+    count: 50
+- name: trigger_multiple
+  category: trigger
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A volume that fires its targets every time it is entered.
+  body: |
+    Fires its targets on touch, then cannot fire again for `wait` seconds. With `health` it must be killed each time. `lighttoggle` makes it fade every light with a matching `style` (33 to 63) between two levels. It can also require puzzle pieces, like a door.
+  keys:
+  - key: target
+    type: string
+    default: ''
+    desc: Fired on touch.
+  - key: wait
+    type: float
+    default: '0.2'
+    desc: Seconds between firings.
+  - key: delay
+    type: float
+    default: '0'
+    desc: Seconds after activation before firing.
+  - key: health
+    type: float
+    default: '0'
+    desc: If set, must be killed to fire.
+  - key: message
+    type: string
+    default: ''
+    desc: Text printed when fired.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 1 secret, 2 beep beep, 3 large switch.
+  - *id001
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: notouch
+    desc: Only fired by other entities (use trigger_relay instead).
+  - bit: '1'
+    value: '2'
+    name: monstertouch
+    desc: Only monsters set it off.
+  - bit: '2'
+    value: '4'
+    name: pushtouch
+    desc: Fired by pushable objects.
+  - bit: '3'
+    value: '8'
+    name: deactivated
+    desc: Does nothing until triggered itself.
+  - bit: '4'
+    value: '16'
+    name: remove_pp
+    desc: Takes the puzzle pieces when it fires.
+  - bit: '5'
+    value: '32'
+    name: no_pp
+    desc: Fires only for a player without the pieces.
+  - bit: '6'
+    value: '64'
+    name: lighttoggle
+    desc: Toggles lights with a matching style.
+  - bit: '7'
+    value: '128'
+    name: lightstartlow
+    desc: Those lights start at the lower value.
+  related:
+  - trigger_once
+  - trigger_relay
+  - func_pressure
+  example: |
+    {
+    "classname" "trigger_multiple"
+    "target" "ambush_spawn"
+    "wait" "5"
+    }
+  ravenMaps:
+  - map: keep3.bsp
+    count: 9
+  - map: tibet2.bsp
+    count: 9
+  - map: tibet4.bsp
+    count: 9
+- name: trigger_once
+  category: trigger
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: A volume that fires its targets once and removes itself.
+  body: |
+    Like trigger_multiple, but fires once. `killtarget` removes the matching entities when it fires, and `angle` makes it fire only for someone facing that way (use 360 for 0).
+  keys:
+  - key: target
+    type: string
+    default: ''
+    desc: Fired on first touch.
+  - key: killtarget
+    type: string
+    default: ''
+    desc: Entities removed when it fires.
+  - key: angle
+    type: float
+    default: ''
+    desc: Fire only for someone facing this way; 360 for 0.
+  - key: health
+    type: float
+    default: '0'
+    desc: If set, must be killed to fire.
+  - key: message
+    type: string
+    default: ''
+    desc: Text printed when fired.
+  - key: soundtype
+    type: integer
+    default: '0'
+    desc: 1 secret, 2 beep beep, 3 large switch.
+  - *id001
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: notouch
+    desc: Only fired by other entities.
+  - bit: '1'
+    value: '2'
+    name: monstertouch
+    desc: Only monsters set it off.
+  - bit: '2'
+    value: '4'
+    name: pushtouch
+    desc: Fired by pushable objects.
+  - bit: '3'
+    value: '8'
+    name: deactivated
+    desc: Does nothing until triggered itself.
+  - bit: '4'
+    value: '16'
+    name: remove_pp
+    desc: Takes the puzzle pieces when it fires.
+  - bit: '5'
+    value: '32'
+    name: no_pp
+    desc: Fires only for a player without the pieces.
+  - bit: '6'
+    value: '64'
+    name: lighttoggle
+    desc: Toggles lights with a matching style.
+  - bit: '7'
+    value: '128'
+    name: lightstartlow
+    desc: Those lights start at the lower value.
+  related:
+  - trigger_multiple
+  - trigger_relay
+  example: |
+    {
+    "classname" "trigger_once"
+    "target" "objective_update_1"
+    }
+  ravenMaps:
+  - map: demo2.bsp
+    count: 21
+  - map: tibet4.bsp
+    count: 21
+  - map: tibet7.bsp
+    count: 21
+- name: info_player_start
+  category: point
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: Where the player starts a level.
+  body: |
+    The normal starting point. Arriving from another map, the player spawns at the `info_player_start` whose `targetname` matches the changelevel's `target`, or at the first one if none matches (see [Hubs and puzzle pieces](/modding/hubs-and-puzzle-pieces/)). `angle` sets the facing.
+  keys:
+  - key: angle
+    type: float
+    default: '0'
+    desc: Facing on spawn.
+  - key: targetname
+    type: string
+    default: ''
+    desc: Name a trigger_changelevel's target arrives at.
+  related:
+  - info_player_coop
+  - info_player_deathmatch
+  - trigger_changelevel
+  example: |
+    {
+    "classname" "info_player_start"
+    "origin" "128 -64 32"
+    "angle" "90"
+    }
+  ravenMaps:
+  - map: egypt1.bsp
+    count: 4
+  - map: meso2.bsp
+    count: 4
+  - map: romeric1.bsp
+    count: 4
+- name: light
+  category: light
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  summary: An invisible light, compiled into the lightmap, that can fade when triggered.
+  body: |
+    A non-displayed light, 300 bright by default. Triggered, it fades between `lightvalue1` and `lightvalue2` on a 0 to 25 scale (11 equals 300) over `fadespeed` seconds; all lights in one bank need the same values. Coloured light (`_color`) comes from the light compiler, not the game.
+  keys:
+  - key: light
+    type: float
+    default: '300'
+    desc: Brightness.
+  - key: style
+    type: integer
+    default: '0'
+    desc: Light style.
+  - key: lightvalue1
+    type: float
+    default: '0'
+    desc: Lower fade level, 0 to 25.
+  - key: lightvalue2
+    type: float
+    default: '11'
+    desc: Higher fade level.
+  - key: fadespeed
+    type: float
+    default: '1'
+    desc: Seconds a fade takes.
+  - key: _color
+    type: vector
+    default: 1 1 1
+    desc: Colour, read by ericw-tools' light.
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: START_LOW
+    desc: Starts at the lower of the two light values.
+  related:
+  - light_torch_castle
+  - info_null
+  example: |
+    {
+    "classname" "light"
+    "light" "220"
+    "_color" "1.0 0.82 0.55"
+    }
+  ravenMaps:
+  - map: keep2.bsp
+    count: 560
+  - map: tibet1.bsp
+    count: 433
+  - map: keep5.bsp
+    count: 390
