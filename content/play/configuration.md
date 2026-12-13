@@ -51,8 +51,8 @@ That takes effect at once, and is remembered. The engine otherwise looks for a s
 this order: `snd_soundfont`, `soundfont.sf2`/`.sf3` beside the executable, the same in your
 Hexen II folder and its `data1`, then the usual system locations.
 
-**CD audio.** Only the Linux build can play the audio tracks straight off a CD (Music
-Type CD ONLY); the Windows and browser builds cannot. Every build plays rips of them. Name each
+**CD audio.** Only the Linux and BSD builds can play the audio tracks straight off a CD
+(Music Type CD ONLY); the Windows and browser builds cannot. Every build plays rips of them. Name each
 rip after the song it is (`casa1.ogg`, `tulku1.ogg`, …), not its track number, and put the
 Hexen II ones in `data1/music/` and the Portal of Praevus ones in `portals/music/`. The
 [Music page](/play/music/) has the rename tables, the formats, and what to do when the wrong
