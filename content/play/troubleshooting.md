@@ -28,9 +28,10 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
 
 ## No music
 
-See [audio setup](/play/configuration/#audio-read-this-first). Hexenwail plays the music
-out of the box on every platform, so check **Options → Sound** first: *Music Type* ALL
-CODECS, *Music Volume* above zero (a new Hexen II install starts at zero).
+A new Hexen II install starts with *Music Volume* at zero: Raven's `default.cfg` sets it
+that way. Raise it in **Options → Sound**, and check that *Music Type* is ALL CODECS. Every
+release brings its own MIDI synthesizer, so there is nothing else to install; see
+[audio setup](/play/configuration/#audio-read-this-first).
 
 ## The wrong music plays, or my CD rips are ignored
 

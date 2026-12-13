@@ -9,8 +9,9 @@ verifiedAgainst: "Hexenwail source after 0.8.0-beta.r36 (bgmusic.c, cl_parse.c, 
 
 Hexen II and Portal of Praevus carry their music twice: as MIDI files inside the game's pak
 files, and as audio tracks on the game CDs. They are the same songs. Hexenwail plays the MIDI
-out of the box (see [audio setup](/play/configuration/#audio-read-this-first)), and plays
-your CD rips instead whenever it finds them, under the right names, in the right folder.
+with no setup (see [audio setup](/play/configuration/#audio-read-this-first); a new Hexen II
+install starts with *Music Volume* at zero), and plays your CD rips instead whenever it
+finds them, under the right names, in the right folder.
 
 Everything below was checked against Hexenwail's source and the retail maps. The engine's
 own copy of this page is
@@ -19,8 +20,9 @@ own copy of this page is
 ## Quick start (Windows)
 
 1. **Rip the audio tracks** from each CD with any ripper. Save them as Ogg Vorbis, Opus,
-   MP3, FLAC or WAV. The first track on both CDs is data, so the music starts at track 2:
-   there is no `track01`.
+   MP3, FLAC or WAV; Ogg or Opus keep them small. The browser version only decodes MP3 and
+   WAV (see [formats](#supported-formats)). The first track on both CDs is data, so the music
+   starts at track 2: there is no `track01`.
 2. **Rename each file** from its track number to the song name in the
    [tables below](#what-to-name-the-files): `track02.ogg` becomes `casa1.ogg`, and so on.
    The renaming is required. Hexen II maps ask for a song by name.
@@ -124,8 +126,11 @@ Track 12 on the Portal of Praevus CD is not used by any map; leave it out.
 Portal of Praevus also uses five Hexen II songs, on its deathmatch maps `keep1` to `keep5`:
 casa1 to casa4 and casb1. Those come from `data1\music`, so rip the Hexen II CD as well.
 
-Both tables were checked against the retail maps, each of which names its song and its CD
-track.
+Both tables match the engine's rip scripts (below) and were spot-checked against the
+retail maps, each of which names its song and its CD track. Every pair above agrees with the
+maps, with two exceptions: no map uses CD track 15, so `track15` → `casb1` rests on the rip
+script alone (rip it anyway, Portal of Praevus' keep5 plays casb1); and `tower.bsp` names
+the song casb2 but CD track 3, so that one map plays casa2 under CD ONLY.
 
 ### Other Hexen II discs
 
@@ -180,8 +185,9 @@ highest priority folder wins: a mod over `portals`, `portals` over `data1`. With
 folder the formats are tried in that order, so a rip beats the MIDI in the same folder's
 pak. With no rip anywhere, the original MIDI plays.
 
-**CD ONLY.** For a map on CD track 3, the engine first tries a real audio CD. Hexenwail's
-Windows build cannot play CD audio, so that always fails there. It then looks for
+**CD ONLY.** For a map on CD track 3, the engine first tries a real audio CD. Only the
+Linux build can play one; the Windows and browser builds cannot, so there it always moves
+on. It then looks for
 `music/track03` as `.ogg`, `.opus`, `.mp3`, `.flac` or `.wav`, with the same folder
 priority. Three catches:
 
@@ -196,7 +202,8 @@ ALL CODECS has none of these problems, which is why it is the default.
 {{< note >}}
 **Upgrading from 0.8.0-beta.r36 or earlier?** Those builds started a new install on CD ONLY,
 because Raven's `default.cfg` inside `pak0.pak` and `pak3.pak` says `bgmtype cd`. Later
-builds start on ALL CODECS. An existing `config.cfg` still holds the old value, so switch
+builds start on ALL CODECS, after Raven's own `default.cfg` only: a mod that ships its own
+`default.cfg` keeps the Music Type it sets. An existing `config.cfg` still holds the old value, so switch
 *Music Type* to ALL CODECS once, in each game you play (Hexen II and Portal of Praevus keep
 separate configs). Your choice is saved from then on.
 {{< /note >}}
@@ -214,8 +221,9 @@ separate configs). Your choice is saved from then on.
 | Unreal music | `.umx` | yes | no |
 | MIDI | `.mid`, in `midi/` | yes | no |
 
-The Windows and Linux releases have every format. The engine lists what it can play at
-startup:
+The Windows and Linux releases have every format. The browser version is built without
+Ogg Vorbis, Opus, FLAC and tracker support, so it plays MP3 and WAV rips only (and the
+original MIDI). The engine lists what it can play at startup:
 
 ```
 BGM: MIDI driver: midiStream for Windows
@@ -233,7 +241,7 @@ Open the console with the `~` key.
 | `music_stop`, `music_pause`, `music_resume` | What they say. |
 | `music_loop 0` / `1` | Play once, or loop (the default). |
 | `music_jump <order>` | Jump to a pattern order, tracker music only. |
-| `bgm_remap 3 casa2` | Under CD ONLY, play the song `casa2` whenever a map asks for track 3. `bgm_remap list` shows the remaps, `bgm_remap 3 -` removes one, `bgm_remap reset` removes all. Remaps are not saved: put them in `autoexec.cfg`, a separate one in `data1` and `portals`, since the two games number their tracks differently. |
+| `bgm_remap 3 casa2` | Under CD ONLY, play the song `casa2` whenever a map asks for track 3. It finds the song as ALL CODECS does, so with `bgm_extmusic 0` it skips your rips and plays the MIDI: set `bgm_extmusic 1` with it. `bgm_remap list` shows the remaps, `bgm_remap 3 -` removes one, `bgm_remap reset` removes all. Remaps are not saved: put them in `autoexec.cfg`, a separate one in `data1` and `portals`, since the two games number their tracks differently. |
 | `bgmvolume 0.7` | Music volume, 0 to 1. |
 
 `-noextmusic` on the command line keeps map music off your rips (the `music` command still
