@@ -2,7 +2,7 @@
 title: "First-run configuration"
 description: "Resolution, FOV, mouse, and the audio setup that everyone gets stuck on."
 weight: 30
-updated: "2026-12-11"
+updated: "2026-12-13"
 verified: "2026-12-11"
 ---
 
@@ -27,11 +27,13 @@ runs in silence, and many new players conclude it is broken. It is not.
 | Flatpak | FluidSynth with a bundled soundfont |
 | Browser | a bundled soundfont |
 
-If the music is silent anyway, check **Options → Sound**: *Music Type* should be MIDI and
-*Music Volume* above zero.
+If the music is silent anyway, check **Options → Sound**: *Music Type* should be ALL CODECS
+(or MIDI ONLY) and *Music Volume* above zero. Raven's Hexen II `default.cfg` sets the music
+volume to 0, so a new Hexen II install starts muted.
 
 ```
 bgmtype midi
+bgm_extmusic 1
 bgmvolume 1
 ```
 
@@ -47,9 +49,11 @@ That takes effect at once, and is remembered. The engine otherwise looks for a s
 this order: `snd_soundfont`, `soundfont.sf2`/`.sf3` beside the executable, the same in your
 Hexen II folder and its `data1`, then the usual system locations.
 
-**CD audio.** Modern builds cannot play CD audio tracks. If you have rips, name them
-`track02.ogg`, `track03.ogg` and so on and put them in `data1/music/`; MP3, FLAC and WAV work
-too.
+**CD audio.** Hexenwail cannot play CD audio tracks, but it plays rips of them. Name each
+rip after the song it is (`casa1.ogg`, `tulku1.ogg`, …), not its track number, and put the
+Hexen II ones in `data1/music/` and the Portal of Praevus ones in `portals/music/`. The
+[Music page](/play/music/) has the rename tables, the formats, and what to do when the wrong
+music plays.
 
 ## Video
 

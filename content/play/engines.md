@@ -2,7 +2,7 @@
 title: "Pick an engine"
 description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is for, and how to install it."
 weight: 20
-updated: "2026-12-11"
+updated: "2026-12-13"
 verified: "2026-12-11"
 ---
 
@@ -66,4 +66,5 @@ Hexen II/                ← start the engine from here
 ```
 
 Saves and settings go to your user directory, not here: see
-[Installing mods](/play/installing-mods/#where-your-saves-go).
+[Installing mods](/play/installing-mods/#where-your-saves-go). Music ripped from the game
+CDs goes in `data1/music/` and `portals/music/`: see [Music from your CDs](/play/music/).
