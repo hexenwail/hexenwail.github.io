@@ -2,7 +2,7 @@
 title: "First-run configuration"
 description: "Resolution, FOV, mouse, and the audio setup that everyone gets stuck on."
 weight: 30
-updated: "2026-12-11"
+updated: "2026-12-13"
 verified: "2026-12-11"
 ---
 
@@ -18,7 +18,8 @@ Hexen II's music is MIDI. A modern computer has no hardware synthesizer, so an e
 a software one plus a *soundfont* (the instrument samples) to play it. Without one the game
 runs in silence, and many new players conclude it is broken. It is not.
 
-**In Hexenwail there is nothing to do.** Every release plays the music out of the box:
+**In Hexenwail there is no synthesizer or soundfont to set up.** Every release brings its
+own:
 
 | Release | How the music plays |
 |---|---|
@@ -27,11 +28,14 @@ runs in silence, and many new players conclude it is broken. It is not.
 | Flatpak | FluidSynth with a bundled soundfont |
 | Browser | a bundled soundfont |
 
-If the music is silent anyway, check **Options → Sound**: *Music Type* should be MIDI and
-*Music Volume* above zero.
+**A new Hexen II install starts with the music muted.** Raven's Hexen II `default.cfg`
+sets the music volume to 0, and Hexenwail keeps that default, so raise *Music Volume* in
+**Options → Sound** the first time you play. (Portal of Praevus' own `default.cfg` sets it to
+1.) *Music Type* should be ALL CODECS, or MIDI ONLY.
 
 ```
 bgmtype midi
+bgm_extmusic 1
 bgmvolume 1
 ```
 
@@ -47,9 +51,12 @@ That takes effect at once, and is remembered. The engine otherwise looks for a s
 this order: `snd_soundfont`, `soundfont.sf2`/`.sf3` beside the executable, the same in your
 Hexen II folder and its `data1`, then the usual system locations.
 
-**CD audio.** Modern builds cannot play CD audio tracks. If you have rips, name them
-`track02.ogg`, `track03.ogg` and so on and put them in `data1/music/`; MP3, FLAC and WAV work
-too.
+**CD audio.** Only the Linux and BSD builds can play the audio tracks straight off a CD
+(Music Type CD ONLY); the Windows and browser builds cannot. Every build plays rips of them. Name each
+rip after the song it is (`casa1.ogg`, `tulku1.ogg`, …), not its track number, and put the
+Hexen II ones in `data1/music/` and the Portal of Praevus ones in `portals/music/`. The
+[Music page](/play/music/) has the rename tables, the formats, and what to do when the wrong
+music plays.
 
 ## Video
 

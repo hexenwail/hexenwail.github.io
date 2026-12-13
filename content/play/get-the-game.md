@@ -2,7 +2,7 @@
 title: "Get the game"
 description: "Where to buy Hexen II and Portal of Praevus, and what each package actually contains."
 weight: 10
-updated: "2026-12-11"
+updated: "2026-12-13"
 verified: "2026-12-11"
 ---
 
@@ -40,6 +40,9 @@ fetches it for you on the first visit. The demo cannot run mods.
 On Steam the files are in the game's install folder (**Manage → Browse local files**); on
 GOG, in the folder you installed to. Copy `data1` (and `portals`) next to your chosen
 engine; see [Pick an engine](/play/engines/).
+
+Have the CDs? Their audio tracks are the game's music in CD quality. Rip them and Hexenwail
+plays them in place of the MIDI: see [Music from your CDs](/play/music/).
 
 {{< warn >}}
 We do not host retail game data and will not link to sites that do.

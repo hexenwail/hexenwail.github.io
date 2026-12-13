@@ -2,7 +2,7 @@
 title: "Troubleshooting"
 description: "The modern equivalent of the old glide2x.dll FAQ entry."
 weight: 60
-updated: "2026-12-11"
+updated: "2026-12-13"
 verified: "2026-12-11"
 ---
 
@@ -28,9 +28,15 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
 
 ## No music
 
-See [audio setup](/play/configuration/#audio-read-this-first). Hexenwail plays the music
-out of the box on every platform, so check **Options → Sound** first: *Music Type* MIDI,
-*Music Volume* above zero.
+A new Hexen II install starts with *Music Volume* at zero: Raven's `default.cfg` sets it
+that way. Raise it in **Options → Sound**, and check that *Music Type* is ALL CODECS. Every
+release brings its own MIDI synthesizer, so there is nothing else to install; see
+[audio setup](/play/configuration/#audio-read-this-first).
+
+## The wrong music plays, or my CD rips are ignored
+
+Usually the rips are in the wrong folder or still named `trackNN`. Portal of Praevus rips go
+in `portals/music`, not `data1/music`. See [Music from your CDs](/play/music/#troubleshooting).
 
 ## It will not start: "Couldn't create gl context" or "Required GL 4.3 shader functions not found"
 
