@@ -38,7 +38,8 @@ Pick one:
 - **AppImage**: one file. `chmod +x` it and put it in your Hexen II folder, beside `data1`,
   or keep the game data in `~/.hexen2/data1/`. `--get-demo` fetches the free demo.
 - **Flatpak**: the `.flatpak` bundle from the releases page,
-  `flatpak install hexenwail-<version>.flatpak`.
+  `flatpak install hexenwail-<version>.flatpak`. A bundle is not on Flathub and does not
+  update itself: install the next release's bundle the same way.
 - **Zip**: `hexenwail-<version>-linux-x86_64.zip`, extracted into your Hexen II folder. The
   engine is `linux-x86_64/bin/hexenwail`; start it from the Hexen II folder,
   `./linux-x86_64/bin/hexenwail`, because it reads game data from the folder it is started
