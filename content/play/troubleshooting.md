@@ -33,6 +33,11 @@ that way. Raise it in **Options → Sound**, and check that *Music Type* is ALL 
 release brings its own MIDI synthesizer, so there is nothing else to install; see
 [audio setup](/play/configuration/#audio-read-this-first).
 
+**Flatpak installed a long time ago?** A `.flatpak` bundle does not update itself, and the
+earliest bundles shipped without a soundfont, so their MIDI music stays silent. The console
+says so at startup (`FluidSynth: no soundfont found`). Install the current bundle from the
+releases page the same way you installed the first one.
+
 ## The wrong music plays, or my CD rips are ignored
 
 Usually the rips are in the wrong folder or still named `trackNN`. Portal of Praevus rips go
