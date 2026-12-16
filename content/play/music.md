@@ -2,9 +2,9 @@
 title: "Music from your CDs"
 description: "Rip the Hexen II and Portal of Praevus CDs, name the files, put them in the right folder, and fix the wrong music playing."
 weight: 35
-updated: "2026-12-13"
-verified: "2026-12-13"
-verifiedAgainst: "Hexenwail source after 0.8.0-beta.r36 (bgmusic.c, cl_parse.c, menu.c, cmd.c) and the retail maps in pak0.pak, pak1.pak and pak3.pak"
+updated: "2026-12-16"
+verified: "2026-12-16"
+verifiedAgainst: "Hexenwail 0.8.1 source (bgmusic.c, cl_parse.c, menu.c, cmd.c, snd_dma.c) and the retail maps in pak0.pak, pak1.pak and pak3.pak"
 ---
 
 Hexen II and Portal of Praevus carry their music twice: as MIDI files inside the game's pak
@@ -179,28 +179,37 @@ it in; move the results into place afterwards.
 
 | Setting | Console | Plays |
 |---|---|---|
-| **ALL CODECS** (default) | `bgmtype midi`, `bgm_extmusic 1` | your rip named after the song, else the original MIDI |
+| **ALL CODECS** (default) | `bgmtype midi`, `bgm_extmusic 1` | your rip named after the song, else the original MIDI, else a rip named `trackNN` |
 | **MIDI ONLY** | `bgmtype midi`, `bgm_extmusic 0` | the original MIDI only |
-| **CD ONLY** | `bgmtype cd` | a CD track, then a rip named `trackNN` |
+| **CD ONLY** | `bgmtype cd`, `bgm_extmusic 1` | a CD track, then a rip named `trackNN`, then the song as ALL CODECS finds it |
 | **None** | `bgmtype none` | nothing |
 
 Every map gives the client a song name (`casa1`, `tulku3`, …) and a CD track number. ALL
-CODECS and MIDI ONLY use the name; CD ONLY uses the number.
+CODECS and MIDI ONLY try the name first; CD ONLY tries the number first. Whichever comes
+first, the other is the fallback when nothing is found for it, so a mod that ships only
+song-named files (Storm Over Thyrion) or only `trackNN` rips plays under both.
 
 **ALL CODECS.** For a map whose song is `casa1`, the engine looks in every loaded game
 folder for `music/casa1` as `.ogg`, `.opus`, `.mp3`, `.flac`, `.wav`, `.it`, `.s3m`, `.xm`,
 `.mod` or `.umx` (also in `music/<subfolder>/`), and for the original `midi/casa1.mid`. The
 highest priority folder wins: a mod over `portals`, `portals` over `data1`. Within one
 folder the formats are tried in that order, so a rip beats the MIDI in the same folder's
-pak. With no rip anywhere, the original MIDI plays.
+pak. With no rip anywhere, the original MIDI plays. If there is no file by the song's name
+at all, it falls back to the map's CD track: a `bgm_remap` for it, or a `trackNN` rip found
+as CD ONLY finds it below. It never spins a real disc.
 
 **CD ONLY.** For a map on CD track 3, the engine first tries a real audio CD. Linux and BSD
 builds can play one; the Windows and browser builds cannot, so there it always moves on. It then looks for
 `music/track03` as `.ogg`, `.opus`, `.mp3`, `.flac` or `.wav`, with the same folder
-priority. Three catches:
+priority. If no track plays, it falls back to the song name, looked up as ALL CODECS does,
+so your song-named rips still play for a map with no `trackNN` file. A disc that is already
+playing the track a new map asks for keeps playing, so a hub's level changes and loading a
+save don't restart it. Three catches:
 
-- It wants files named `trackNN`. Rips renamed for ALL CODECS are invisible to it.
-- It needs `bgm_extmusic 1`, or it plays nothing.
+- A `trackNN` file always wins when it exists, even when it belongs to the other game (next
+  point).
+- The `trackNN` step needs `bgm_extmusic 1`, which choosing CD ONLY in the menu sets. With it
+  at 0 from the console or a config file, the step is skipped and only the MIDI can play.
 - With Portal of Praevus running, any map asking for track 3 gets `portals\music\track03`,
   a Portal of Praevus song, even on Hexen II's own maps. And when `portals\music` has no
   `track03`, a Portal of Praevus map gets Hexen II's `data1\music\track03` instead.
@@ -208,12 +217,14 @@ priority. Three catches:
 ALL CODECS has none of these problems, which is why it is the default.
 
 {{< note >}}
-**Upgrading from 0.8.0-beta.r36 or earlier?** Those builds started a new install on CD ONLY,
-because Raven's `default.cfg` inside `pak0.pak` and `pak3.pak` says `bgmtype cd`. Later
-builds start on ALL CODECS, after Raven's own `default.cfg` only: a mod that ships its own
-`default.cfg` keeps the Music Type it sets. An existing `config.cfg` still holds the old
-value, so switch *Music Type* to ALL CODECS once, in each game you play (Hexen II and Portal
-of Praevus keep separate configs). Your choice is saved from then on.
+**Upgrading from an older build?** Up to 0.8.0-beta.r36 a new install started on CD ONLY,
+because Raven's `default.cfg` inside `pak0.pak` and `pak3.pak` says `bgmtype cd`, and every
+`config.cfg` saved since then copied it. Later builds start on ALL CODECS, after Raven's own
+`default.cfg` only: a mod that ships its own `default.cfg` keeps the Music Type it sets. From
+0.8.1, the first time a `config.cfg` saved by 0.8.0-beta.r37 or earlier is read, a CD ONLY in
+it is switched to ALL CODECS once, with a line in the console saying so. Nothing in the old
+file tells a deliberate CD ONLY from the copied default, so if you did want CD ONLY, pick it
+again in the menu once; it is kept from then on.
 {{< /note >}}
 
 **A loose `default.cfg` replaces Raven's.** Hexen II reads a game folder's loose files before
@@ -300,16 +311,15 @@ fine and the cause is one of the settings above.
 - *Music Type* is None.
 - `BGM: MIDI driver: none (midi-named music will not play)` at startup: no MIDI synth, so
   only rips can play.
-- `Couldn't handle music file casa1` when a map starts: no file by that name in any `music`
-  or `midi` folder.
-- On CD ONLY:
-  - `BGM: no music file for track 3 …`: no `track03` file. Rename your rips, or use ALL
-    CODECS.
-  - `BGM: external music disabled (bgm_extmusic=0, …)`: type `bgm_extmusic 1`, or use ALL
-    CODECS. Stepping left from ALL CODECS through MIDI ONLY and None to CD ONLY leaves
-    `bgm_extmusic` at 0.
-  - `BGM: couldn't decode music/track03.ogg`: the file is damaged or not really that
-    format.
+- `BGM: no music for this map (MIDI "casa1", CD track 3, Music Type …)` when a map starts:
+  neither the song nor the track was found, under the Music Type it names. There is no file
+  by the song's name in any `music` or `midi` folder, and no `track03` rip (or, on CD ONLY,
+  no disc playing it). With *Music Type* MIDI ONLY, or `bgm_extmusic 0`, your rips are not
+  looked at: pick ALL CODECS in the menu, which sets both.
+- To see which file failed and why, play it by hand in the console: `music casa1` for a
+  song-named rip, `music track03` for a track rip. A typed `music` always reports a miss,
+  such as `Couldn't handle music file …` for a file that is damaged or not really that
+  format.
 
 ### Which folders does it search?
 
