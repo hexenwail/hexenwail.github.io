@@ -25,8 +25,8 @@ sources:
 ## Install and join
 
 1. Set up [HexenWorld](/play/multiplayer/#hexenworld). Unpack
-   `dungeonbreak.tgz` in a temporary folder. Create `db/` beside `data1/`
-   and `hw/`.
+   [`dungeonbreak.tgz`](/files/#dungeonbreak) in a temporary folder.
+   Create `db/` beside `data1/` and `hw/`.
 2. From the archive's `db/`, copy `maps/`, `gfx/`, `models/`, `sound/`,
    **`midi/`** and `strings.txt` into your `db/`. Check for
    `db/maps/castle.bsp`, not `db/db/maps/castle.bsp`.

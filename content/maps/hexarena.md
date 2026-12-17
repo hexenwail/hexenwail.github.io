@@ -25,8 +25,10 @@ sources:
 ## Install and join
 
 1. Set up [HexenWorld](/play/multiplayer/#hexenworld). Unpack `ha2.zip`
-   in a temporary folder. Create `hexarena/` beside `data1/` and `hw/`.
-2. From the ZIP's `hexarena/`, copy `maps/`, `gfx/`, `models/`, `sound/`
+   or [`hexarena.tgz`](/files/#hexarena) in a temporary folder. The TGZ
+   already uses lowercase filenames, so skip step 3 if you use it.
+   Create `hexarena/` beside `data1/` and `hw/`.
+2. From the archive's `hexarena/`, copy `maps/`, `gfx/`, `models/`, `sound/`
    and `strings.txt` into that folder. Check for `hexarena/maps/ksha1.bsp`.
    Skip `config.cfg` to keep your controls. The server uses `hwprogs.dat`
    and the sample `data1/hexarena.cfg`; don't overwrite your `data1/`.
@@ -57,9 +59,9 @@ holding to switch its Tome of Power effect on or off.
 ## Which release?
 
 The 1999 date comes from HexenWorld's October listing. `ha2.zip` identifies
-itself as **beta 2** in `hexarena/hwprogs.dat`. The collection includes
-`hexarena/hexarena.txt`, missing from `ha2.zip`. Both have the same game
-code and 18 maps, apart from filename case.
+itself as **beta 2** in `hexarena/hwprogs.dat`. The TGZ and the collection
+include `hexarena/hexarena.txt`, missing from `ha2.zip`. All three have
+the same game code and 18 maps, apart from filename case.
 
-Checked 2026-12-17 against the ZIPs, game messages and archived guide,
+Checked 2026-12-17 against the archives, game messages and guide,
 not a live match.

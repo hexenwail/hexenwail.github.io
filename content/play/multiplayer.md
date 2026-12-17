@@ -103,9 +103,13 @@ anything in `hw/`.
 For these games, ask the host which release to use. The links give
 **standalone** installation steps and first-round controls:
 
-- [HexArena](/maps/hexarena/#install-and-join) (`ha2.zip`): join the duel queue.
-- [DungeonBreak](/maps/dungeonbreak/#install-and-join) (`dungeonbreak.tgz`): pick a side and free prisoners.
-- [HexenWorld CTF](/maps/hexenworld-ctf/#install-and-join) (`hwctf.tgz`): join a team and capture the flag.
+- [HexArena](/maps/hexarena/#install-and-join): join the duel queue.
+  [hexarena.tgz](/files/#hexarena) saves renaming files on Linux.
+- [DungeonBreak](/maps/dungeonbreak/#install-and-join): pick a side and free prisoners.
+  Get [dungeonbreak.tgz](/files/#dungeonbreak).
+- [HexenWorld CTF](/maps/hexenworld-ctf/#install-and-join): join a team and capture the flag.
+  [hwctf.tgz](/files/#hexenworld-ctf) has 11 maps. If the host uses `towerctf`,
+  take the `hwctf/` folder from the collection instead.
 
 #### Using the hexenworld.org collection
 

@@ -30,9 +30,10 @@ They use different servers and folders: `hwctf/` is for HexenWorld,
 
 ## Install and join
 
-1. Set up [HexenWorld](/play/multiplayer/#hexenworld). Unpack `hwctf.tgz`
-   in a temporary folder. The TGZ already contains `hwctf/`; skip the
-   Windows installer described in `hwctf/readme.txt`.
+1. Set up [HexenWorld](/play/multiplayer/#hexenworld). Unpack
+   [`hwctf.tgz`](/files/#hexenworld-ctf) in a temporary folder. The TGZ
+   already contains `hwctf/`; skip the Windows installer described in
+   `hwctf/readme.txt`.
 2. Create `hwctf/` beside `data1/` and `hw/`. From the archive's `hwctf/`,
    copy `maps/`, `gfx/`, `models/`, `sound/` and `strings.txt` into it.
    Check for `hwctf/maps/hwctf_temple.bsp`.
