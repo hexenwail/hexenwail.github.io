@@ -32,6 +32,9 @@ body:
         For a guide test, include OS and tool versions, whether this was your first attempt,
         the last step that worked and any help needed. Did you enter Blackmarsh or see
         the moved light in your rebuilt room? A failed attempt is just as useful.
+        For a public server, link its advertised listing and include its name, host, port,
+        game, region, mod and last successful join (client, map and date). Check with
+        the operator first. Never post a private address or password.
         This report is public. Omit private contact details, keys, game files and private paths.
     validations:
       required: true

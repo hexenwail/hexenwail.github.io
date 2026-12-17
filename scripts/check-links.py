@@ -15,6 +15,7 @@ Checks:
      byte counts, probes map landing pages, checks Discord invites via the API
      and probes other links with HEAD, falling back to GET when refused.
      It also compares the Hexenwail packages to the latest public release.
+     Server addresses are compared with their public listings, not probed.
      Off by default.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
@@ -381,6 +382,21 @@ def check_downloads(files_yaml) -> int:
     return n
 
 
+def _server_address(address):
+    if not isinstance(address, str):
+        return False
+    host, _, port = address.rpartition(":")
+    return bool(re.fullmatch(r"[a-zA-Z0-9.-]+", host) and
+                re.fullmatch(r"[0-9]{1,5}", port) and 1 <= int(port) <= 65535)
+
+
+def _listing_url(server):
+    url = str(server.get("listing", "")).partition("#")[0]
+    if re.fullmatch(r"https?://[^/\s]+(?:/\S*)?", url):
+        return url
+    return None
+
+
 def check_verified(community_yaml, max_age: int) -> int:
     if not community_yaml:
         return 0
@@ -404,6 +420,17 @@ def check_verified(community_yaml, max_age: int) -> int:
                 fail(f"{key}/{label}: verification date is in the future")
             elif age > max_age:
                 fail(f"{key}/{label}: last verified {age} days ago (limit {max_age})")
+    for server in community_yaml.get("servers", []):
+        label = server.get("name", "<unnamed>")
+        for field in ("name", "client", "map", "region"):
+            if not str(server.get(field) or "").strip():
+                fail(f"servers/{label}: missing {field}")
+        if server.get("game") not in ("Hexen II", "HexenWorld"):
+            fail(f"servers/{label}: specify Hexen II or HexenWorld")
+        if not _server_address(server.get("address")):
+            fail(f"servers/{label}: expected a host:port address")
+        if not _listing_url(server):
+            fail(f"servers/{label}: missing public listing URL")
     return n
 
 
@@ -572,9 +599,24 @@ def _check_hexenwail_release(files_yaml):
             fail(f"data/files.yaml: byte count or SHA-256 differs from GitHub for {name}")
 
 
+def _check_server_list(url, response, servers):
+    # A login page or proxy error isn't evidence that a server disappeared.
+    data = response.read(262145)
+    addresses = {line.strip().lower() for line in data.decode("ascii", "replace").splitlines()
+                 if line.strip()}
+    if len(data) > 262144 or not addresses or not all(map(_server_address, addresses)):
+        fail(f"{url}: cannot verify servers; expected a plain-text list of host:port addresses")
+        return
+    for server in servers:
+        address = server["address"]
+        if address.lower() not in addresses:
+            fail(f"{url}: {server.get('name', '<unnamed>')} ({address}) not advertised; recheck the listing and join")
+
+
 def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
     urls = {}
     downloads = {}
+    listings = {}
 
     def add(url, digest=None, size=None, *, get=False):
         # Fragments aren't sent over HTTP and can contain client-side keys.
@@ -599,6 +641,11 @@ def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
         for rec in (community_yaml or {}).get(key, []):
             if rec.get("url"):
                 add(rec["url"])
+            if key == "servers" and _server_address(rec.get("address")):
+                url = _listing_url(rec)
+                if url:
+                    add(url, get=True)
+                    listings.setdefault(url, []).append(rec)
     for e in (files_yaml or {}).get("entries", []):
         digest, size = e.get("sha256"), e.get("bytes")
         for link in [{"url": e.get("primary"), "file": True}, *e.get("mirrors", [])]:
@@ -630,7 +677,12 @@ def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
         method = urls[u]
         try:
             with _open_link(u, method) as response:
-                if u in downloads:
+                if u in listings and u in downloads:
+                    fail(f"{u}: a server list cannot also be a file download")
+                    continue
+                if u in listings:
+                    _check_server_list(u, response, listings[u])
+                elif u in downloads:
                     digest, size = downloads[u]
                     h = hashlib.sha256()
                     received = 0

@@ -282,6 +282,54 @@ class Downloads(unittest.TestCase):
                 self.assertTrue(self.check(mirrors=[{"url": self.entry["primary"] + suffix}]))
 
 
+class ServerListings(unittest.TestCase):
+    def setUp(self):
+        cl.fails.clear()
+        self.addCleanup(cl.fails.clear)
+        self.servers = [dict(name=name, address=f"play.example.org:{port}", game="HexenWorld",
+                             region="Canada", client="Hammer of Thyrion", map="hwdm1",
+                             listing=HOST + "/games.txt", verified=cl.dt.date.today().isoformat())
+                        for name, port in (("DM", 26955), ("Siege", 26950))]
+
+    def test_join_fields_and_port_are_required_offline(self):
+        cl.check_verified({"servers": self.servers}, 90)
+        self.assertEqual(cl.fails, [])
+        for key, value in (("address", "host:0"), ("address", "host:65536"),
+                           ("address", "host"), ("game", "HW"), ("listing", ""),
+                           ("listing", "https://"), ("client", " "), ("map", "")):
+            with self.subTest(key=key, value=value):
+                cl.fails.clear()
+                cl.check_verified({"servers": [self.servers[0] | {key: value}]}, 90)
+                self.assertIn("servers/DM", cl.fails[0])
+
+    def check(self, result):
+        cl.fails.clear()
+        with patch.object(cl.urllib.request, "urlopen", side_effect=[result]) as fetch:
+            cl.check_external({"servers": self.servers}, None)
+        request = fetch.call_args.args[0]
+        self.assertEqual((request.get_method(), request.full_url), ("GET", HOST + "/games.txt"))
+        return cl.fails
+
+    def test_shared_list_requires_the_whole_endpoint(self):
+        dm = b"PLAY.EXAMPLE.ORG:26955\r\n"
+        self.assertEqual(self.check(BytesIO(dm + b"\nplay.example.org:26950")), [])
+        errors = self.check(BytesIO(dm + b"otherplay.example.org:26950\n"))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Siege (play.example.org:26950) not advertised", errors[0])
+
+    def test_listing_cannot_bypass_archive_digest_check(self):
+        url = self.servers[0]["listing"]
+        entry = dict(primary=url, bytes=23, sha256="a" * 64)
+        with patch.object(cl.urllib.request, "urlopen", return_value=BytesIO(b"play.example.org:26955\n")):
+            cl.check_external({"servers": self.servers[:1]}, {"entries": [entry]})
+        self.assertIn("cannot also be a file download", cl.fails[0])
+
+    def test_unreadable_source_is_not_a_missing_server(self):
+        for body in (b"", b"<html>ok</html>", b"\xff:1234", b"a:1\n" * 65537):
+            self.assertIn("cannot verify", self.check(BytesIO(body))[0])
+        self.assertIn("HTTP 403", self.check(HTTPError(HOST, 403, "", None, None))[0])
+
+
 class ReleaseSweep(unittest.TestCase):
     def setUp(self):
         self.addCleanup(cl.fails.clear)

@@ -70,6 +70,12 @@ open invites, check project activity and confirm server joins. A HEAD response
 alone doesn't establish any of these. The weekly sweep flags dates older than
 90 days; `make check` blocks dates older than 180 days or in the future.
 
+For a server, include the exact `address` (host and port), `game` (Hexen II
+or HexenWorld), `region`, `client` and `map`. Set `listing` to the public
+plain-text list with one `host:port` per line, not a game address or a
+directory page. The weekly check reports missing entries without contacting
+the game server. Only a successful join justifies changing `verified`.
+
 ## Credit and permission
 
 Include a credit line and the permission or licence for each new text or image

@@ -14,6 +14,7 @@ We can do the git part. Include the name you want credited and:
   link. For a lost release, send a link to the announcement instead.
 - **News:** what happened, when, and a link to the announcement.
 - **Tutorial:** the steps, the game and tool versions you tested, and when you tested them.
+- **Public server:** the [listing and join details](/community/servers/#submit-server).
 
 ## Try a guide for the first time {#reader-test}
 

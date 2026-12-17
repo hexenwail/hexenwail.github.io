@@ -159,7 +159,6 @@ people:
     verified: "2026-12-17"
 
 # Require a public listing and an active in-game map, not just a status reply.
-# Source: https://maraakate.org/gamespy/hexenworld.txt
 # Region: 168.138.64.0/19 is ca-montreal-1 in Oracle's public IP ranges:
 # https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json
 servers:
@@ -170,6 +169,7 @@ servers:
     region: "Montréal, Canada"
     client: "Hammer of Thyrion 1.5.9"
     map: hwdm1
+    listing: &hw_list "https://maraakate.org/gamespy/hexenworld.txt"
     verified: "2026-12-17"
   - name: DarkRavagerSiege
     id: darkravager-siege
@@ -179,6 +179,7 @@ servers:
     mod: "/maps/siege"
     client: "Hammer of Thyrion 1.5.9"
     map: siege
+    listing: *hw_list
     verified: "2026-12-17"
   - name: DarkRavager Rival Kingdoms v.93b (beta)
     id: darkravager-rival-kingdoms
@@ -188,4 +189,5 @@ servers:
     mod: "/maps/rival-kingdoms"
     client: "Hammer of Thyrion 1.5.9"
     map: rkmeso
+    listing: *hw_list
     verified: "2026-12-17"
