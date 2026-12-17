@@ -35,6 +35,17 @@ up one level, so `data1\pak0.pak` sits under the folder with `hexenwail.exe`.
 You do not need to download it again. Do not overwrite existing game files;
 keep the demo separate from a retail installation.
 
+## "PR_LoadProgs: couldn't load progs.dat" {#missing-gamecode}
+
+If the menu opens but starting a map fails, check for `PROGS.DAT` directly
+inside `data1`. The two retail paks don't contain the gamecode. Hexenwail can
+use its own updated version only after it finds the original.
+
+Restore the missing files from your retail installation, including `PROGS2.DAT`,
+`Hexen.rc` and `Strings.txt`. Keep existing saves and settings. For Portal of
+Praevus, restore the complete `portals` folder, not just `pak3.pak`. See the
+[folder layout](/play/engines/#where-the-files-go).
+
 ## No music
 
 A new Hexen II install starts with *Music Volume* at zero: Raven's `default.cfg` sets it

@@ -11,8 +11,8 @@ models, sounds and usually its own `progs.dat` (the game code).
 
 ```
 Hexen II/
-├── data1/             ← the base game: pak0.pak, pak1.pak
-├── portals/           ← Portal of Praevus: pak3.pak
+├── data1/             ← complete base game, including loose files
+├── portals/           ← complete Portal of Praevus installation
 └── privhold/          ← a mod
     ├── maps/
     └── progs.dat

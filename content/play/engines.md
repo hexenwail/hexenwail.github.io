@@ -60,16 +60,28 @@ untested here.
 
 ## Where the files go
 
+Keep the complete retail directories. If the zip already provided a `data1`
+folder, copy the **contents** of the game's `data1` into it. Don't create
+`data1/data1`. A working retail installation looks like this (some files omitted):
+
 ```
 Hexen II/                ← start the engine from here
 ├── hexenwail.exe        ← Windows; on Linux, linux-x86_64/bin/hexenwail
 ├── data1/
 │   ├── pak0.pak
-│   └── pak1.pak
+│   ├── pak1.pak
+│   ├── PROGS.DAT
+│   ├── PROGS2.DAT
+│   ├── Hexen.rc
+│   └── Strings.txt
 └── portals/             ← Portal of Praevus, optional
-    └── pak3.pak
+    ├── pak3.pak
+    └── progs.dat
 ```
 
-Saves and settings go to your user directory, not here: see
-[Installing mods](/play/installing-mods/#where-your-saves-go). Music ripped from the game
+To check the installation, open the console with the key below Esc and enter
+`map demo1`. If you get a [missing progs.dat error](/play/troubleshooting/#missing-gamecode),
+check the loose files before reinstalling the engine.
+
+For save and settings locations, see [Installing mods](/play/installing-mods/#where-your-saves-go). Music ripped from the game
 CDs goes in `data1/music/` and `portals/music/`: see [Music from your CDs](/play/music/).
