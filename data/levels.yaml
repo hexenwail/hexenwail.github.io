@@ -1,0 +1,97 @@
+# Map message numbers index the game's English strings.txt (one-based).
+# song and track are the worldspawn MIDI and CD keys, not CD rip mappings.
+- hub: Blackmarsh
+  id: blackmarsh
+  pak: 1
+  maps:
+    - {id: demo1, pak: 0, name: Blackmarsh, song: casa1, track: 2, guide: blackmarsh-getting-into-the-castle}
+    - {id: demo2, pak: 0, name: Barbican, song: casa2, track: 3, guide: blackmarsh-getting-into-the-castle}
+    - {id: demo3, pak: 0, name: The Mill, song: casa1, track: 2, guide: blackmarsh-getting-into-the-castle}
+    - {id: village1, name: King's Court, song: casa3, track: 4, guide: blackmarsh-inside-the-castle}
+    - {id: village3, name: Stables, song: casa1, track: 2, guide: the-shovel-and-the-treasury-key}
+    - {id: village2, name: Inner Courtyard, song: casa4, track: 5, guide: opening-the-palace}
+    - {id: village5, name: The Forgotten Chapel, song: casa4, track: 5, guide: opening-the-palace}
+    - {id: village4, name: Palace Entrance, song: casa2, track: 3, guide: opening-the-palace}
+    - {id: rider1a, name: Famine's Domain, song: casa4, track: 5, guide: tomb-maker}
+- hub: Mazaera
+  id: mazaera
+  pak: 1
+  maps:
+    - {id: meso2, name: Plaza of the Sun, song: meso2, track: 10, guide: the-ornamental-stone-key}
+    - {id: meso5, name: Obelisk of the Moon, song: meso2, track: 10, guide: the-ornamental-stone-key}
+    - {id: meso6, name: Court of 1000 Warriors, song: meso2, track: 10, guide: fire-and-jade}
+    - {id: meso3, name: Square of the Stream, song: meso3, track: 11, guide: water-and-crystal}
+    - {id: meso1, name: Palace of Columns, song: meso1, track: 9, guide: air-and-earth}
+    - {id: meso4, name: Tomb of the High Priest, song: meso1, track: 9, guide: air-and-earth}
+    - {id: meso8, name: Bridge of Stars, song: meso3, track: 11, guide: bridge-of-stars}
+    - {id: meso9, name: Well of Souls, song: meso1, track: 9, guide: bridge-of-stars}
+- hub: Thysis
+  id: thysis
+  pak: 1
+  maps:
+    - {id: egypt1, name: Temple of Horus, song: egyp1, track: 6, guide: the-eye-of-horus}
+    - {id: egypt4, name: Palace of the Pharaoh, song: egyp1, track: 6, guide: scarab-and-first-jar}
+    - {id: egypt3, name: Temple of Nefertum, song: egyp3, track: 8, guide: ancient-temple}
+    - {id: egypt2, name: Ancient Temple of Nefertum, song: egyp2, track: 7, guide: ancient-temple}
+    - {id: egypt7, name: The Shrine of Naos, song: egyp2, track: 7, guide: ancient-temple}
+    - {id: egypt5, name: Pyramid of Anubis, song: egyp2, track: 7, guide: pyramid-of-anubis}
+    - {id: egypt6, name: Temple of Light, song: egyp1, track: 6, guide: lower-crown}
+    - {id: rider2c, name: Pestilence's Lair, song: egyp3, track: 8, guide: upper-crown}
+- hub: Septimus
+  id: septimus
+  pak: 1
+  maps:
+    - {id: romeric1, name: The Hall of Heroes, song: roma1, track: 12, guide: the-crystal-and-the-hedge-maze}
+    - {id: romeric2, name: Gardens of Athena, song: roma2, track: 13, guide: gold-bar}
+    - {id: romeric3, name: Forum of Zeus, song: roma3, track: 14, guide: silver-bar}
+    - {id: romeric7, name: Reflecting Pool, song: roma1, track: 12, guide: reflecting-pool}
+    - {id: romeric4, name: Baths of Demetrius, song: roma1, track: 12, guide: reflecting-pool}
+    - {id: romeric5, name: Temple of Mars, song: roma2, track: 13, guide: temple-of-mars}
+    - {id: romeric6, name: Coliseum of War, song: roma3, track: 14, guide: coliseum-of-war}
+- hub: Return to Blackmarsh
+  id: return-to-blackmarsh
+  pak: 1
+  maps:
+    - {id: cath, name: Cathedral, song: casa1, track: 2, guide: the-sheet-of-music}
+    - {id: tower, name: Tower of the Dark Mage, song: casb2, track: 3, guide: the-sheet-of-music}
+    - {id: castle4, name: The Underhalls, song: casb2, track: 16, guide: underhalls}
+    - {id: castle5, name: Eidolon's Ordeal, song: casb3, track: 17, guide: ordeal}
+    - {id: eidolon, name: Eidolon's Lair, song: casa2, track: 3, guide: eidolon}
+- hub: Portal of Praevus — Blackmarsh
+  id: keep
+  pak: 3
+  maps:
+    - {id: keep1, name: Eidolon's Lair, song: casa1, track: 2, guide: sphere-of-order}
+    - {id: keep2, name: The Village of Turnabel, song: casa2, track: 3, guide: mages-key}
+    - {id: keep3, name: The Duke's Keep, song: casa3, track: 4, guide: dukes-seal}
+    - {id: keep4, name: The Catacombs, song: casa4, track: 5, guide: chalice-of-st-eric}
+    - {id: keep5, name: The Hall of the Dead, song: casb1, track: 6, guide: cross-key}
+- hub: Portal of Praevus — Tibet
+  id: tibet
+  pak: 3
+  maps:
+    - {id: tibet1, name: Tulku, song: tulku10, track: 7, guide: tibet}
+    - {id: tibet2, name: The Ice Caverns, song: tulku6, track: 8, guide: ice-caverns}
+    - {id: tibet3, name: The False Temple, song: tulku4, track: 4, guide: false-temple}
+    - {id: tibet4, name: Courtyards of Tsok, song: tulku1, track: 3, guide: prayer-wheel}
+    - {id: tibet5, name: Temple of Kalachakra, song: tulku5, track: 9, guide: kalachakra}
+    - {id: tibet6, name: Temple of Bardo, song: tulku9, track: 6, guide: bardo}
+    - {id: tibet7, name: Temple of Phurbu, song: tulku2, track: 5, guide: phurbu}
+    - {id: tibet8, name: Palace of Emperor Egg Chen, song: tulku8, track: 10, guide: vajra-scepter}
+    - {id: tibet9, name: Palace Inner Chambers, song: tulku7, track: 2, guide: bell-of-ghanta}
+    - {id: tibet10, name: The Inner Sanctum of Praevus, song: tulku3, track: 11, guide: praevus}
+- hub: Hexen II deathmatch
+  id: deathmatch
+  pak: 1
+  maps:
+    - {id: ravdm1, pak: 0, name: Atrium of Immolation, song: egyp3, track: 8}
+    - {id: ravdm2, name: Total Carnage, song: casb3, track: 17}
+    - {id: ravdm3, name: Reckless Abandon, song: casa1, track: 2}
+    - {id: ravdm4, name: Temple of Ra, song: egyp1, track: 6}
+    - {id: ravdm5, name: Tom Foolery, song: meso2, track: 10}
+- hub: Portal of Praevus — untitled maps
+  id: untitled
+  pak: 3
+  maps:
+    - {id: monsters}
+    - {id: thomas, song: tulku6, track: 8}

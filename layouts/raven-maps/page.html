@@ -5,7 +5,20 @@
     <h1 class="mono">{{ .Title }}</h1>
     <p class="lede">{{ .Description }}</p>
   </header>
-  <p>Counts are from the shipped BSP, before game rules filter the placements. Choose a class for its keys and worked example.</p>
+  {{ with .Params.level }}
+    {{ with .guide }}
+      <p><a href="{{ "play/walkthroughs/" | relURL }}#{{ . }}">Walkthrough for {{ $.Params.level.name }}</a></p>
+    {{ end }}
+    {{ if .song }}
+      <p><a href="{{ "play/music/" | relURL }}#what-to-name-the-files">Map music</a>:
+        <code>{{ .song }}</code> by name or <code>{{ printf "track%02d" .track }}</code> by number.
+        <a href="{{ "play/music/" | relURL }}#music-type-what-each-setting-plays">Which one plays?</a></p>
+    {{ else }}
+      <p>This map specifies neither a song nor a CD track.</p>
+    {{ end }}
+  {{ end }}
+  <h2 class="sec-head">Entities ({{ len .Params.placements }} classes)</h2>
+  <p>Counts are from the shipped BSP, before difficulty, class or game mode hides any placements. Choose an entity for its keys and worked example.</p>
   <div class="db-table-wrap" role="region" aria-label="Entity placements" tabindex="0">
     <table class="db-table">
       <thead><tr><th>Classname</th><th>Placements</th></tr></thead>
@@ -17,6 +30,6 @@
       </tbody>
     </table>
   </div>
-  <p><a href="{{ .Parent.RelPermalink }}">All shipped maps</a></p>
+  <p><a href="{{ .Parent.RelPermalink }}#{{ .Params.hub }}">Back to the map list</a></p>
 </div>
 {{ end }}

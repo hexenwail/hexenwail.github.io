@@ -5,11 +5,24 @@
     {{ $maps.Add .map (slice (dict "name" $entity.name "count" .count)) }}
   {{ end }}
 {{ end }}
-{{ range $bsp, $placements := $maps.Values }}
-  {{ $.AddPage (dict
-      "path" (path.BaseName $bsp)
-      "title" $bsp
-      "description" (printf "%d documented entity classes in %s." (len $placements) $bsp)
-      "params" (dict "placements" $placements)
-  ) }}
+{{ range $group := hugo.Data.levels }}
+  {{ range .maps }}
+    {{ $bsp := print .id ".bsp" }}
+    {{ $placements := $maps.Get $bsp }}
+    {{ if not $placements }}{{ errorf "data/levels.yaml: unknown or duplicate map %s" $bsp }}{{ end }}
+    {{ $maps.Delete $bsp }}
+    {{ $pak := $group.pak }}
+    {{ if isset . "pak" }}{{ $pak = .pak }}{{ end }}
+    {{ $game := cond (eq $pak 3) "Portal of Praevus" "Hexen II" }}
+    {{ $name := .name | default "Untitled" }}
+    {{ $.AddPage (dict
+        "path" .id
+        "title" $bsp
+        "description" (printf "%s · %s · pak%d.pak" $name $game $pak)
+        "params" (dict "placements" $placements "level" . "hub" $group.id)
+    ) }}
+  {{ end }}
+{{ end }}
+{{ range $bsp, $_ := $maps.Values }}
+  {{ errorf "data/levels.yaml: missing shipped map %s" $bsp }}
 {{ end }}

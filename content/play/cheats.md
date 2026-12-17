@@ -40,9 +40,11 @@ do Quake ammo commands like `give s 50`.
 
 ## Visiting a level
 
-`map demo2` starts a fresh game in Barbican with all three switches off. You
-lose unsaved progress and don't bring your Blackmarsh inventory. To carry
-puzzle items between maps, use the exits in the [walkthrough](/play/walkthroughs/).
+Find the short name in the [shipped map list](/raven-maps/) and leave
+off `.bsp`. For example, `map demo2` starts a fresh game in Barbican
+with all three switches off. You lose unsaved progress and don't bring
+your Blackmarsh inventory. To carry puzzle items between maps, use the
+exits in the [walkthrough](/play/walkthroughs/).
 
 ## Multiplayer limits
 

@@ -106,8 +106,9 @@ same name. Hexen II on its own never looks in `portals`.
 
 ## What to name the files
 
-The extension is whatever you ripped to (`.ogg`, `.opus`, `.mp3`, `.flac` or `.wav`); only
-the name before it matters.
+[Look up your level](/raven-maps/) and choose the `.bsp` link for its
+song name and track number. The two can point to different songs.
+Add the extension you ripped to (`.ogg`, `.opus`, `.mp3`, `.flac` or `.wav`).
 
 ### Hexen II (original retail CD), into `data1\music`
 
@@ -131,8 +132,9 @@ the name before it matters.
 
 Track 12 on the Portal of Praevus CD is not used by any map; leave it out.
 
-Portal of Praevus also uses five Hexen II songs, on its deathmatch maps `keep1` to `keep5`:
-casa1 to casa4 and casb1. Those come from `data1\music`, so rip the Hexen II CD as well.
+The [first five levels of Portal of Praevus](/raven-maps/#keep) use five
+Hexen II songs: `casa1` to `casa4` and `casb1`. Those come from
+`data1\music`, so rip the Hexen II CD as well.
 
 The tables follow the rip scripts below. Some maps ask for a different song by number
 than by name:

@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="wrap">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  <nav class="filters" aria-label="Level groups">
+    {{ range hugo.Data.levels }}<a class="chip" href="#{{ .id }}">{{ .hub }}</a>{{ end }}
+  </nav>
+  {{ $guide := site.GetPage "/play/walkthroughs" }}
+  {{ range hugo.Data.levels }}
+    <h2 class="sec-head" id="{{ .id }}">{{ .hub }}</h2>
+    <ul class="listing">
+      {{ range .maps }}
+        {{ $page := $.GetPage .id }}
+        <li>
+          {{ if .guide }}<a href="{{ $guide.RelPermalink }}#{{ .guide }}">{{ .name }}</a> ·
+          {{ else if .name }}{{ .name }} · {{ end }}
+          <a class="mono" href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</div>
+{{ end }}
