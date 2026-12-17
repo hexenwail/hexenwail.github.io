@@ -29,7 +29,7 @@ env:
   #
   # It matches baseURL in hugo.toml: the maintainer decided on 2026-12-12 that
   # the site stays at hexenwail.github.io rather than moving to hexenworld.org.
-  # The check step derives the base path from it, so keep the two in step.
+  # Build and check against the same address.
   SITE_BASE_URL: https://hexenwail.github.io/
 
 jobs:
@@ -60,16 +60,8 @@ jobs:
 
       # Same gate the server deployment used: a failed check publishes nothing
       # rather than replacing a working site with a broken one.
-      #
-      # The checker needs the subdirectory the site is served from, which is
-      # just the path component of the baseURL (empty now that the site is
-      # served from the root), derived rather than written out again, so the
-      # cutover stays a one-line change to SITE_BASE_URL.
       - name: Link and consistency check
-        run: |
-          BASE_PATH=$(printf '%s' "$SITE_BASE_URL" | sed -E 's#^[a-z]+://[^/]+##; s#/$##')
-          echo "serving from: '${BASE_PATH:-/}'"
-          python3 scripts/check-links.py --public public --max-age 180 --base-path "$BASE_PATH"
+        run: python3 scripts/check-links.py --public public --max-age 180 --base-url "$SITE_BASE_URL"
 
       - id: upload
         uses: actions/upload-pages-artifact@v3

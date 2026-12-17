@@ -31,7 +31,7 @@ Checks:
 
 Usage:
   scripts/check-links.py [--public public] [--max-age 180] [--external]
-                         [--base-path /sub]
+                         [--base-url https://example.org/sub/]
 """
 
 import argparse
@@ -45,6 +45,7 @@ from pathlib import Path
 import posixpath
 import re
 import sys
+import tomllib
 import urllib.error
 from urllib.parse import unquote, urlsplit
 import urllib.request
@@ -57,7 +58,7 @@ REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)"')
 STUB_DIR = "blog"
 # Paths another Pages site owns on this host. A file built here is shadowed.
 RESERVED = ("/hexenwail/",)
-SKIP_SCHEMES = ("http://", "https://", "//", "mailto:", "tel:", "data:")
+SKIP_SCHEMES = ("mailto:", "tel:", "data:")
 
 fails: list[str] = []
 warns: list[str] = []
@@ -93,6 +94,14 @@ def build_route_set(public: str) -> set[str]:
     return routes
 
 
+def _site_base(value):
+    url = urlsplit(value)
+    if (url.scheme != "https" or not url.hostname or url.username is not None
+            or url.query or url.fragment):
+        raise ValueError(f"expected an HTTPS site base URL, got {value!r}")
+    return url._replace(path=unquote(url.path).rstrip("/"))
+
+
 def strip_base(path: str, base_path: str) -> str:
     """Map a site-absolute URL onto its path inside public/.
 
@@ -116,7 +125,7 @@ class _Page(HTMLParser):
         super().__init__()
         self.page = page
         self.in_head = False
-        self.redirect = False
+        self.redirect = None
         self.meta = {}
         self.in_main = False
         self.anchors = set()
@@ -128,7 +137,7 @@ class _Page(HTMLParser):
             self.in_head = True
         if self.in_head and tag == "meta":
             if (a.get("http-equiv") or "").lower() == "refresh":
-                self.redirect = True
+                self.redirect = a.get("content") or ""
             key = a.get("property") or a.get("name")
             if key:
                 self.meta[key] = (a.get("content") or "").strip()
@@ -158,8 +167,15 @@ class _Page(HTMLParser):
         if tag == "main":
             self.in_main = False
 
-    def check_preview(self, routes, base_path):
-        if self.redirect or self.page == "/404.html":
+    def check_preview(self, routes, base):
+        base_path = base.path
+        canonical = self.meta.get("canonical", "")
+        if self.redirect is not None:
+            if (self.redirect != "0; url=" + canonical
+                    or not canonical.startswith(base.geturl() + "/")):
+                fail(f"{self.page}: refresh and canonical must name the same URL under {base.geturl()}/")
+            return
+        if self.page == "/404.html":
             return
         for key in ("description", "og:title", "og:description", "og:type", "og:image:alt"):
             if not self.meta.get(key):
@@ -167,7 +183,6 @@ class _Page(HTMLParser):
         if self.meta.get("twitter:card") not in ("summary", "summary_large_image"):
             fail(f"{self.page}: missing or invalid twitter:card")
 
-        canonical = self.meta.get("canonical", "")
         expected = base_path + self.page.removesuffix("index.html")
         try:
             url = urlsplit(canonical)
@@ -175,9 +190,9 @@ class _Page(HTMLParser):
         except ValueError as exc:
             fail(f"{self.page}: malformed preview URL: {exc}")
             return
-        if (url.scheme != "https" or not url.hostname or url.query or url.fragment
+        if (url.scheme != base.scheme or url.netloc != base.netloc or url.query or url.fragment
                 or unquote(url.path) != expected):
-            fail(f"{self.page}: expected an absolute HTTPS canonical URL for {expected}, got {canonical!r}")
+            fail(f"{self.page}: expected canonical URL {base.scheme}://{base.netloc}{expected}, got {canonical!r}")
         if self.meta.get("og:url") != canonical:
             fail(f"{self.page}: og:url must match the canonical URL")
         path = unquote(image.path)
@@ -245,7 +260,7 @@ def _check_search_links(public: str, anchors: dict) -> int:
     return len(docs)
 
 
-def check_internal_links(public: str, routes: set[str], base_path: str = "") -> int:
+def check_internal_links(public: str, routes: set[str], base) -> int:
     checked = 0
     anchors = {}
     fragments = []
@@ -256,25 +271,39 @@ def check_internal_links(public: str, routes: set[str], base_path: str = "") -> 
             raw = fh.read()
         doc.feed(raw.decode("utf-8"))
         doc.close()
-        doc.check_preview(routes, base_path)
+        doc.check_preview(routes, base)
         anchors[page] = doc.anchors
         size = len(raw)
+        folder = base.path + posixpath.dirname(page)
         assets = set()
         for href, is_asset in doc.links:
             if href.startswith(SKIP_SCHEMES):
                 continue
-            url, _, fragment = href.partition("#")
-            target = unquote(url.partition("?")[0])
+            try:
+                url = urlsplit(href)
+            except ValueError as exc:
+                fail(f"{page}: malformed link {href!r}: {exc}")
+                continue
+            target = unquote(url.path)
+            fragment = url.fragment
+            if url.netloc:
+                if url.hostname != base.hostname:
+                    continue
+                target = target or "/"
+                # Project Pages sites on this host are separate builds.
+                if target.startswith(RESERVED):
+                    continue
             if not target and not fragment:
                 continue
             checked += 1
             if not target:
                 resolved = page
-            elif target.startswith("/"):
-                resolved = strip_base(target, base_path)
             else:
-                resolved = posixpath.join(posixpath.dirname(page), target)
-            resolved = posixpath.normpath(resolved)
+                path = posixpath.normpath(posixpath.join(folder, target))
+                if base.path and path != base.path and not path.startswith(base.path + "/"):
+                    fail(f"broken internal link: {page} -> {href} (outside {base.path}/)")
+                    continue
+                resolved = strip_base(path, base.path)
             if resolved not in routes and resolved + "/" in routes:
                 resolved += "/"
             if resolved not in routes:
@@ -316,7 +345,11 @@ def check_redirects(public: str, routes: set[str], base_path: str = "") -> int:
             parts = line.split()
             if len(parts) < 2:
                 continue
-            dest = strip_base(urlsplit(parts[1]).path, base_path)
+            target = parts[1].partition("#")[0]
+            if not target.startswith(base_path + "/") or target.startswith("//"):
+                fail(f"_redirects must stay under {base_path}/: {line}")
+                continue
+            dest = strip_base(target, base_path)
             n += 1
             if dest not in routes:
                 fail(f"_redirects points at a page that does not exist: {line}")
@@ -392,7 +425,7 @@ def check_blog_stubs(public: str, routes: set[str], base_path: str = "") -> int:
                 continue
             if "location.replace(" not in html:
                 fail(f"blog stub {rel}: missing the location.replace script")
-            dest = strip_base(urlsplit(target).path, base_path)
+            dest = strip_base(_url_path(target).partition("#")[0], base_path)
             dest_file = dest + "index.html" if dest.endswith("/") else dest
             if dest not in routes:
                 fail(f"blog stub {rel} points at a page that does not exist: {target}")
@@ -960,32 +993,32 @@ def main() -> int:
     ap.add_argument("--public", default="public")
     ap.add_argument("--max-age", type=int, default=180)
     ap.add_argument("--external", action="store_true")
-    ap.add_argument(
-        "--base-path",
-        default="",
-        help="Subdirectory the site is served from, e.g. /sub. Empty for a root "
-        "build, which is what ships. Must match the path component of the "
-        "build's baseURL.",
-    )
+    ap.add_argument("--base-url", help="Hugo's HTTPS baseURL, including any subdirectory (default: hugo.toml)")
     args = ap.parse_args()
 
-    base_path = "/" + args.base_path.strip("/") if args.base_path.strip("/") else ""
+    if not args.base_url:
+        with open("hugo.toml", "rb") as config:
+            args.base_url = tomllib.load(config)["baseURL"]
+    try:
+        base = _site_base(args.base_url)
+    except ValueError as exc:
+        ap.error(str(exc))
 
     if not os.path.isdir(args.public):
         print(f"error: {args.public}/ not found — run `hugo` first", file=sys.stderr)
         return 2
 
     routes = build_route_set(args.public)
-    n_links = check_internal_links(args.public, routes, base_path)
-    n_redir = check_redirects(args.public, routes, base_path)
-    n_stubs = check_blog_stubs(args.public, routes, base_path)
+    n_links = check_internal_links(args.public, routes, base)
+    n_redir = check_redirects(args.public, routes, base.path)
+    n_stubs = check_blog_stubs(args.public, routes, base.path)
     check_reserved(routes)
 
     files_yaml = load_yaml("data/files.yaml") if os.path.exists("data/files.yaml") else None
     community_yaml = load_yaml("data/community.yaml") if os.path.exists("data/community.yaml") else None
     oldlinks_yaml = load_yaml("data/oldlinks.yaml") if os.path.exists("data/oldlinks.yaml") else None
 
-    n_alias = check_aliases(args.public, oldlinks_yaml, base_path)
+    n_alias = check_aliases(args.public, oldlinks_yaml, base.path)
     n_dl = check_downloads(files_yaml)
     records = list(_map_records("content/maps"))
     if files_yaml:
