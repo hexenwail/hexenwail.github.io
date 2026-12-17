@@ -1729,3 +1729,350 @@
     count: 433
   - map: keep5.bsp
     count: 390
+- name: item_health
+  category: item
+  summary: Restores up to 10 health on contact, without exceeding the player's maximum.
+  body: |
+    The player uses the health immediately. At full health the pickup stays put and its targets do not fire, so don't make it the only way to open an exit. In Portal of Praevus and HexenWorld, touching it can also cure poison, even at full health.
+
+    [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L6501-L6515) puts three in a row. In `keep3.bsp` Raven also varies the height of floating pickups. The pair below puts one on the floor and another over a gap, with its centre at z = 96.
+  keys: &id010
+  - key: origin
+    type: vector
+    default: 0 0 0
+    desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+      the pickup if it finds no floor.
+  - key: angle
+    type: float
+    default: '0'
+    desc: Initial yaw in degrees. Does not restrict the direction of approach.
+  - key: targetname
+    type: string
+    default: ''
+    desc: Name another entity can use to remove this pickup with killtarget.
+  - key: target
+    type: string
+    default: ''
+    desc: Fire entities with this targetname when the player takes the pickup.
+  - *id007
+  - *id002
+  - *id004
+  - *id005
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  related:
+  - item_mana_both
+  - item_armor_helmet
+  - trigger_once
+  example: |
+    {
+    "classname" "item_health"
+    "origin" "128 0 48"
+    }
+    {
+    "classname" "item_health"
+    "origin" "256 0 90"
+    "spawnflags" "1"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: village3.bsp
+    count: 41
+  - map: keep3.bsp
+    count: 37
+  - map: keep2.bsp
+    count: 36
+- name: item_mana_blue
+  category: item
+  summary: Gives 15 blue mana, or 30 with BIG, without changing green mana.
+  body: |
+    A player with full blue mana leaves this pickup behind, even if their green supply is empty. For several small refills, space them along the route as in [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L6516-L6530).
+
+    For a single larger reward on a jump, combine `FLOATING` and `BIG` as Raven did in `tibet3.bsp`. The example adds the two flag values (1 + 2) and puts the pickup at z = 128.
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  - bit: '1'
+    value: '2'
+    name: BIG
+    desc: Double the model size and give up to 30 blue mana instead of 15.
+  related:
+  - item_mana_green
+  - item_mana_both
+  - item_health
+  example: |
+    {
+    "classname" "item_mana_blue"
+    "origin" "320 -64 122"
+    "spawnflags" "3"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: village3.bsp
+    count: 47
+  - map: village1.bsp
+    count: 39
+  - map: demo2.bsp
+    count: 36
+- name: item_mana_green
+  category: item
+  summary: Gives 15 green mana, or 30 with BIG, without changing blue mana.
+  body: |
+    Only a player short of green mana can take this pickup. Set `BIG` rather than `count` to change the amount. The game sets the count itself when the item spawns.
+
+    In `meso1.bsp` Raven sets two large green pickups 800 units across from two large blue ones. The example separates the two colours so a player can take one and leave the other. For a pair of ordinary green pickups see [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L6531-L6540).
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  - bit: '1'
+    value: '2'
+    name: BIG
+    desc: Double the model size and give up to 30 green mana instead of 15.
+  related:
+  - item_mana_blue
+  - item_mana_both
+  - item_health
+  example: |
+    {
+    "classname" "item_mana_green"
+    "origin" "-192 128 48"
+    "spawnflags" "2"
+    }
+    {
+    "classname" "item_mana_blue"
+    "origin" "192 128 48"
+    "spawnflags" "2"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: village1.bsp
+    count: 17
+  - map: ravdm4.bsp
+    count: 16
+  - map: egypt4.bsp
+    count: 15
+- name: item_mana_both
+  category: item
+  summary: Gives 15 mana of each colour, or 30 of each with BIG.
+  body: |
+    The player can take this as long as **either** colour is below its limit. Each fills independently: with room for 5 blue and 20 green, a normal pickup gives 5 blue and 15 green. Despite the old editor note, the game adds the same amount to both before applying the limits.
+
+    [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5353-L5367) spaces three ordinary pickups along a line. The example follows the rows of three large pickups in `egypt4.bsp`, enough for up to 90 of each colour.
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  - bit: '1'
+    value: '2'
+    name: BIG
+    desc: Double the model size and give up to 30 of each colour instead of 15.
+  related:
+  - item_mana_blue
+  - item_mana_green
+  - item_health
+  example: |
+    {
+    "classname" "item_mana_both"
+    "origin" "64 256 48"
+    "spawnflags" "2"
+    }
+    {
+    "classname" "item_mana_both"
+    "origin" "128 256 48"
+    "spawnflags" "2"
+    }
+    {
+    "classname" "item_mana_both"
+    "origin" "192 256 48"
+    "spawnflags" "2"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: tibet7.bsp
+    count: 29
+  - map: keep5.bsp
+    count: 26
+  - map: meso9.bsp
+    count: 21
+- name: item_armor_helmet
+  category: item
+  summary: Equips a helmet or restores the current helmet to 20 durability.
+  body: |
+    Unlike health or mana, a helmet can be taken even when the player already has a fresh one. The second helmet still fires its targets, but the two do not stack.
+
+    A helmet in `keep3.bsp` has a `target`. Here taking the helmet raises a gate after one second. Draw the `func_door` as the gate brush. For a standalone placement see [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5604-L5608).
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  related:
+  - item_armor_breastplate
+  - item_armor_bracer
+  - item_armor_amulet
+  - func_door
+  example: |
+    {
+    "classname" "item_armor_helmet"
+    "origin" "96 256 48"
+    "target" "armoury_gate"
+    "delay" "1"
+    }
+    {
+    "classname" "func_door"
+    "targetname" "armoury_gate"
+    "angle" "-1"
+    "wait" "-1"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: ravdm1.bsp
+    count: 3
+  - map: egypt4.bsp
+    count: 2
+  - map: keep2.bsp
+    count: 2
+- name: item_armor_breastplate
+  category: item
+  summary: Equips a breastplate or restores the current breastplate to 20 durability.
+  body: |
+    A second breastplate replaces the first, even at full strength. The 20 points measure wear, not a fixed percentage of damage blocked. Protection depends on the player's class.
+
+    For a floor placement search for `item_armor_breastplate` in the [Siege map source](https://raw.githubusercontent.com/hexenwail/hexenwail/edda22e16c8689b610422965a305c2bcacd130d0/gamecode/hc-unused/siege/siege9.map). Raven uses `FLOATING` in `cath.bsp`. The example suspends two rewards over separate plinths. Taking either removes the other, so the player must choose.
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  related:
+  - item_armor_helmet
+  - item_armor_bracer
+  - item_armor_amulet
+  example: |
+    {
+    "classname" "item_armor_breastplate"
+    "origin" "-96 160 90"
+    "spawnflags" "1"
+    "targetname" "left_prize"
+    "killtarget" "right_prize"
+    }
+    {
+    "classname" "item_armor_amulet"
+    "origin" "96 160 90"
+    "spawnflags" "1"
+    "targetname" "right_prize"
+    "killtarget" "left_prize"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: egypt5.bsp
+    count: 2
+  - map: tibet6.bsp
+    count: 2
+  - map: village2.bsp
+    count: 2
+- name: item_armor_bracer
+  category: item
+  summary: Equips a bracer or restores the current bracer to 20 durability.
+  body: |
+    Two bracers in a row still leave the player with 20 points in the bracer slot. To give more protection at one stop, pair the bracer with another piece. [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5599-L5608) uses a bracer and a helmet.
+
+    In `keep2.bsp` three of the four bracers are for deathmatch only. The example gives every mode the first bracer and excludes the second from co-op and single player (65536 + 131072). In Hexen II with `deathmatch 1`, each returns 30 seconds after pickup.
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  related:
+  - item_armor_helmet
+  - item_armor_breastplate
+  - item_armor_amulet
+  - info_player_deathmatch
+  example: |
+    {
+    "classname" "item_armor_bracer"
+    "origin" "-384 96 48"
+    }
+    {
+    "classname" "item_armor_bracer"
+    "origin" "384 96 48"
+    "spawnflags" "196608"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: keep2.bsp
+    count: 4
+  - map: keep1.bsp
+    count: 2
+  - map: village2.bsp
+    count: 2
+- name: item_armor_amulet
+  category: item
+  summary: Equips an amulet or restores the current amulet to 20 durability.
+  body: |
+    The amulet is armour, not an inventory item to use later. It works alongside the helmet, breastplate and bracer. A fresh amulet replaces even an unworn one without adding extra durability.
+
+    Compare the [floor placement in Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5593-L5598) with the floating, deathmatch-only amulet in `tower.bsp`. The example uses the same combination as `tower`: exclude co-op and single player, then add `FLOATING` (65536 + 131072 + 1).
+  keys: *id010
+  spawnflags:
+  - bit: '0'
+    value: '1'
+    name: FLOATING
+    desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+  related:
+  - item_armor_helmet
+  - item_armor_breastplate
+  - item_armor_bracer
+  - info_player_deathmatch
+  example: |
+    {
+    "classname" "item_armor_amulet"
+    "origin" "0 -256 122"
+    "spawnflags" "196609"
+    }
+  games:
+  - Hexen II
+  - Portal of Praevus
+  - HexenWorld
+  ravenMaps:
+  - map: castle4.bsp
+    count: 1
+  - map: castle5.bsp
+    count: 1
+  - map: demo1.bsp
+    count: 1
