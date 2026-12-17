@@ -4,7 +4,7 @@ description: "Hexen II's own multiplayer and HexenWorld: how to host, how to joi
 weight: 55
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: local co-op joins with h2ded and hwsv; two local HexenWorld clients, arena changes, time and frag limits; custom rotation and return to stock at the time limit. Mods: collection and standalone checksums, files, guides and bindings, not live matches."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: offline CronosBot deathmatch on ravdm1; local co-op joins with h2ded and hwsv; two local HexenWorld clients, arena changes, time and frag limits; custom rotation and return to stock at the time limit. HexenWorld mods: collection and standalone checksums, files, guides and bindings, not live matches."
 ---
 
 Hexen II has two kinds of multiplayer, and they do not mix: a server of one kind cannot take
@@ -21,6 +21,9 @@ The table and menus refer to Hexenwail. Using the client listed in the
 [server directory](/community/servers/)? See [Hammer of Thyrion](#hammer-of-thyrion).
 
 ## Hexen II multiplayer
+
+**Playing alone?** [Start an offline CronosBot match](/maps/cronosbot/#play-offline-on-linux)
+on Atrium of Immolation. No port forwarding or HexenWorld files needed.
 
 **Host** from **Multiplayer → New Game**: choose the map and the rules, and the game starts
 with you in it. Players outside your network need UDP port 26900 forwarded to you.

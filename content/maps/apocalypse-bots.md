@@ -2,6 +2,9 @@
 title: "Apocalypse Bots for Hexen II"
 description: "Fill empty deathmatch slots with computer opponents. The first public alpha was tested on the five RAVDM maps."
 authors: ["M. “Doomwolf” Hutchings"]
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.6 Linux ZIP: apocbot-0.2.0.tgz failed to load on ravdm1"
 released: "2002-04-08"
 version: "0.2.0 alpha"
 releaseType: "Mod"
@@ -25,7 +28,11 @@ sources:
   - {label: "Project news, April 2002", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/apocbot%2Fhtml%2Fprojnews.html"}
 ---
 
-Start a listen server with `-listen -game apocbot`. The host can use `apoc_add` for one
+**Using Hexenwail 0.8.1.6 on Linux?** This package stopped before `ravdm1`
+loaded with [a gamecode error at statement 66895](https://github.com/hexenwail/hexenwail/issues/976).
+For an offline match, use [CronosBot](/maps/cronosbot/#play-offline-on-linux) instead.
+
+The original instructions call for `-listen -game apocbot`. The host can use `apoc_add` for one
 opponent, `apoc_add_max` to fill the game or `apoc_kill_all` to clear the bots.
 
 Bots do not follow you to the next level. Set `temp1` to the number that should join at
