@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the chest skins and courtyard) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the music cue, chest skins and courtyard) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -140,6 +140,36 @@ rerun all three commands and replace the BSP in `data1/maps`. Reload with
 `map mymap`. Facing north from the start, the wall on your right should
 now be brighter than the one on your left.
 
+### Choose the room's music {#map-music}
+
+Save a copy of [mymap.map](/modding/getting-set-up/mymap.map) as `cue.map`
+beside `room.wad`. In a text editor, add these lines just below
+`"wad" "room.wad"` in [worldspawn](/reference/worldspawn/), before the
+first brush:
+
+```text
+"MIDI" "casa1"
+"CD" "2"
+```
+
+These pick the same Hexen II song by name and by track number. The retail
+game already has the MIDI. Leave off `midi/` and `.mid`.
+
+1. [Compile](#compiling) with `cue` instead of `mymap` and copy `cue.bsp`
+   to `data1/maps/`. Note your current Music Type and `developer` setting.
+2. Launch with `-noportals +developer 1 +bgmtype midi +bgm_extmusic 0 +map cue`.
+   Look for `[x] music (MIDI "casa1", CD track 2)` in the console.
+   That's what the map requests. `BGM: playing midi/casa1.mid` confirms
+   what actually started.
+3. Change only `casa1` to `casa2`, rebuild, replace the BSP and run
+   `map cue`. MIDI ONLY now plays `midi/casa2.mid`. With a
+   [numbered music pack](/play/music/#music-pack) installed, MUSIC PACK
+   still played `music/hexen2/track02.ogg` in our test. To match `casa2`,
+   change `CD` to `3` too and rebuild.
+
+Restore your Music Type and `developer` setting, quit and remove
+`data1/maps/cue.bsp`. The original `mymap` has no music cue.
+
 ### Change the walls without rebuilding {#wall-texture}
 
 Use the floor tiles as a temporary wall texture in **just this room**.
@@ -191,7 +221,8 @@ the room, and other models can use different numbers.
   Use `map mymap`, not `map mymap.bsp`. The console command `path` lists the
   directories the running engine actually searches.
 - **Black.** You forgot the `light` entity, or skipped the light stage.
-- **Silent.** That is not a map problem — see [audio setup](/play/configuration/).
+- **No music.** Check the [worldspawn cue](#map-music) first. If other maps
+  are silent too, see [audio setup](/play/configuration/).
 - **No spawn function.** A classname can be in the editor but missing from
   the game code. In base Hexen II this includes `func_door_smashing`,
   `art_sword_and_crown`, `misc_noisemaker`, `weather_dust`, `fx_colorbeam_start`
