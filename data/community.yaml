@@ -40,14 +40,14 @@ places:
     verified: "2026-12-17"
   - name: Frag-Net IRC and Matrix
     desc: >
-      Frag-Net lists #hexen2 on irc.frag-net.com. Its chat guide includes the TLS port
-      and a link to the network's Matrix space.
+      Join #hexen2 on irc.frag-net.com (TLS port 6697). The chat guide also links
+      to the network's Matrix space.
     url: "https://www.frag-net.com/chat.html"
     verified: "2026-12-17"
   - name: "r/HeXen"
     desc: >
-      Reddit discussions about Hexen and Heretic. Reddit asked for a human check
-      when we tried to verify the link again.
+      Reddit discussions about Hexen and Heretic. A human check blocked our
+      attempt to verify the link on 2026-12-17.
     url: "https://www.reddit.com/r/HeXen/"
     verified: "2026-12-12"
     stale: true
@@ -78,6 +78,21 @@ projects:
     commit: "2026-09-12"
     url: "https://github.com/ericwa/ericw-tools"
     verified: "2026-12-17"
+  - name: MapSearch
+    desc: "Inky's command-line tool finds entities by classname, property or value across .map files, not compiled BSPs."
+    commit: "2026-08-21"
+    url: "https://github.com/Inky-Inky/MapSearch"
+    verified: "2026-12-17"
+  - name: jsHexen2 HexenC Compiler
+    desc: "A fork of Raven's HCC that builds progs.dat for Hexen II mods. The -fte option accepts code written for FTEQCC."
+    commit: "2026-12-13"
+    url: "https://github.com/KoMiKoZa/jsHexen2-hcc"
+    verified: "2026-12-17"
+  - name: jsHexen2 Progs
+    desc: "HexenC fixes for the original campaign and Portal of Praevus. Optional changes to monster movement and weapons require jsHexen2."
+    commit: "2026-12-17"
+    url: "https://github.com/KoMiKoZa/jsHexen2-progs"
+    verified: "2026-12-17"
   - name: gsmaster
     desc: "GameSpy master server software that supports both Hexen II and HexenWorld."
     commit: "2026-05-14"
@@ -91,6 +106,10 @@ projects:
   - name: Shadows of Chaos standalone
     desc: "WhirledTsar's fork adds alternate weapon attacks, stat upgrades and new options for mappers."
     url: "https://www.moddb.com/mods/shadows-of-chaos-whirled"
+    verified: "2026-12-17"
+  - name: Storm over Thyrion
+    desc: "Mathuzzz shares previews of reworked Hexen II and Portal of Praevus maps and answers questions in the comments. Mappers can find the mod's FGD under Files."
+    url: "https://www.moddb.com/mods/storm-over-thyrion"
     verified: "2026-12-17"
   - name: "Wheel Of Karma"
     desc: "Inky's episodic project plus the Karmaverse extended-universe proposal."
