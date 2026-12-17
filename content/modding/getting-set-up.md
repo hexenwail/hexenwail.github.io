@@ -11,6 +11,8 @@ entities:
   - worldspawn
   - info_player_start
   - light
+  - func_illusionary
+  - art_tomeofpower
   - info_intermission
   - obj_chest3
   - obj_hedge1
@@ -53,7 +55,7 @@ and save both files there, keeping their names (no extra `.txt`):
 
 - [mymap.map](/modding/getting-set-up/mymap.map) — the editable room, one player start and a light.
 - [room.wad](/modding/getting-set-up/room.wad) — floor, wall and ceiling textures
-  plus `skip`, a compiler material. Don't paint visible surfaces with `skip`.
+  plus `skip` and `clip` for the compiler. Don't paint visible surfaces with either.
 
 These are original practice materials. You can edit and reuse them in your maps.
 
@@ -136,6 +138,38 @@ now be brighter than the one on your left.
   and `fx_colorbeam_end`. Check the console on map load. Use `edicts` to list
   live entities; some change names at startup, e.g. `obj_ice` becomes `ice`.
 
+## Fix a ladder with clip brushes {#ladders}
+
+Save [ladders.map](/modding/getting-set-up/ladders.map) beside
+[room.wad](/modding/getting-set-up/room.wad). If your WAD lacks the
+striped `clip` texture, download it again. [Compile the map](#compiling)
+using `ladders` instead of `mymap`, copy `ladders.bsp` to `data1/maps/`
+and run `map ladders`.
+
+Face the ladders from the start. Line up with the **right** one and walk
+straight into it without jumping. You stop halfway. Back down and repeat
+on the **left**. You can walk all the way up and collect the Tome of Power.
+
+The two ladders look alike because the rails and rungs are
+[func_illusionary](/reference/func_illusionary/) brushes. They have no
+collision. What you climb is a staircase of invisible world brushes
+with `clip` on every face. Each tread is 8 units deep and rises 16.
+The right staircase skips a tread, leaving a 32-unit rise. That's above
+[the player's 18-unit step](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/engine/rust/src/sv_phys_walk.rs#L66-L68).
+
+1. Open `ladders.map` in TrenchBroom. Set the grid to 8 and look down
+   from above. The working ladder is at `x = -64`, the broken one at
+   `x = 64`. Hide the two `func_illusionary` entities to see the steps.
+2. Select the fourth `clip` brush on the left, counting from the foot.
+   It runs from `y = 40` to `48`, with its top at `z = 64`.
+3. Duplicate it and move the copy **128 units along +X** without changing
+   its height. The copy should span `x = 32` to `96`. Don't move the rungs.
+4. Unhide the ladders, save, rebuild and replace the BSP. Reload with
+   `map ladders`. Now either route should take you to the books.
+
+For more examples of separating the visible ladder from its steps, see
+[Inky's Stairway to Heaven](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/mapping-tricks-ladder.html).
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -143,6 +177,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 
 | Source | Entities and settings |
 | --- | --- |
+| [ladders.map](/modding/getting-set-up/ladders.map) | [Repair a missing clip step](#ladders) without changing the visible ladder. |
 | [hubgate.map](/modding/hubs-and-puzzle-pieces/hubgate.map), [hubbones.map](/modding/hubs-and-puzzle-pieces/hubbones.map) | [Two-map hub](/modding/hubs-and-puzzle-pieces/): carry the Bones of Loric back to a locked door. Compile both and start in `hubgate`. |
 | [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
 | [ambush.map](/modding/spider-ambush/ambush.map) | [Wall spider](/reference/monster_spider_yellow_small/) activated by `trigger_once` |
