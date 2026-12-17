@@ -67,6 +67,9 @@ through the court determines where the Treasury Key is buried. Go left around
 the central pillar and on to the crossroads. Facing the butcher's sign, turn
 left for the Stables or right for the Inner Courtyard.
 
+For extra supplies, [check the Shoppe counter and the treasury](/play/secrets/#castle-pickups)
+before leaving each room.
+
 ### The shovel and the Treasury Key
 
 1. **Stables (`village3`).** Go through the double doors, then the wooden door
