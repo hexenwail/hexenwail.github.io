@@ -1,0 +1,134 @@
+name: art_cubeofforce
+category: item
+summary: Gives a Force Cube that follows the player and attacks nearby targets.
+body: |
+  One use deploys one cube. A player can have two active, one on each side, and cannot spend another charge until a side is free. A cube lasts up to 45 seconds; in Hexen II it also expires after ten shots. Give it sightlines into the fight rather than expecting it to shoot through cover.
+
+  The inventory holds 15 cubes, or five in HexenWorld, where `autoitems` attempts deployment on pickup. The search for targets starts within 500 units in Hexen II and Portal of Praevus, 400 in HexenWorld.
+
+  One of the three cubes in `egypt4.bsp` floats. The example puts one on the floor and a second at z = 112 for a player who takes the high route.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire on successful pickup, not on inventory use. A full stack leaves the pickup and its targets
+    alone.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- art_summon
+- art_blastradius
+- art_invincibility
+example: |
+  {
+  "classname" "art_cubeofforce"
+  "origin" "128 96 48"
+  }
+  {
+  "classname" "art_cubeofforce"
+  "origin" "256 224 106"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 3
+- map: egypt4.bsp
+  count: 3
+- map: keep1.bsp
+  count: 3
+- map: egypt2.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: tower.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: village3.bsp
+  count: 2
+- map: village5.bsp
+  count: 2
+- map: cath.bsp
+  count: 1
+- map: demo2.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: eidolon.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: meso1.bsp
+  count: 1
+- map: meso9.bsp
+  count: 1
+- map: ravdm3.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: village4.bsp
+  count: 1

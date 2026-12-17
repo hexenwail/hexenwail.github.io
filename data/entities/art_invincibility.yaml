@@ -1,0 +1,157 @@
+name: art_invincibility
+category: item
+summary: Gives an Icon of the Defender for temporary protection from damage.
+body: |
+  The Icon protects its user for 10 seconds outside deathmatch and 30 seconds in deathmatch. Another use is allowed only when fewer than five seconds remain. Start a dangerous crossing close to the pickup, but leave a way back for players who spent their protection early.
+
+  Hexen II and Portal of Praevus allow 15 Icons and respawn them in deathmatch after 120 seconds. HexenWorld normally allows one, with a 240-second respawn. `autoitems` attempts immediate use and `shyRespawn` can postpone its return while players stay nearby. Capture the Token uses the Icon as the objective instead of ordinary protection.
+
+  Both Icons in `castle4.bsp` float. This example puts one at z = 64 on each bank of a hazard.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire on successful pickup, not on inventory use. A full stack leaves the pickup and its targets
+    alone.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- art_SuperHBoost
+- art_invisibility
+- art_haste
+example: |
+  {
+  "classname" "art_invincibility"
+  "origin" "0 -256 58"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "art_invincibility"
+  "origin" "0 256 58"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: castle4.bsp
+  count: 2
+- map: demo2.bsp
+  count: 2
+- map: demo3.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: eidolon.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric4.bsp
+  count: 2
+- map: romeric5.bsp
+  count: 2
+- map: village1.bsp
+  count: 2
+- map: village3.bsp
+  count: 2
+- map: cath.bsp
+  count: 1
+- map: demo1.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: meso1.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: meso8.bsp
+  count: 1
+- map: ravdm1.bsp
+  count: 1
+- map: ravdm2.bsp
+  count: 1
+- map: ravdm3.bsp
+  count: 1
+- map: ravdm4.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric6.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
+- map: village2.bsp
+  count: 1
+- map: village4.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

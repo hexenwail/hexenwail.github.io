@@ -1,0 +1,128 @@
+name: art_summon
+category: item
+summary: Supplies a Stone of Summoning to call a temporary imp lord ally.
+body: |
+  Using the stone throws it forward. On hitting solid level geometry it needs room for an imp lord, roughly 80 units across and 84 high. If the space test fails the game tries to put down another pickup instead. Give the player an open landing area beyond the supply point.
+
+  The imp has a 30-second lifetime. A newer summon replaces the previous ally, so extra stones are reserves rather than a way to build an army. Each pickup adds one, up to 15 in Hexen II and Portal of Praevus or five in HexenWorld.
+
+  `keep3.bsp` has two stones, one floating. Here the first rests on the floor at a courtyard entrance and the second hangs at z = 96 across the yard.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire on successful pickup, not on inventory use. A full stack leaves the pickup and its targets
+    alone.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- art_cubeofforce
+- art_glyph
+- art_polymorph
+example: |
+  {
+  "classname" "art_summon"
+  "origin" "64 -128 48"
+  }
+  {
+  "classname" "art_summon"
+  "origin" "640 128 90"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep3.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: tibet10.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: tibet7.bsp
+  count: 2
+- map: cath.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: egypt5.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: ravdm2.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
+- map: village1.bsp
+  count: 1
+- map: village2.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

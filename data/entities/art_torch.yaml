@@ -1,0 +1,102 @@
+name: art_torch
+category: item
+summary: Supplies a portable light that burns for about 31 seconds when lit.
+body: |
+  The light follows the player, not the pickup. Allow a second to catch, 23 seconds of steady burn and seven more before it goes out. In Hexen II and Portal of Praevus a fully submerged player cannot light a torch and keeps it for later. Put the pickup on the dry side of a dive.
+
+  Players can carry 15 torches, or five in HexenWorld. A frozen HexenWorld player can still use a torch when other inventory items are blocked.
+
+  Both torches in `tibet6.bsp` float. This example puts one at z = 48 by a passage entrance and a second on the floor around the bend. Keep a little permanent light on the route back.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire on successful pickup, not on inventory use. A full stack leaves the pickup and its targets
+    alone.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- light
+- art_haste
+- art_invisibility
+example: |
+  {
+  "classname" "art_torch"
+  "origin" "0 96 42"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "art_torch"
+  "origin" "768 352 48"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo1.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: demo2.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt1.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
+- map: village2.bsp
+  count: 1
+- map: village5.bsp
+  count: 1
