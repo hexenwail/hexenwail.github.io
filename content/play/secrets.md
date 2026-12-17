@@ -1,10 +1,10 @@
 ---
 title: "Blackmarsh secrets"
-description: "Open the rider mural, find both Chaos Devices and pick up the Mystic Urn in the first three Hexen II levels. Includes the easy Mill Key route."
+description: "Open the rider mural, find both Chaos Devices and the Mystic Urn, then raid the Shoppe and treasury inside Blackmarsh castle."
 weight: 80
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities"
+verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Inside the castle: Hexenwail 0.8.1.6 on Linux, retail single-player Paladin on skill 1, using setpos for alignment."
 ---
 
 **Why does the counter say 0/0?** Hexen II left Quake’s
@@ -12,8 +12,9 @@ verifiedAgainst: "Hexenwail 0.8.1.3, retail single-player pickup checks using se
 You can uncover a passage without changing that number. Look for the
 pickup message or the moving wall instead.
 
-These detours work in the three opening maps. For the route between them,
-use the [castle walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle).
+The first three maps are in the demo. [Inside the castle](#castle-pickups)
+you'll need the full game. For the route between maps, use the
+[castle walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle).
 Type `skill` in the console to check your difficulty without changing it.
 
 ## Blackmarsh: the two riders {#rider-mural}
@@ -87,3 +88,28 @@ Save the urn for a fight: it adds 100 health at normal health levels,
 but the extra health above your maximum drains away.
 
 For another route into the fort, see [Alex Fung's Blackmarsh guide](https://alexfung.info/favorite/game/hexen21.htm).
+
+## Inside the castle {#castle-pickups}
+
+### King's Court: the Shoppe counter
+
+Stay downstairs and face the rack of four swords. Smash the **barrel on
+the floor** between the rack and the counter for three **Discs of Repulsion**.
+The little barrel on the shelf is a different one.
+
+Go behind the counter with the open books. Break the **red-lidded chest**
+on the shelf between the little barrel and the pots for three **Glyphs of
+the Ancients**. You don't need the Amulet of Hunger for either pickup.
+
+### Palace Entrance: the treasury
+
+Once you've unlocked the treasury, stop at the Amulet of Hunger. Before
+stepping into the white teleporter, check two corners:
+
+- **Left as you enter:** walk to the **Boots of Speed**. Smash the pale
+  pot with a blue stripe beside them for a **Tome of Power**.
+- **Right as you enter:** follow the right wall to the red-lidded chest
+  against it, not the one against the back wall. Break it for a **Force Cube**.
+
+If your punches go over the lid, crouch and strike from one step back.
+Walk over the dropped item to collect it.
