@@ -46,6 +46,10 @@ SourceForge folder link, choose `hexen2demo_nov1997-linux-i586.tgz` even
 on 64-bit Windows. The `i586` label describes the bundled Linux engine.
 You only need the data.
 
+Avoid `hexen2demo-pakfiles-1.11.tgz` for this install. It's enough for
+[Hammer of Thyrion](/download/#demo-pak), but starting a map in Hexenwail
+with just those files gives `PR_LoadProgs: couldn't load progs.dat`.
+
 **Windows 10 (1803 or later) or 11:** open PowerShell in that folder and run:
 
 ```powershell
