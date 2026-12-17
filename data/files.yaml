@@ -55,6 +55,14 @@ from_maps:
     category: mods
     guide: summon-a-spider-in-blackmarsh
     license: "Include Spiders.txt unchanged; notify the author of reuse and ask before sales, CDs or commercial distribution"
+  - map: red-medusa
+    category: mods
+    guide: see-the-red-medusa-in-blackmarsh
+    license: "Keep redmed05.txt unchanged; see it for Actura, CD and commercial restrictions"
+  - map: ovinomancer-imp
+    category: mods
+    guide: summon-the-imp
+    license: "Keep OvinoImp.txt unchanged; see it for Actura, CD and commercial restrictions"
   - map: supernecro
     category: mods
     guide: try-rapid-fire-in-blackmarsh
