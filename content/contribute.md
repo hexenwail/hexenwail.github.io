@@ -174,7 +174,9 @@ and example in an issue and we'll run the extraction.
 ## Style
 
 - The title is the page heading. Start sections with `##` and subsections with `###`.
-- Screenshots: 1600×900 or wider, JPEG, under 400 KB.
+- Screenshots: use JPEG, at least 1600 pixels wide and 900 high, under
+  400,000 bytes. If the file is too large, lower the JPEG quality
+  rather than shrinking the picture below those dimensions.
 - Credit authors by the name they use, and link their own site over ours.
 - Date anything that can go stale.
 - Write in plain sentences. This is documentation, not marketing.

@@ -93,11 +93,27 @@ class InternalLinks(unittest.TestCase):
         self.assertTrue(any("no #here in /news/index.html" in f for f in fails))
         self.assertTrue(any("no #café in /index.html" in f for f in fails))
 
+    def test_images_reserve_space_and_content_loads_lazily(self):
+        site = good_site()
+        site["shot.jpg"] = site["logo.jpg"] = "image"
+        logo = '<img src="/logo.jpg" width="174" height="61">'
+        shot = '<img src="/shot.jpg" loading="lazy" width="1600" height="900">'
+        site["news/index.html"] = f"{logo}<main>{shot}</main>{logo}"
+        self.assertEqual(run(site), [])
+        for change in ('height="0"', 'height="90%"', 'height', ''):
+            with self.subTest(height=change):
+                site["news/index.html"] = shot.replace('height="900"', change)
+                self.assertIn("shot.jpg needs positive image width and height", run(site)[0])
+        for change in ('loading="eager"', ''):
+            with self.subTest(loading=change):
+                site["news/index.html"] = "<main>" + shot.replace('loading="lazy"', change) + "</main>"
+                self.assertIn('/news/index.html: /shot.jpg needs loading="lazy"', run(site)[0])
+
     def test_budget_counts_bytes_and_local_dependencies_once_not_images(self):
         site = good_site()
         page = ('<link rel="stylesheet" href="../main.css?v=2">'
                 '<link href="../main.css" rel="stylesheet">'
-                '<script src="/app.js"></script><img src="big.jpg">é')
+                '<script src="/app.js"></script><img src="big.jpg" width="800" height="600">é')
         site["news/index.html"] = page
         site["news/big.jpg"] = "x" * cl.PAGE_BUDGET
         site["main.css"] = " " * 100
