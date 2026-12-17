@@ -24,7 +24,8 @@ Each room uses the same player start and light so you can compare the events.
 - [gated.map](/modding/signposting/gated.map) — unlock the sign first. Put
   `gated.bsp` in `data1/maps/` and launch with `-noportals +map gated`.
 - [tasks.map](/modding/signposting/tasks.map) — add and clear a mission-pack
-  objective. Put `tasks.bsp` in `portals/maps/` and launch with `-portals +map tasks`.
+  objective. Put `tasks.bsp` in `portals/maps/` and launch with
+  `-portals +playerclass 1 +map tasks`.
 
 Compile in the folder with the source and WAD. Replace `signs` in all three
 commands with `gated` or `tasks` for the other rooms.
@@ -74,7 +75,9 @@ Save a copy of the original `signs.map` as `tasks.map`. Leave the sign active.
    point's `spawnflags` to `2` (force off).
 
 Compile `tasks.map`, copy `tasks.bsp` into `portals/maps/` and launch with
-`-portals +map tasks`. Hold **Objectives** (default **O**) in the game, not
+`-portals +playerclass 1 +map tasks`. Select the Paladin before loading the
+map so a fresh install doesn't stop at “You must choose a playerclass!”.
+Hold **Objectives** (default **O**) in the game, not
 in the console. If the key is unbound, enter `bind o +infoplaque` in the
 console, close it and hold **O**.
 
