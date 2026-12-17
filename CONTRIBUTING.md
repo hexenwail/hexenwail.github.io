@@ -61,8 +61,11 @@ platforms, features) should match the engine repository,
 [hexenwail/hexenwail](https://github.com/hexenwail/hexenwail).
 
 Downloads live in `data/files.yaml`. Give each platform its own entry and link
-to its `id` under `/files/`. Use a direct file URL for `primary`, an integer
-`bytes` and a hex `sha256`. Include a distinct source or fallback. Mark an
+to its `id` under `/files/`. Pick a `category` from `categories` and include
+`name`, `version`, `author`, `date`, `license` and a short `desc`. If the
+readme gives no redistribution terms, say so rather than assuming permission.
+Use a direct file URL for `primary`, an integer `bytes` and a hex `sha256`.
+Include a distinct source or fallback and give each link a `label`. Mark an
 additional link `file: true` only for a byte-identical download. The weekly
 check fetches those files too. Leave that field out for a landing page.
 In both the catalogue and map pages, labels starting with `Mirror:` or
@@ -78,8 +81,9 @@ If a mirror saves those bytes under another name, put `filename:` on that
 
 To list a standalone map pack under [Map packs](https://hexenwail.github.io/files/#map-packs),
 add its map slug, `guide` and `license` under `packs` in `data/files.yaml`.
-Keep its direct download, exact size (e.g. `751,872 bytes`), SHA-256 and
-mirrors on the map page. Don't add a second copy under `entries`.
+Keep the title, description, authors, release date, version (or game modes),
+direct download, exact size (e.g. `751,872 bytes`), SHA-256 and mirrors on
+the map page. Don't add a second copy under `entries`.
 
 For `data/community.yaml`, record `verified:` on the day you checked the
 destination, not the day you edited the file. Review at least quarterly:

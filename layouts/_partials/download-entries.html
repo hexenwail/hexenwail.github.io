@@ -20,4 +20,22 @@
     {{- errorf "data/files.yaml: unknown map pack %q" $pack.map -}}
   {{- end -}}
 {{- end -}}
+{{- /* Check the rows readers see, including fields inherited from map pages.
+       An unknown category silently drops a row from /files/. */ -}}
+{{- range $i, $entry := $entries -}}
+  {{- $id := $entry.id | default (printf "row %d" (add $i 1)) -}}
+  {{- if not (where hugo.Data.files.categories "id" $entry.category) -}}
+    {{- errorf "data/files.yaml: download %s has unknown category %q" $id ($entry.category | default "") -}}
+  {{- end -}}
+  {{- range $key := slice "id" "name" "version" "author" "date" "license" "desc" -}}
+    {{- if not (strings.TrimSpace (index $entry $key | default "")) -}}
+      {{- errorf "data/files.yaml: download %s needs %s" $id $key -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $j, $link := $entry.mirrors -}}
+    {{- if not (strings.TrimSpace ($link.label | default "")) -}}
+      {{- errorf "data/files.yaml: download %s needs a label for mirrors[%d]" $id $j -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- return $entries -}}
