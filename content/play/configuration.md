@@ -24,7 +24,7 @@ own:
 | Release | How the music plays |
 |---|---|
 | Windows ZIP | Windows' own MIDI synth; no soundfont needed |
-| Linux tarball, AppImage | FluidSynth with a bundled soundfont (TimGM6mb) |
+| Linux ZIP, AppImage | FluidSynth with a bundled soundfont (TimGM6mb) |
 | Flatpak | FluidSynth with a bundled soundfont |
 | Browser | a bundled soundfont |
 

@@ -29,6 +29,10 @@ The rest of this page installs Hexenwail. The other engines carry their own inst
    folder beside `hexenwail.exe`.
 3. Run `hexenwail.exe`.
 
+Installing in a separate folder? Even if the ZIP's README mentions only the paks,
+copy the [whole retail `data1` folder](/play/get-the-game/). The game also needs
+loose files such as `PROGS.DAT`.
+
 No Hexen II yet? Run `get_demo.cmd`, in the same folder, for the free demo.
 If it finishes but the game still can't find the files, check for a
 [second data1 folder](/play/troubleshooting/#nested-demo).

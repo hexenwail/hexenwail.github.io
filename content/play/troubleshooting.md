@@ -28,8 +28,9 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
 
 ### The demo installed in `data1/data1` {#nested-demo}
 
-The Windows zip for 0.8.1.1 already has a `data1` folder with a README.
+The Windows ZIP for 0.8.1.1 already has a `data1` folder with a README.
 Its `get_demo.cmd` can put the demo in a second `data1` folder inside it.
+The [0.8.1.3 download](/files/#hexenwail) includes the corrected helper.
 If you see `data1\data1\pak0.pak`, move the **contents** of the inner folder
 up one level, so `data1\pak0.pak` sits under the folder with `hexenwail.exe`.
 You do not need to download it again. Do not overwrite existing game files;
