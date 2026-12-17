@@ -134,6 +134,43 @@ entries:
     mirrors:
       - *hot_win
       - *hot_source
+  - id: uhexen2-win32
+    guide: "play/engines/#hammer-of-thyrion"
+    category: engines
+    name: "uHexen2 (Hammer of Thyrion) — Windows 32-bit ZIP"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 5481875
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      For 32-bit Windows. The base package includes glh2.exe, h2.exe and
+      h2patch.exe. For HexenWorld add the 32-bit client, not the Win64 ZIP.
+    sha256: "ae180c355416d10a17beded7e50c4d3e2e3c0f95646262ebf411e9d38e16e1a4"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Windows/hexen2-1.5.9-win32.zip"
+    mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Win32)", url: "https://archive.org/download/hexen2-1.5.9-win32/hexen2-1.5.9-win32.zip"}
+      - &hot_win32 {label: "SourceForge: Windows 32-bit packages", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/Windows/"}
+      - *hot_source
+  - id: uhexen2-hw-win32
+    guide: "play/multiplayer/#hammer-of-thyrion"
+    category: engines
+    name: "uHexen2 HexenWorld add-on — Windows 32-bit ZIP"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 6462357
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      Extract beside the 32-bit base package. Includes hw/pak4.pak, the
+      glhwcl.exe and hwcl.exe clients, and the hwsv.exe server.
+    sha256: "2caced3dbd0a3382ee5da581f48d50c9193076d87bf49d366daa6c011c766028"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Windows/hexenworld-1.5.9-win32.zip"
+    mirrors:
+      - *hot_win32
+      - *hot_source
   - id: uhexen2-linux
     category: engines
     name: "uHexen2 (Hammer of Thyrion) — Linux x86-64 TGZ"
@@ -187,6 +224,25 @@ entries:
     mirrors:
       - {label: "SourceForge: Mac OS X package", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/MacOSX/"}
       - *hot_source
+  - id: shanjaq
+    guide: "play/engines/#shanjaq"
+    category: engines
+    name: "Shanjaq’s uHexen2 fork — Windows x86-64 RAR"
+    version: "Dev r6303 (archive label)"
+    author: "Shanjaq and Hammer of Thyrion contributors"
+    date: "2026-02-08"
+    bytes: 3577110
+    license: "GPL-2.0 included; bundled libraries have separate terms"
+    essential: false
+    desc: >
+      Community upload for mods that specify this fork. No data1 directory
+      or HexenWorld client. The date and checksum identify this archived copy,
+      not a verified release from the developer.
+    sha256: "db9d98dce995b9fc077c76396e4f17aace1d0e984e6e79cef923421408941646"
+    primary: "https://archive.org/download/shanjaq-dev-win-r-6303/ShanjaqDevWinR6303.rar"
+    mirrors:
+      - {label: "Internet Archive: uploader’s notes", url: "https://archive.org/details/shanjaq-dev-win-r-6303"}
+      - {label: "Fork source on GitHub", url: "https://github.com/shanjaq/uhexen2"}
   - id: fteqw
     category: engines
     name: FTEQW — Windows x86-64 ZIP
