@@ -1,6 +1,6 @@
 ---
 title: "Building progs.dat and progs2.dat"
-description: "Compile HexenC, try a low-gravity jump in Blackmarsh and check which program each map loads."
+description: "Compile HexenC, change gravity, light one of two barrels in Blackmarsh and check which program each map loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
@@ -15,6 +15,7 @@ Lower gravity on `demo1`, [try the jump in Blackmarsh](#jump-test) and
 check that `eidolon` still loads its own program with normal gravity.
 To build just the two programs without Nix or retail data, skip to
 [the Windows compiler](#windows).
+For a second exercise, [light one of two identical barrels](#model-light).
 
 ## Set up a private game directory
 
@@ -162,6 +163,57 @@ path and rebuild rather than setting `sv_gravity 240` by hand.
 To undo, remove the two lines and rebuild. Save your edited source somewhere
 permanent before the temporary directory is cleared. Nothing was installed
 in your regular game.
+
+## Light one barrel in Blackmarsh {#model-light}
+
+Use the Linux setup above. Append this to `$lab/src/barrel.hc`. Blackmarsh
+already precaches `models/barrel.mdl`, so you can try the effect without
+installing a model or rebuilding the map.
+
+```c
+float pimpmodel(entity ref, vector colour) : 111;
+
+void lamp_pair()
+{
+    entity second;
+    setmodel(self, "models/barrel.mdl");
+    setorigin(self, '-870 -1924 0');
+    self.view_ofs = '0 0 20';
+    self.max_health = 100;
+    self.spawnflags = 8;
+    pimpmodel(self, '0.1 1 0.1');
+
+    second = spawn();
+    setmodel(second, self.model);
+    setorigin(second, '-808 -1986 0');
+    second.spawnflags = 80;
+    pimpmodel(second, '0 0 0');
+}
+```
+
+Run `compile && playmoon`. Stay at the start, open the console and enter
+`create lamp_pair`. Close the console. The left barrel casts a green light;
+the right one doesn't. `self.max_health` sets the light radius here, and
+`view_ofs` lifts its centre 20 units off the ground.
+
+The first call turns on lighting (`8`) for the **model**. The second
+passes the **right barrel itself**, with `16` (this entity only) plus `64`
+(no dynamic light). Passing a hidden controller instead would exempt the
+controller, not the barrel.
+
+To see the difference, change only `second.spawnflags`. Quit, rebuild and
+run `create lamp_pair` again for each value. In `r_dlightinfo`, look for
+`ent=models/barrel.mdl` at the two positions, not the total for the level.
+
+| Value | Which barrels cast light? |
+| --- | --- |
+| `80` | Left only, at `(-870,-1924,20)` |
+| `16` | Both. The second light is at `(-808,-1986,0)` |
+| `64` | Neither. The exclusion now applies to the whole model |
+
+This is a local Hexenwail client effect. A dedicated server won't send these
+[model overrides](https://github.com/hexenwail/hexenwail/blob/master/docs/MODELPIMP.md)
+to players. Remove the added block and rebuild to undo the exercise.
 
 ## Compile both programs on Windows {#windows}
 
