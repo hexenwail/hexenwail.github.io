@@ -277,6 +277,8 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 - anything built under `/hexenwail/`
 - a download without a positive integer byte count, 64-digit SHA-256 or distinct links
 - a missing, future or stale community verification date (`--max-age`, default 180 days)
+- a community destination without a public URL, or a GitHub project missing
+  its last commit date or checked before that commit
 
 `scripts/check-feeds.py` checks the RSS, Atom and sitemap files; `scripts/test_*.py` are
 the unit tests for the checkers. CI (`.github/workflows/ci.yaml`) runs all of it on
@@ -300,5 +302,9 @@ counts must agree across records.
 
 The sweep checks Discord invites through Discord's public API, since even
 expired invites can load a landing page. Rate limits fail the sweep as
-unverified, not expired. Other links are checked with HEAD. This is separate
-from pull request checks so a third-party outage cannot block a typo fix.
+unverified, not expired. The sweep also follows links in the published
+[port directory](https://hexenwail.github.io/links/) and
+[storefront guide](https://hexenwail.github.io/play/get-the-game/).
+It checks reachability, not prices or platform support. Other references are
+checked with HEAD, falling back to GET when refused. This is separate from
+pull request checks so a third-party outage cannot block a typo fix.
