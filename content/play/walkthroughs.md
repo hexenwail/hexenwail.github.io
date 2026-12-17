@@ -5,7 +5,7 @@ aliases: ["/play/secrets/"]
 weight: 70
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Castle Key through Thysis: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2 and clues in Strings.txt; not a playthrough"
+verifiedAgainst: "Castle Key through Septimus: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4 and clues in Strings.txt; not a playthrough"
 ---
 
 A hub is a group of levels you can travel between. If a door asks for something
@@ -15,7 +15,7 @@ portals in the game to keep your progress.
 
 Jump to [the castle gates](#blackmarsh-getting-into-the-castle),
 [inside the castle](#blackmarsh-inside-the-castle), [Mazaera](#mazaera),
-[Thysis](#thysis), [guides by hub](#hexen-ii-by-hub) or
+[Thysis](#thysis), [Septimus](#septimus), [guides by hub](#hexen-ii-by-hub) or
 [Portal of Praevus](#portal-of-praevus).
 
 ## Blackmarsh: getting into the castle
@@ -382,6 +382,132 @@ the sundial](#lower-crown). Set the time there before going after the
    Pestilence and press Fire at the ending message to enter Septimus in
    **The Hall of Heroes (`romeric1`)**.
 
+## Septimus: the two bars and the three stones {#septimus}
+
+The Hall of Heroes has three exits. Take the hedge maze to the
+[Gold Bar](#gold-bar) and the rotating bridge to the [Silver Bar](#silver-bar).
+Pay both at the [Reflecting Pool](#reflecting-pool) to reach the Baths.
+Bring back the scepter and crown to enter the [Temple of Mars](#temple-of-mars).
+There, two switches make the blades safer and three stones open the way to
+[War](#coliseum-of-war).
+
+### The Crystal and the hedge maze
+
+1. **The Hall of Heroes (`romeric1`).** At the shallow pool facing Neptune,
+   go left. Take the stairs down on the right to the long fountain. Follow
+   it to the far end and descend to the red carpet. Take the **Crystal**
+   between the statues.
+2. **Gold teleporter.** Return to the stairs, climb to the walkway above
+   the fountain and take the teleporter. Go up the steps into the maze.
+   Turn left at the end, then take the first left. Follow the hedge on
+   your left to the button by the Medusa. **Press it now** to open the
+   doors across Neptune's pool.
+3. **Gardens exit.** Backtrack along that hedge and take the first left
+   into a long cross passage. Go all the way to the wall, turn left,
+   then left again. Follow the passage around to the Gardens portal.
+
+### The Gold Bar {#gold-bar}
+
+1. **Gardens of Athena (`romeric2`).** Climb the stairs by the barrels.
+   If the steps blow up, use the metal barrel to jump the gap. Stay on
+   the ledge above the pool and follow it to a dark room. Press the
+   button, then drop down and enter the house across the pool.
+2. **Temple lift.** Go upstairs, cross the courtyard with the Mystic Urn
+   and follow the hall past the wooden door. Keep going past the red-framed
+   mural and up the stairs. Press the button by the Tome of Power. Return
+   to the mural and take the passage opposite it to the temple grounds.
+3. **Upper ledge.** Facing out from the temple, turn left. Ride the lift
+   at the end on the right. Follow the upper ledge to its far end, press
+   the button and double back to the door it opens. On the balcony above
+   the urn courtyard, take the door between the pillars.
+4. **Altar.** Take the **Gold Bar** in front of Athena without attacking
+   in the room or you'll wake the imps. Drop from the balcony to the
+   courtyard. Return through the house, use the lift by the pool to regain
+   the ledge and go back through the Hall's maze to the gold teleporter.
+
+### The rotating bridge and the Silver Bar {#silver-bar}
+
+1. **Power Crystal.** Cross Neptune's pool and take either newly opened
+   door. Approach the pedestal by the stained glass. Wait for the charge,
+   then **pick the crystal back up**. Break the window straight ahead and
+   jump out. Cross the yard through the arch and go downstairs on the right.
+2. **Rotating bridge.** Put the Power Crystal on the red shelf and press
+   the button below the bridge. Go all the way upstairs and cross. On the
+   far landing, press **left** to open the door, then **right** and run
+   back onto the bridge. Ride it around and take the open doorway.
+3. **Forum of Zeus (`romeric3`).** Go right at the fork and dive from
+   the upper ledge. Swim under the lower landing on the left. Surface,
+   press the button, then climb the stairs for a second button. Swim back
+   to the underwater lift on the right. Step on the plate beside the top
+   of the lift and drop onto the bridge as it rises.
+4. **Fountain.** Take the newly opened passage at the end of the bridge.
+   Follow either branch to the windows and go downstairs to the fountain.
+   Collect a piece of your fourth weapon. Go on to the Mystic Urn and
+   turn either way. Push the dark wall at the end, then press the button
+   beyond it. Retrace your steps to the pool, ride the lift again and
+   follow the upper ledge across the new extension.
+5. **Lenses.** Sprint past the lightning and around the mural. Step on
+   both plates flanking the lenses. Facing back toward the lightning,
+   take the right passage and climb the narrow stairs. Circle the upper
+   walkway to the bridge above the lenses and step on its central plate.
+6. **Throne.** Drop down and follow the opening blasted through the stone.
+   **Crouch** all the way to the throne and back to slip under the traps.
+   Take the **Silver Bar** and return to the Hall of Heroes. Back in the
+   yard facing the broken window, take the passage on the left.
+
+### The Reflecting Pool and the Baths of Demetrius {#reflecting-pool}
+
+1. **Reflecting Pool (`romeric7`).** Descend the hollow tower to the pool
+   and head outside. Facing the temple door, place gold on the left shelf
+   and silver on the right. Cross the stone bridge inside and go straight
+   to the Baths.
+2. **Diamond Scepter (`romeric4`).** Take the left passage past the lava
+   grate and go downstairs. Facing along the bridge from the stairs, press
+   **Fire** (far left), **Steam** (near right), **Water** (far right),
+   then **Air** (near left). Take the scepter at the far end.
+3. **Three triangles.** Drop below the bridge. Walk up to each dial to
+   turn it until **I points up, II right and III down**. Beyond III, step
+   on the plate at the water's edge. Jump across the floating barrels and
+   press the button under the matching triangles.
+4. **Crown of Kings.** Swim through the arch on the left and climb out on
+   the left. Take the other piece of your fourth weapon and follow the
+   stairs to the fountain. Jump from the steps on the left to the window
+   above the fountain. Take the crown and go through the door to the start.
+   The portal marked **To the Hall of Heroes** returns you to the Pool.
+5. **Upper bridge.** Dive under the stone bridge. Follow the submerged
+   tunnel, ride the lift and press the button. Drop to the stone bridge
+   and head back toward the temple entrance. Go up the stairs on the right
+   and follow the ledge across the lowered bridge. Place the scepter on
+   the left pedestal and the crown on the right.
+
+### The Temple of Mars {#temple-of-mars}
+
+1. **Sunstone (`romeric5`).** Take the left door in the first courtyard.
+   Run through the lightning onto the plate under the Tome of Power.
+   Ride the lift and press the button opposite to stop the lightning.
+   Facing that button, go left and press the **first switch overlooking
+   the blades**. Take the other passage to the altar for the Sunstone.
+2. **Shadowstone.** Return to the courtyard and enter the opposite door.
+   Climb the central stairs to the top and press the button. Turn around,
+   drop to the intermediate walkway and take the far right doorway.
+   Climb the right stairs. The **second blade switch** is on your left
+   and the altar with the Shadowstone is on your right.
+3. **Voidstone.** Drop from the switch to the blade hall. Both switches
+   together pull the walls back. Hug a wall past the blades and go outside
+   to the balcony facing a statue. Descend to the courtyard and turn
+   around. Go down the stairs **under the balcony** for the last stone.
+
+### The Coliseum of War {#coliseum-of-war}
+
+1. **Three pedestals.** Go behind the statue to the last courtyard.
+   As you enter, place Shadowstone on the left, Sunstone straight ahead
+   and Voidstone on the right. Save before dropping through the center.
+2. **War (`romeric6`).** Grab the Icon of the Defender ahead before
+   approaching the stone wall on the left. Back off as it breaks. Keep
+   out of the horse's path and use the pauses between axe volleys to
+   attack. After War falls, press Fire at the ending message to return
+   to Blackmarsh in the **Cathedral (`cath`)**.
+
 ## Hexen II by hub
 
 The links below go to **Alex Fung's Game Guide for Assassins**. The puzzle
@@ -398,9 +524,11 @@ locations apply to all four classes. If a weapon or combat tactic doesn't match
   Pool for the hidden route behind the twin statues. For more on avoiding
   the carpet trap while getting the scepter, see
   [Lord Zero's guide, section 9.3.4.9](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176).
-- [Septimus](https://alexfung.info/favorite/game/hexen24.htm) — For the two bars,
-  visit Gardens of Athena (`romeric2`) for gold and Forum of Zeus (`romeric3`)
-  for silver. Both connect to the Hall of Heroes.
+- [Septimus](https://alexfung.info/favorite/game/hexen24.htm) — See Alex
+  Fung's route for the hidden switches that earn prizes in the Temple of
+  Mars. For silver before gold, see [Eegah's Hub #4](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/30008).
+  [Lord Zero's guide, section 9.4.5](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176)
+  covers War's attacks.
 - [Back to Blackmarsh](https://alexfung.info/favorite/game/hexen25.htm) — From
   the Cathedral, take the Tower of the Dark Mage route for the sheet music and
   gold sphere. The pry bar is in the Underhalls.
