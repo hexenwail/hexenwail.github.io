@@ -276,6 +276,8 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 - a page without its `/blog/` redirect stub, or a stub that points anywhere but its page
 - anything built under `/hexenwail/`
 - a download without a positive integer byte count, 64-digit SHA-256 or distinct links
+- a missing, extra, duplicate or incorrect checksum in `files/sha256sums.txt`
+  (one per distinct filename for direct downloads, including maps)
 - a missing, future or stale community verification date (`--max-age`, default 180 days)
 - a community destination without a public URL, or a GitHub project missing
   its last commit date or checked before that commit
