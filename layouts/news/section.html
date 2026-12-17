@@ -2,6 +2,7 @@
 <div class="wrap">
   {{ partial "breadcrumb.html" . }}
   <header class="doc-head">
+    {{ with site.GetPage "/news/archive" }}<p class="kicker"><a href="{{ .RelPermalink }}">Full news archive</a></p>{{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
     <p class="muted small">
@@ -10,9 +11,10 @@
     </p>
   </header>
 
-  <div class="prose">{{ .Content }}</div>
+  {{ $pager := .Paginator }}
+  {{ if not $pager.HasPrev }}<div class="prose">{{ .Content }}</div>{{ end }}
 
-  {{ range .RegularPages.ByDate.Reverse }}
+  {{ range $pager.Pages }}
     <article class="news-item">
       <h2>
         <time class="news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> &mdash;
@@ -27,6 +29,13 @@
         <p class="small"><a class="more" href="{{ "maps/" | relURL }}{{ . }}/">Database entry &rarr;</a></p>
       {{ end }}
     </article>
+  {{ end }}
+  {{ if gt $pager.TotalPages 1 }}
+    <nav class="prevnext" aria-label="News pages">
+      {{ with $pager.Prev }}<a rel="prev" href="{{ .URL }}">&larr; Newer</a>{{ end }}
+      <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+      {{ with $pager.Next }}<a rel="next" href="{{ .URL }}">Older &rarr;</a>{{ end }}
+    </nav>
   {{ end }}
 </div>
 {{ end }}

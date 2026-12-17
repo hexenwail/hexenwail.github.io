@@ -3,7 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Title | default .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
+  {{ $url := .Permalink }}
+  {{ $title := .Title | default site.Title }}
+  {{ if .Params.paginate }}
+    {{ $pager := .Paginate .RegularPages.ByDate.Reverse }}
+    {{ if $pager.HasPrev }}
+      {{ $url = $pager.URL | absURL }}
+      {{ $title = printf "%s — Page %d" $title $pager.PageNumber }}
+    {{ end }}
+  {{ end }}
+  <title>{{ $title }}{{ if not .IsHome }} — {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   {{/* Pages are indexed. `noindex = true` in hugo.toml would hide the whole
        site; a page's own `noindex:` front matter overrides it either way.
@@ -11,14 +20,14 @@
   {{ $noindex := .Site.Params.noindex }}
   {{ if isset .Params "noindex" }}{{ $noindex = .Params.noindex }}{{ end }}
   {{ if $noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
-  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="canonical" href="{{ $url }}">
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
   {{ with .OutputFormats.Get "atom" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
-  <meta property="og:title" content="{{ .Title | default .Site.Title }}">
+  <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:url" content="{{ $url }}">
   {{/* Link previews (Discord, forums, chat): a site name and an image, which
        without og:image show as bare text.  The logo is the one image every
        page has; twitter:card asks for the small layout that suits it.  A page
@@ -123,6 +132,6 @@
   </div>
 
 </div>
-{{- partial "blog-stubs.html" . -}}
+{{- partial "blog-stubs.html" (dict "page" . "url" $url) -}}
 </body>
 </html>
