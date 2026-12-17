@@ -59,6 +59,10 @@ For a different weapon, choose your class:
 spiders bigger. [Arachnophobia](#arachnophobia) (`spiders.zip`) lets you
 summon a follower.
 
+**Other monsters:** [Red Medusa](#red-medusa) replaces the green Medusa
+with a weaker red one. [Ovinomancer Imp](#ovinomancer-imp) lets the Imp Lord
+from a Summoning Stone turn enemies into sheep.
+
 Each supplies its own `progs.dat`. Keep them in separate folders and load
 one at a time. [Still firing ordinary bolts?](/play/installing-mods/#weapon-mods)
 
