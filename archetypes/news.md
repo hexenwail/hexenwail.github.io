@@ -1,16 +1,13 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
-authors: ["Editor"]
+authors: []                      # post byline, e.g. ["River"]
 tags: []
-release: ""                      # slug of the /maps/ entry, if this announces a release
+release: ""                      # content/maps/ filename without .md, e.g. "privateers-hold"; otherwise leave blank
 description: ""
 # Optional lead image and sharing preview:
 # ogImage: { src: "images/my-release.jpg", width: 1600, height: 900, alt: "Describe the screenshot" }
 ---
 
-Lede paragraph.
-
+<!-- Write the opening paragraph above the summary break and the rest below it. -->
 <!--more-->
-
-Body.

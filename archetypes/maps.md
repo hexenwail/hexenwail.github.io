@@ -1,8 +1,8 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 description: ""
-authors: [""]
-released: "{{ now.Format "2006-01-02" }}"
+authors: []                      # required, e.g. ["River", "Ash"]
+released: "{{ now.Format "2006-01-02" }}"           # original release date, not upload date
 version: ""                      # release version, if known
 releaseType: "Single map"        # Single map / Hub / Episode / Mod / Total conversion / DM
 engine: "Any (vanilla-compatible)" # include the minimum version if required
@@ -12,9 +12,9 @@ modes: ["Single-player"]
 classes: []                      # empty = all four
 tags: []
 screenshots: []                  # paths relative to static/, see /contribute/
-download:
+download:                        # for a lost release, remove this block and fill in sources
   filename: ""
-  primary: ""
+  primary: ""                    # required download URL
   size: ""
   sha256: ""
   mirrors: []                    # e.g. [{label: "Internet Archive", url: "…"}]

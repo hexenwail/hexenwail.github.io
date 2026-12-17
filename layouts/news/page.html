@@ -20,12 +20,15 @@
     </div>
 
     {{ with .Params.release }}
-      {{ $rel := site.GetPage (printf "/maps/%s" .) }}
-      {{ with $rel }}
+      {{ $path := printf "/maps/%s" . }}
+      {{ $rel := site.GetPage $path }}
+      {{ if and $rel $rel.IsPage (eq $rel.Path $path) }}
         <aside class="callout callout-link">
           <p><strong>Permanent entry:</strong> this release has a database page that stays current even when this post ages —
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
+          <a href="{{ $rel.RelPermalink }}">{{ $rel.Title }}</a>.</p>
         </aside>
+      {{ else }}
+        {{ errorf "%s: unknown release %q; use the filename from content/maps/ without .md" $.File.Path . }}
       {{ end }}
     {{ end }}
 

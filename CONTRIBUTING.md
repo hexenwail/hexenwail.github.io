@@ -28,13 +28,19 @@ make serve          # http://localhost:1313, rebuilds as you save
 
 ## Add something
 
-`hugo new` creates the page with every field the section needs, from `archetypes/`:
+From the repository root, choose **one** command and replace the example filename:
 
 ```sh
 hugo new content news/my-release.md        # a news post
 hugo new content maps/my-map.md            # a map or mod for the database
 hugo new content modding/my-tutorial.md    # a tutorial
 ```
+
+Edit the new file under `content/` before previewing. The
+[contribution guide](content/contribute.md) shows how to fill in the fields.
+Maps need `authors` and a `download.primary` URL (omit the whole `download`
+block for a lost release). In news, leave `release` blank or use the map's
+filename without `.md`. Tutorials need `verified` and `verifiedAgainst`.
 
 Use short, lowercase names with hyphens. Keep dates in the metadata and file
 extensions out of public URLs. Check the [site map](content/sitemap.md) at
