@@ -31,9 +31,15 @@
     </article>
   {{ end }}
   {{ if gt $pager.TotalPages 1 }}
-    <nav class="prevnext" aria-label="News pages">
+    <nav class="filters" aria-label="News pages">
       {{ with $pager.Prev }}<a rel="prev" href="{{ .URL }}">&larr; Newer</a>{{ end }}
-      <span>Page {{ $pager.PageNumber }} of {{ $pager.TotalPages }}</span>
+      {{ range $pager.Pagers }}
+        {{ if eq .PageNumber $pager.PageNumber }}
+          <strong aria-current="page">Page {{ .PageNumber }}</strong>
+        {{ else }}
+          <a href="{{ .URL }}" aria-label="Page {{ .PageNumber }}">{{ .PageNumber }}</a>
+        {{ end }}
+      {{ end }}
       {{ with $pager.Next }}<a rel="next" href="{{ .URL }}">Older &rarr;</a>{{ end }}
     </nav>
   {{ end }}

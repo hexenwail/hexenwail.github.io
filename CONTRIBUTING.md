@@ -36,6 +36,14 @@ hugo new content maps/my-map.md            # a map or mod for the database
 hugo new content modding/my-tutorial.md    # a tutorial
 ```
 
+Use short, lowercase names with hyphens. Keep dates in the metadata and file
+extensions out of public URLs. Check the [site map](content/sitemap.md) at
+`/sitemap/` in your preview. The sidebar groups engine links, community sections
+and Hammer of Thyrion resources; the footer links to the full directory.
+If you move a page, list its old URL in the new page's `aliases` so bookmarks still
+work. `data/oldlinks.yaml` is for paths from the earlier HexenWorld sites; include
+the source host and a Wayback link, not a guessed destination.
+
 The home page is the Hexenwail landing page, in `layouts/home.html` (markup) and
 `content/_index.md` (title, description, link-preview image). Engine facts there (versions,
 platforms, features) should match the engine repository,
