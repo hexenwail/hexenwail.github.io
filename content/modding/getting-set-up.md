@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the music cue, chest skins and courtyard) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the music cue, chest skins and courtyard) on Linux x86-64; Hammer of Thyrion 1.5.9 bspinfo, bsp2wal and lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -183,6 +183,35 @@ The bricks return. To use your own design, edit a copy of
 `outfiles/wall.tga` and put it in that same map folder. Keep the
 [map name in the path](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/USAGE.md#external-textures):
 `data1/textures/wall.tga` can change other maps that use `wall` too.
+
+### Recover a wall texture from your BSP {#bsp-textures}
+
+Lost the WAD for your own map? If you still have the compiled BSP,
+you can recover the images it contains. Try it on the [starter room](#compiling).
+You don't need `room.wad` for this step.
+
+1. In an empty folder put a copy of `mymap.bsp` and three programs from
+   the [Linux utilities](/files/#uhexen2-utils-linux): `bspinfo`, `bsp2wal`
+   and `lmp2pcx`. Run `./bspinfo mymap.bsp`.
+2. Read the **textures** line, not `texinfo`. The starter room shows
+   `4 textures 16840`. The last number is bytes. With `qbsp -notex` the
+   same room shows `4 textures 180`: just the directory and headers.
+   **Stop there** if you have that build. The pixels aren't in it, even
+   if an older extractor writes files. Recompile without `-notex` using
+   the original WAD, or find an earlier BSP that includes the images.
+3. For the **16,840-byte** texture lump, run:
+
+   ```sh
+   ./bsp2wal mymap.bsp
+   cd textures
+   ../lmp2pcx -wal
+   ```
+
+Open `textures/outfiles/wall.tga` relative to your starting folder.
+You should see a **64 × 64** brick pattern. `floor`, `ceil` and `skip`
+are there too. All four TGA files matched the ones extracted directly
+from `room.wad`. A BSP won't recover unused WAD entries such as `clip`
+and `origin`. To try an edit, [install a copy for this map only](#wall-texture).
 
 ### Swap a chest's model skin {#model-skins}
 

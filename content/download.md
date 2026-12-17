@@ -128,6 +128,8 @@ overwrite a file you want to keep.
 Use the `lmp2pcx` shipped in **`hexen2-utils`**. It converts every file
 of the selected type in the current directory, not its subdirectories.
 For a **WAD**, try [replacing the starter room's walls](/modding/getting-set-up/#wall-texture).
+For a **BSP**, [recover the embedded textures](/modding/getting-set-up/#bsp-textures)
+with `bsp2wal` before running `lmp2pcx -wal`.
 For an **LMP**, here's how to inspect the console font on Linux.
 
 Start in a clean `hexen2-1.5.9/utils/` folder, with the retail game at
