@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the chest skins) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the chest skins and courtyard) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -262,6 +262,35 @@ without reversing the turn. If it spins around the middle instead, check
 that the cube still belongs to the door, not `worldspawn`. If walking up
 does nothing, clear `targetname` and `health`: a named door waits for a
 trigger and one with health needs to be shot.
+
+## Turn the room into a courtyard {#sky}
+
+Keep the ceiling. Deleting it opens a [leak](/modding/fixing-leaks/).
+Instead, give the whole brush a sky texture and let `light` shine
+sunlight through it.
+
+1. In a fresh working folder, put [mymap.map](/modding/getting-set-up/mymap.map),
+   [room.wad](/modding/getting-set-up/room.wad) and a **copy** of your
+   retail `data1/pak0.pak`. Create an empty `maps` folder beside them.
+   From the working folder run `bsputil -extract-textures pak0.pak/maps/demo1.bsp`.
+   `bsputil` comes with ericw-tools and reads the map inside the PAK.
+2. Move `maps/demo1.wad` beside `room.wad`. Keep the extracted textures
+   and this practice BSP private: they contain game artwork.
+3. Open `mymap.map` in TrenchBroom and save as `courtyard.map`. Set
+   `worldspawn`'s `wad` to `room.wad;demo1.wad`. Reload textures with
+   **F5**. Select the ceiling brush (`z = 192` to `208`) and apply
+   `sky001` to **all six faces**. Leave the light in the centre.
+4. [Compile](#compiling) with `courtyard` instead of `mymap`. Look for
+   `1 SKY brushes` in `qbsp`'s output. If you see `SOLID vs SKY`, check
+   the hidden faces for leftover `ceil`. Copy `courtyard.bsp` to
+   `data1/maps/` and run `map courtyard`. Look up and stand still:
+   grey clouds drift past the brickwork instead of repeating as fixed tiles.
+
+**Add sunlight.** The moving sky alone doesn't brighten the floor.
+On `worldspawn`, add `_sunlight` set to `200` and `_sun_mangle` set to
+`0 -60 0`. Save, rebuild, replace the BSP and reload. Facing north from
+the start, look down: the floor on your right catches the sun while a
+strip on the left stays in shadow.
 
 ## Make a pool you can walk out of {#water}
 
