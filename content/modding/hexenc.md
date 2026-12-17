@@ -1,24 +1,25 @@
 ---
 title: "Building progs.dat and progs2.dat"
-description: "Compile HexenC, select the right program for each map and check which one the server loads."
+description: "Compile HexenC, try a low-gravity jump in Blackmarsh and check which program each map loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Linux server: Hexenwail 0.8.1 (h2ded, 487e0b9), jsHexen2-hcc 1.0.6 and retail Hexen II on x86-64; no client play. Windows compiler: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
+verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
 authors: ["Editor"]
 entities: ["worldspawn", "func_button"]
 tags: ["hexenc", "setup"]
 ---
 
-HexenC compiles to bytecode that the server runs. The example below changes
-gravity on `demo1` and checks that `eidolon` still loads its own program
-with normal gravity. The server exercise uses Linux. To build just the two
-programs without Nix or retail data, skip to [the Windows compiler](#windows).
+HexenC compiles to bytecode that the server runs, even in single-player.
+Lower gravity on `demo1`, [try the jump in Blackmarsh](#jump-test) and
+check that `eidolon` still loads its own program with normal gravity.
+To build just the two programs without Nix or retail data, skip to
+[the Windows compiler](#windows).
 
 ## Set up a private game directory
 
 Use Bash on x86-64 Linux with Python 3, Nix with flakes enabled and a Git
-checkout of [Hexenwail at the tested revision](https://github.com/hexenwail/hexenwail/tree/487e0b9bab22afee0ad18fc6296d36bf602ab60f).
+checkout of [Hexenwail 0.8.1.6](https://github.com/hexenwail/hexenwail/tree/0.8.1.6).
 Start **at the checkout root** and keep the same terminal open throughout.
 Change `$HOME/hexen2` below to your retail installation, not the demo. Stop if
 any command fails.
@@ -29,15 +30,16 @@ server=$(nix build .#h2ded --no-link --print-out-paths)
 lab=$(mktemp -d)
 echo "$lab"
 mkdir -p "$lab/game/data1" "$lab/game/moon"
-ln -s "$HOME/hexen2/data1/"pak{0,1}.pak "$lab/game/data1/"
+cp "$HOME/hexen2/data1/"pak{0,1}.pak "$lab/game/data1/"
 cp gamecode/res/h2/strings.txt "$lab/game/data1/"
 cp -R gamecode/hc/h2 "$lab/src"
 ```
 
 `game` is the base directory. `moon` is our mod, **beside** `data1`, not
-inside it. The links let the server read your maps without copying the PAKs.
-The two PAKs alone aren't enough: without the loose `strings.txt` the server
-stops at `Host_LoadStrings`. Edit only the copy in `src`.
+inside it. Copy the PAKs rather than linking back to your home directory:
+`serve.sh` hides it when Bubblewrap is installed. Without the loose
+`strings.txt` the standalone server stops at `Host_LoadStrings`.
+Edit only the copy in `src`.
 
 ### Selecting progs2.dat with maplist.txt {#keep-the-second-program-in-play}
 
@@ -85,7 +87,7 @@ compile() {
 checkmoon() {
   printf 'map demo1\nwait 1\nstatus\nsv_gravity\npath\nmap eidolon\nwait 1\nstatus\nsv_gravity\n' |
     ENGINE="$server/bin/h2ded" tools/serve.sh "$lab/out" "$lab/game" -noportals -game moon -ip 127.0.0.1 &&
-    grep -E 'Gamecode:|map:|sv_gravity|/moon$|No spawn' "$lab/out/qconsole.log"
+    grep -E 'Gamecode:|map:|sv_gravity|/(moon|data1)$|No spawn' "$lab/out/qconsole.log"
 }
 compile && checkmoon
 ```
@@ -99,6 +101,34 @@ Check that `Gamecode:` names `moon/progs.dat` for `demo1` and
 `moon/progs2.dat` for `eidolon`. Both maps should report `"sv_gravity" is
 "800"`. If not, check the `path` output: `moon` must come before `data1`.
 `-noportals` keeps the mission pack out of the experiment.
+
+### Try the jump in the Linux client {#jump-test}
+
+Extract the [0.8.1.6 Linux x86-64 ZIP](/files/#hexenwail-linux) into
+`$lab/game` so `linux-x86_64` sits beside `moon`. Leave the bundled
+programs in place. Define this command and run it once **before** editing:
+
+```bash
+playmoon() {
+  local profile
+  profile=$(mktemp -d "$lab/profile.XXXXXX") || return
+  "$lab/game/linux-x86_64/bin/hexenwail" -basedir "$lab/game" \
+    -userdir "$profile" -condebug -window -nosound -noportals -game moon +map demo1
+  grep -E 'Gamecode:|sv_gravity|No spawn' "$profile/qconsole.log"
+}
+playmoon
+```
+
+1. In Blackmarsh, stay at the start and tap **/** to jump. In this fresh
+   profile **Space** crouches. Watch the statue by the ramp.
+2. Open the console with the backtick key and enter `sv_gravity` **without
+   a number**. Expect `800` before the edit and `240` after it.
+3. Enter `map eidolon`. Once it loads, open the console again and enter
+   `sv_gravity`. Expect `800` both times. Enter `quit`.
+
+Back in the terminal, look for `moon/progs.dat` followed by
+`moon/progs2.dat` in the `Gamecode:` lines. Gravity alone can't prove
+the second program loaded: both builds include `world.hc`.
 
 ## Change the rule
 
@@ -124,11 +154,14 @@ compile && checkmoon
 | `demo1` | `progs.dat` | 800 | **240** |
 | `eidolon` | `progs2.dat` | 800 | 800 |
 
-Those are the server readings from the test. Typing `sv_gravity 240` yourself
-would hide a failed edit; querying `sv_gravity` without a value lets the map
-show you what it set. To undo, remove the two lines and rebuild. Save your
-edited source somewhere permanent before the temporary directory is cleared.
-Nothing was installed in your regular game.
+If you tried the [jump test](#jump-test), run `playmoon` again. This time
+you should rise high enough to look down on the statue’s head and stay in
+the air noticeably longer. If the jump hasn't changed, check the program
+path and rebuild rather than setting `sv_gravity 240` by hand.
+
+To undo, remove the two lines and rebuild. Save your edited source somewhere
+permanent before the temporary directory is cleared. Nothing was installed
+in your regular game.
 
 ## Compile both programs on Windows {#windows}
 
@@ -177,7 +210,7 @@ the bytecode.
   field definitions and builtins, not a Quake mod's declarations.
 - **Other games:** `gamecode/hc/portals` is a separate mission-pack tree,
   not the source of `progs2.dat`. HexenWorld and Siege use `hcc-hw` instead.
-  See the [compiler recipes](https://github.com/hexenwail/hexenwail/blob/487e0b9bab22afee0ad18fc6296d36bf602ab60f/gamecode/COMPILE)
+  See the [compiler recipes](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/COMPILE)
   before switching trees.
 
 ## Why a HexenWorld effect changes between versions {#hexenworld-effects}
