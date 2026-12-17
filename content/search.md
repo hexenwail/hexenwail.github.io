@@ -1,11 +1,6 @@
 ---
 title: "Search"
 layout: "search"
-description: "Search the whole site — index built at compile time, queries never leave your browser."
+description: "Search by map, author or entity. To find a download, enter its filename or paste its SHA-256 checksum."
 notoc: true
 ---
-
-The index is generated when the site is built and shipped as a static JSON file. There is
-no search server, no third-party widget, and nothing about your query leaves this page.
-
-With JavaScript disabled the browse-everything lists below still work, which is the point.

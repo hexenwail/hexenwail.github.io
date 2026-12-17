@@ -4,6 +4,7 @@
 {{- $pages := where site.Pages "Kind" "in" (slice "page" "section") -}}
 {{- range where $pages "Section" "ne" "moved" -}}
   {{- $section := .Section | default "page" -}}
+  {{- $url := strings.TrimPrefix site.Home.RelPermalink .RelPermalink -}}
   {{- $extra := slice -}}
   {{- with .Params.entities }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.authors  }}{{ $extra = $extra | append . }}{{ end -}}
@@ -32,8 +33,18 @@
     {{- range .Params.screenshots }}{{ $extra = $extra | append .caption }}{{ end -}}
     {{- with .Params.readme }}{{ $extra = $extra | append . }}{{ end -}}
   {{- else if and .IsSection (eq $section "files") -}}
+    {{- /* Match every term against one package, not the combined catalogue. */ -}}
     {{- range hugo.Data.files.entries -}}
-      {{- $extra = $extra | append .name .version .author .desc .license .sha256 -}}
+      {{- $filename := .filename | default (path.Base (urls.Parse .primary).Path) -}}
+      {{- $docs = $docs | append (dict
+            "t" (printf "%s %s" .name .version)
+            "u" (printf "%s#%s" $url .id)
+            "s" $section
+            "d" $filename
+            "h" ""
+            "x" (printf "%s %s %s %s sha256:%s" .id .category .author .license .sha256 | lower)
+            "b" (.desc | lower)
+          ) -}}
     {{- end -}}
   {{- else if eq $section "community" -}}
     {{- $group := cond .IsSection "places" .File.ContentBaseName -}}
@@ -46,7 +57,7 @@
   {{- range .Fragments.HeadingsMap }}{{ $headings = $headings | append (.Title | plainify | htmlUnescape) }}{{ end -}}
   {{- $docs = $docs | append (dict
         "t" .Title
-        "u" (strings.TrimPrefix site.Home.RelPermalink .RelPermalink)
+        "u" $url
         "s" $section
         "d" (.Description | default "")
         "h" (delimit $headings " " | lower)

@@ -10,7 +10,7 @@
     <form class="searchbox" id="searchbox" role="search" onsubmit="return false;" hidden>
       <label class="visually-hidden" for="q">Search the site</label>
       <input type="search" id="q" autocomplete="off" spellcheck="false"
-             aria-describedby="searchstatus" placeholder="Entity, map, author&hellip;">
+             aria-describedby="searchstatus" placeholder="Entity, map, author, filename&hellip;">
       <p class="muted small" id="searchstatus">Loading index&hellip;</p>
     </form>
 
@@ -22,13 +22,11 @@
 
     <div id="results" class="results" aria-live="polite"></div>
 
-    <div class="prose">{{ .Content }}</div>
-
     <noscript>
       <aside class="callout callout-note">
         <p class="callout-label">JavaScript is off</p>
-        <p>Search needs it; browsing does not. Everything on this site is reachable from
-        the lists below.</p>
+        <p>Browse the lists below or use your browser’s Find command on
+        <a href="{{ "files/" | relURL }}">Downloads</a> to look up a filename or checksum.</p>
       </aside>
     </noscript>
 
@@ -39,6 +37,15 @@
           {{ if ne .Section "moved" }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
         {{ end }}
       </nav>
+      {{ with site.GetPage "/files" }}
+        {{ $files := .RelPermalink }}
+        <h3 class="cat-head" id="downloads">Downloads</h3>
+        <nav class="filters" aria-labelledby="downloads">
+          {{ range hugo.Data.files.categories }}
+            <a class="chip" href="{{ $files }}#{{ .id }}">{{ .name }}</a>
+          {{ end }}
+        </nav>
+      {{ end }}
 
       <h3 class="cat-head">Entities ({{ len (where site.RegularPages "Section" "reference") }})</h3>
       <ul class="ent-grid">
@@ -115,7 +122,7 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       docs = data.docs;
-      status.textContent = docs.length + ' pages indexed. Type to search.';
+      status.textContent = docs.length + ' entries indexed. Searches stay in your browser.';
       if (!input.value) input.value = new URLSearchParams(location.search).get('q') || '';
       run(input.value);
     })
