@@ -27,15 +27,14 @@ engine on every platform: buy on either store, then copy the files out.
 
 ## The free demo
 
-Raven's November 1997 demo includes the first three levels. The
-[Windows ZIP](/play/engines/#windows-demo), [Linux ZIP](/play/engines/#linux-zip-demo)
-and [AppImage](/play/engines/#appimage-demo) include installers that download
-and verify the data. You can also [play in your browser](#browser).
-The demo cannot run mods.
+Raven's November 1997 demo includes the first three levels. You can
+[play in your browser](#browser) or [install it by hand on Windows](#install-the-demo-by-hand).
+The [Linux ZIP](/play/engines/#linux-zip-demo) and [AppImage](/play/engines/#appimage-demo)
+can download and verify the data for you. The demo cannot run mods.
 
 ### Install the demo by hand
 
-If the installer can't download the demo, extract the [Windows ZIP](/files/#hexenwail)
+Extract the [Windows ZIP](/files/#hexenwail)
 or [Linux ZIP](/files/#hexenwail-linux) into a **new folder**, separate from
 any retail game. The Windows ZIP already has a `data1` folder with a readme.
 If you see `pak0.pak` or `pak1.pak` there, stop and use a fresh folder.
@@ -102,12 +101,13 @@ need to use **remove all files & saves** to upgrade.
 
 ## What you actually need
 
-- **Base game:** the complete `data1` folder. Keep `PROGS.DAT`, `PROGS2.DAT`,
-  `Hexen.rc` and `Strings.txt` alongside `pak0.pak` and `pak1.pak`. The paks
-  alone can get you to a menu but cannot start a map.
-- **Portal of Praevus:** put the complete `portals` folder next to `data1`.
-  Keep its `pak3.pak`, `progs.dat`, `hexen.rc` and the loose text files,
-  including [infolist.txt](/play/engines/#where-the-files-go).
+- **Hexenwail 0.8.1.8, Bundled gamecode:** for retail Hexen II 1.11,
+  copy `data1/pak0.pak` and `data1/pak1.pak`. For Portal of Praevus,
+  add `portals/pak3.pak` and launch with `-portals`. If you use a ZIP,
+  keep `gamecode/` on Windows or `linux-x86_64/share/` on Linux.
+- **Raven's original gamecode:** copy the complete `data1` and, for the
+  expansion, `portals` folders. Keep `PROGS.DAT`, `PROGS2.DAT`, `Hexen.rc`
+  and the [loose text files](/play/engines/#where-the-files-go) with the paks.
 
 On Steam the files are in the game's install folder (**Manage → Browse local files**); on
 GOG, in the folder you installed to. Copy `data1` (and `portals`) next to your chosen
