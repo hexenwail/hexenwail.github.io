@@ -275,6 +275,24 @@ entries:
     sha256: "166109ab47657d291142992070bcb661e3029708916e152c690473dfb0f74f15"
     primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-Linux.zip"
     mirrors: *ericw_sources
+  - id: jshexen2-hcc
+    category: tools
+    name: jsHexen2-hcc — Windows 32-bit ZIP
+    version: "1.0.6"
+    author: KoMiKoZa, based on Raven Software’s HCC
+    date: "2026-12-13"
+    bytes: 136763
+    license: GPL-2.0
+    essential: false
+    desc: >
+      HexenC compiler for Hexen II mods. Run hcc.exe from the folder containing
+      progs.src to build progs.dat. This is the upstream jsHexen2 compiler,
+      not Hexenwail’s patched hcc.
+    sha256: "9e461d4dbb26440a27fd97cf9808a2709cf36d3113f34f238cd95e3eb6651e7e"
+    primary: "https://github.com/KoMiKoZa/jsHexen2-hcc/releases/download/v1.0.6/jsHexen2-hcc-1.0.6-win32.zip"
+    mirrors:
+      - {label: "GitHub release and hcc.exe checksum", url: "https://github.com/KoMiKoZa/jsHexen2-hcc/releases/tag/v1.0.6"}
+      - {label: "Source code, usage and license", url: "https://github.com/KoMiKoZa/jsHexen2-hcc/tree/v1.0.6"}
   - id: uhexen2-utils
     category: tools
     name: "Hammer of Thyrion utilities — Windows x86-64 ZIP"

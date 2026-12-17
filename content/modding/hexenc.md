@@ -4,7 +4,7 @@ description: "Compile HexenC, select the right program for each map and check wh
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1 (h2ded, 487e0b9), jsHexen2-hcc 1.0.6 and retail Hexen II on x86-64 Linux; server console, not client play"
+verifiedAgainst: "Linux server: Hexenwail 0.8.1 (h2ded, 487e0b9), jsHexen2-hcc 1.0.6 and retail Hexen II on x86-64; no client play. Windows compiler: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
 authors: ["Editor"]
 entities: ["worldspawn", "func_button"]
 tags: ["hexenc", "setup"]
@@ -12,7 +12,8 @@ tags: ["hexenc", "setup"]
 
 HexenC compiles to bytecode that the server runs. The example below changes
 gravity on `demo1` and checks that `eidolon` still loads its own program
-with normal gravity.
+with normal gravity. The server exercise uses Linux. To build just the two
+programs without Nix or retail data, skip to [the Windows compiler](#windows).
 
 ## Set up a private game directory
 
@@ -128,6 +129,36 @@ would hide a failed edit; querying `sv_gravity` without a value lets the map
 show you what it set. To undo, remove the two lines and rebuild. Save your
 edited source somewhere permanent before the temporary directory is cleared.
 Nothing was installed in your regular game.
+
+## Compile both programs on Windows {#windows}
+
+1. Extract the [jsHexen2-hcc 1.0.6 Windows ZIP](/files/#jshexen2-hcc).
+   Copy `jsHexen2-hcc-1.0.6\hcc.exe` into a new `C:\hclab` folder. This
+   is KoMiKoZa’s compiler, not Hexenwail’s patched `hcc` or the `hcc.exe`
+   in the Hammer of Thyrion utilities.
+2. Extract the [Hexenwail 0.8.1.4 source ZIP](https://github.com/hexenwail/hexenwail/archive/refs/tags/0.8.1.4.zip).
+   Copy the whole `gamecode\hc\h2` folder to `C:\hclab\h2`. Both `progs.src`
+   and `progs2.src` should be directly inside `h2`.
+3. Open **Command Prompt** (`cmd.exe`) and run:
+
+```bat
+cd /d C:\hclab\h2
+..\hcc.exe -quiet && ..\hcc.exe -quiet -name progs2.src
+dir progs*.dat
+```
+
+Check for two `object file` lines pointing into `C:\hclab\h2`. Both builds
+warn about a callback in `imp.hc` at line 1156. With the unedited sources,
+`progs.dat` (810,612 bytes) and `progs2.dat` (761,780 bytes) matched the
+SHA-256 of their counterparts in `gamecode\data1` in the
+[0.8.1.4 Windows release](/files/#hexenwail). This comparison used Wine,
+not a native Windows game session.
+
+To try the [gravity edit](#change-the-rule), change `C:\hclab\h2\world.hc`
+and repeat the commands. Keep both programs in the work folder, not in
+your installed game. As in the [0.8.1.4 build instructions](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/gamecode/COMPILE),
+run from `h2` rather than using `-src`, which embeds the source path in
+the bytecode.
 
 ## Source files and compilers {#find-your-next-edit}
 
