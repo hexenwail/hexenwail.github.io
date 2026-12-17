@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier and secret counter) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -40,6 +40,8 @@ entities:
   - trigger_once
   - trigger_counter
   - func_door
+  - plaque
+  - trigger_objective
 tags: ["setup", "trenchbroom"]
 ---
 
@@ -364,6 +366,37 @@ to `0` to clear **nomessage**. Rebuild, replace the BSP and run `map finds`.
 Try the right side first this time. Look for **Only 1 more to go...**
 and **Sequence completed!** instead of the two discovery messages.
 
+## Show and clear an objective {#objectives}
+
+**Portal of Praevus only.** Save [tasks.map](/modding/signposting/tasks.map)
+beside [room.wad](/modding/getting-set-up/room.wad). [Compile](#compiling)
+with `tasks` instead of `mymap`, copy `tasks.bsp` to `portals/maps/` and
+launch with `-portals +playerclass 1 +map tasks`. Press Esc if the menu
+is open.
+
+1. Stand still and hold **O** (`+infoplaque`). You should see just the
+   **Objectives** heading. Release the key.
+2. Walk straight up to the dark square on the north wall. The
+   [plaque](/reference/plaque/) says **Barbican**. Take a short step
+   back until the word disappears. Hold **O** again: the **Orb of
+   Dakini** task is still there.
+3. Back all the way to the opposite wall. Hold **O**: the list is empty.
+   Walk up to the plaque again. You can still read it, but **O** shows
+   no task. If you went south first, you used up the clear trigger too
+   soon. Run `map tasks` to reset the room.
+
+In TrenchBroom, follow each [trigger_once](/reference/trigger_once/)
+brush’s `target` to a [trigger_objective](/reference/trigger_objective/)
+point with the matching `targetname`. The north brush fires `show_task`
+(`spawnflags` = `1`, force on), the south one `clear_task` (`2`, force
+off). You need two points because [each removes itself after firing](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/portals/triggers.hc#L2500-L2520).
+
+**Change the task.** Both points use `frags` = `22` for line 23 of
+`portals/infolist.txt` (count from zero). Change **both** to `23`,
+rebuild, replace the BSP and run `map tasks`. Now the same walk adds
+and clears the **Ajanti Dagger** task. Leave the plaque’s `message`
+alone: `106` means line 106 of `portals/strings.txt`.
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -385,7 +418,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | [twofaces.map](/modding/secret-room/twofaces.map) | [Sliding panel](/reference/func_door_secret/) and [passable wall](/reference/func_illusionary/) |
 | [finds.map](/modding/getting-set-up/finds.map) | [Count two hidden areas](#secret-counter) in either order to unlock a Tome. |
 | [signs.map](/modding/signposting/signs.map), [gated.map](/modding/signposting/gated.map) | [Plaque](/reference/plaque/) readable immediately or after `trigger_activate` |
-| [tasks.map](/modding/signposting/tasks.map) | [Objective](/reference/trigger_objective/) set and cleared by separate triggers. **Portal of Praevus only:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map tasks`. |
+| [tasks.map](/modding/signposting/tasks.map) | [Show and clear an objective](#objectives) with two one-shot triggers. **Portal of Praevus only.** |
 | [lvuptest.map](/modding/co-op-starts/lvuptest.map) | Two [co-op starts](/reference/info_player_coop/) and breakable barrels worth 2,000 base XP each. Start the [server](/play/multiplayer/#dedicated-servers) with `+deathmatch 0 +coop 1 +map lvuptest`. |
 | [gallery.map](/modding/entity-lab/gallery.map) | Entities absent from the retail maps, including [ice](/reference/obj_ice/), [spike launchers](/reference/trap_shooter/) and a [rotating attachment](/reference/func_rotating_movechain/) |
 
