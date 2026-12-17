@@ -15,7 +15,7 @@ the original game data, but they don't all speak the same multiplayer protocol.
 | [**Hexenwail**](https://github.com/hexenwail/hexenwail) | modern PCs and the Steam Deck: OpenGL 4.3, gamepads, high resolutions | active |
 | [**uHexen2 / Hammer of Thyrion**](#hammer-of-thyrion) | the reference engine; separate HexenWorld client used for the [public server checks](/community/servers/) | last release 1.5.9, 2018 |
 | [**Shanjaq's uHexen2 fork**](https://github.com/shanjaq/uhexen2) | the classic community mods built and tested against it | final build `uhexen2-r6303` |
-| [**FTEQW**](https://www.fteqw.org/) | a multi-game engine for Hexen II and Portal of Praevus; [not network-compatible with other Hexen II engines](https://fte.triptohell.info/readme#hexen2) | active |
+| [**FTEQW**](#fteqw) | a multi-game engine for Hexen II and Portal of Praevus; [not network-compatible with other Hexen II engines](https://fte.triptohell.info/readme#hexen2) | active |
 | [Hexenwail in the browser](https://hexenwail.github.io/hexenwail/) | trying it without installing anything | active |
 
 ## Hammer of Thyrion {#hammer-of-thyrion}
@@ -33,6 +33,16 @@ unpatched CD copy, run the included `h2patch` to update the paks to 1.11.
 
 For **HexenWorld**, [get the matching client](/play/multiplayer/#hammer-of-thyrion).
 The Windows and Linux base packages alone can't join those servers.
+
+## FTEQW
+
+Extract the ZIP into your [retail Hexen II folder](/play/get-the-game/),
+beside `data1`, not inside it. Open a terminal there and use
+[`-hexen2` to select the game](https://github.com/fte-team/fteqw/blob/2025-09-27/fteqw_readme.txt#L48-L64):
+
+- [**Windows x86-64**](/files/#fteqw) (PowerShell): `.\fteqw64.exe -hexen2`
+- [**Linux x86-64**](/files/#fteqw-linux): `./fteqw64 -hexen2`. This build
+  needs glibc 2.38 or newer and the OpenSSL 3 libraries.
 
 The Windows and Linux instructions below are for **Hexenwail**.
 
