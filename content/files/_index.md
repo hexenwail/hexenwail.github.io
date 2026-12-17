@@ -1,6 +1,6 @@
 ---
 title: "Downloads"
-description: "Engines, tools, source code, mods, map packs and patches with SHA-256 checksums and source links."
+description: "Download Hexen II engines, tools, maps, mods and patches. Check your file against its size and SHA-256 before installing."
 ---
 
 [Search by filename or checksum](/search/), or use **Find** in your browser on this page.
@@ -34,12 +34,17 @@ host. An **Alternate** is another copy from the same provider. Both should
 match the byte count and checksum shown here. Release pages, project sites
 and checksum lists are references, not mirrors.
 
-## Choosing a map pack
+## Choosing a map or pack {#choosing-a-map-pack}
+
+For [a single map](/play/installing-mods/#a-single-map), try
+[The Temple of Chaos](#temple-of-chaos) for solo or co-op play, or
+[Buried Spire](#buried-spire) for a solo outing with Portal of Praevus.
+[Ominous Inaugural](#ominous-inaugural) is a deathmatch arena for two to four.
 
 For a short single-player quest, try [Ahumado’s Skull](#ahumados-skull).
 For a full campaign, start [Fortress of Four Doors](#fortress-of-four-doors).
-Hosting deathmatch? [DM Pak](#dm-pak) has five arenas. For single levels
-and packs inside larger collections, browse [Maps & Mods](/maps/).
+For a five-arena deathmatch rotation, get [DM Pak](#dm-pak).
+Browse [Maps & Mods](/maps/) for more levels and collections.
 
 ## Which mod do I need?
 

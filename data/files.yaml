@@ -16,6 +16,12 @@ categories:
     name: Mods & total conversions
     blurb: >
       Single-player weapons and artifacts, HexenWorld team games and the hexenworld.org collection.
+  - id: single-maps
+    name: Single maps
+    blurb: >
+      Extract the BSP into data1/maps for Hexen II or portals/maps for
+      Portal of Praevus. Each guide gives the exact map command.
+
   - id: map-packs
     name: Map packs
     blurb: >
@@ -83,6 +89,18 @@ from_maps:
     category: mods
     guide: install-and-join
     license: "No redistribution terms in rkinstall.txt"
+  - map: temple-of-chaos
+    category: single-maps
+    guide: install-and-play
+    license: "Keep temchaos.TXT and all files intact; no commercial use or derivative levels"
+  - map: buried-spire
+    category: single-maps
+    guide: install-and-play
+    license: "No redistribution terms in buriedspire.txt"
+  - map: ominous-inaugural
+    category: single-maps
+    guide: install-and-play
+    license: "Keep MARTIMH1.TXT unchanged; no derivative levels; contact the authors before reuse or inclusion on CD"
   - map: fortress-of-four-doors
     category: map-packs
     guide: install-and-play
