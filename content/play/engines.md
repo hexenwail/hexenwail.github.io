@@ -154,8 +154,17 @@ Hexen II/                ← start the engine from here
 │   └── Strings.txt
 └── portals/             ← Portal of Praevus, optional
     ├── pak3.pak
-    └── progs.dat
+    ├── progs.dat
+    ├── hexen.rc
+    ├── strings.txt
+    ├── puzzles.txt
+    └── infolist.txt
 ```
+
+**`CL_LoadInfoStrings: couldn't load infolist.txt`** means the expansion
+started but couldn't read its objective text. Restore the complete `portals`
+folder from your installation, including the loose text files. Replacing
+`progs.dat` won't supply them.
 
 ## Start your first game {#first-game}
 
@@ -176,5 +185,6 @@ restarting, open the console with `~` during play, type `status` and press
 Enter. Look for `map: demo1`. Don't type `map demo1`: that starts a fresh
 game and discards unsaved progress.
 
-For save and settings locations, see [Installing mods](/play/installing-mods/#where-your-saves-go). Music ripped from the game
-CDs goes in `data1/music/` and `portals/music/`: see [Music from your CDs](/play/music/).
+See [save locations](/play/installing-mods/#where-your-saves-go) or
+[import a jsHexen2 save](/play/installing-mods/#jshexen2-saves).
+For CD tracks, see [Music from your CDs](/play/music/).

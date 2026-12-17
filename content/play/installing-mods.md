@@ -1,10 +1,10 @@
 ---
 title: "Installing mods and map packs"
-description: "Where to put a BSP, a map pack or a mod with its own pak0.pak, how to start it and how to back up your saves."
+description: "Install a map or mod without replacing game files, find your saves and import a jsHexen2 hub into a new slot."
 weight: 50
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.3 Linux x86-64 ZIP with retail Hexen II"
+verifiedAgainst: "Mods: Hexenwail 0.8.1.3 Linux ZIP with retail Hexen II. Import: 0.8.1.4 Linux ZIP with Portal of Praevus and a generated two-map version 5 save, not an original jsHexen2 session."
 ---
 
 Start with a working [retail installation](/play/engines/#where-the-files-go).
@@ -100,9 +100,11 @@ Hexen II to play modified games”. Moving the folder won't fix that.
 
 ## Where your saves go
 
-Hexenwail keeps saves and `config.cfg` in a subfolder named for the active
-game (`data1`, `fo4d`, `ahumado`, etc.). The startup log's `userdir is:`
-line gives the parent directory.
+Look for `userdir is:` in the startup log. Under that directory, find the
+folder for the active game or mod. **Portal of Praevus saves go in `portals`**,
+even when playing the original campaign through the expansion. The two
+campaigns share `data1/config.cfg`. A mod such as `fo4d` has its own
+settings and saves in `fo4d`.
 
 | System | Parent directory |
 |---|---|
@@ -114,3 +116,55 @@ For example, `save castle` in Fortress creates `fo4d/castle/`. To back it
 up, copy the **whole save folder**, including `info.dat` and the `.gip`
 files. Restore it under the same mod and enter `load castle` with that mod
 active. A loose BSP played from `data1` shares the base game's save slots.
+
+## Import a jsHexen2 save {#jshexen2-saves}
+
+Hexenwail can't load a jsHexen2 1.21.01 save directly. This example converts
+a **version 5** single-player save into a new slot named `imported`. It uses
+the jsHexen2 gamecode shipped in the **Hexenwail 0.8.1.4 desktop ZIP**.
+That choice requires [Portal of Praevus](/play/engines/#where-the-files-go),
+even for an original campaign map. For other gamecode, see
+[the compatibility notes](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/USAGE.md#game-data-paths).
+
+1. Start the expansion once to create its save folder. Close both games.
+   Back up your saves. Only import a save you trust.
+2. In the folder containing `data1` and `portals`, create `old/s0` and
+   copy the **contents** of the old slot into it. You should have
+   `old/s0/info.dat` and a `.gip` file for each visited map. Keep them
+   together so you can return to earlier parts of the hub.
+3. Create `tools` beside `old`. Save both
+   [import_jshexen2.py](https://raw.githubusercontent.com/hexenwail/hexenwail/0.8.1.4/tools/import_jshexen2.py)
+   and [qcdis.py](https://raw.githubusercontent.com/hexenwail/hexenwail/0.8.1.4/tools/qcdis.py)
+   there. You need Python 3. The scripts aren't in the game ZIP.
+4. Open a terminal in the folder containing `old` and `tools`. The **parent**
+   of the destination must exist. Don't create `imported` yourself.
+   Run the first command for your system. Only launch the game after it
+   prints `Imported` and the number of maps.
+
+**Windows (Command Prompt)** with the default save location:
+
+```bat
+py -3 tools\import_jshexen2.py --progs gamecode\variants\jshexen2\portals\progs.dat old\s0 portals\imported
+hexenwail.exe -portals +sv_gamecode 3 +load imported
+```
+
+**Linux ZIP** — replace the last path in the Python command if your
+[save location](#where-your-saves-go) differs:
+
+```sh
+python3 tools/import_jshexen2.py \
+  --progs linux-x86_64/share/hexenwail/variants/jshexen2/portals/progs.dat \
+  old/s0 ~/.local/share/hexen2/portals/imported
+./linux-x86_64/bin/hexenwail -portals +sv_gamecode 3 +load imported
+```
+
+Check the map and your inventory. Use `save migrated` in the console
+with an **unused** name, then `load migrated` to check the new save.
+Keep the original until you've also gone back through a hub portal.
+
+- **File exists:** even an empty `imported` folder is protected. Choose
+  another name in both commands.
+- **Missing active map:** copy the whole slot again, not just `info.dat`.
+- **Missing field or function:** the save and `progs.dat` don't match.
+  Use the gamecode you intend to play with for both conversion and loading.
+  Don't delete fields from a save to get past the check.
