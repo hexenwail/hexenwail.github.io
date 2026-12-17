@@ -1,3 +1,10 @@
 {{- $src := .src | default .file -}}
-{{- $image := images.Config (path.Join "static" $src) -}}
+{{- $path := path.Join "static" $src -}}
+{{- $image := images.Config $path -}}
+{{- if or (lt $image.Width 1600) (lt $image.Height 900) -}}
+  {{- errorf "%s: screenshot is %dx%d; use at least 1600x900" $src $image.Width $image.Height -}}
+{{- end -}}
+{{- with os.Stat $path -}}
+  {{- if ge .Size 400000 }}{{ errorf "%s: screenshot must be under 400000 bytes (got %d)" $src .Size }}{{ end -}}
+{{- end -}}
 <img src="{{ $src | relURL }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt | default .caption }}" loading="lazy">

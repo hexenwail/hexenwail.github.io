@@ -6,6 +6,7 @@ Run after `hugo`. Exits non-zero on any failure so CI blocks the deploy.
 Checks:
   1. Internal links, search results, fragments and images resolve in the built site.
      A page plus local styles and scripts fits in 200 KB before compression.
+     Images reserve space before they load; content images use lazy loading.
   2. Every legacy bookmark leads to its recorded destination.
   3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
   4. Every outbound link record carries a `verified:` date, and none is older
@@ -108,13 +109,23 @@ def strip_base(path: str, base_path: str) -> str:
 class _Page(HTMLParser):
     """Read actual tags, not examples in comments or inline JavaScript."""
 
-    def __init__(self):
+    def __init__(self, page):
         super().__init__()
+        self.page = page
+        self.in_main = False
         self.anchors = set()
         self.links = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+        if tag == "img":
+            src = a.get("src") or "<img>"
+            if not all(re.fullmatch(r"0*[1-9][0-9]*", a.get(k) or "") for k in ("width", "height")):
+                fail(f"{self.page}: {src} needs positive image width and height")
+            if self.in_main and (a.get("loading") or "").lower() != "lazy":
+                fail(f'{self.page}: {src} needs loading="lazy" in main content')
         if a.get("id"):
             self.anchors.add(a["id"])
         if tag == "a" and a.get("name"):
@@ -124,6 +135,10 @@ class _Page(HTMLParser):
             self.links.append((a["href"], stylesheet))
         if tag in ("script", "img") and a.get("src"):
             self.links.append((a["src"], tag == "script"))
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
 
 
 def _check_fragment(page, href, resolved, fragment, anchors):
@@ -190,7 +205,7 @@ def check_internal_links(public: str, routes: set[str], base_path: str = "") -> 
     fragments = []
     asset_sizes = {}
     for path, page in _html_files(public):
-        doc = _Page()
+        doc = _Page(page)
         with open(path, "rb") as fh:
             raw = fh.read()
         doc.feed(raw.decode("utf-8"))

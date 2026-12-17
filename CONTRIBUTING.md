@@ -115,6 +115,8 @@ workflow by hand.
 `make check` follows links to headings as well as pages. If you change a heading,
 keep the old anchor with `{#old-heading}` or update its links. A page has a 200 KB
 budget before compression, including its local stylesheets and scripts but not images.
+Give images a positive `width` and `height` and use `loading="lazy"` in
+the main content. The screenshot template supplies all three.
 
 ## Style
 
@@ -122,7 +124,7 @@ budget before compression, including its local stylesheets and scripts but not i
 - Use the title for the page heading, `##` for sections and `###` for subsections.
 - Date anything that can go stale (`updated:`, `verified:`), and for tutorials say which
   engine and tool versions you tested on (`verifiedAgainst:`).
-- Screenshots: 1600×900 or wider, JPEG, under 400 KB.
+- Screenshots: JPEG, at least 1600×900 and under 400,000 bytes.
 - Credit authors by the name they use, and link their own site over ours.
 - Third-party maps, mods and tools keep their own terms: the site indexes them and does not
   relicense them.
