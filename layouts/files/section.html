@@ -13,6 +13,13 @@
       <a class="chip" href="#{{ .id }}">{{ .name }}</a>
     {{ end }}
   </nav>
+  <div id="identify" class="download-check callout callout-link break" hidden>
+    <label><strong>Identify a download</strong> by size and SHA-256, even if renamed.
+      <input type="file" aria-describedby="identify-help">
+    </label>
+    <p id="identify-help" class="small">Choose the original file before unpacking. Your browser checks it against Downloads and Maps &amp; Mods. Nothing is uploaded.</p>
+    <output></output>
+  </div>
   <div class="prose">{{ .Content }}</div>
 
   {{ $entries := partialCached "download-entries.html" . }}
@@ -32,7 +39,7 @@
               {{ if ge .bytes 1000000 }}{{ printf "%.1f MB" (div .bytes 1000000.0) }}{{ else }}{{ printf "%.1f kB" (div .bytes 1000.0) }}{{ end }}
               ({{ lang.FormatNumber 0 .bytes }} bytes) &middot; {{ .license }}</p>
             <p>{{ .desc }}</p>
-            <p class="mono small break">{{ $filename }}</p>
+            <p class="filename mono small break">{{ $filename }}</p>
             {{ partial "download-check.html" . }}
           </div>
           <div class="file-links">
@@ -50,6 +57,19 @@
       {{ end }}
     </section>
   {{ end }}
+  {{/* The catalogue already supplies the other digests, including shared collections. */}}
+  <div hidden>
+    {{- $listed := newScratch -}}
+    {{- range $entries }}{{ $listed.Set (lower .sha256) true }}{{ end -}}
+    {{- range (site.GetPage "/maps").RegularPages -}}
+      {{- $page := . -}}
+      {{- with .Params.download -}}
+        {{- if and (reflect.IsMap .) (ne .file false) (not ($listed.Get (lower .sha256))) -}}
+          <a href="{{ $page.RelPermalink }}" data-bytes="{{ partial "download-bytes.html" . }}" data-sha256="{{ lower .sha256 }}">{{ $page.Title }} — {{ index (partial "download-filenames.html" .) 0 }}</a>
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
   <script src="{{ "download-check.js" | relURL }}" defer></script>
 
   <aside class="callout callout-warn">

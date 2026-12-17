@@ -5,7 +5,8 @@
   {{- $pack := . -}}
   {{- with site.GetPage (printf "/maps/%s" .map) -}}
     {{- $file := .Params.download -}}
-    {{- if or (not $file) (eq $file.file false) (not (where $file.mirrors "file" true)) (not (findRE `^[1-9][0-9]*(,[0-9]{3})* bytes$` ($file.size | default ""))) -}}
+    {{- $bytes := partial "download-bytes.html" ($file | default dict) -}}
+    {{- if or (not $file) (eq $file.file false) (not (where $file.mirrors "file" true)) (not $bytes) -}}
       {{- errorf "%s: listed maps and mods need a direct download, an exact byte count and a file mirror" .File.Path -}}
       {{- continue -}}
     {{- end -}}
@@ -13,7 +14,7 @@
           "id" $pack.map "category" $pack.category "name" .Title
           "version" (.Params.version | default (delimit .Params.modes ", "))
           "author" (delimit .Params.authors ", ") "date" .Params.released
-          "bytes" (int (replace (strings.TrimSuffix " bytes" $file.size) "," ""))
+          "bytes" $bytes
           "license" $pack.license "desc" .Description
           "guide" (printf "maps/%s/#%s" $pack.map $pack.guide)
         )) -}}
