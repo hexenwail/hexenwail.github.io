@@ -1,0 +1,199 @@
+name: wp_weapon4_head
+category: item
+summary: Gives piece 1 of the fourth weapon and up to 25 mana of each colour.
+body: |
+  Pair this head with `wp_weapon4_staff`. Either piece can come first. Two heads give no usable weapon. In HexenWorld with `easyfourth` enabled, either pickup gives both pieces at once.
+
+  The Paladin builds the Purifier, the Crusader the SunStaff, the Necromancer the Raven Staff and the Assassin the Scarab Staff. In Portal of Praevus and HexenWorld the Succubus builds the Tempest Staff.
+
+  In co-op and `deathmatch 2` the piece stays for other players and skips all target actions. A player who has this piece cannot take it again for mana. In single player and `deathmatch 1` even a duplicate at full mana disappears and fires its targets.
+
+  Hexen II and Portal of Praevus refuse players in sheep form. HexenWorld allows sheep but bars the token carrier in Capture the Token. In `deathmatch 1` the pickup returns after 30 seconds in Hexen II and Portal of Praevus. HexenWorld uses 30 seconds with `patternrunner` on. Otherwise the wait falls from 45 seconds with four players to 15 with twelve, with a minimum of 6 seconds. With `shyRespawn` on, a player within 384 units postpones the piece’s return by 10 seconds at each check.
+
+  In `ravdm4.bsp` four staffs compete for a single head. To make the head the prize, put it on the central route and offer a staff on each approach. The example uses two approaches and needs no targets to join the pieces.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Unless FLOATING, the game searches 256 units down from 6 above this point and places the pickup
+    38 units above the floor. No floor means no pickup.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Players can approach from any direction.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model scale. Enlarging the model does not extend pickup range.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Nonzero gives the model a fixed brightness.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove the pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire entities with this targetname when the pickup disappears. No effect in co-op or deathmatch
+    2.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when targets fire. Separate from the weapon name.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replace a nonempty target for subsequent pickups after respawn. With a delay this works only in
+    Portal of Praevus.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the floor search. The pickup stays 6 units above its origin and has no vertical reach beyond
+    that height.
+related:
+- wp_weapon4_staff
+- wp_weapon3
+- item_mana_both
+example: |
+  {
+  "classname" "wp_weapon4_head"
+  "origin" "0 0 48"
+  }
+  {
+  "classname" "wp_weapon4_staff"
+  "origin" "-384 0 48"
+  }
+  {
+  "classname" "wp_weapon4_staff"
+  "origin" "384 0 48"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: cath.bsp
+  count: 3
+- map: keep1.bsp
+  count: 3
+- map: demo2.bsp
+  count: 2
+- map: egypt1.bsp
+  count: 2
+- map: egypt4.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: eidolon.bsp
+  count: 2
+- map: keep5.bsp
+  count: 2
+- map: meso8.bsp
+  count: 2
+- map: ravdm2.bsp
+  count: 2
+- map: romeric1.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric7.bsp
+  count: 2
+- map: tibet5.bsp
+  count: 2
+- map: tibet8.bsp
+  count: 2
+- map: village1.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: village3.bsp
+  count: 2
+- map: village4.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: castle5.bsp
+  count: 1
+- map: demo1.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt2.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: meso1.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: meso9.bsp
+  count: 1
+- map: monsters.bsp
+  count: 1
+- map: ravdm1.bsp
+  count: 1
+- map: ravdm3.bsp
+  count: 1
+- map: ravdm4.bsp
+  count: 1
+- map: ravdm5.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: romeric6.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
