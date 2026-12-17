@@ -12,6 +12,7 @@ description: "Install Hexen II, choose a class and find your way through both ca
 [Blackmarsh](/play/engines/#first-game). You can
 [set up the controls and sound](/play/configuration/) and
 [choose a class](/play/classes/) before you start.
+See how to [save, load and back up a desktop game](/play/troubleshooting/#desktop-saves).
 
 The [Blackmarsh walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle)
 covers the Mill Key, Bones of Loric and Castle Key.
