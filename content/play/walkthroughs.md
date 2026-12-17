@@ -1,17 +1,21 @@
 ---
 title: "Walkthroughs"
-description: "A Blackmarsh walkthrough from the Mill Key to Famine, plus guides to every hub of Hexen II and Portal of Praevus."
+description: "Walkthroughs for Blackmarsh and Mazaera, from the Mill Key to the Well of Souls, plus guides to every hub of Hexen II and Portal of Praevus."
 aliases: ["/play/secrets/"]
 weight: 70
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Castle Key to Famine: puzzle items, triggers and exits in retail Hexen II maps (pak0.pak and pak1.pak) and clues in Strings.txt; not a playthrough"
+verifiedAgainst: "Castle Key through Mazaera: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3 and clues in Strings.txt; not a playthrough"
 ---
 
 A hub is a group of levels you can travel between. If a door asks for something
 you haven't seen, the answer may be two maps away. In Hexenwail, open the console
 with `~` and type `map` **without a name** to see where you are. Follow the
 portals in the game to keep your progress.
+
+Jump to [the castle gates](#blackmarsh-getting-into-the-castle),
+[inside the castle](#blackmarsh-inside-the-castle), [Mazaera](#mazaera),
+[guides by hub](#hexen-ii-by-hub) or [Portal of Praevus](#portal-of-praevus).
 
 ## Blackmarsh: getting into the castle
 
@@ -126,6 +130,111 @@ letter mentions the key, dig at **Anton's grave outside the tomb maker's shop**.
    After he falls, press Fire at the ending message to continue to Mazaera's
    Plaza of the Sun (`meso2`).
 
+## Mazaera: the four elements {#mazaera}
+
+Each of the two locked doors in the Plaza leads to **one element and one
+skull**. Take both skulls back to the Obelisk to reach the other two elements.
+If you're partway through, jump to [Fire and Jade](#fire-and-jade),
+[Water and Crystal](#water-and-crystal), [Air and Earth](#air-and-earth)
+or the [Bridge of Stars](#bridge-of-stars).
+
+### The Ornamental Stone Key
+
+1. **Plaza of the Sun (`meso2`).** Turn left at the crossroads, then left
+   again. Press the sun button beyond the cage. Double back and go straight
+   through the crossroads to the lever on the left. Pull it, return to the
+   crossroads and turn right to cross the lava.
+2. **Altar.** Pass between the locked doors and step up onto the altar to
+   open the way upstairs. At the top, take the left path to the portal.
+3. **Obelisk of the Moon (`meso5`).** Go down the stairs, pass the turn for
+   the Bridge of Stars and step on both floor plates in the obelisk room.
+   Wait for the three doors to open. Take the left one as seen from the
+   entrance, climb the stairs and turn right off the torchlit hall.
+4. **Collapsing bridge.** Look down at the near end. Drop onto the ledge
+   below and take the red teleporter across. Pick up the key, sprint back
+   over the bridge and jump at the last support. Return to the Plaza.
+
+### Fire and the Jade Skull {#fire-and-jade}
+
+1. **Plaza.** Facing the way out from the altar, unlock the left door.
+   Both doors open. In the Test of Fire, ride the platforms to the buttons
+   on both side walls and the far wall. **The third press stops the platforms.**
+   Save first and wait until a nearby platform is high enough to jump back.
+   Reach the central building and collect **Fire** at the front.
+2. **Court of 1000 Warriors (`meso6`).** Press the button by Fire and ride
+   the lift down to the portal. In the Court, climb outside, circle to the
+   front and go up to the disc marked with a red dagger. Step on it, then
+   look left of the lava pool for the door it opens.
+3. **Jade Skull.** Descend to the large hall and take the right-hand door.
+   Drop **off** the broken rope bridge into the cave. Dive, hit the switch
+   to open the grates and swim down for the skull. Hit the switch behind it
+   and swim up through the new exit. Follow the stairs back to the bridge,
+   retrace your steps to the Plaza and call the lift.
+
+### Water and the Crystal Skull {#water-and-crystal}
+
+1. **Square of the Stream (`meso3`).** Take the other unlocked door in the
+   Plaza. Jump over the stream to avoid the falling blocks. Through the
+   portal, descend to the square and take the passage on the right to a well.
+2. **Underwater maze.** Dive to the bottom and follow the tunnel. At each
+   junction or bend, turn **right, left, left, right**. At the next crossing
+   you can surface for air. Keep your bearings: from the direction you came
+   in, turn **right, left, left**. Swim straight through the next crossing
+   to the wall, then go **right, right, left** and surface at the end.
+3. **Water.** Look for the message that you've proven your worth. Go through
+   to the next room and step on the plate under **Water**. Take the element
+   and follow the newly opened passage back to the square. Go straight across
+   through the unbarred exit.
+4. **Serpent's Heart.** In the yard with the urn atop an obelisk, go under
+   the entry stairs. Follow the hall to a pool. Step on the plate on the far
+   side and take the heart from the middle. On the way back, take the narrow
+   stairs on the left to the square.
+5. **Crystal Skull.** Climb the opposite stairs and approach the altar with
+   the heart. Pick up the skull, cross the square back to the Plaza portal
+   and return upstairs in the Plaza to the Obelisk of the Moon.
+
+### Air and Earth {#air-and-earth}
+
+1. **Obelisk.** Facing the obelisk from the entrance, put the Jade Skull
+   on the shelf in the room straight ahead and the Crystal Skull in the one
+   on the right. Go through either new opening and drop to the portal.
+2. **Palace of Columns (`meso1`).** Head straight in, then follow either
+   staircase down to the pyramid. Take the passage between the columns
+   opposite it. In the red-carpeted hall, go right. Press the button, cross
+   the lower bridge and press the far button. Back in the hall, go left
+   across the upper bridge. Take the catwalk teleporter, then the portal.
+3. **Tomb of the High Priest (`meso4`).** Pick up a piece of your fourth
+   weapon in the courtyard. Take the stairs **down** and cross the room with
+   the descending platform. From the Tome of Power, turn back and follow
+   either side passage until the wall slides away. Run down the green stairs
+   past the crushing walls. Drop from the balcony and approach the sarcophagus.
+   Turn around: the door **under the balcony** now leads to **Air**.
+4. **Court of 1000 Warriors, second entrance.** Return through the Tomb
+   entrance to the Palace. Go down to the pyramid again, this time taking
+   the dark passage behind it to the portal under the pyramid. In the Court,
+   climb the stairs on the left and drop off the ledge.
+5. **Test of Earth.** Take either lane. Let each pair of blocks close, then
+   slip through as they part. Take **Earth** at the far end. Watch the blocks
+   on the way back and take the lift halfway along, between the two lanes.
+   Return through the Palace to the Obelisk. Use the teleporter below the
+   ledge to get back up to the skull rooms.
+
+### The Bridge of Stars and Death {#bridge-of-stars}
+
+1. **Bridge of Stars (`meso8`).** Leave the obelisk room toward the Plaza
+   and take the first left. Across the first stone bridge, collect the other
+   piece of your fourth weapon. Go around the column to the stacked bridges.
+2. **Four tiers.** Walk to the middle of the lowest bridge to place **Fire**.
+   Cross to the far teleporter and ride it to the top for **Earth**. Drop
+   one tier at a time for **Air**, then **Water**, visiting the middle of
+   each. All four placements count, not the order. Return to the far
+   teleporter room and take the new stairs down. Save before entering the
+   red portal: there's no way back.
+3. **Well of Souls (`meso9`).** Approach the central box, then stand clear
+   as it opens. Grab the Ring of Flight beyond it to chase Death above the
+   lava. After killing him, press Fire at the ending message to continue to
+   Thysis, in the **Temple of Horus (`egypt1`)**.
+
 ## Hexen II by hub
 
 The links below go to **Alex Fung's Game Guide for Assassins**. The puzzle
@@ -135,9 +244,9 @@ locations apply to all four classes. If a weapon or combat tactic doesn't match
 - [Blackmarsh](https://alexfung.info/favorite/game/hexen21.htm) — Includes
   the three Treasury Key routes. For an illustrated account, see
   [Old PC Gaming's walkthrough](https://oldpcgaming.net/hexen-2-walkthrough/).
-- [Mazaera](https://alexfung.info/favorite/game/hexen22.htm) — Missing an
-  element at the Bridge of Stars? Fire is in Plaza of the Sun, Water in Square
-  of the Stream, Air in Tomb of the High Priest and Earth in Court of 1000 Warriors.
+- [Mazaera](https://alexfung.info/favorite/game/hexen22.htm) — For more help
+  with the moving platforms, see the Test of Fire. For a route that takes
+  Earth before Air, see [Lord Zero's guide, section 9.2.4](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176).
 - [Thysis](https://alexfung.info/favorite/game/hexen23.htm) — Bring both crowns
   to the Temple of Horus. The Upper Crown is in the Temple of Nefertum (`egypt3`),
   **not** the Ancient Temple of Nefertum (`egypt2`). The Lower Crown is in the
