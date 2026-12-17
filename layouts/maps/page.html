@@ -9,7 +9,7 @@
     </header>
 
     <div class="split">
-      <div class="prose">
+      <div class="prose break">
         {{ .Content }}
 
         {{ with .Params.readme }}
@@ -33,13 +33,15 @@
       </div>
 
       <aside class="factbox">
+        {{ $maps := .CurrentSection.RelPermalink }}
         <h2 class="sec-head">Facts</h2>
         <dl>
-          <dt>Author</dt><dd>{{ delimit .Params.authors ", " }}</dd>
+          <dt>Author</dt>
+          <dd>{{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}<a href="{{ $maps }}#by-author-{{ $author | anchorize }}">{{ $author }}</a>{{ end }}</dd>
           <dt>Released</dt><dd>{{ .Params.released }}</dd>
           <dt>Version</dt><dd>{{ .Params.version | default "—" }}</dd>
-          <dt>Type</dt><dd>{{ .Params.releaseType }}</dd>
-          <dt>Engine</dt><dd>{{ .Params.engine }}</dd>
+          <dt>Type</dt><dd><a href="{{ $maps }}#by-type-{{ .Params.releaseType | anchorize }}">{{ .Params.releaseType }}</a></dd>
+          <dt>Engine</dt><dd><a href="{{ $maps }}#by-engine-{{ .Params.engine | anchorize }}">{{ .Params.engine }}</a></dd>
           <dt>Vanilla-compatible</dt><dd>{{ if .Params.vanilla }}Yes{{ else }}No{{ end }}</dd>
           <dt>Portal of Praevus</dt><dd>{{ if .Params.needsPraevus }}Required{{ else }}Not required{{ end }}</dd>
           <dt>Modes</dt><dd>{{ delimit .Params.modes ", " }}</dd>
@@ -64,7 +66,7 @@
 
         {{ with .Params.tags }}
           <h3 class="sec-head">Tags</h3>
-          <p>{{ range . }}<a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}</p>
+          <p>{{ range . }}<a class="tag" href="{{ $maps }}#by-tag-{{ . | anchorize }}">{{ . }}</a>{{ end }}</p>
         {{ end }}
 
         {{ with .Params.sources }}
