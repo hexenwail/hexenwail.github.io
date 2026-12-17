@@ -8,6 +8,11 @@ categories:
     blurb: >
       Editors, compilers, model and archive utilities. Inky's toolbox, restated
       with checksums and source links.
+  - id: sources
+    name: Source code
+    blurb: >
+      Hammer of Thyrion 1.5.9. Choose the engine for C code or the gamecode
+      for HexenC. Neither archive is a playable distribution.
   - id: mods
     name: Mods & total conversions
     blurb: >
@@ -385,6 +390,74 @@ entries:
     mirrors:
       - {label: "GitHub release and hcc.exe checksum", url: "https://github.com/KoMiKoZa/jsHexen2-hcc/releases/tag/v1.0.6"}
       - {label: "Source code, usage and license", url: "https://github.com/KoMiKoZa/jsHexen2-hcc/tree/v1.0.6"}
+  - id: hot-engine-source
+    guide: "download/#source"
+    category: sources
+    name: Hammer of Thyrion engine and tools
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-02"
+    bytes: 2529121
+    license: "GPL-2.0 (engine); separate library terms"
+    essential: false
+    desc: >
+      Hexen II and HexenWorld engine sources, utilities and documentation.
+      Start with docs/COMPILE. The HexenC compiler source is in utils/hcc;
+      the game scripts are in the separate gamecode archive.
+    sha256: "2aa84c141a820f9087850aacf3684a5f71c434428bc57545899eda1b9a28c3e0"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Source/hexen2source-1.5.9.tgz"
+    mirrors: &hot_source_links
+      - {label: "SourceForge: packages and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/Source/"}
+      - *hot_source
+  - id: hot-gamecode
+    guide: "download/#compile-gamecode"
+    category: sources
+    name: Hammer of Thyrion HexenC gamecode
+    version: "1.29b"
+    author: "Raven Software and Hammer of Thyrion contributors"
+    date: "2018-05-31"
+    bytes: 4109845
+    license: "No separate licence file in this archive"
+    essential: false
+    desc: >
+      Hexen II, Portal of Praevus, HexenWorld and Siege scripts. The archive
+      name uses the engine version, 1.5.9. Extract it to get gamecode-1.29b,
+      not a ready-made progs.dat.
+    sha256: "15188ecace6f8431af88d096aae2c4ff9e41c0e1b3e107eee0c4f5f9d09d34bb"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Source/hexen2source-gamecode-1.5.9.tgz"
+    mirrors: *hot_source_links
+  - id: hot-oslibs
+    guide: "download/#source"
+    category: sources
+    name: Hammer of Thyrion platform headers and libraries
+    version: "1.5.9"
+    author: "Hammer of Thyrion and library authors"
+    date: "2018-05-31"
+    bytes: 11116785
+    license: "Terms vary by library"
+    essential: false
+    desc: >
+      Build dependencies for Windows, Mac OS X, DOS, OS/2, AmigaOS,
+      MorphOS and AROS. Unpack inside the engine source tree to add oslibs/.
+    sha256: "b3861649df4ec1d1ab4615d05a1165f2f6331ae7694ecb386fcf42cb4b4a275c"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Source/hexen2source-oslibs-1.5.9.tgz"
+    mirrors: *hot_source_links
+  - id: hot-oslibs-source
+    guide: "download/#source"
+    category: sources
+    name: Hammer of Thyrion third-party library sources
+    version: "1.5.9"
+    author: "Hammer of Thyrion and library authors"
+    date: "2018-05-31"
+    bytes: 26391911
+    license: "Terms vary by library"
+    essential: false
+    desc: >
+      Source archives and patches for the platform libraries, including
+      SDL 1.2 and audio codecs. This is not the oslibs/ build directory.
+    sha256: "9014a36c2396871ea31ee4874cf83bd24a5f6d1087cb408f9e7e967c54964d49"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Source/hexen2source-oslibs-source-1.5.9.tgz"
+    mirrors: *hot_source_links
   - id: uhexen2-utils
     category: tools
     name: "Hammer of Thyrion utilities — Windows x86-64 ZIP"

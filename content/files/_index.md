@@ -1,6 +1,6 @@
 ---
 title: "Downloads"
-description: "Engines, tools, mods, map packs and patches with SHA-256 checksums and source links."
+description: "Engines, tools, source code, mods, map packs and patches with SHA-256 checksums and source links."
 ---
 
 [Search by filename or checksum](/search/), or use **Find** in your browser on this page.

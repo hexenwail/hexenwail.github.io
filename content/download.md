@@ -15,14 +15,37 @@ Hexen II. The engine and utilities packages don’t include them.
 
 ## Source
 
-Get these archives from the [1.5.9 release folder](https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/).
+To change the engine, extract the [engine and tools TGZ](/files/#hot-engine-source)
+and start with `hexen2source-1.5.9/docs/COMPILE`. For platforms other than
+Linux and Unix, [the release notes](https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/Source/)
+also call for [platform headers and libraries](/files/#hot-oslibs). Extract
+that archive **inside** `hexen2source-1.5.9` so `oslibs/` sits beside `engine/`.
+The [library sources](/files/#hot-oslibs-source) unpack to `oslibs-source/`
+instead. You don't need either library package to edit HexenC.
 
-| Archive | Contents |
-|---|---|
-| `hexen2source-1.5.9.tgz` | Engine, HexenWorld and the utilities |
-| `hexen2source-gamecode-1.5.9.tgz` | Game code: Hexen II, mission pack, HexenWorld, Siege |
-| `hexen2source-oslibs-1.5.9.tgz` | OS-specific headers and libraries |
-| `hexen2source-oslibs-source-1.5.9.tgz` | Sources for the bundled third-party libraries |
+### Rebuild both Hexen II programs {#compile-gamecode}
+
+On Linux x86-64, put the [gamecode TGZ](/files/#hot-gamecode) and
+[utilities TGZ](/files/#uhexen2-utils-linux) in an empty folder.
+[Verify the downloads](/files/#checksums), then run these commands there.
+You don't need the retail PAKs or a game installation.
+
+```sh
+tar -xzf hexen2source-gamecode-1.5.9.tgz
+tar -xzf hexen2-utils-1.5.9-linux-x86_64.tgz
+hcc="$PWD/hexen2-1.5.9/utils/hcc"
+cd gamecode-1.29b/hc/h2
+"$hcc" -os
+"$hcc" -os -name progs2.src
+wc -c progs.dat progs2.dat
+```
+
+Look for `object file progs.dat` and `object file progs2.dat`. The unedited
+build produced **886,592** and **837,016** bytes respectively. Both matched
+the corresponding files in `data1/` in the [1.5.9 Windows 32-bit ZIP](/files/#uhexen2-win32)
+byte for byte. The archive name uses **1.5.9**, but the scripts inside are
+**1.29b**. Keep this build separate from [Hexenwail’s HexenC lesson](/modding/hexenc/),
+which uses different sources and a different compiler.
 
 ## Binaries
 
@@ -30,7 +53,8 @@ Packaged builds are available for Linux x86, Linux x86_64, Windows 32-bit and 64
 Mac OS X, OS/2, DOS, AROS, MorphOS and AmigaOS. Check the platform folder for
 separate HexenWorld packages. The two shareware demo versions — November 1997
 and August 1997 — are packaged as well.
-For the 64-bit game, use the [Windows ZIP](/files/#uhexen2) or
+For Windows choose the [64-bit ZIP](/files/#uhexen2) or
+[32-bit ZIP](/files/#uhexen2-win32). For Linux x86-64 use the
 [Linux archive](/files/#uhexen2-linux).
 
 ## Hexen II utilities
