@@ -59,6 +59,28 @@ For Windows choose the [64-bit ZIP](/files/#uhexen2) or
 [32-bit ZIP](/files/#uhexen2-win32). For Linux x86-64 use the
 [Linux archive](/files/#uhexen2-linux).
 
+### Play the demo with Hammer of Thyrion {#demo-pak}
+
+For **Hexenwail**, use [the full demo TGZ](/play/get-the-game/#install-the-demo-by-hand).
+The smaller PAK download here has no `progs.dat`. Hammer of Thyrion
+supplies its own in the base package.
+
+On Linux x86-64, put the [base TGZ](/files/#uhexen2-linux) and the
+[November 1997 demo PAK archive](/files/#hot-demo-pak) in an **empty**
+folder. [Check both downloads](/files/#checksums) and read the included
+`SUBLICENSE.doc` before playing. Don't mix the demo and retail files.
+
+```sh
+tar -xzf hexen2-1.5.9-linux-x86_64.tgz
+tar -xzkf hexen2demo-pakfiles-1.11.tgz -C hexen2-1.5.9 data1/pak0.pak SUBLICENSE.doc
+cd hexen2-1.5.9
+```
+
+Keep the engine's `data1/hexen.rc` and `data1/default.cfg`. In
+`hexen2-1.5.9`, run `./glhexen2 +playerclass 1 +map demo1`. The Paladin
+should start facing the winged statue in Blackmarsh. If the program
+won't start, check `README.deps` for the required libraries.
+
 ## Hexen II utilities
 
 Choose **`hexen2-utils`**, not the engine or `hexenworld-utils`. Each link

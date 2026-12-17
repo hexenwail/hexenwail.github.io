@@ -768,6 +768,7 @@ entries:
       - {label: "archive.org — hexenworld.org mods", url: "https://archive.org/details/h2_hexenworld_dot_org_mods"}
 
   - id: hexen2-demo
+    guide: "play/get-the-game/#install-the-demo-by-hand"
     category: patches
     name: Hexen II free demo — three levels (TGZ)
     version: "1.11 (November 1997)"
@@ -784,6 +785,26 @@ entries:
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hexen2Demo-Nov.1997/hexen2demo_nov1997-linux-i586.tgz"
     mirrors:
       - {label: "SourceForge: demo packages and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2Demo-Nov.1997/"}
+      - {label: "Activision sublicense (text)", url: "https://github.com/hexenwail/hexenwail/blob/0.8.1.3/assets/demo/HEXEN2_DEMO_LICENSE.txt"}
+
+  - id: hot-demo-pak
+    guide: "download/#demo-pak"
+    category: patches
+    name: Hexen II demo PAK for Hammer of Thyrion
+    version: "1.11 (November 1997)"
+    author: Raven Software
+    date: "2011-04-23"
+    bytes: 11981492
+    license: "Activision sublicense; redistribution requires prior written consent"
+    essential: false
+    desc: >
+      For a fresh Hammer of Thyrion base package, which supplies the
+      gamecode. Same pak0.pak as the three-level demo above, but no
+      progs.dat. For Hexenwail use the full demo TGZ above instead.
+    sha256: "5d457900abb0fd5e80861b2fe96306a2249cd665729310620e61c60d1d4e502b"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hexen2demo-pakfiles/hexen2demo-pakfiles-1.11.tgz"
+    mirrors:
+      - {label: "SourceForge: demo PAK and checksum", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/hexen2demo-pakfiles/"}
       - {label: "Activision sublicense (text)", url: "https://github.com/hexenwail/hexenwail/blob/0.8.1.3/assets/demo/HEXEN2_DEMO_LICENSE.txt"}
 
   - id: hot-gamedata
