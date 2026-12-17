@@ -1,0 +1,93 @@
+name: monster_archer_ice
+category: monster
+summary: A Portal of Praevus archer with a different model and the regular archer’s attacks.
+body: |
+  This is the regular archer in a different model, **not** a frozen statue. Set `FROZEN` separately for a thawing encounter. The example uses the 160 health seen in `tibet2`.
+
+  When checking with `edicts`, look for `monster_archer` with `netname` set to `monster_archer_ice` and the model `models/archer2.mdl`.
+
+  Allow a 32 × 32 × 50 box. A `targetname` alone does not stop an archer spotting the player. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position at the base of the monster.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '80'
+  desc: Set a nonzero value to change starting health.
+- key: experience_value
+  type: float
+  default: '25'
+  desc: Set at spawn. This is the base reward before player modifiers.
+- key: target
+  type: string
+  default: ''
+  desc: Name of the first path_corner for a ground patrol. Also fires on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: A player can alert the archer by firing this name.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not make this monster wait for a trigger.
+- bit: '1'
+  value: '2'
+  name: STUCK
+  desc: Stops walking and running. Allow room for small attack movements.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: Allow the monster to consider jumping over obstacles.
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Not a sleep switch for this monster.
+- bit: '5'
+  value: '32'
+  name: NO_DROP
+  desc: Skip the initial drop to the floor. Does not switch off gravity.
+- bit: '6'
+  value: '64'
+  name: FROZEN
+  desc: Start frozen. Give the archer a targetname and fire it with a player trigger to thaw him.
+related:
+- monster_archer
+- monster_archer_lord
+- trigger_once
+example: |
+  {
+  "classname" "monster_archer_ice"
+  "origin" "0 88 8"
+  "angle" "270"
+  "health" "160"
+  }
+games:
+- Portal of Praevus
+ravenMaps:
+- map: tibet8.bsp
+  count: 29
+- map: tibet6.bsp
+  count: 23
+- map: tibet2.bsp
+  count: 21
+- map: tibet7.bsp
+  count: 15
+- map: tibet1.bsp
+  count: 14
+- map: tibet4.bsp
+  count: 14
+- map: tibet5.bsp
+  count: 14
+- map: tibet3.bsp
+  count: 13
+- map: tibet9.bsp
+  count: 8
+- map: keep2.bsp
+  count: 1

@@ -83,10 +83,13 @@ Create `maps` inside `data1` if needed. Copy **`mymap.bsp`** there, not the
 `.map` or the WAD: the compiled map includes the textures. The final path in
 the example is `C:\Games\Hexen2\data1\maps\mymap.bsp`.
 
-Start Hexenwail, open the console with the key below Esc, type `map mymap` and
-press Enter. You should be able to walk up to a brick wall. Now move the light
+Launch Hexenwail with `-noportals +map mymap`. If you're already playing Hexen II,
+open the console with the key below Esc, type `map mymap` and press Enter.
+You should be able to walk up to a brick wall. Now move the light
 to `96 0 128` in the editor, save, repeat **all three** commands, replace the BSP
 and run `map mymap` again. The east wall should now be brighter than the west.
+
+Ready to add an enemy? Build a [spider ambush](/modding/spider-ambush/) in this room.
 
 ## When it does not work
 
