@@ -56,8 +56,9 @@ Mac OS X, OS/2, DOS, AROS, MorphOS and AmigaOS. Check the platform folder for
 separate HexenWorld packages. The two shareware demo versions — November 1997
 and August 1997 — are packaged as well.
 For Windows choose the [64-bit ZIP](/files/#uhexen2) or
-[32-bit ZIP](/files/#uhexen2-win32). For Linux x86-64 use the
-[Linux archive](/files/#uhexen2-linux).
+[32-bit ZIP](/files/#uhexen2-win32). For Linux choose the
+[x86-64 TGZ](/files/#uhexen2-linux) or [32-bit x86 TGZ](/files/#uhexen2-linux-i586).
+Both unpack to `hexen2-1.5.9/`. Don't extract one over the other.
 
 ### Play the demo with Hammer of Thyrion {#demo-pak}
 
@@ -92,8 +93,9 @@ hash with the catalogue.
 |---|---|
 | [Windows x86-64 ZIP](/files/#uhexen2-utils) | PowerShell: `Get-FileHash .\hexen2-utils-1.5.9-win64.zip -Algorithm SHA256` |
 | [Linux x86-64 TGZ](/files/#uhexen2-utils-linux) | `sha256sum hexen2-utils-1.5.9-linux-x86_64.tgz` |
+| [Linux 32-bit x86 TGZ](/files/#uhexen2-utils-linux-i586) | `sha256sum hexen2-utils-1.5.9-linux-i586.tgz` |
 
-Both archives unpack to `hexen2-1.5.9/utils/`. Start with `docs/README` there.
+All three unpack to `hexen2-1.5.9/utils/`. Start with `docs/README` there.
 The collection combines Raven’s original and mission-pack tools with community
 utilities. On Windows the programs have an `.exe` extension.
 
@@ -147,8 +149,9 @@ To **join** or **host a match**, get the [client or game server](/play/multiplay
 instead. These tools manage a directory of servers (`hwmaster`, `hwmquery`)
 or a server’s remote console (`hwrcon`, `hwterm`).
 
-Extract the [Linux TGZ](/files/#hw-utils-linux) or [Windows ZIP](/files/#hw-utils-win64).
-The Windows filename says **1.5.8**, but both unpack to `hexen2-1.5.9/hw_utils/`.
+Extract the Linux TGZ ([x86-64](/files/#hw-utils-linux) or
+[32-bit x86](/files/#hw-utils-linux-i586)) or [Windows ZIP](/files/#hw-utils-win64).
+The Windows filename says **1.5.8**, but all three unpack to `hexen2-1.5.9/hw_utils/`.
 Each program has a matching `.txt` manual there.
 
 ### Is the master offline or just empty?

@@ -20,15 +20,17 @@ the original game data, but they don't all speak the same multiplayer protocol.
 
 ## Hammer of Thyrion {#hammer-of-thyrion}
 
-For **uHexen2 1.5.9**, extract the [Windows x86-64 ZIP](/files/#uhexen2),
-[32-bit Windows ZIP](/files/#uhexen2-win32) or [Linux x86-64 TGZ](/files/#uhexen2-linux) into a new folder. Inside
-`hexen2-1.5.9`, put your [retail](/play/get-the-game/) `pak0.pak` and
+For **uHexen2 1.5.9**, extract the Windows ZIP
+([64-bit](/files/#uhexen2) or [32-bit](/files/#uhexen2-win32)) or the Linux TGZ
+([x86-64](/files/#uhexen2-linux) or [32-bit x86](/files/#uhexen2-linux-i586))
+into a new folder. Inside `hexen2-1.5.9`, put your [retail](/play/get-the-game/) `pak0.pak` and
 `pak1.pak` in `data1`. Keep the loose files supplied by the port. If you
 copied the files from CD, [check the PAK versions](#cd-patch) before playing.
 
 - **Windows:** launch `glh2.exe` (OpenGL) or `h2.exe` (software).
 - **Linux:** check `README.deps` for the SDL 1.2, Ogg/Vorbis and libmad
-  libraries. From `hexen2-1.5.9`, run `./glhexen2` or `./hexen2`.
+  libraries. The `i586` build needs the 32-bit versions. From
+  `hexen2-1.5.9`, run `./glhexen2` or `./hexen2`.
 - **Mac:** choose the [bundle for your Mac](#macos) below.
 
 For **HexenWorld**, [get the matching client](/play/multiplayer/#hammer-of-thyrion).

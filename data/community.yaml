@@ -67,15 +67,19 @@ projects:
     builds:
       uhexen2: Windows x86-64
       uhexen2-win32: Windows 32-bit
-      uhexen2-linux: Linux
+      uhexen2-linux: Linux x86-64
+      uhexen2-linux-i586: Linux 32-bit x86
       uhexen2-macos: Legacy Mac OS X
       uhexen2-hw: HexenWorld for Windows x86-64
       uhexen2-hw-win32: HexenWorld for Windows 32-bit
-      uhexen2-hw-linux: HexenWorld for Linux
+      uhexen2-hw-linux: HexenWorld for Linux x86-64
+      uhexen2-hw-linux-i586: HexenWorld for Linux 32-bit x86
       uhexen2-utils: Windows map tools
-      uhexen2-utils-linux: Linux map tools
+      uhexen2-utils-linux: Linux x86-64 map tools
+      uhexen2-utils-linux-i586: Linux 32-bit x86 map tools
       hw-utils-win64: Windows server tools
-      hw-utils-linux: Linux server tools
+      hw-utils-linux: Linux x86-64 server tools
+      hw-utils-linux-i586: Linux 32-bit x86 server tools
     desc: "Hammer of Thyrion — the conservative reference port."
     commit: "2026-11-19"
     url: "https://github.com/sezero/uhexen2"

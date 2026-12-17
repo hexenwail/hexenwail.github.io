@@ -210,6 +210,42 @@ entries:
     mirrors:
       - *hot_linux
       - *hot_source
+  - id: uhexen2-linux-i586
+    guide: "play/engines/#hammer-of-thyrion"
+    category: engines
+    name: "uHexen2 (Hammer of Thyrion) — Linux 32-bit x86 TGZ"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 4633437
+    license: GPL-2.0
+    essential: false
+    desc: >
+      For 32-bit Linux on x86. Includes glhexen2, the software renderer
+      hexen2 and the h2ded server. See README.deps for the 32-bit libraries.
+    sha256: "966bd23f5d20bed8caca3346e51fe6f2645fde1ebab2acb886d435e39d38012b"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86/hexen2-1.5.9-linux-i586.tgz"
+    mirrors:
+      - &hot_i586 {label: "SourceForge: Linux x86 packages", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/Linux-x86/"}
+      - *hot_source
+  - id: uhexen2-hw-linux-i586
+    guide: "play/multiplayer/#hammer-of-thyrion"
+    category: engines
+    name: "uHexen2 HexenWorld add-on — Linux 32-bit x86 TGZ"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 6459414
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      Extract beside the i586 base package. Includes hw/pak4.pak,
+      the glhwcl and hwcl clients and the hwsv game server.
+    sha256: "cfa5acb5dc8a579d6c049a4c05606afae22b6315ab281a78b47a42ce4b5d9443"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86/hexenworld-1.5.9-linux-i586.tgz"
+    mirrors:
+      - *hot_i586
+      - *hot_source
   - id: uhexen2-universal
     guide: "play/engines/#macos"
     category: engines
@@ -592,6 +628,24 @@ entries:
     mirrors:
       - *hot_linux
       - *hot_source
+  - id: uhexen2-utils-linux-i586
+    guide: "download/#hexen-ii-utilities"
+    category: tools
+    name: "Hammer of Thyrion utilities — Linux 32-bit x86 TGZ"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 198536
+    license: "GPL-2.0 (tools); palette © Raven Software"
+    essential: false
+    desc: >
+      Thirteen tools in hexen2-1.5.9/utils, including paklist and pakx
+      for PAK archives, lmp2pcx for graphics and hcc for HexenC.
+    sha256: "590f4520e327c10e14d80d0aadcc238eab313425df6ea076f82b5c7a7556cfde"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86/hexen2-utils-1.5.9-linux-i586.tgz"
+    mirrors:
+      - *hot_i586
+      - *hot_source
   - id: hw-utils-linux
     guide: "download/#hexenworld-utilities"
     category: tools
@@ -609,6 +663,25 @@ entries:
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/hexenworld-utils-1.5.9-linux-x86_64.tgz"
     mirrors:
       - *hot_linux
+      - *hot_source
+  - id: hw-utils-linux-i586
+    guide: "download/#hexenworld-utilities"
+    category: tools
+    name: HexenWorld server utilities — Linux 32-bit x86 TGZ
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 34458
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      Server directory and administration tools in hexen2-1.5.9/hw_utils:
+      hwmaster, hwmquery, hwrcon and hwterm. To host a match, get the
+      HexenWorld add-on instead.
+    sha256: "e25f3a52fd2fb403ff6be62219c6c1a4533438f096ffbe543ba4f34ad2e51bd7"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86/hexenworld-utils-1.5.9-linux-i586.tgz"
+    mirrors:
+      - *hot_i586
       - *hot_source
   - id: hw-utils-win64
     guide: "download/#hexenworld-utilities"
