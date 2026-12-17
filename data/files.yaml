@@ -21,40 +21,41 @@ entries:
   - id: hexenwail
     category: engines
     name: Hexenwail — Windows x86-64 ZIP
-    version: "0.8.1.4"
+    version: "0.8.1.6"
     author: bobberb
     date: "2026-12-17"
-    bytes: 10722540
+    bytes: 10721043
     license: GPL-2.0-or-later
     essential: true
     desc: >
       Extract the ZIP and keep the DLLs and gamecode folder beside hexenwail.exe.
       For the free demo, run get_demo.cmd in a fresh folder. Requires OpenGL 4.3.
-    sha256: "b10d73b38c50020b44bf784c7bebf5dfbf91446cd64ca102112918fb8e7086cc"
-    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.4/hexenwail-0.8.1.4-windows-x86_64.zip"
+    sha256: "d3cd99ff178a86eab9b63681baf2348c14dc5c518156b760ef2872cedbcfcadd"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.6/hexenwail-0.8.1.6-windows-x86_64.zip"
     mirrors: &hexenwail_sources
-      - {label: "GitHub release page", url: "https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.4"}
-      - {label: "SHA256SUMS", url: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.4/SHA256SUMS"}
+      - {label: "GitHub release page", url: "https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.6"}
+      - {label: "SHA256SUMS", url: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.6/SHA256SUMS"}
   - id: hexenwail-linux
     category: engines
     name: Hexenwail — Linux x86-64 ZIP
-    version: "0.8.1.4"
+    version: "0.8.1.6"
     author: bobberb
     date: "2026-12-17"
-    bytes: 21020292
+    bytes: 21021424
     license: GPL-2.0-or-later
     essential: false
     desc: >
-      Extract into your game folder. For the free demo, run ./linux-x86_64/get_demo.sh
-      from the unpack directory. This build targets glibc 2.41 or newer. On older
-      systems, use the Flatpak below.
-    sha256: "9999b6414b402f189e8dfa67a5eaa2edfd538bf52f42e12988b10c0a9fb4fa56"
-    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.4/hexenwail-0.8.1.4-linux-x86_64.zip"
+      Extract into your game folder, or into a new folder for the free demo.
+      For the demo, run ./linux-x86_64/get_demo.sh there first. Start the game
+      with ./linux-x86_64/bin/hexenwail from the same folder. Targets glibc
+      2.41 or newer. On older systems, use the Flatpak below.
+    sha256: "43ec36b0f0f71f8619fd0e36a613b1264b7b2d4059ad14acf3f9ef197c62a7c7"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.6/hexenwail-0.8.1.6-linux-x86_64.zip"
     mirrors: *hexenwail_sources
   - id: hexenwail-appimage
     category: engines
     name: Hexenwail — Linux x86-64 AppImage
-    version: "0.8.1.4"
+    version: "0.8.1.6"
     author: bobberb
     date: "2026-12-17"
     bytes: 12675576
@@ -64,23 +65,23 @@ entries:
       Targets glibc 2.41 or newer. For the demo, put the AppImage in a new folder,
       make it executable with chmod +x and run it with --get-demo . (include the dot).
       Run it again without arguments to play.
-    sha256: "ffabe7f8e8c150de588c20148ce955c58db4507ab792d2e810bd71635dad6891"
-    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.4/hexenwail-0.8.1.4-x86_64.AppImage"
+    sha256: "28c93d5d9fc226718181cfa9a60627723740e0aaee445a39134a2dbade0ced1a"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.6/hexenwail-0.8.1.6-x86_64.AppImage"
     mirrors: *hexenwail_sources
   - id: hexenwail-flatpak
     category: engines
     name: Hexenwail — Linux x86-64 Flatpak
-    version: "0.8.1.4"
+    version: "0.8.1.6"
     author: bobberb
     date: "2026-12-17"
-    bytes: 7079320
+    bytes: 7083360
     license: GPL-2.0-or-later
     essential: false
     desc: >
       A local bundle, not a Flathub listing. Install with flatpak install --user
       followed by the filename. Flatpak supplies a separate runtime.
-    sha256: "6a1812e2405dd89b812d4081ff96086e2a55ddece47212912837c51e32f4d9b7"
-    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.4/hexenwail-0.8.1.4.flatpak"
+    sha256: "a9da9eb99ffac40ea69a343152f02ed930fc58d83ccf539d01c29c63cf9c4db9"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.6/hexenwail-0.8.1.6.flatpak"
     mirrors: *hexenwail_sources
   - id: uhexen2
     category: engines

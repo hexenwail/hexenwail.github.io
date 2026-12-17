@@ -151,8 +151,8 @@ Check for two `object file` lines pointing into `C:\hclab\h2`. Both builds
 warn about a callback in `imp.hc` at line 1156. With the unedited sources,
 `progs.dat` (810,612 bytes) and `progs2.dat` (761,780 bytes) matched the
 SHA-256 of their counterparts in `gamecode\data1` in the
-[0.8.1.4 Windows release](/files/#hexenwail). This comparison used Wine,
-not a native Windows game session.
+[0.8.1.4 Windows ZIP](https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.4).
+This comparison used Wine, not a native Windows game session.
 
 To try the [gravity edit](#change-the-rule), change `C:\hclab\h2\world.hc`
 and repeat the commands. Keep both programs in the work folder, not in
