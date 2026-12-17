@@ -189,6 +189,24 @@ entries:
       - {file: true, label: "Mirror: Internet Archive (Win64)", url: "https://archive.org/download/fteqw-2025-09-27/fteqw-win64-c781d13.zip"}
       - {label: "GitHub release page", url: "https://github.com/fte-team/fteqw/releases/tag/2025-09-27"}
       - {label: "Project site (nightlies)", url: "https://fte.triptohell.info/"}
+  - id: heretic2r
+    category: engines
+    name: Heretic2R — Windows 32-bit ZIP
+    version: "R6"
+    author: m-x-d
+    date: "2026-08-03"
+    bytes: 3337407
+    license: "GPL-3.0 (engine)"
+    essential: false
+    desc: >
+      Widescreen source port for Heretic II, not Hexen II. Retail game data
+      is not included. Extract the ZIP, then copy the base folder from your
+      Heretic II 1.06 installation into the Heretic2R folder, skipping all DLLs.
+    sha256: "8b7d76c323f0829ebb71b83f3599453069b71c18f85b3fe3d51f809b2d266a06"
+    primary: "https://github.com/m-x-d/Heretic2R/releases/download/R6/Heretic2R_R6.zip"
+    mirrors:
+      - {label: "GitHub release page", url: "https://github.com/m-x-d/Heretic2R/releases/tag/R6"}
+      - {label: "Source code and installation instructions", url: "https://github.com/m-x-d/Heretic2R/tree/R6"}
 
   - id: trenchbroom
     category: tools
