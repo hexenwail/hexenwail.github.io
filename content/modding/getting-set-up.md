@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 on Linux x86-64"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 on Linux x86-64; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -33,6 +33,8 @@ entities:
   - weather_dust
   - fx_colorbeam_start
   - fx_colorbeam_end
+  - monster_spider_yellow_small
+  - trigger_once
 tags: ["setup", "trenchbroom"]
 ---
 
@@ -180,9 +182,36 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | [ladders.map](/modding/getting-set-up/ladders.map) | [Repair a missing clip step](#ladders) without changing the visible ladder. |
 | [hubgate.map](/modding/hubs-and-puzzle-pieces/hubgate.map), [hubbones.map](/modding/hubs-and-puzzle-pieces/hubbones.map) | [Two-map hub](/modding/hubs-and-puzzle-pieces/): carry the Bones of Loric back to a locked door. Compile both and start in `hubgate`. |
 | [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
-| [ambush.map](/modding/spider-ambush/ambush.map) | [Wall spider](/reference/monster_spider_yellow_small/) activated by `trigger_once` |
+| [ambush.map](/modding/spider-ambush/ambush.map) | What wakes the [wall spider](/reference/monster_spider_yellow_small/)? [Find the trigger with MapSearch](#mapsearch). |
 | [twofaces.map](/modding/secret-room/twofaces.map) | [Sliding panel](/reference/func_door_secret/) and [passable wall](/reference/func_illusionary/) |
 | [signs.map](/modding/signposting/signs.map), [gated.map](/modding/signposting/gated.map) | [Plaque](/reference/plaque/) readable immediately or after `trigger_activate` |
 | [tasks.map](/modding/signposting/tasks.map) | [Objective](/reference/trigger_objective/) set and cleared by separate triggers. **Portal of Praevus only:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map tasks`. |
 | [lvuptest.map](/modding/co-op-starts/lvuptest.map) | Two [co-op starts](/reference/info_player_coop/) and breakable barrels worth 2,000 base XP each. Start the [server](/play/multiplayer/#dedicated-servers) with `+deathmatch 0 +coop 1 +map lvuptest`. |
 | [gallery.map](/modding/entity-lab/gallery.map) | Entities absent from the retail maps, including [ice](/reference/obj_ice/), [spike launchers](/reference/trap_shooter/) and a [rotating attachment](/reference/func_rotating_movechain/) |
+
+### MapSearch: what wakes the spider? {#mapsearch}
+
+Download [Inky’s MapSearch 1.5](/files/#mapsearch) for Windows x86-64.
+The author's site uses HTTP. [Compare the SHA-256](/files/) with the
+listed checksum before extracting the ZIP into an empty folder.
+Save [ambush.map](/modding/spider-ambush/ambush.map) beside `MapSearch1.5.exe`.
+You only need the source, not a BSP or WAD.
+
+Rename `(sample)MapSearch-config.xml` to `MapSearch1.5-config.xml`.
+In the **uncommented** `<SearchIn>` block, replace the Hexen2 folder path
+with a single `.` to search this folder and its subfolders. Open **Command
+Prompt** there and run:
+
+```bat
+.\MapSearch1.5.exe monster_spider_yellow_small targetname * -l
+.\MapSearch1.5.exe * target wake_spider -l
+```
+
+The first query finds the spider’s `targetname` on line 70: `wake_spider`.
+The second looks for **any** class with that `target`. There’s one match:
+the [`trigger_once`](/reference/trigger_once/) on line 74. If you change
+the spider’s `targetname`, change the trigger’s `target` to match or
+crossing it won’t wake the spider.
+
+Keep `-l` (lowercase L) to see the matching lines. Without it, the sample
+configuration sends the details to `MapSearch1.5.log` instead.
