@@ -12,6 +12,7 @@ entities:
   - info_player_start
   - light
   - func_illusionary
+  - func_door_rotating
   - art_tomeofpower
   - info_intermission
   - obj_chest3
@@ -57,7 +58,7 @@ and save both files there, keeping their names (no extra `.txt`):
 
 - [mymap.map](/modding/getting-set-up/mymap.map) — the editable room, one player start and a light.
 - [room.wad](/modding/getting-set-up/room.wad) — floor, wall and ceiling textures
-  plus `skip` and `clip` for the compiler. Don't paint visible surfaces with either.
+  plus `skip`, `clip` and `origin` for the compiler. Keep those three off visible surfaces.
 
 These are original practice materials. You can edit and reuse them in your maps.
 
@@ -172,6 +173,39 @@ The right staircase skips a tread, leaving a 32-unit rise. That's above
 For more examples of separating the visible ladder from its steps, see
 [Inky's Stairway to Heaven](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/mapping-tricks-ladder.html).
 
+## Move a door's hinge to the other side {#hinge}
+
+Save [hinge.map](/modding/getting-set-up/hinge.map) beside
+[room.wad](/modding/getting-set-up/room.wad). [Compile](#compiling) with
+`hinge` instead of `mymap`, copy `hinge.bsp` to `data1/maps/` and run
+`map hinge`. Walk straight ahead and stop when the door starts moving.
+The left edge stays put while the right edge swings away from you.
+Walk through to the far wall, turn around and watch it close.
+
+The [func_door_rotating](/reference/func_door_rotating/) has two brushes:
+the panel and a small cube with `origin` on all six faces. If the cube
+is untextured or `qbsp` reports `unable to find texture origin`, download
+the WAD again. Look for the crosshair in the editor.
+[qbsp](https://ericw-tools.readthedocs.io/en/latest/qbsp.html#texture-origin)
+uses its centre as the pivot and removes the cube from the finished map.
+
+1. Open `hinge.map` in TrenchBroom. Set the grid to 8. In the 3D view,
+   click just the **16-unit cube** sticking out of the left edge of the
+   panel. Its centre is at `-48 0 56`.
+2. Move the cube **96 units along +X** to centre it at `48 0 56`.
+   Leave the panel and the brick frame where they are.
+3. On the door, set `spawnflags` to `2` (**REVERSE**). Leave `flags` at
+   `90`: that's the number of degrees to turn. At `speed` `60` the swing
+   takes a second and a half.
+4. Save, rebuild, replace the BSP and run `map hinge` again. This time
+   the **right** edge should stay put and the left should swing away.
+
+If the panel swings **towards** you from the start, you moved the hinge
+without reversing the turn. If it spins around the middle instead, check
+that the cube still belongs to the door, not `worldspawn`. If walking up
+does nothing, clear `targetname` and `health`: a named door waits for a
+trigger and one with health needs to be shot.
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -180,6 +214,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | Source | Entities and settings |
 | --- | --- |
 | [ladders.map](/modding/getting-set-up/ladders.map) | [Repair a missing clip step](#ladders) without changing the visible ladder. |
+| [hinge.map](/modding/getting-set-up/hinge.map) | [Rehang a swinging door](#hinge) with an `origin` brush and `REVERSE`. |
 | [hubgate.map](/modding/hubs-and-puzzle-pieces/hubgate.map), [hubbones.map](/modding/hubs-and-puzzle-pieces/hubbones.map) | [Two-map hub](/modding/hubs-and-puzzle-pieces/): carry the Bones of Loric back to a locked door. Compile both and start in `hubgate`. |
 | [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
 | [ambush.map](/modding/spider-ambush/ambush.map) | What wakes the [wall spider](/reference/monster_spider_yellow_small/)? [Find the trigger with MapSearch](#mapsearch). |
