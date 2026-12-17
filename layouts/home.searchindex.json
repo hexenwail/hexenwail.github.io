@@ -77,9 +77,13 @@
           {{- $desc = printf "%s › %s" $desc $parent -}}
         {{- end -}}
       {{- end -}}
+      {{- /* Prefer a named item in a step over a passing mention in the
+             bibliography or the hub overview. */ -}}
+      {{- $labels := findRE `(?s)<strong>.*?</strong>` $part -}}
       {{- $docs = $docs | append (dict
             "t" $title "u" $target "s" $section "d" $desc
-            "h" (lower $id) "x" "" "b" ($part | plainify | htmlUnescape | lower)
+            "h" (lower $id) "x" (delimit $labels " " | plainify | htmlUnescape | lower)
+            "b" ($part | plainify | htmlUnescape | lower)
           ) -}}
     {{- end -}}
     {{- continue -}}
