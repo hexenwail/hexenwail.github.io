@@ -12,6 +12,8 @@ We can do the git part. Include the name you want credited and:
 - **Correction:** the page URL, what should change and your source.
 - **Map or mod:** the title, author, release date, engine requirements and a download
   link. For a lost release, send a link to the announcement instead.
+- **[Screenshot](#screenshot):** the JPEG, map name, a description of the scene,
+  credit and [permission to publish](#licensing).
 - **News:** what happened, when, and a link to the announcement.
 - **Tutorial:** the steps, the game and tool versions you tested, and when you tested them.
 - **Public server:** the [listing and join details](/community/servers/#submit-server).
@@ -131,6 +133,27 @@ with the same maps can have a different checksum. Link that version under
 `sources` instead. For a mirror’s landing page, omit `file` so the weekly
 check opens the page without hashing its HTML.
 
+### Capture a screenshot {#screenshot}
+
+Set Hexenwail to at least **1600×900**, frame the scene and press **F12**
+(default binding). Look for `Wrote shots/…png` in the console. For the base
+game on a fresh Linux install, open `~/.local/share/hexen2/data1/shots/`.
+
+In that folder, use ImageMagick 7 to make a separate JPEG. Substitute the
+PNG name from the console and choose an unused output name:
+
+```sh
+magick demo1_12-17-2026_16-11-47.png -strip -quality 85 entrance.jpg
+magick identify -format '%wx%h\n' entrance.jpg
+wc -c < entrance.jpg
+```
+
+The Blackmarsh example gave `1600x900` and `192426` bytes (Hexenwail
+0.8.1.6, ImageMagick 7.1.2-36, Linux, 2026-12-17). If either dimension
+is too small, retake the shot at a higher resolution. If the JPEG is
+**400,000 bytes or more**, repeat from the original PNG with a lower
+quality, such as `80`, and check again. Open the JPEG before sending it.
+
 ## Adding news
 
 Use `content/news/` and include the title, date, authors and tags. Write the
@@ -174,9 +197,8 @@ and example in an issue and we'll run the extraction.
 ## Style
 
 - The title is the page heading. Start sections with `##` and subsections with `###`.
-- Screenshots: use JPEG, at least 1600 pixels wide and 900 high, under
-  400,000 bytes. If the file is too large, lower the JPEG quality
-  rather than shrinking the picture below those dimensions.
+- [Screenshots](#screenshot): use JPEG, at least 1600 pixels wide and 900 high,
+  under 400,000 bytes.
 - Credit authors by the name they use, and link their own site over ours.
 - Date anything that can go stale.
 - Write in plain sentences. This is documentation, not marketing.
