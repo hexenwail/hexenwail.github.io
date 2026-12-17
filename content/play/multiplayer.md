@@ -4,7 +4,7 @@ description: "Hexen II's own multiplayer and HexenWorld: how to host, how to joi
 weight: 55
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: local co-op joins with h2ded and hwsv; two local HexenWorld clients, arena changes, time and frag limits. Mods: collection and standalone checksums, files, guides and bindings, not live matches."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: local co-op joins with h2ded and hwsv; two local HexenWorld clients, arena changes, time and frag limits; custom rotation and return to stock at the time limit. Mods: collection and standalone checksums, files, guides and bindings, not live matches."
 ---
 
 Hexen II has two kinds of multiplayer, and they do not mix: a server of one kind cannot take
@@ -250,6 +250,31 @@ whichever comes first. Set either limit to `0` to disable it. If play
 freezes at the limit, **wait five seconds, then press Attack** to advance.
 The [built-in rotation](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/hw/dmlevels.hc#L100-L119)
 runs `hwdm1` through `hwdm5`, then `ravdm1` through `ravdm5` and back.
+
+#### Choose your own map cycle {#map-cycle}
+
+To alternate between `hwdm1` and `hwdm3` without a mod, enter these
+lines in the **hwsv server terminal** before the round ends:
+
+```
+localinfo hwdm1 hwdm3
+localinfo hwdm3 hwdm1
+```
+
+The first map on each line is the current arena, the second is next.
+Type `localinfo` alone to check both rules. They don't interrupt play.
+At the limit, `hwdm1` goes straight to `hwdm3`, then back to `hwdm1`
+after the next round. Even if you switch immediately with `map hwdm3`,
+the next round still starts on `hwdm1`.
+
+To restore the built-in cycle, clear both rules with empty quotes:
+
+```
+localinfo hwdm1 ""
+localinfo hwdm3 ""
+```
+
+Now a round on `hwdm1` leads to `hwdm2` again.
 
 ### Let other players join {#lan-coop}
 
