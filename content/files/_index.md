@@ -1,6 +1,6 @@
 ---
 title: "Downloads"
-description: "Engines, tools, mods and patches with SHA-256 checksums and source links."
+description: "Engines, tools, mods, map packs and patches with SHA-256 checksums and source links."
 ---
 
 [Search by filename or checksum](/search/), or use **Find** in your browser on this page.
@@ -24,6 +24,13 @@ If **Download** fails, try a **Mirror** for the same file on an independent
 host. An **Alternate** is another copy from the same provider. Both should
 match the byte count and checksum shown here. Release pages, project sites
 and checksum lists are references, not mirrors.
+
+## Choosing a map pack
+
+For a short single-player quest, try [Ahumado’s Skull](#ahumados-skull).
+For a full campaign, start [Fortress of Four Doors](#fortress-of-four-doors).
+Hosting deathmatch? [DM Pak](#dm-pak) has five arenas. For single levels
+and packs inside larger collections, browse [Maps & Mods](/maps/).
 
 ## Which mod do I need?
 

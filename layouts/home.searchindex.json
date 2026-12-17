@@ -46,7 +46,7 @@
     {{- with .Params.readme }}{{ $extra = $extra | append . }}{{ end -}}
   {{- else if and .IsSection (eq $section "files") -}}
     {{- /* Match every term against one package, not the combined catalogue. */ -}}
-    {{- range hugo.Data.files.entries -}}
+    {{- range partialCached "download-entries.html" . -}}
       {{- $filename := partial "download-filename.html" . -}}
       {{- $docs = $docs | append (dict
             "t" (printf "%s %s" .name .version)

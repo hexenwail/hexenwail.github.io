@@ -1,0 +1,23 @@
+{{- /* Keep the archive, mirrors and checksum on the map page. Only the
+       choice of standalone packs and their distribution terms live here. */ -}}
+{{- $entries := hugo.Data.files.entries -}}
+{{- range hugo.Data.files.packs -}}
+  {{- $pack := . -}}
+  {{- with site.GetPage (printf "/maps/%s" .map) -}}
+    {{- $file := .Params.download -}}
+    {{- if or (not $file) (eq $file.file false) (not $file.mirrors) (not (findRE `^[1-9][0-9]*(,[0-9]{3})* bytes$` ($file.size | default ""))) -}}
+      {{- errorf "%s: listed map packs need a direct download, an exact byte count and a fallback" .File.Path -}}
+      {{- continue -}}
+    {{- end -}}
+    {{- $entries = $entries | append (merge $file (dict
+          "id" $pack.map "category" "map-packs" "name" .Title
+          "version" (.Params.version | default (delimit .Params.modes ", "))
+          "author" (delimit .Params.authors ", ") "date" .Params.released
+          "bytes" (int (replace (strings.TrimSuffix " bytes" $file.size) "," ""))
+          "license" $pack.license "desc" .Description "guide" $pack.guide
+        )) -}}
+  {{- else -}}
+    {{- errorf "data/files.yaml: unknown map pack %q" $pack.map -}}
+  {{- end -}}
+{{- end -}}
+{{- return $entries -}}
