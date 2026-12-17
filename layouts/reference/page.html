@@ -72,13 +72,24 @@
 
         {{ $name := .Title }}
         {{ $uses := where (where site.RegularPages "Section" "modding") "Params.entities" "intersect" (slice $name) }}
-        {{ if not (or $uses .Params.ravenMaps) }}
-          {{ errorf "%s: supply a tutorial example or a shipped map placement" $name }}
+        {{ if not (or $uses .Params.ravenMaps .Params.sourceMaps) }}
+          {{ errorf "%s: supply a tutorial, an editable example or a shipped map placement" $name }}
         {{ end }}
         {{ with $uses }}
           <h2 class="sec-head">Related guides</h2>
           <ul class="bare tight">
             {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          </ul>
+        {{ end }}
+
+        {{ with .Params.sourceMaps }}
+          <h2 class="sec-head" id="source-maps">Editable examples</h2>
+          <p class="small">Save the source beside <a href="{{ "modding/getting-set-up/room.wad" | relURL }}" download>room.wad</a>.
+            Check the <a href="{{ "modding/getting-set-up/" | relURL }}#source-maps">build notes</a> before compiling.</p>
+          <ul class="bare tight small mono">
+            {{ range sort . "path" }}
+              <li><a href="{{ .path | relURL }}" download>{{ path.Base .path }}</a> <span class="muted">&times;{{ .count }}</span></li>
+            {{ end }}
           </ul>
         {{ end }}
 
