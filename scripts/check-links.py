@@ -13,7 +13,8 @@ Checks:
      site is designed around; letting it go unmeasured defeats the point.
   5. --external verifies catalogue and map downloads against SHA-256 and known
      byte counts, probes map landing pages, checks Discord invites via the API
-     and probes other links with HEAD, falling back to GET when refused.
+     and probes the port directory, storefronts and community links with
+     HEAD, falling back to GET when refused.
      It also compares the Hexenwail packages to the latest public release.
      Server addresses are compared with their public listings, not probed.
      Off by default.
@@ -403,6 +404,10 @@ def _listing_url(server):
     return None
 
 
+def _web_url(url):
+    return isinstance(url, str) and re.fullmatch(r"https?://[^/?#\s@]+(?:[/?#]\S*)?", url)
+
+
 def check_verified(community_yaml, max_age: int) -> int:
     if not community_yaml:
         return 0
@@ -411,6 +416,8 @@ def check_verified(community_yaml, max_age: int) -> int:
     for key in ("places", "projects", "people", "servers"):
         for rec in community_yaml.get(key, []):
             label = rec.get("name", "<unnamed>")
+            if key != "servers" and not _web_url(rec.get("url")):
+                fail(f"{key}/{label}: expected an HTTP(S) URL without credentials")
             v = rec.get("verified")
             if not v:
                 fail(f"{key}/{label}: missing `verified:` date")
@@ -426,6 +433,15 @@ def check_verified(community_yaml, max_age: int) -> int:
                 fail(f"{key}/{label}: verification date is in the future")
             elif age > max_age:
                 fail(f"{key}/{label}: last verified {age} days ago (limit {max_age})")
+            if key == "projects" and ("commit" in rec or re.fullmatch(
+                    r"https://github\.com/[^/]+/[^/]+/?", str(rec.get("url")))):
+                try:
+                    commit = dt.date.fromisoformat(str(rec.get("commit")))
+                except ValueError:
+                    fail(f"projects/{label}: expected a `commit:` date for the default branch")
+                else:
+                    if commit > when:
+                        fail(f"projects/{label}: commit is newer than the verification date")
     for server in community_yaml.get("servers", []):
         label = server.get("name", "<unnamed>")
         for field in ("name", "client", "map", "region"):
@@ -529,7 +545,7 @@ def _map_downloads(directory):
                 continue
             key = "url" if i else "primary"
             url = link.get(key)
-            if not isinstance(url, str) or not re.fullmatch(r"https?://[^/?#\s@]+(?:[/?#]\S*)?", url):
+            if not _web_url(url):
                 fail(f"{path}: {field}.{key} must be an HTTP(S) URL without credentials")
                 continue
             direct = link.get("file", i == 0)
@@ -543,17 +559,55 @@ def _map_downloads(directory):
                 yield url, digest, size
 
 
+class _DirectoryLinks(HTMLParser):
+    """Only follow published article links, not navigation, assets or example code."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_main = False
+        self.urls = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+        elif tag == "a" and self.in_main:
+            href = dict(attrs).get("href") or ""
+            if href.startswith(("https://", "http://")):
+                if _web_url(href):
+                    self.urls.add(href)
+                else:
+                    fail("directory link: expected an HTTP(S) URL without credentials")
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+
+
+def _directory_links(public):
+    for section in ("links", "play/get-the-game"):
+        path = Path(public, section, "index.html")
+        if not path.is_file():
+            fail(f"missing directory: /{section}/")
+            continue
+        parser = _DirectoryLinks()
+        parser.feed(path.read_text(encoding="utf-8"))
+        parser.close()
+        if not parser.urls:
+            fail(f"no outbound links found in /{section}/")
+        yield from parser.urls
+
+
 def _open_link(url, method):
     headers = {"User-Agent": "thyrion-linkcheck"}
     request = urllib.request.Request(url, method=method, headers=headers)
     try:
         return urllib.request.urlopen(request, timeout=30)
     except urllib.error.HTTPError as exc:
-        if method != "HEAD" or exc.code not in (403, 405, 501):
+        if method != "HEAD" or exc.code not in (403, 405, 500, 501):
             raise
         exc.close()
-    # Some hosts refuse HEAD for every path, even a missing page. Open the
-    # page as a browser would; the caller only reads bodies for downloads.
+    # Some hosts refuse HEAD on every path, or error while rendering it
+    # (PalmDB). Check the actual GET status before declaring the link dead.
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30)
 
 
@@ -651,7 +705,8 @@ def _check_server_list(url, response, servers):
             fail(f"{url}: {server.get('name', '<unnamed>')} ({address}) not advertised; recheck the listing and join")
 
 
-def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums=None) -> int:
+def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums=None,
+                   directory_links=()) -> int:
     urls = {}
     downloads = {}
     listings = {}
@@ -675,9 +730,11 @@ def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums
                 return  # Keep the known byte count.
         downloads[url] = digest, size
 
+    for url in directory_links:
+        add(url)
     for key in ("places", "projects", "people", "servers"):
         for rec in (community_yaml or {}).get(key, []):
-            if rec.get("url"):
+            if _web_url(rec.get("url")):
                 add(rec["url"])
             if key == "servers" and _server_address(rec.get("address")):
                 url = _listing_url(rec)
@@ -792,7 +849,7 @@ def main() -> int:
         release_sums = _check_hexenwail_release(files_yaml) if files_yaml else None
         n_ext = int(bool(files_yaml))  # latest-release API
         n_ext += check_external(community_yaml, files_yaml, _map_downloads("content/maps"),
-                                release_sums=release_sums)
+                                release_sums=release_sums, directory_links=_directory_links(args.public))
 
     print(f"routes:            {len(routes)}")
     print(f"internal links:    {n_links}")

@@ -307,6 +307,32 @@ class Downloads(unittest.TestCase):
                 self.assertTrue(self.check(mirrors=[{"url": self.entry["primary"] + suffix}]))
 
 
+class CommunityDirectory(unittest.TestCase):
+    def setUp(self):
+        cl.fails.clear()
+        self.addCleanup(cl.fails.clear)
+        self.today = cl.dt.date.today()
+
+    def test_missing_or_private_addresses_cannot_count_as_verified(self):
+        for group, url in (("places", ""), ("people", "https://user@host"),
+                           ("projects", "github.com/owner/repo")):
+            with self.subTest(group=group):
+                cl.fails.clear()
+                cl.check_verified({group: [dict(name="Example", verified=self.today, url=url)]}, 90)
+                self.assertIn(group + "/Example", cl.fails[0])
+                self.assertNotIn("user@", cl.fails[0])
+
+    def test_repository_history_is_as_of_the_review(self):
+        project = dict(name="Editor", verified=self.today, url="https://github.com/owner/repo")
+        cl.check_verified({"projects": [project, project | {"commit": self.today + cl.dt.timedelta(days=1)}]}, 90)
+        self.assertIn("commit:", cl.fails[0])
+        self.assertIn("newer than", cl.fails[1])
+        cl.fails.clear()
+        cl.check_verified({"projects": [project | {"commit": "1999-01-01"},
+                                        project | {"url": "https://example.com/mod"}]}, 90)
+        self.assertEqual(cl.fails, [])
+
+
 class ServerListings(unittest.TestCase):
     def setUp(self):
         cl.fails.clear()
@@ -509,10 +535,15 @@ class DownloadSweep(unittest.TestCase):
                     self.send_error(403)
                 elif self.path == "/missing":
                     self.send_error(501)
+                elif self.path in ("/head-error", "/server-error"):
+                    self.send_error(500)
                 else:
                     self.send_error(405)
 
             def do_GET(self):
+                if self.path == "/server-error":
+                    self.send_error(500)
+                    return
                 if self.path in ("/gone", "/missing", "/removed"):
                     self.send_error(404)
                     return
@@ -539,10 +570,29 @@ class DownloadSweep(unittest.TestCase):
         self.entry = dict(primary=self.root + "/file", mirrors=[{"url": self.root + "/source"}],
                           bytes=7, sha256=hashlib.sha256(b"archive").hexdigest().upper())
 
+    def test_published_directory_links_share_the_download_sweep(self):
+        with tempfile.TemporaryDirectory() as d:
+            for section, target in (("links", "/gone#files"), ("play/get-the-game", "/file")):
+                path = Path(d, section, "index.html")
+                path.parent.mkdir(parents=True)
+                path.write_text(f'<nav><a href="{self.root}/unused">Nav</a></nav>'
+                                f'<main><a href="{self.root}{target}">Get it</a>'
+                                '<a href="../">Home</a><!-- <a href="https://invalid"> --></main>'
+                                f'<footer><a href="{self.root}/other">Other</a></footer>')
+            entry = self.entry | {"mirrors": [], "sha256": "0" * 64}
+            checked = cl.check_external(None, {"entries": [entry]}, directory_links=cl._directory_links(d))
+            self.assertEqual(checked, 2)
+            self.assertIn("expected SHA-256", cl.fails[0])
+            self.assertIn("/gone -> HTTP 404", cl.fails[1])
+
     def test_landing_page_accepts_get_but_not_head(self):
         cl.check_external(None, {"entries": [self.entry]})
         self.assertEqual(cl.fails, [])
         self.assertEqual(cl.warns, [])
+
+    def test_head_server_error_uses_the_status_of_the_page(self):
+        cl.check_external(None, None, directory_links=[self.root + "/head-error", self.root + "/server-error"])
+        self.assertEqual(cl.fails, [f"dead outbound link: {self.root}/server-error -> HTTP 500"])
 
     def test_refused_head_does_not_hide_a_missing_page(self):
         for path in ("/gone", "/missing", "/removed"):
