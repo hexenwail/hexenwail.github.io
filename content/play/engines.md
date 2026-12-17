@@ -4,7 +4,7 @@ description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is f
 weight: 20
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.3 demo: Win64 under Wine 11, installer script in PowerShell 7 on Linux (not native Windows)"
+verifiedAgainst: "Hexenwail 0.8.1.3 demo: Win64 under Wine 11, installer in PowerShell 7 on Linux. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc or native Windows test"
 ---
 
 The 1997 executable does not work well on modern systems. These engines read
@@ -23,8 +23,8 @@ the original game data, but they don't all speak the same multiplayer protocol.
 For **uHexen2 1.5.9**, extract the [Windows x86-64 ZIP](/files/#uhexen2),
 [32-bit Windows ZIP](/files/#uhexen2-win32) or [Linux x86-64 TGZ](/files/#uhexen2-linux) into a new folder. Inside
 `hexen2-1.5.9`, put your [retail](/play/get-the-game/) `pak0.pak` and
-`pak1.pak` in `data1`. Keep the loose files supplied by the port. For an
-unpatched CD copy, run the included `h2patch` to update the paks to 1.11.
+`pak1.pak` in `data1`. Keep the loose files supplied by the port. If you
+copied the files from CD, [check the PAK versions](#cd-patch) before playing.
 
 - **Windows:** launch `glh2.exe` (OpenGL) or `h2.exe` (software).
 - **Linux:** check `README.deps` for the SDL 1.2, Ogg/Vorbis and libmad
@@ -33,6 +33,35 @@ unpatched CD copy, run the included `h2patch` to update the paks to 1.11.
 
 For **HexenWorld**, [get the matching client](/play/multiplayer/#hammer-of-thyrion).
 The Windows and Linux base packages alone can't join those servers.
+
+### Check an original CD install {#cd-patch}
+
+`h2patch` updates **copies** of the original 1.03 retail PAKs to 1.11
+in place. It's not a dry run. Keep the originals safe and close the game.
+Don't use it on the demo or on `portals/pak3.pak`.
+
+On Linux, open a terminal in `hexen2-1.5.9`, **one level above** `data1/`.
+Keep `patchdat/` beside `data1/`. Make the two copies writable and run:
+
+```sh
+chmod u+w data1/pak0.pak data1/pak1.pak
+./h2patch
+```
+
+**Read both results**, not just the last line.
+
+- `already patched (v1.11)` followed by `checksumming... OK` for both
+  files means you're done. `0 file(s) patched` is normal here.
+- `checksum mismatch!` means **stop and recopy that PAK**. The patcher
+  [skips a damaged file of the expected size](https://github.com/sezero/uhexen2/blob/uhexen2-1.5.9/h2patch/h2patch3.c#L733-L745)
+  and can still exit successfully.
+- `cannot find!` means one of the two files is missing. Check the
+  directory and lowercase filenames. `not supported by h2patch!` can
+  mean you've copied the demo PAK instead of retail.
+
+If any files were patched, run `./h2patch` again and check for two `OK`
+results. For a second check, compare `md5sum data1/pak0.pak data1/pak1.pak`
+with the two values in `docs/README` inside the package.
 
 ### Shanjaq’s fork {#shanjaq}
 

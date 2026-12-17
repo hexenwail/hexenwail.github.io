@@ -17,7 +17,7 @@ Checked on 2026-12-11. Prices change; the store page is the authority.
 |---|---|---|---|
 | [Steam](https://store.steampowered.com/app/9060/HeXen_II/) | "HeXen II" | $4.99 | Windows only, as sold. The page does not mention Portal of Praevus. |
 | [GOG](https://www.gog.com/en/game/hexen_ii) | "Hexen II" | $4.99 | DRM-free, Windows only, as sold. The page does not mention Portal of Praevus, and buyers' reviews say it is not included. |
-| Original CD | depends on the pressing | — | `data1` is all you need off the disc. |
+| Original CD | depends on the pressing | — | Copy `data1`. For Hammer of Thyrion, [check for the 1.11 update](/play/engines/#cd-patch). |
 
 "Windows only" is what the stores support. The data files themselves work with every
 engine on every platform: buy on either store, then copy the files out.
