@@ -48,7 +48,7 @@
      stacked top bar on narrow screens with a single display change. */}}
 <div class="frameset">
 
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Site">
     <a class="brand" href="{{ "/" | relURL }}">
       <img class="brand-logo" src="{{ "images/hex2logo.jpg" | relURL }}" alt="Hexen II" width="174" height="61">
       <span class="brand-text">
@@ -73,7 +73,7 @@
   </aside>
 
   <div class="content">
-    <main id="main">
+    <main id="main" tabindex="-1">
       {{ block "main" . }}{{ end }}
     </main>
 

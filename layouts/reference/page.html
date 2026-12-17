@@ -16,8 +16,8 @@
         {{ .Content }}
 
         {{ with .Params.keys }}
-          <h2>Keys</h2>
-          <div class="db-table-wrap">
+          <h2 id="keys">Keys</h2>
+          <div class="db-table-wrap" role="region" aria-labelledby="keys" tabindex="0">
             <table class="db-table">
               <thead><tr><th>Key</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
               <tbody>
@@ -35,8 +35,8 @@
         {{ end }}
 
         {{ with .Params.spawnflags }}
-          <h2>Spawnflags</h2>
-          <div class="db-table-wrap">
+          <h2 id="spawnflags">Spawnflags</h2>
+          <div class="db-table-wrap" role="region" aria-labelledby="spawnflags" tabindex="0">
             <table class="db-table">
               <thead><tr><th>Bit</th><th>Value</th><th>Name</th><th>Effect</th></tr></thead>
               <tbody>

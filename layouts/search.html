@@ -10,7 +10,7 @@
     <form class="searchbox" id="searchbox" role="search" onsubmit="return false;" hidden>
       <label class="visually-hidden" for="q">Search the site</label>
       <input type="search" id="q" autocomplete="off" spellcheck="false"
-             placeholder="entity name, map, author, &ldquo;rotating door&rdquo;&hellip;">
+             aria-describedby="searchstatus" placeholder="Entity, map, author&hellip;">
       <p class="muted small" id="searchstatus">Loading index&hellip;</p>
     </form>
 
@@ -34,7 +34,7 @@
 
     <section id="fallback">
       <h2 class="sec-head">Browse everything</h2>
-      <nav class="filters">
+      <nav class="filters" aria-label="Sections">
         {{ range site.Sections.ByTitle }}
           {{ if ne .Section "moved" }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
         {{ end }}
@@ -84,8 +84,8 @@
         {{ end }}
       </ul>
 
-      <h3 class="cat-head">Tags</h3>
-      <nav class="filters">
+      <h3 class="cat-head" id="tags">Tags</h3>
+      <nav class="filters" aria-labelledby="tags">
         {{ range $t, $p := (index site.Taxonomies "tags") }}
           <a class="chip" href="{{ "tags/" | relURL }}{{ $t | urlize }}/">{{ $t }} <span class="muted">{{ len $p }}</span></a>
         {{ end }}
