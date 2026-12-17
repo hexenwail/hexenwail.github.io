@@ -64,6 +64,27 @@ later builds included one but could not use it. The GitHub bundle does not updat
 Usually the rips are in the wrong folder or still named `trackNN`. Portal of Praevus rips go
 in `portals/music`, not `data1/music`. See [Music from your CDs](/play/music/#troubleshooting).
 
+## Linux: `GLIBC_2.43` not found {#glibc}
+
+This error occurs before the engine looks for game files. Both the 0.8.1.3
+Linux ZIP and the AppImage use the same executable. Switching between them or
+downloading the demo again won't fix it. Don't replace the system C library.
+
+Use the [browser version](https://hexenwail.github.io/hexenwail/) or the separately
+built [Flatpak](/play/engines/#linux). With Flatpak installed and Flathub configured
+for the runtime, download the `.flatpak` from the
+[release page](https://github.com/hexenwail/hexenwail/releases) and run these
+commands in your download folder (adjust the version if necessary):
+
+```sh
+flatpak install --user ./hexenwail-0.8.1.3.flatpak
+flatpak run io.github.hexenwail.hexenwail
+```
+
+With no game data installed, the launcher offers to download the demo.
+Already have the game? Put your complete `data1` folder under
+`~/.var/app/io.github.hexenwail.hexenwail/.hexen2/` first.
+
 ## It will not start: "Couldn't create gl context" or "Required GL 4.3 shader functions not found"
 
 Hexenwail needs OpenGL 4.3. Any graphics hardware from the last decade has it, but some
