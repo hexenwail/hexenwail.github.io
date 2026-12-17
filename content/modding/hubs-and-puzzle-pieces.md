@@ -4,7 +4,7 @@ description: "Build two connected maps. Carry the Bones of Loric from one room t
 weight: 40
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.3 on Linux with retail Hexen II"
+verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.6 on Linux with retail Hexen II"
 authors: ["Editor"]
 entities: ["trigger_changelevel", "info_player_start", "puzzle_piece", "puzzle_static_piece", "func_door"]
 tags: ["mapping-academy", "hubs"]
@@ -59,9 +59,9 @@ also fire matching entities in the map you're leaving.
 
 In single player the game saves the map you leave and restores it on
 your next visit. A door that normally closes after a few seconds still
-closes. This one stays up because it's a [puzzle door](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/doors.hc#L988-L992).
+closes. This one stays up because it's a [puzzle door](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/h2/doors.hc#L988-L992).
 The editor's `END_OF_UNIT` and `END_OF_EPISODE` flags
-[don't clear the hub](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/client.hc#L349-L369).
+[don't clear the hub](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/h2/client.hc#L349-L369).
 
 ## Puzzle pieces
 
@@ -79,9 +79,35 @@ Follow `keep1` through the two maps. Three different entities use it:
   `targetname` shows the `keep1` model above the plinth. It's not another
   pickup. Set its height yourself; it won't drop to the floor.
 
-To require two items, add a second pickup with a different model ID and put
-that ID in `puzzle_piece_2` on the same door. The door checks up to four
-IDs. Leave `no_pp` (128) off: it reverses the test.
+## Require two pieces {#two-pieces}
+
+Add a Treasury Key off the straight path so you can try the door with
+just the bones. In TrenchBroom, edit the same two maps:
+
+1. In `hubbones.map`, duplicate the `puzzle_piece` at `0 0 40`. Set the
+   **copy's** `origin` to `96 0 40`, `puzzle_id` to `trkey` and `netname`
+   to `Treasury Key`. It drops to the floor between the right-hand pillars.
+2. In `hubgate.map`, select the `func_door`. Keep `puzzle_piece_1` = `keep1`
+   and add `puzzle_piece_2` = `trkey`. Keep `spawnflags` = `64` (`remove_pp`
+   on, `no_pp` off). The door checks up to four IDs; `no_pp` (128)
+   reverses the test. Change `no_puzzle_msg` from `21` to `27` so the
+   same hint works whichever piece is missing.
+3. Save, rebuild and copy **both** BSPs as above. Start fresh with `map hubgate`.
+
+Walk backwards through the arch, then straight over the step and out
+the far arch. With only the bones, touching the door gives **“The door
+is barred”**. It stays shut and you keep the bones. The key alone gives
+the same result.
+
+Go back to `hubbones`. From the empty step, strafe right to collect the
+key, then return to the middle and continue through the arch. Touch the
+door with both pieces. It rises and takes both; only the bones appear
+on the altar. To check in single player, enter `edict 1` in the console:
+`puzzle_inv1` and `puzzle_inv2` held `keep1` and `trkey` before the touch
+and are now empty.
+
+Make one more round trip. Both pickup spots stay empty, the door stays
+open and the altar still shows the bones.
 
 ## Common failures
 
