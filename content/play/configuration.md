@@ -1,10 +1,10 @@
 ---
 title: "First-run configuration"
-description: "Set up music, change resolution with a timed fallback, adjust brightness and frame rate, and switch to WASD and mouse look."
+description: "Set up music, change resolution with a timed fallback, adjust brightness and frame rate, and configure WASD, mouse look or a controller."
 weight: 30
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo"
+verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo. Controller: 0.8.1.6 on Linux with SDL virtual pads and an unmapped virtual stick, including a restart"
 ---
 
 Start with the menus. To try a console command, open a level, press the
@@ -165,3 +165,38 @@ To check the result, open the console in a level and type `bind mouse2`
 or `bind mouse3` without a command. For example, `bind mouse2 +jump`
 assigns right-click to **Jump / Swim Up**. It replaces the button's old
 action, so note that first. [Button still not working?](/play/troubleshooting/#mouse-buttons)
+
+## Controller
+
+Plug in your pad, even after launch. Under **Options → Controller**, leave
+**Gamepad Enabled** on (`gamepad 1`) and use **Left/Right** on **Device** to
+choose a pad by name. By default the left stick moves and the right stick
+looks around.
+
+**Device says “none”?** If you started with `-nojoy` or `-nogamepad`, remove
+that option and restart. Otherwise check `joy_device` in the console.
+`-1` tells Hexenwail not to open a mapped pad, even if you reconnect it.
+With Gamepad Enabled on, use `joy_device 0` for the first pad or `joy_device 1`
+for the second. These are positions in the connected list, not permanent IDs.
+
+**Change a button.** On an SDL-mapped pad, `GP_A` means the bottom face
+button, regardless of its label. Type `bind GP_A` and note the old action.
+To make it select the next weapon, quote the whole command and check it:
+
+```
+bind GP_A "impulse 10"
+bind GP_A
+```
+
+Bindings and device settings survive a normal quit. To undo, bind the old
+action again (`bind GP_A +jump` for the default), or use `unbind GP_A` if
+it was unbound.
+
+**Unmapped joystick?** `joystick 1` opens the first unmapped stick alongside
+the pad. It doesn't turn a mapped pad into a raw joystick. To identify a
+button, type `in_debugkeys 1`, press the button, then type `in_debugkeys 0`
+right away. **The trace includes typed text.** In the [startup log](/play/troubleshooting/#startup-log),
+look for `joystick -> JOY1` or a similar line. Use that button name instead
+of `GP_A` above. `joystick 0` releases the stick. See
+[Controls](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/USAGE.md#controls)
+for hat and axis setup.
