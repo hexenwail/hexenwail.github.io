@@ -3,16 +3,24 @@ category: brush
 games:
 - Portal of Praevus
 - HexenWorld
-summary: 'Portal of Praevus''s train: a platform that follows path_corners, with turning and stop control.'
+summary: A mission-pack train with extra turning, model and sound options.
 body: |
-  The mission pack's train. It spawns at the first `path_corner` it targets and, if a button or trigger targets it, waits to be activated. Angles are 'pitch yaw roll'; corners can change its speed and turn it, and a rotating train needs an origin brush.
+  Set `MissionPack` (1) on `worldspawn` in Portal of Praevus or HexenWorld. With that bit set, both train classnames use the mission-pack rules. With it clear, `func_train_mp` calls the [original train](/reference/func_train/) instead. Hexen II itself only knows `func_train`.
 
-  `wait` -1 stops it for good, -2 blows it up at the end of its path (set `thingtype`), -3 stops it until the next trigger. It is defined in Portal of Praevus's and HexenWorld's game code, not the original game's.
+  The first `path_corner` places the train and can set its starting angles. Leave the train unnamed to start automatically, or name it to wait for a trigger. Keep the corners linked, even at a stop. The first corner's `wait` only matters when the train returns there. A rotating brush needs an origin brush.
+
+  For one trip per trigger, use `TOGGLE` with a non-zero `wait`, as on the `t60` prayer wheel in `tibet4.bsp`. It uses `func_train` under mission-pack rules, with `-3` at both corners. A zero wait on the train and corners bypasses the stop check entirely. Without `TOGGLE`, `-3` alone stops the train but a normal use does not schedule the next leg. Compare the [Portal of Praevus](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/portals/plats_mp.hc#L48-L627) and [HexenWorld](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/hw/plats_mp.hc#L53-L632) train code.
+
+  For the example use the lift brush from `func_train`, the two barge stops from [path_corner](/reference/path_corner/) and a button targeting `barge`.
 keys:
 - key: target
   type: string
   default: ''
-  desc: First path_corner.
+  desc: Required. Name of the first path_corner.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a button or trigger to start the train.
 - key: speed
   type: float
   default: '100'
@@ -24,15 +32,42 @@ keys:
 - key: wait
   type: float
   default: '0'
-  desc: -1 stop forever, -2 blow up, -3 wait for the next trigger.
+  desc: Pause in seconds at each stop. A non-zero destination wait replaces this for subsequent legs.
+    -1 stops permanently, -2 breaks the train apart, -3 is a stop used with TOGGLE.
+- key: pausetime
+  type: float
+  default: '0'
+  desc: Seconds before breaking apart at a stop with wait -2.
+- key: health
+  type: float
+  default: '0'
+  desc: Give the train hit points to let damage break it apart.
+- key: thingtype
+  type: integer
+  default: '0'
+  desc: Debris material. Zero (glass) becomes 1 (grey stone) if the train starts with health or wait -2.
 - key: dmg
   type: float
   default: '2'
-  desc: Damage when blocked.
+  desc: Damage when blocked. Use -1 with a positive anglespeed to throw the obstruction instead.
 - key: soundtype
   type: integer
   default: '0'
-  desc: 0 none, 1 ratchet metal, 2 pulleys, 3 sliding, 8 rolling boulder, 9 prayer wheel.
+  desc: 0 none, 1 ratchet metal, 2 pulleys, 3 sliding, 4 standard platform, 5 medieval platform,
+    6 guillotine, 7 chain, 8 rolling boulder, 9 prayer wheel.
+- key: level
+  type: integer
+  default: '0'
+  desc: 1 removes distance falloff for train sounds in Portal of Praevus. HexenWorld still attenuates
+    movement and the stops at -1 and -3.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Non-zero sets fixed brightness on the train or attached model.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Starting pitch, yaw and roll of the attached model.
 - key: weaponmodel
   type: string
   default: ''
@@ -41,19 +76,20 @@ spawnflags:
 - bit: '0'
   value: '1'
   name: invisible
-  desc: Not drawn.
+  desc: Not drawn and not solid.
 - bit: '1'
   value: '2'
   name: TOGGLE
-  desc: Each trigger starts or stops it.
+  desc: Stop at a corner with a non-zero wait until triggered again. A zero effective wait skips the stop.
 - bit: '2'
   value: '4'
   name: RETURN
-  desc: Goes back along its path.
+  desc: A second use while moving requests a stop at the first corner on the forward route. Give it
+    a non-zero wait so the train checks for the stop.
 - bit: '3'
   value: '8'
   name: TRANSLUCENT
-  desc: Drawn translucent.
+  desc: Drawn translucent and not solid.
 - bit: '4'
   value: '16'
   name: SLOPE
@@ -61,7 +97,7 @@ spawnflags:
 - bit: '5'
   value: '32'
   name: ANGLEMATCH
-  desc: Takes each corner's angles.
+  desc: Make the attached model turn with the train.
 - bit: '6'
   value: '64'
   name: USE_ORIGIN
@@ -73,11 +109,15 @@ spawnflags:
 related:
 - path_corner
 - func_train
+- worldspawn
 example: |
   {
   "classname" "func_train_mp"
+  "targetname" "barge"
   "target" "barge_corner_1"
   "speed" "64"
+  "spawnflags" "2"
+  "soundtype" "2"
   }
 ravenMaps:
 - map: thomas.bsp

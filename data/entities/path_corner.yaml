@@ -6,32 +6,43 @@ games:
 - HexenWorld
 summary: A waypoint for trains and walking monsters.
 body: |
-  Corners chain through `target`; a monster walks on toward the next one, and a train moves to it. For trains a corner can also set a new speed and turn the train.
+  Give each corner a unique `targetname` and aim its `target` at the next one. A [patrolling monster](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/h2/path.hc#L9-L41) follows the chain until it starts fighting. The first corner of a train route places the train without applying the corner's wait. Even a permanent stop needs an onward link.
+
+  See the [two-stop lift](/reference/func_train/) for a complete route. A [base train](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/h2/plats.hc#L338-L404) only reads the corner's speeds when it turns on the way there. Those [new speeds carry over](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/h2/subs.hc#L357-L365) to later legs. A [mission-pack train](/reference/func_train_mp/) also reads `speed` on straight runs.
 keys:
 - key: targetname
   type: string
   default: ''
-  desc: Its name.
+  desc: Required. Name used by the train, monster or preceding corner.
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Waypoint coordinates. Normally the minimum corner of the train's bounding box goes here.
 - key: target
   type: string
   default: ''
-  desc: The next corner.
+  desc: Name of the next corner. For a shuttle, link the two stops to each other.
 - key: wait
   type: float
   default: '0'
-  desc: Seconds to pause here.
+  desc: Train pause in seconds on arrival. -1 stops the train, -2 breaks it apart. Zero clears the base
+    train's wait but keeps a mission-pack train's previous wait. For a patrolling monster, -2 removes it.
 - key: speed
   type: float
   default: '0'
-  desc: New train speed from here; 0 keeps the last.
+  desc: Train speed in units per second on the way to this corner. Zero keeps the current speed.
 - key: angles
   type: vector
   default: 0 0 0
-  desc: How much to turn the train by.
+  desc: 'Relative turn in degrees (pitch yaw roll). Use 0 90 0 for a quarter turn about the vertical axis.'
+- key: mangle
+  type: vector
+  default: 0 0 0
+  desc: A non-zero vector overrides angles for the turn.
 - key: anglespeed
   type: float
   default: '0'
-  desc: New turning speed.
+  desc: Degrees per second for a turn during travel. Zero keeps the current rate.
 spawnflags:
 - bit: '0'
   value: '1'
@@ -45,6 +56,15 @@ example: |
   "classname" "path_corner"
   "targetname" "barge_corner_1"
   "target" "barge_corner_2"
+  "origin" "32 -32 8"
+  "wait" "2"
+  }
+  {
+  "classname" "path_corner"
+  "targetname" "barge_corner_2"
+  "target" "barge_corner_1"
+  "origin" "32 -32 72"
+  "wait" "2"
   }
 ravenMaps:
 - map: thomas.bsp

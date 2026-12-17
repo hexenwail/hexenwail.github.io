@@ -1,0 +1,152 @@
+name: func_train
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A moving platform that carries riders along a chain of path corners.
+body: |
+  Point the train at a [path_corner](/reference/path_corner/). The first corner positions the bottom south-west corner of the brush, not its centre. Its `wait` does not delay the first departure. Leave the train unnamed to start automatically, or give it a `targetname` and fire a button or trigger at that name. A turn needs an origin brush.
+
+  Give **every** corner a `target`, even the last stop. The [original train code](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/h2/plats.hc#L240-L522) checks for the next link before moving. Put the pause on the **destination**: a positive `wait` is in seconds, zero schedules the next leg after 0.1 seconds, `-1` parks the train and `-2` breaks it into chunks. Both trains in `castle4.bsp` stop at a corner with `wait` set to `-1` and a link back to the start.
+
+  The example fits the [starter room](/modding/getting-set-up/mymap.map). The lift travels 64 units in one second and pauses for two seconds at each landing. For a button-operated lift, give the train a `targetname`, aim a button at it and set `TOGGLE` (2). Press once at each landing. To keep cycling until told to go home, use `RETURN` (4) instead, as on train `t66` in `meso2.bsp`.
+
+  In [Portal of Praevus](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/portals/plats.hc#L458-L466) and [HexenWorld](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/hw/plats.hc#L457-L465), setting `MissionPack` (1) on `worldspawn` switches this same classname to [func_train_mp](/reference/func_train_mp/) rules. Use that table for waits, sounds and flags on those maps. In particular, bit 0 makes the train invisible instead of a light globe.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Required. Name of the first path_corner. Angle and distance alone cannot define a trip.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a button or trigger. A named train waits for its first use even without TOGGLE.
+- key: speed
+  type: float
+  default: '100'
+  desc: Units per second. A corner can change this when the train turns on the way there.
+- key: anglespeed
+  type: float
+  default: '100'
+  desc: Degrees per second. Set SYNCH on the destination corner to finish turning on arrival.
+- key: wait
+  type: float
+  default: '0'
+  desc: Each destination replaces this value, even with zero. On the train itself, -1 disables further
+    uses on the first trigger and -2 sets up the break-up material. Neither sets the wait at a corner.
+- key: pausetime
+  type: float
+  default: '0'
+  desc: Seconds between reaching a corner with wait -2 and breaking apart.
+- key: thingtype
+  type: integer
+  default: '0'
+  desc: 'Debris material: 0 glass, 1 grey stone, 2 wood, 3 metal. Setting wait -2 on the train itself
+    changes zero to 1. Set the material explicitly when using -2 on a corner.'
+- key: dmg
+  type: float
+  default: '2'
+  desc: Damage to an obstruction, at most once every half second. Zero selects the default.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 1 plays the metal ratchet (plats/train1.wav on departure, plats/train2.wav for a timed pause).
+    All other values are silent. This setting replaces noise and noise1.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Non-zero sets fixed brightness instead of normal lighting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: GLOW
+  desc: Replace the solid platform with a non-solid light globe. Trigger it to switch on the bright light.
+- bit: '1'
+  value: '2'
+  name: TOGGLE
+  desc: Stop after each leg instead of processing the corner's wait. Trigger again to take the next leg.
+- bit: '2'
+  value: '4'
+  name: RETURN
+  desc: Trigger a moving train again to stop when it next heads into the first corner, rather than at
+    the end of the current leg. It follows the links forward, never in reverse.
+- bit: '3'
+  value: '8'
+  name: TRANSLUCENT
+  desc: Make the brush translucent and non-solid. Players cannot ride it.
+related:
+- path_corner
+- func_train_mp
+- func_button
+- worldspawn
+example: |
+  {
+  "classname" "func_train"
+  "target" "lift_low"
+  "speed" "64"
+  "soundtype" "1"
+  {
+  ( 32 -32 8 ) ( 32 32 8 ) ( 32 -32 16 ) floor 0 0 0 1 1 0
+  ( 96 -32 8 ) ( 96 -32 16 ) ( 96 32 8 ) floor 0 0 0 1 1 0
+  ( 32 -32 8 ) ( 32 -32 16 ) ( 96 -32 8 ) floor 0 0 0 1 1 0
+  ( 32 32 8 ) ( 96 32 8 ) ( 32 32 16 ) floor 0 0 0 1 1 0
+  ( 32 -32 8 ) ( 96 -32 8 ) ( 32 32 8 ) floor 0 0 0 1 1 0
+  ( 32 -32 16 ) ( 32 32 16 ) ( 96 -32 16 ) floor 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "path_corner"
+  "targetname" "lift_low"
+  "target" "lift_high"
+  "origin" "32 -32 8"
+  "wait" "2"
+  }
+  {
+  "classname" "path_corner"
+  "targetname" "lift_high"
+  "target" "lift_low"
+  "origin" "32 -32 72"
+  "wait" "2"
+  }
+ravenMaps:
+- map: castle5.bsp
+  count: 25
+- map: tibet4.bsp
+  count: 21
+- map: meso2.bsp
+  count: 10
+- map: romeric5.bsp
+  count: 8
+- map: tibet8.bsp
+  count: 8
+- map: romeric3.bsp
+  count: 6
+- map: meso5.bsp
+  count: 5
+- map: tibet3.bsp
+  count: 4
+- map: tibet5.bsp
+  count: 4
+- map: demo1.bsp
+  count: 3
+- map: keep4.bsp
+  count: 3
+- map: castle4.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: egypt4.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: village4.bsp
+  count: 1
