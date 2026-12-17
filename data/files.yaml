@@ -35,6 +35,14 @@ from_maps:
     category: mods
     guide: throw-the-eye-in-blackmarsh
     license: *waak_terms
+  - map: orb-of-the-meek
+    category: mods
+    guide: shrink-yourself-in-blackmarsh
+    license: "Include OrbMeek.txt unchanged; see its Actura, CD and commercial restrictions"
+  - map: weapon-leech
+    category: mods
+    guide: throw-the-warhammer-in-blackmarsh
+    license: "Include WeaponLeech.txt unchanged; see its Actura, CD and commercial restrictions"
   - map: supernecro
     category: mods
     guide: try-rapid-fire-in-blackmarsh
