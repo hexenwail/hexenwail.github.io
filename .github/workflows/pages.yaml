@@ -9,6 +9,7 @@ on:
 
 # Pages needs these; the token is scoped to this run and nothing else.
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -70,20 +71,24 @@ jobs:
           echo "serving from: '${BASE_PATH:-/}'"
           python3 scripts/check-links.py --public public --max-age 180 --base-path "$BASE_PATH"
 
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
           retention-days: 90
 
-      # Restore the uploaded tree, not the local tar left by the upload action.
-      - uses: actions/download-artifact@v8
-        with:
-          name: github-pages
-          path: snapshot
-
+      # Name lookup can miss a just-finalized upload. Fetch that exact ID,
+      # and compare the downloaded bytes before unpacking anything.
       - name: Restore and compare the Pages snapshot
         shell: bash
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir snapshot
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > snapshot/pages.zip
+          unzip -p snapshot/pages.zip artifact.tar > snapshot/artifact.tar
+          cmp "$RUNNER_TEMP/artifact.tar" snapshot/artifact.tar
           mkdir restored
           tar -xf snapshot/artifact.tar -C restored
           diff -qr public restored
