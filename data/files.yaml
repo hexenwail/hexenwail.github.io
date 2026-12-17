@@ -173,23 +173,42 @@ entries:
       - *hot_source
   - id: fteqw
     category: engines
-    name: FTEQW
+    name: FTEQW — Windows x86-64 ZIP
     version: "2025-09-27 (c781d13)"
     author: Spike et al.
     date: "2025-09-27"
     bytes: 5619890
-    license: GPL-2.0
+    license: GPL-2.0-or-later (engine)
     essential: false
     desc: >
-      A multi-game engine for Hexen II and Portal of Praevus. Its Hexen II
-      multiplayer is incompatible with other engines. The checksum covers the
-      Windows 64-bit ZIP. See the release page for Win32, Linux and web builds.
+      Extract beside your retail data1 folder and run fteqw64.exe -hexen2.
+      FTEQW multiplayer is incompatible with other Hexen II engines.
     sha256: "7da75f5f6a64ee8f988507bccb0081d58e119947b3132d583273840c19cc3fa9"
     primary: "https://github.com/fte-team/fteqw/releases/download/2025-09-27/fteqw-win64-c781d13.zip"
     mirrors:
       - {file: true, label: "Mirror: Internet Archive (Win64)", url: "https://archive.org/download/fteqw-2025-09-27/fteqw-win64-c781d13.zip"}
-      - {label: "GitHub release page", url: "https://github.com/fte-team/fteqw/releases/tag/2025-09-27"}
+      - &fte_release {label: "GitHub release page", url: "https://github.com/fte-team/fteqw/releases/tag/2025-09-27"}
+      - &fte_readme {label: "Installation and license", url: "https://github.com/fte-team/fteqw/blob/2025-09-27/fteqw_readme.txt"}
       - {label: "Project site (nightlies)", url: "https://fte.triptohell.info/"}
+  - id: fteqw-linux
+    category: engines
+    name: FTEQW — Linux x86-64 ZIP
+    version: "2025-09-27 (c781d13)"
+    author: Spike et al.
+    date: "2025-09-27"
+    bytes: 5644821
+    license: GPL-2.0-or-later (engine)
+    essential: false
+    desc: >
+      Extract beside your retail data1 folder and run ./fteqw64 -hexen2.
+      Requires glibc 2.38 or newer and OpenSSL 3. FTEQW multiplayer is
+      incompatible with other Hexen II engines.
+    sha256: "7d74f929bf155faba6bdbf7c3d1628166d0962081d347c7ec897241259fb749d"
+    primary: "https://github.com/fte-team/fteqw/releases/download/2025-09-27/fteqw-linux64-c781d13.zip"
+    mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Linux)", url: "https://archive.org/download/fteqw-2025-09-27/fteqw-linux64-c781d13.zip"}
+      - *fte_release
+      - *fte_readme
   - id: heretic2r
     category: engines
     name: Heretic2R — Windows 32-bit ZIP
