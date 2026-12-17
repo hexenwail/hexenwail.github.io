@@ -33,11 +33,17 @@ Installing in a separate folder? Even if the ZIP's README mentions only the paks
 copy the [whole retail `data1` folder](/play/get-the-game/). The game also needs
 loose files such as `PROGS.DAT`.
 
-No Hexen II yet? Run `get_demo.cmd`, in the same folder, for the free demo.
+**Free demo:** extract the Windows ZIP into a new folder, separate from any
+retail game. Double-click `get_demo.cmd` there. Wait for the installation
+message, then run `hexenwail.exe` and [start a new game](#first-game).
 If it finishes but the game still can't find the files, check for a
 [second data1 folder](/play/troubleshooting/#nested-demo).
 
 ## Linux
+
+**Check your system first:** the 0.8.1.3 ZIP and AppImage need glibc 2.43 or
+newer. Run `getconf GNU_LIBC_VERSION` in a terminal. If the version is older
+(for example on Debian 13), use the [Flatpak or browser version](/play/troubleshooting/#glibc).
 
 Pick one:
 
@@ -54,6 +60,19 @@ Pick one:
   in, not the one it sits in (or pass `-basedir <folder>`).
 
 All three need an OpenGL 4.3 driver and the usual desktop libraries (X11 or Wayland, audio).
+
+**Free demo with the Linux ZIP:** download the
+[Linux x86-64 ZIP](/files/#hexenwail) and extract it into a new folder.
+Open a terminal in that folder, where you can see `linux-x86_64`, and run:
+
+```sh
+./linux-x86_64/get_demo.sh
+./linux-x86_64/bin/hexenwail
+```
+
+The first command needs `curl` or `wget`, `tar` and `sha256sum` or `shasum`.
+Run it only once. It installs `data1/pak0.pak` **beside** `linux-x86_64`.
+Next time, run just the second command from the same folder.
 
 ## macOS
 
@@ -83,9 +102,20 @@ Hexen II/                ← start the engine from here
     └── progs.dat
 ```
 
-To check the installation, open the console with the key below Esc and enter
-`map demo1`. If you get a [missing progs.dat error](/play/troubleshooting/#missing-gamecode),
-check the loose files before reinstalling the engine.
+## Start your first game {#first-game}
+
+1. Choose **Single Player → New Game**. Use the arrow keys and Enter.
+2. Pick a [class](/play/classes/) and a difficulty. For a first run, try
+   **Paladin → Apprentice**. The difficulty names depend on your class.
+3. You should arrive in **Blackmarsh** (`demo1`). The demo and the full game
+   start here. [The walkthrough](/play/walkthroughs/) has hints for the first puzzle.
+
+Seeing **New Mission** instead? Portal of Praevus is active. Choose **Old Mission**
+for Blackmarsh or **New Mission** for the expansion.
+
+If starting a game gives a [missing progs.dat error](/play/troubleshooting/#missing-gamecode),
+check the loose files before reinstalling. You don't need the console to start:
+`map demo1` starts a fresh game and discards unsaved progress.
 
 For save and settings locations, see [Installing mods](/play/installing-mods/#where-your-saves-go). Music ripped from the game
 CDs goes in `data1/music/` and `portals/music/`: see [Music from your CDs](/play/music/).
