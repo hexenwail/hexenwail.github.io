@@ -5,16 +5,28 @@ description: "Engines, tools, mods and patches with SHA-256 checksums and source
 
 [Search by filename or checksum](/search/), or use **Find** in your browser on this page.
 
-Compare the **SHA-256** below with the file you downloaded. On Windows, run
-`Get-FileHash .\filename.zip` in PowerShell. On Linux, use `sha256sum filename.zip`.
-Check the exact version and platform: a different build has a different checksum.
+## Check a download {#checksums}
+
+Check the archive **before unpacking**. In PowerShell, run
+`Get-FileHash .\filename.zip` with your file's name. Compare the SHA-256
+with the entry for your exact version and platform.
+
+On Linux, save [sha256sums.txt](/files/sha256sums.txt) beside your
+downloads and run `sha256sum --ignore-missing -c sha256sums.txt` there.
+The list covers this page and direct downloads from [Maps & Mods](/maps/).
+It lists shared archives once and skips links to web pages.
+
+Look for **your filename** followed by `OK`. A renamed file such as
+`siege (1).tgz` won't be checked. If you see `FAILED`, don't run or
+extract that download. Check the version and try another copy.
 
 If **Download** fails, try a **Mirror** for the same file on an independent
 host. An **Alternate** is another copy from the same provider. Both should
 match the byte count and checksum shown here. Release pages, project sites
 and checksum lists are references, not mirrors.
 
-For individual maps and map packs, browse [Maps & Mods](/maps/).
-Before downloading the [hexenworld.org collection](#hexenworld-mods),
-check [which mod folder to extract](/play/multiplayer/#hexenworld-mods)
-for HexArena, DungeonBreak or Capture the Flag. HWCycle is server-only.
+## Which mod do I need?
+
+Ask your host which version to use. The [standalone mods](#mods) are smaller
+than the [hexenworld.org collection](#hexenworld-mods), but some servers
+use extra maps from that ZIP. See [which files to extract](/play/multiplayer/#hexenworld-mods).

@@ -1,0 +1,30 @@
+{{- /* A collection ZIP can be both a catalogue entry and the download for
+       several maps. sha256sum -c needs one unambiguous line per filename. */ -}}
+{{- $files := hugo.Data.files.entries -}}
+{{- range (site.GetPage "/maps").RegularPages -}}
+  {{- with .Params.download -}}
+    {{- if and (reflect.IsMap .) (ne .file false) -}}
+      {{- $files = $files | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sums := newScratch -}}
+{{- range $files -}}
+  {{- if not .primary }}{{ continue }}{{ end -}}
+  {{- $name := partial "download-filename.html" . -}}
+  {{- $digest := lower (.sha256 | default "") -}}
+  {{- if not (findRE `^[A-Za-z0-9_][A-Za-z0-9_.+ -]*$` $name) -}}
+    {{- errorf "%s: set filename to a plain download name, not a path" .primary -}}
+  {{- else if not (findRE `^[0-9a-f]{64}$` $digest) -}}
+    {{- errorf "%s: direct downloads need a 64-digit SHA-256" $name -}}
+  {{- else if and ($sums.Get $name) (ne ($sums.Get $name) $digest) -}}
+    {{- errorf "%s: different downloads have the same filename but different SHA-256 sums" $name -}}
+  {{- else -}}
+    {{- $sums.Set $name $digest -}}
+  {{- end -}}
+{{- end -}}
+{{- $rows := slice -}}
+{{- range $name, $digest := $sums.Values -}}
+  {{- $rows = $rows | append (printf "%s  %s\n" $digest $name) -}}
+{{- end -}}
+{{- return delimit $rows "" -}}
