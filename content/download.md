@@ -92,10 +92,11 @@ hash with the catalogue.
 | Package | Check the archive |
 |---|---|
 | [Windows x86-64 ZIP](/files/#uhexen2-utils) | PowerShell: `Get-FileHash .\hexen2-utils-1.5.9-win64.zip -Algorithm SHA256` |
+| [Windows 32-bit ZIP](/files/#uhexen2-utils-win32) | PowerShell: `Get-FileHash .\hexen2-utils-1.5.9-win32.zip -Algorithm SHA256` |
 | [Linux x86-64 TGZ](/files/#uhexen2-utils-linux) | `sha256sum hexen2-utils-1.5.9-linux-x86_64.tgz` |
 | [Linux 32-bit x86 TGZ](/files/#uhexen2-utils-linux-i586) | `sha256sum hexen2-utils-1.5.9-linux-i586.tgz` |
 
-All three unpack to `hexen2-1.5.9/utils/`. Start with `docs/README` there.
+All four unpack to `hexen2-1.5.9/utils/`. Start with `docs/README` there.
 The collection combines Raven’s original and mission-pack tools with community
 utilities. On Windows the programs have an `.exe` extension.
 
@@ -149,10 +150,16 @@ To **join** or **host a match**, get the [client or game server](/play/multiplay
 instead. These tools manage a directory of servers (`hwmaster`, `hwmquery`)
 or a server’s remote console (`hwrcon`, `hwterm`).
 
-Extract the Linux TGZ ([x86-64](/files/#hw-utils-linux) or
-[32-bit x86](/files/#hw-utils-linux-i586)) or [Windows ZIP](/files/#hw-utils-win64).
-The Windows filename says **1.5.8**, but all three unpack to `hexen2-1.5.9/hw_utils/`.
-Each program has a matching `.txt` manual there.
+Choose one archive for your system:
+
+- **Windows:** [x86-64 ZIP](/files/#hw-utils-win64) or
+  [32-bit ZIP](/files/#hw-utils-win32). Only the x86-64 filename says
+  **1.5.8**. The 32-bit file is `hexenworld-utils-1.5.9-win32.zip`.
+- **Linux:** [x86-64 TGZ](/files/#hw-utils-linux) or
+  [32-bit x86 TGZ](/files/#hw-utils-linux-i586).
+
+All four unpack to `hexen2-1.5.9/hw_utils/`. Each program has a matching
+`.txt` manual there.
 
 ### Is the master offline or just empty?
 

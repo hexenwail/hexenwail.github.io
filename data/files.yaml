@@ -592,6 +592,7 @@ entries:
       - {label: "SourceForge: version notes and checksum", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/hcode_archive/"}
       - {label: "Read the archive notes", url: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hcode_archive/README-hcode_archive.txt"}
   - id: uhexen2-utils
+    guide: "download/#hexen-ii-utilities"
     category: tools
     name: "Hammer of Thyrion utilities — Windows x86-64 ZIP"
     version: "1.5.9"
@@ -608,6 +609,25 @@ entries:
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexen2-utils-1.5.9-win64.zip"
     mirrors:
       - *hot_win
+      - *hot_source
+  - id: uhexen2-utils-win32
+    guide: "download/#hexen-ii-utilities"
+    category: tools
+    name: "Hammer of Thyrion utilities — Windows 32-bit ZIP"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 237388
+    license: "GPL-2.0 (tools); palette © Raven Software"
+    essential: false
+    desc: >
+      Thirteen tools in hexen2-1.5.9/utils, including paklist.exe and
+      pakx.exe for PAK files, hcc.exe for HexenC and qbsp.exe, vis.exe
+      and light.exe for maps. Start with docs/README in that folder.
+    sha256: "0385955e987cb681b0c1b6631badb8f8e5f755cb14369801a0aff53c2e906978"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Windows/hexen2-utils-1.5.9-win32.zip"
+    mirrors:
+      - *hot_win32
       - *hot_source
   - id: uhexen2-utils-linux
     guide: "download/#hexen-ii-utilities"
@@ -701,6 +721,25 @@ entries:
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexenworld-utils-1.5.8-win64.zip"
     mirrors:
       - *hot_win
+      - *hot_source
+  - id: hw-utils-win32
+    guide: "download/#hexenworld-utilities"
+    category: tools
+    name: HexenWorld server utilities — Windows 32-bit ZIP
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 40165
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      Run a server directory with hwmaster.exe or query it with hwmquery.exe.
+      Includes hwrcon.exe, hwterm.exe and four manuals in hexen2-1.5.9/hw_utils.
+      To host a match you need the HexenWorld add-on instead.
+    sha256: "172caf729a84093da7f1ae631708e325313e08493a215ccbc494e0cc3a6b3d63"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Windows/hexenworld-utils-1.5.9-win32.zip"
+    mirrors:
+      - *hot_win32
       - *hot_source
   - id: mapsearch
     category: tools
