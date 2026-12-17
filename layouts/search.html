@@ -54,13 +54,6 @@
         {{ end }}
       </ul>
 
-      <h3 class="cat-head">Tutorials</h3>
-      <ul class="bare tight">
-        {{ range (where site.RegularPages "Section" "modding").ByTitle }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ end }}
-      </ul>
-
       <h3 class="cat-head">Releases</h3>
       <ul class="bare tight">
         {{ range (where site.RegularPages "Section" "maps").ByTitle }}
@@ -69,9 +62,10 @@
         {{ end }}
       </ul>
 
-      <h3 class="cat-head">Guides</h3>
+      {{ range slice (dict "title" "Tutorials" "section" "modding") (dict "title" "Guides" "section" "play") }}
+      <h3 class="cat-head">{{ .title }}</h3>
       <ul class="bare tight">
-        {{ range (where site.RegularPages "Section" "play").ByTitle }}
+        {{ range (where site.RegularPages "Section" .section).ByTitle }}
           {{ $url := .RelPermalink }}
           <li><a href="{{ $url }}">{{ .Title }}</a>
             {{ if .Fragments.Identifiers }}
@@ -97,6 +91,7 @@
           </li>
         {{ end }}
       </ul>
+      {{ end }}
 
       <h3 class="cat-head">News</h3>
       <ul class="bare tight">
@@ -190,7 +185,7 @@
     // mentions a common word. Keep individual download results distinct.
     var guides = new Set();
     hits = hits.filter(function (hit) {
-      if (hit.d.s !== 'play') return true;
+      if (hit.d.s !== 'play' && hit.d.s !== 'modding') return true;
       var guide = hit.d.u.split('#', 1)[0];
       if (guides.has(guide)) return false;
       guides.add(guide);
