@@ -44,9 +44,15 @@ and packs inside larger collections, browse [Maps & Mods](/maps/).
 ## Which mod do I need?
 
 **Single-player:** plant a [Magic Acorn](#magic-acorn) or throw
-[the Eye of Ra](#eye-of-ra). As a Necromancer, try [SuperNecro](#supernecro)
-for rapid fire or [Lightning Sorcery](#lightning-sorcery) for a new spell.
-Each replaces `progs.dat`. Keep them in separate folders and load one at a time.
+[the Eye of Ra](#eye-of-ra). For a different weapon, choose your class:
+
+- **Paladin:** spend blue mana on impact with [Super Gauntlets](#super-gauntlets).
+- **Assassin:** fire sheep instead of bolts with [Deadly Sheep](#deadly-sheep).
+- **Necromancer:** try [SuperNecro](#supernecro) for rapid fire or
+  [Lightning Sorcery](#lightning-sorcery) for a new spell.
+
+Each supplies its own `progs.dat`. Keep them in separate folders and load
+one at a time. [Still firing ordinary bolts?](/play/installing-mods/#weapon-mods)
 
 **HexenWorld:** ask your host which version to use. The [standalone mods](#mods) are smaller
 than the [hexenworld.org collection](#hexenworld-mods), but some servers
