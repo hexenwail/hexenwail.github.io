@@ -51,14 +51,15 @@ as `PROGS.DAT`. Skip `get_demo.cmd` and run `hexenwail.exe`.
 
 ## Linux
 
-**Check your system first:** the 0.8.1.3 ZIP and AppImage need glibc 2.43 or
-newer. Run `getconf GNU_LIBC_VERSION` in a terminal. If the version is older
-(for example on Debian 13), use the [Flatpak or browser version](/play/troubleshooting/#glibc).
+Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.3** ZIP and
+AppImage need glibc 2.43 or newer. On older systems use the
+[Flatpak or browser version](/play/troubleshooting/#glibc).
 
 Pick one:
 
-- [**AppImage**](/files/#hexenwail-appimage): one file. `chmod +x` it and put it in your Hexen II folder, beside `data1`,
-  or keep the game data in `~/.hexen2/data1/`. `--get-demo` fetches the free demo.
+- [**AppImage**](/files/#hexenwail-appimage): for retail play, put the file
+  beside your complete `data1` folder and make it executable with `chmod +x`.
+  For the demo, [use a new folder](#appimage-demo).
 - [**Flatpak**](/files/#hexenwail-flatpak): download the `.flatpak` and run
   `flatpak install` followed by the filename. Put `data1/` and `portals/` under
   `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/`. Hexenwail is not on Flathub:
@@ -70,18 +71,39 @@ Pick one:
 
 All three need an OpenGL 4.3 driver and the usual desktop libraries (X11 or Wayland, audio).
 
-**Free demo with the Linux ZIP:** download the
-[Linux x86-64 ZIP](/files/#hexenwail-linux) and extract it into a new folder.
-Open a terminal in that folder, where you can see `linux-x86_64`, and run:
+### Free demo with the AppImage {#appimage-demo}
+
+Save the [AppImage](/files/#hexenwail-appimage) in a new, writable folder,
+separate from any retail game. Rename it `Hexenwail.AppImage`, then open
+a terminal in that folder:
+
+```sh
+chmod +x Hexenwail.AppImage
+./Hexenwail.AppImage --get-demo .
+./Hexenwail.AppImage
+```
+
+The **dot after the space** installs `data1` beside the AppImage.
+Without it, 0.8.1.3 expects `~/.hexen2` to exist and can stop with
+`no such directory`. Don't create that folder just for the demo:
+it takes precedence over [existing Linux saves](/play/installing-mods/#where-your-saves-go).
+Keep the AppImage and `data1` together. Next time run only the last command.
+
+### Free demo with the Linux ZIP {#linux-zip-demo}
+
+Extract the [Linux x86-64 ZIP](/files/#hexenwail-linux) into a new folder.
+Open a terminal there, where you can see `linux-x86_64`, and run:
 
 ```sh
 ./linux-x86_64/get_demo.sh
 ./linux-x86_64/bin/hexenwail
 ```
 
-The first command needs `curl` or `wget`, `tar` and `sha256sum` or `shasum`.
-Run it only once. It installs `data1/pak0.pak` **beside** `linux-x86_64`.
-Next time, run just the second command from the same folder.
+The first command installs `data1` beside `linux-x86_64`. Next time, run
+only the second command from the same folder.
+
+Both demo installers need `curl` or `wget`, `tar` and `sha256sum` or `shasum`.
+After launch, [start a new game](#first-game).
 
 ## macOS
 
