@@ -1,12 +1,12 @@
 ---
 title: "Hubs and puzzle pieces"
-description: "Build two connected maps. Carry the Bones of Loric from one room to the other, unlock a door and check what persists on a return trip."
+description: "Build two connected maps. Unlock a door with the Bones of Loric, then replace the lock with a floor switch in the other room."
 weight: 40
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.6 on Linux with retail Hexen II"
+verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.6 (0.8.1.8 for the cross-map switch) on Linux with retail Hexen II"
 authors: ["Editor"]
-entities: ["trigger_changelevel", "info_player_start", "puzzle_piece", "puzzle_static_piece", "func_door"]
+entities: ["trigger_changelevel", "info_player_start", "puzzle_piece", "puzzle_static_piece", "func_door", "trigger_crosslevel", "trigger_crosslevel_target"]
 tags: ["mapping-academy", "hubs"]
 ---
 
@@ -108,6 +108,50 @@ and are now empty.
 
 Make one more round trip. Both pickup spots stay empty, the door stays
 open and the altar still shows the bones.
+
+## Open a gate from another map {#cross-map-switch}
+
+Replace the puzzle lock with a floor switch in `hubbones`. Keep the
+bones so you can prove that carrying them no longer opens the door.
+Work on copies of the **original** downloads, not the two-piece version.
+Keep the same filenames and back up both installed BSPs.
+
+1. In `hubbones.map`, make a low pad between the right-hand pillars.
+   Draw a world brush with opposite corners `72 -32 0` and `120 32 8`.
+   Use the `ceil` texture so it stands out from the floor.
+2. Directly above it, draw a separate `floor` brush from `72 -32 8` to
+   `120 32 72`. Tie **only this brush** to
+   [`trigger_crosslevel`](/reference/trigger_crosslevel/). Set `spawnflags`
+   to `4` (`trigger3` alone). Leave `target` and `map` blank.
+3. In `hubgate.map`, select the `func_door`. Remove `puzzle_piece_1` and
+   `no_puzzle_msg`. Change `spawnflags` from `64` to `32` (`NORMAL_MOVE`).
+   Add `targetname` = `switch_gate` and `wait` = `-1` so it stays up.
+   Keep `angle` = `-1` and `target` = `altar`.
+4. In the same room, draw a `floor` brush from `-120 0 96` to `-104 16 112`.
+   Tie it to [`trigger_crosslevel_target`](/reference/trigger_crosslevel_target/).
+   Set `spawnflags` = `4` and `target` = `switch_gate`. Nobody needs to
+   touch this brush. It checks the saved switch on entry, including on
+   a return visit, then fires the door locally if the switch is set.
+5. Rebuild and copy both BSPs as above. Start with `map hubgate`.
+
+**Miss the pad.** Back through the arch, collect the bones and go straight
+through the far arch. Give the door five seconds, then walk into it.
+It stays shut.
+
+**Step on the pad.** Back through the arch again. From the empty step,
+strafe right onto the pad, then left to the middle. Walk through the far
+arch. Watch the door for a few seconds: it rises without a touch, revealing
+the bones on the altar. Make another straight trip without the pad. The
+gate stays open.
+
+The **flag** links the maps, not `switch_gate`. Reserve one of the hub's
+eight switches for this job. Setting the receiver to `3` listens for
+switch **1 or 2**, not switch **3** (`4`), so the gate stays shut even
+after you step on the pad.
+
+Use `map hubgate` to clear the switch and start over, not to travel between
+rooms. To restore the puzzle lock, put both original BSPs back and start
+fresh.
 
 ## Common failures
 
