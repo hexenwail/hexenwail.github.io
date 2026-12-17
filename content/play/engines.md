@@ -4,7 +4,7 @@ description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is f
 weight: 20
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.3 demo: Win64 under Wine 11, installer in PowerShell 7 on Linux. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc or native Windows test. Mac Source Ports 1.5.10-20261120: bundle and instructions checked, not run on macOS"
+verifiedAgainst: "Hexenwail 0.8.1.8: Windows ZIP demo under Wine 11, PowerShell 7 on Linux, no native Windows test. Linux ZIP with NixOS loader and libraries: retail demo1 and expansion keep1 with just the paks. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc test. Mac Source Ports 1.5.10-20261120: bundle and instructions checked, not run on macOS"
 ---
 
 The 1997 executable does not work well on modern systems. These engines read
@@ -93,43 +93,38 @@ The Windows and Linux instructions below are for **Hexenwail**.
 
 ## Windows
 
-Download the [Windows x86-64 ZIP](/files/#hexenwail). You need a graphics
-driver with OpenGL 4.3. Right-click the ZIP and choose **Extract All**.
-Use a folder you can write to: the game saves your settings there. Keep
-`hexenwail.exe`, the DLLs and the `gamecode` folder together.
+Download the [Windows x86-64 ZIP](/files/#hexenwail) and choose **Extract All**
+in File Explorer. Use a new folder you can write to, not a previous install.
+Keep the DLLs and the `gamecode` folder beside `hexenwail.exe`. You'll need
+an OpenGL 4.3 driver.
 
 ### Free demo on Windows {#windows-demo}
 
-1. Extract the [Windows ZIP](/files/#hexenwail) into a **new folder**,
-   separate from any retail game. Open the extracted folder, not the ZIP.
-2. Double-click **`get_demo.cmd`**, not `get_demo.ps1`. If both look like
-   `get_demo`, [show file name extensions in File Explorer](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows).
-   The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/scripts/get_demo.ps1)
-   uses Windows PowerShell and `tar.exe` (included since Windows 10 version 1803).
-3. Wait for **Installed the demo data to** followed by the path. The `data1`
-   folder already in the ZIP should now contain `pak0.pak` and `progs.dat`.
-   [No files or a second data1 folder?](/play/troubleshooting/#windows-demo)
-4. Double-click **`hexenwail.exe`** in the extracted folder and
-   [start a new game](#first-game). Next time, skip the helper.
+1. [Download, verify and extract the November demo](/play/get-the-game/#install-the-demo-by-hand).
+   The Windows ZIP no longer includes a downloader. The archive says `linux`
+   because of the engine inside it. You only need the game data.
+2. Check that `data1\pak0.pak` and `data1\progs.dat` are in the folder
+   containing `hexenwail.exe`. [Can't find them?](/play/troubleshooting/#windows-demo)
+3. Double-click `hexenwail.exe` and [start a new game](#first-game).
 
 ### Full game on Windows
 
-Extract the ZIP into your Hexen II folder, the one that holds `data1`.
-Leave Raven's `glh2.exe` in place. If you prefer a separate folder, copy
-the [whole retail `data1` folder](/play/get-the-game/) into it. Keep loose
-files such as `PROGS.DAT` alongside the paks. Skip `get_demo.cmd` and run
-`hexenwail.exe`.
+For retail Hexen II 1.11 with **Bundled** gamecode, copy `pak0.pak` and
+`pak1.pak` from the game's `data1` into the ZIP's `data1` folder. Run
+`hexenwail.exe`. To play Portal of Praevus too, add `portals\pak3.pak`
+and run `.\hexenwail.exe -portals` in PowerShell from the same folder.
+For Raven's original gamecode, [keep the loose files too](#where-the-files-go).
 
 ## Linux
 
-Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.6** ZIP and
+Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.8** ZIP and
 AppImage target glibc 2.41 (Debian 13) or newer. On older systems use the
 [Flatpak or browser version](/play/troubleshooting/#glibc).
 
 Pick one:
 
 - [**AppImage**](/files/#hexenwail-appimage): for retail play, put the file
-  beside your complete `data1` folder and make it executable with `chmod +x`.
+  beside your [retail `data1` folder](#where-the-files-go) and make it executable with `chmod +x`.
   For the demo, [use a new folder](#appimage-demo).
 - [**Flatpak**](/files/#hexenwail-flatpak): download the `.flatpak` and follow
   the [install and launch commands](/play/troubleshooting/#glibc). For retail
@@ -207,9 +202,11 @@ or `Hexen II.app`. Neither package was playtested here on macOS.
 
 ## Where the files go
 
-Keep the complete retail directories. If the zip already provided a `data1`
-folder, copy the **contents** of the game's `data1` into it. Don't create
-`data1/data1`. A working retail installation looks like this (some files omitted):
+For Hexenwail 0.8.1.8 with **Bundled** gamecode and retail 1.11, you need
+only the two `data1` paks below. For Portal of Praevus, add `portals/pak3.pak`
+and launch with `-portals`. For Raven's original gamecode, keep the other
+files too. Copy the **contents** of each folder into its counterpart,
+not into a second `data1/data1` folder.
 
 ```
 Hexen II/                ← start the engine from here
@@ -249,7 +246,7 @@ Seeing **New Mission** instead? Portal of Praevus is active. Choose **Old Missio
 for Blackmarsh or **New Mission** for the expansion.
 
 If starting a game gives a [missing progs.dat error](/play/troubleshooting/#missing-gamecode),
-check the loose files before reinstalling. To check your location without
+check the gamecode setting before reinstalling. To check your location without
 restarting, open the console with `~` during play, type `status` and press
 Enter. Look for `map: demo1`. Don't type `map demo1`: that starts a fresh
 game and discards unsaved progress.

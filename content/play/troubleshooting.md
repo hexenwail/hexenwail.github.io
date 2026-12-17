@@ -17,35 +17,22 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
 - **You do not**: install Raven's free three-level demo on
   [Windows](/play/engines/#windows-demo) or [Linux](/play/engines/#linux).
 
-### Windows: the demo helper didn't install the game {#windows-demo}
+### Windows: where is the demo installer? {#windows-demo}
 
-Open the extracted folder containing `hexenwail.exe`. Type `cmd` in File
-Explorer's address bar and press Enter. Run `get_demo.cmd` there so you
-can read the result even if the double-clicked window closed.
+The [Windows ZIP](/files/#hexenwail) no longer includes one. The project
+[withdrew the previous ZIP](https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.8)
+after a Microsoft Defender alert. The cause is unconfirmed. Don't bypass
+warnings or run an old downloader. Extract the new ZIP into a fresh folder
+so no old scripts remain. You can also [play in your browser](/play/get-the-game/#browser).
 
-- **`pak0.pak already exists`** or **`000-pak0.pk3 already exists`**:
-  the helper won't replace an existing installation, even one converted to PK3.
-  If the demo is already installed, just run `hexenwail.exe`. Otherwise
-  extract the ZIP to a new folder. Don't delete your retail files or saves.
-- **`tar.exe not found`** or PowerShell unavailable: the helper needs both.
-  You can [play in the browser](https://hexenwail.github.io/hexenwail/)
-  without installing them.
-- **Download failed:** if your browser can reach SourceForge, you can
-  [download and verify the demo by hand](/play/get-the-game/#install-the-demo-by-hand).
-- **`checksum mismatch`**: the download didn't match the expected demo.
-  Don't use that file. The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/scripts/get_demo.ps1)
-  checks the download before extracting it.
-
-If the helper reported success, check that `data1\pak0.pak` and
+[Install the demo data by hand](/play/get-the-game/#install-the-demo-by-hand).
+If Hexenwail still can't find it, check that `data1\pak0.pak` and
 `data1\progs.dat` are in the folder you're starting the game from. For a
 shortcut, set **Start in** to the folder containing `hexenwail.exe` and
 `data1`, not to `data1` itself.
 
 ### The demo installed in `data1/data1` {#nested-demo}
 
-The Windows ZIP for 0.8.1.1 already has a `data1` folder with a README.
-Its `get_demo.cmd` can put the demo in a second `data1` folder inside it.
-The [current Windows ZIP](/files/#hexenwail) includes the corrected helper.
 If you see `data1\data1\pak0.pak`, move the **contents** of the inner folder
 up one level, so `data1\pak0.pak` sits under the folder with `hexenwail.exe`.
 You do not need to download it again. Do not overwrite existing game files;
@@ -53,14 +40,16 @@ keep the demo separate from a retail installation.
 
 ## "PR_LoadProgs: couldn't load progs.dat" {#missing-gamecode}
 
-If the menu opens but starting a map fails, check for `PROGS.DAT` directly
-inside `data1`. The two retail paks don't contain the gamecode. Hexenwail can
-use its own updated version only after it finds the original.
-
-Restore the missing files from your retail installation, including `PROGS2.DAT`,
-`Hexen.rc` and `Strings.txt`. Keep existing saves and settings. For Portal of
-Praevus, restore the complete `portals` folder, not just `pak3.pak`. See the
-[folder layout](/play/engines/#where-the-files-go).
+- **Demo:** the small PAK archive for Hammer of Thyrion lacks `progs.dat`.
+  [Extract the full demo](/play/get-the-game/#install-the-demo-by-hand)
+  into a fresh install.
+- **Retail 1.11:** in Hexenwail 0.8.1.8, select **Options → Game → Gamecode
+  from → Bundled** and start a new game. Keep the ZIP's `gamecode` folder
+  beside the executable on Windows or `linux-x86_64/share` beside `bin` on
+  Linux. With this setting you don't need a separate `PROGS.DAT` in `data1`.
+- **Raven's original gamecode:** the two retail paks don't contain it.
+  Restore the [complete folders](/play/engines/#where-the-files-go) from
+  your installation, including `portals` for the expansion. Keep your saves.
 
 ### Why is the game running different gamecode? {#gamecode}
 
@@ -70,7 +59,8 @@ shows what's running now. In [qconsole.log](#startup-log), find the last
 `Gamecode:` line. The path after `from` identifies the file; the name after
 `--` matches **Gamecode loaded**. The line needn't repeat on every map.
 
-**Compare with Raven's original Hexen II** (retail, no mod or expansion):
+**Compare with Raven's original Hexen II** (complete retail `data1` including
+`PROGS.DAT`, no mod or expansion):
 
 1. [Save in an unused slot](#desktop-saves) and note the current settings.
    Don't overwrite your campaign during the test.
@@ -161,7 +151,7 @@ Linux ZIP and the AppImage use the same executable. Switching between them or
 downloading the demo again won't fix it. Don't replace the system C library.
 
 Run `getconf GNU_LIBC_VERSION`. If it says **2.41 or later**, get the
-[0.8.1.6 Linux ZIP](/files/#hexenwail-linux) or
+[0.8.1.8 Linux ZIP](/files/#hexenwail-linux) or
 [AppImage](/files/#hexenwail-appimage). These builds target glibc 2.41
 (Debian 13), so you can keep your existing game data.
 
@@ -171,7 +161,7 @@ for the runtime, download the [Flatpak bundle](/files/#hexenwail-flatpak) and ru
 these commands in your download folder (adjust the version if necessary):
 
 ```sh
-flatpak install --user ./hexenwail-0.8.1.6.flatpak
+flatpak install --user ./hexenwail-0.8.1.8.flatpak
 flatpak run io.github.hexenwail.hexenwail
 ```
 
