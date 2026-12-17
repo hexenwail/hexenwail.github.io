@@ -2,7 +2,7 @@
 title: "Pick an engine"
 description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is for, and how to install it."
 weight: 20
-updated: "2026-12-13"
+updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
@@ -37,8 +37,11 @@ Pick one:
 
 - **AppImage**: one file. `chmod +x` it and put it in your Hexen II folder, beside `data1`,
   or keep the game data in `~/.hexen2/data1/`. `--get-demo` fetches the free demo.
-- **Flatpak**: the `.flatpak` bundle from the releases page,
-  `flatpak install hexenwail-<version>.flatpak`.
+- **Flatpak**: download the `.flatpak` from the
+  [latest release](https://github.com/hexenwail/hexenwail/releases/latest) and run
+  `flatpak install` followed by the filename. Put `data1/` and `portals/` under
+  `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/`. Hexenwail is not on Flathub:
+  install the next bundle the same way, including `--user` if you used it originally.
 - **Zip**: `hexenwail-<version>-linux-x86_64.zip`, extracted into your Hexen II folder. The
   engine is `linux-x86_64/bin/hexenwail`; start it from the Hexen II folder,
   `./linux-x86_64/bin/hexenwail`, because it reads game data from the folder it is started

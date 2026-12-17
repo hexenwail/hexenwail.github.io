@@ -2,7 +2,7 @@
 title: "Troubleshooting"
 description: "The modern equivalent of the old glide2x.dll FAQ entry."
 weight: 60
-updated: "2026-12-13"
+updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
@@ -29,9 +29,14 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
 ## No music
 
 A new Hexen II install starts with *Music Volume* at zero: Raven's `default.cfg` sets it
-that way. Raise it in **Options → Sound**, and check that *Music Type* is ALL CODECS. Every
-release brings its own MIDI synthesizer, so there is nothing else to install; see
-[audio setup](/play/configuration/#audio-read-this-first).
+that way. Raise it in **Options → Sound**, and check that *Music Type* is ALL CODECS.
+See [audio setup](/play/configuration/#audio-read-this-first).
+
+**Old Flatpak?** Bundles before 0.7.8-beta.r24 shipped without a soundfont. Even some
+later builds included one but could not use it. The GitHub bundle does not update itself:
+[install the current bundle](/play/engines/#linux). If your game data is still under
+`~/.var/app/com.github.bobberb.hexenwail/.hexen2/`, copy it into
+`~/.var/app/io.github.hexenwail.hexenwail/.hexen2/` without overwriting newer saves.
 
 ## The wrong music plays, or my CD rips are ignored
 
