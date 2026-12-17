@@ -15,3 +15,5 @@ description: "Install Hexen II, choose a class and find your way through both ca
 
 The [Blackmarsh walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle)
 covers the Mill Key, Bones of Loric and Castle Key.
+For the rider mural, the easy Mill Key route and optional pickups, see
+[Blackmarsh secrets](/play/secrets/).
