@@ -1,0 +1,140 @@
+name: obj_barrel
+category: point
+summary: A pushable wooden barrel that can spill supplies, rats or both.
+body: |
+  Leave room for a 26 × 26 × 36 box. An ordinary barrel has a 30% chance of releasing three to six rats. A nonempty `target` makes that certain; a `targetname` does not. For a cache a switch can break, give the barrel a `targetname` and put that name on the switch’s `target`.
+
+  In `demo2`, look for barrels named `t25`. One contains a Disc of Repulsion, another ten blue mana. The [two-player practice room](/modding/co-op-starts/) uses a different reward: a single hit earns enough experience for a new Paladin to level up. In `edicts`, look for `barrel` rather than `obj_barrel`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of an upright barrel or centre of a sideways one.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees.
+- key: health
+  type: float
+  default: '24'
+  desc: Damage needed to smash it. Zero selects the default.
+- key: experience_value
+  type: float
+  default: '0'
+  desc: Base experience for the player who breaks it in Hexen II co-op, before player modifiers.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name to smash the barrel, or to release it with DROP_USE.
+- key: target
+  type: string
+  default: ''
+  desc: Fires on a player kill and gives the rats a target. Setting this also forces rats to appear.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model scale. Use 1 for normal size.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Nonzero sets fixed lighting on the model.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Amount of blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Amount of green mana to release when broken.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Number of Quartz Flasks to drop. Hexen II caps the drop at three.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Number of Discs of Repulsion to drop. Hexen II caps the drop at three.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Number of Tomes of Power to drop. Hexen II caps the drop at three.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: DOWNHILL
+  desc: Listed for sliding down slopes, but the barrel slide routine is disabled.
+- bit: '1'
+  value: '2'
+  name: NO_DROP
+  desc: Skip the initial drop to the floor. Gravity still applies.
+- bit: '2'
+  value: '4'
+  name: ON_SIDE
+  desc: Lay it on its side. Place the origin at least 13 units above the floor.
+- bit: '3'
+  value: '8'
+  name: SINK
+  desc: Disable the floating behaviour in water.
+- bit: '4'
+  value: '16'
+  name: DROP_USE
+  desc: Keep it suspended until triggered, then let it fall. Includes NO_DROP.
+  games:
+  - Portal of Praevus
+- bit: '5'
+  value: '32'
+  name: RESPAWN
+  desc: Replace a broken barrel at its starting position. The replacement does not copy the original contents.
+  games:
+  - Portal of Praevus
+related:
+- info_player_coop
+- art_HealthBoost
+- art_blastradius
+- art_tomeofpower
+example: |
+  {
+  "classname" "obj_barrel"
+  "origin" "-64 0 8"
+  "health" "1"
+  "experience_value" "2000"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 15
+- map: village3.bsp
+  count: 14
+- map: romeric1.bsp
+  count: 11
+- map: village2.bsp
+  count: 11
+- map: cath.bsp
+  count: 9
+- map: demo3.bsp
+  count: 8
+- map: keep2.bsp
+  count: 8
+- map: tower.bsp
+  count: 7
+- map: village1.bsp
+  count: 7
+- map: tibet2.bsp
+  count: 6
+- map: romeric2.bsp
+  count: 5
+- map: meso1.bsp
+  count: 4
+- map: keep4.bsp
+  count: 3
+- map: castle4.bsp
+  count: 2
+- map: demo1.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: monsters.bsp
+  count: 1
