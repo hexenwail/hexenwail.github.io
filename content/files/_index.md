@@ -15,3 +15,6 @@ match the byte count and checksum shown here. Release pages, project sites
 and checksum lists are references, not mirrors.
 
 For individual maps and map packs, browse [Maps & Mods](/maps/).
+Before downloading the [hexenworld.org collection](#hexenworld-mods),
+check [which mod folder to extract](/play/multiplayer/#hexenworld-mods)
+for HexArena, DungeonBreak or Capture the Flag. HWCycle is server-only.

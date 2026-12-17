@@ -4,7 +4,7 @@ description: "Hexen II's own multiplayer and HexenWorld: how to host, how to joi
 weight: 55
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "HexenWorld join: Hexenwail 0.8.1.3 Linux ZIP and hwsv 0.8.1.3 on a local server"
+verifiedAgainst: "Local join: Hexenwail 0.8.1.3 Linux ZIP and hwsv 0.8.1.3. Mod collection: ZIP checksum, extracted files and original guides, not public joins."
 ---
 
 Hexen II has two kinds of multiplayer, and they do not mix: a server of one kind cannot take
@@ -48,8 +48,8 @@ include the same `pak4.pak`, so skip this download.
 3. Check that `hw/pak4.pak` (10,780,245 bytes) sits alongside `data1/pak0.pak`.
    If you see `hw/hw/pak4.pak`, move the PAK up one level.
 4. Pick a [server](/community/servers/) and install any mod it lists.
-   For example, [Siege](/files/#siege) needs a separate `siege/` folder
-   beside `hw/`. Hexenwail selects the mod when you connect.
+   For a host using the old hexenworld.org collection, [choose the right
+   mod folder](#hexenworld-mods). Hexenwail selects the mod when you connect.
 
 **Join** from **Multiplayer → Join a Game → HexenWorld → Connect to address...**
 and enter the server's `host:port`. Or open the console with the key below
@@ -89,6 +89,49 @@ These HexenWorld packages already include `hw/pak4.pak`.
 3. Start the client above, not `hwsv`. Open the console with `~` and use
    the directory's **Hammer of Thyrion** command. Unlike Hexenwail, this
    client takes the address and port **without** the `hw://` prefix.
+
+### Which HexenWorld mods do I need? {#hexenworld-mods}
+
+Check the [server listing](/community/servers/) first. If it names
+[Siege](/maps/siege/#install-and-join) or
+[Rival Kingdoms](/maps/rival-kingdoms/#install-and-join), follow that mod's instructions.
+You don't need the whole collection. If your host mentions **HWCycle**,
+you need **nothing extra** for map rotation. `hwcycle/readme.txt` says
+both `hwprogs.dat` and `strings.txt` are for the server. Don't replace
+anything in `hw/`.
+
+If your host uses one of these three mods from the
+[hexenworld.org ZIP](/files/#hexenworld-mods), take the client files
+from **one** folder. The ZIP also contains regular Hexen II mods.
+
+- **HexArena** (one-on-one, winner stays on): `hexarena/maps/ksha1.bsp`
+- **DungeonBreak** (imprison the opposing team): `db/maps/canyon.bsp`
+- **HexenWorld Capture the Flag**: `hwctf/maps/hwctf_temple.bsp`
+
+1. Beside `data1/` and `hw/`, create `hexarena/`, `db/` or `hwctf/`.
+   Keep the lowercase name. `h2ctf/` is [HexDev CTF](/maps/hexdev-ctf/),
+   not `hwctf/`.
+2. Open that same folder inside the ZIP. Copy `maps/`, `gfx/`, `models/`,
+   `sound/` and `strings.txt` into your new folder. For `db/`, copy `midi/`
+   too. Leave out the server's `hwprogs.dat` and the old startup and
+   configuration files. That keeps your controls but skips the grapple
+   bindings in `db/hook.cfg` and `hwctf/autoexec.cfg`.
+3. Check the map path above, then [join the host](#hexenworld).
+   If you see `hexarena/hexarena/maps/`, move the inner folder's contents
+   up one level.
+
+For example, on Linux with the ZIP beside `hw/`, this extracts just the
+HexArena player files, creating `hexarena/` for you:
+
+```sh
+unzip h2_hexenworld_dot_org_mods.zip 'hexarena/maps/*' 'hexarena/gfx/*' \
+  'hexarena/models/*' 'hexarena/sound/*' 'hexarena/strings.txt'
+```
+
+For the rules, read `hexarena/hexarena.txt`, `db/readme.txt` or
+`hwctf/readme.txt` **inside the ZIP**. In HexArena, **Health** shows
+your position in the waiting line, so **1** means you're next. The
+ZIP already contains `hwctf/`; skip the installer mentioned in its readme.
 
 ## Dedicated servers
 
