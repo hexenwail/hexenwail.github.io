@@ -583,6 +583,7 @@ def _check_hexenwail_release(files_yaml):
         "hexenwail-appimage": "-x86_64.AppImage",
         "hexenwail-flatpak": ".flatpak",
     }
+    expected = {}
     for key, suffix in packages.items():
         name = f"hexenwail-{tag}{suffix}"
         asset = assets.get(name)
@@ -597,6 +598,37 @@ def _check_hexenwail_release(files_yaml):
         elif (entry.get("bytes") != asset.get("size") or
               asset.get("digest") != "sha256:" + str(entry.get("sha256")).lower()):
             fail(f"data/files.yaml: byte count or SHA-256 differs from GitHub for {name}")
+        else:
+            expected[name] = entry["sha256"].lower()
+    if len(expected) == len(packages):
+        return manifest, expected
+
+
+def _check_release_sums(url, response, expected):
+    # Check the file a player uses with sha256sum -c, not just its URL.
+    limit = 64 * 1024
+    body = response.read(limit + 1)
+    if len(body) > limit:
+        fail(f"{url}: checksum list exceeds {limit} bytes")
+        return
+    sums = {}
+    for n, line in enumerate(body.decode("utf-8", "replace").splitlines(), 1):
+        if not line:
+            continue
+        match = re.fullmatch(r"([0-9a-fA-F]{64}) [ *](.+)", line)
+        if not match:
+            fail(f"{url}:{n}: invalid checksum line")
+            return
+        digest, name = match.groups()
+        if name in sums:
+            fail(f"{url}:{n}: duplicate checksum for {name}")
+            return
+        sums[name] = digest.lower()
+    for name, digest in expected.items():
+        if name not in sums:
+            fail(f"{url}: missing checksum for {name}")
+        elif sums[name] != digest:
+            fail(f"{url}: incorrect SHA-256 for {name}")
 
 
 def _check_server_list(url, response, servers):
@@ -613,7 +645,7 @@ def _check_server_list(url, response, servers):
             fail(f"{url}: {server.get('name', '<unnamed>')} ({address}) not advertised; recheck the listing and join")
 
 
-def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
+def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums=None) -> int:
     urls = {}
     downloads = {}
     listings = {}
@@ -660,6 +692,9 @@ def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
     # like a browser, but read the body only for an actual file.
     for url, digest, size in map_downloads:
         add(url, digest, size, get=True)
+    if release_sums:
+        manifest, expected = release_sums
+        add(manifest, get=True)
     for u in sorted(urls):
         if "EXAMPLE" in u and u not in downloads:
             warn(f"placeholder URL still present: {u}")
@@ -677,6 +712,12 @@ def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
         method = urls[u]
         try:
             with _open_link(u, method) as response:
+                if release_sums and u == manifest:
+                    if u in downloads or u in listings:
+                        fail(f"{u}: checksum list cannot also be a download or server list")
+                    else:
+                        _check_release_sums(u, response, expected)
+                    continue
                 if u in listings and u in downloads:
                     fail(f"{u}: a server list cannot also be a file download")
                     continue
@@ -742,10 +783,10 @@ def main() -> int:
     n_ver = check_verified(community_yaml, args.max_age)
     n_ext = 0
     if args.external:
-        if files_yaml:
-            _check_hexenwail_release(files_yaml)
-            n_ext += 1
-        n_ext += check_external(community_yaml, files_yaml, _map_downloads("content/maps"))
+        release_sums = _check_hexenwail_release(files_yaml) if files_yaml else None
+        n_ext = int(bool(files_yaml))  # latest-release API
+        n_ext += check_external(community_yaml, files_yaml, _map_downloads("content/maps"),
+                                release_sums=release_sums)
 
     print(f"routes:            {len(routes)}")
     print(f"internal links:    {n_links}")

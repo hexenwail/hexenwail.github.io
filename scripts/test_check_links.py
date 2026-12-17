@@ -358,6 +358,29 @@ class ReleaseSweep(unittest.TestCase):
             cl._check_hexenwail_release({"entries": self.entries})
         return cl.fails
 
+    def test_published_checksums_are_read_once_and_match_each_package(self):
+        with patch.object(cl.urllib.request, "urlopen", return_value=BytesIO(json.dumps(self.release).encode())):
+            manifest = cl._check_hexenwail_release({"entries": self.entries})
+        url = self.entries[0]["mirrors"][1]["url"]
+        rows = [e["sha256"] + "  " + e["primary"].split("/")[-1] for e in self.entries]
+
+        def sweep(lines):
+            cl.fails.clear()
+            response = BytesIO("\r\n".join(lines).encode())
+            with patch.object(cl.urllib.request, "urlopen", side_effect=[response]) as fetch:
+                cl.check_external({"projects": [{"url": url}]}, None, release_sums=manifest)
+            req = fetch.call_args.args[0]
+            self.assertEqual((req.get_method(), req.full_url), ("GET", url))
+            return cl.fails
+
+        self.assertEqual(sweep([rows[0].replace("  ", " *"), *rows[1:]]), [])
+        self.assertIn("missing checksum for hexenwail-2.0.flatpak", sweep(rows[:-1])[0])
+        swapped = rows[1][:64] + rows[0][64:]
+        self.assertIn("incorrect SHA-256 for hexenwail-2.0-windows", sweep([swapped, *rows[1:]])[0])
+        self.assertIn("duplicate checksum", sweep([*rows, swapped])[0])
+        self.assertIn("invalid checksum line", sweep(["<html>not a manifest</html>"])[0])
+        self.assertIn("exceeds", sweep(["x" * 65537])[0])
+
     def test_old_tag_or_wrong_platform_despite_working_files(self):
         self.assertEqual(self.check(), [])
         windows, linux = self.entries[:2]
