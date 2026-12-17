@@ -5,8 +5,8 @@
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
     <p class="muted small">
-      Subscribe: <a href="{{ .RelPermalink }}index.xml">RSS</a> &middot;
-      <a href="{{ .RelPermalink }}index.xml">Atom</a> &middot; full content, no tracking pixels.
+      Subscribe: <a href="{{ (.OutputFormats.Get "rss").RelPermalink }}">RSS</a> &middot;
+      <a href="{{ (.OutputFormats.Get "atom").RelPermalink }}">Atom</a> &middot; full content, no tracking pixels.
     </p>
   </header>
 
