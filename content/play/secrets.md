@@ -1,10 +1,10 @@
 ---
-title: "Blackmarsh secrets"
-description: "Open the rider mural, find both Chaos Devices and the Mystic Urn, then raid the Shoppe and treasury inside Blackmarsh castle."
+title: "Blackmarsh and Mazaera secrets"
+description: "Open Blackmarsh's rider mural, raid the castle treasury and find the Mystic Urn and Boots of Speed hidden in Mazaera's Tomb of the High Priest."
 weight: 80
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Inside the castle: Hexenwail 0.8.1.6 on Linux, retail single-player Paladin on skill 1, using setpos for alignment."
+verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Castle and Mazaera: Hexenwail 0.8.1.6 on Linux, retail single-player using setpos for alignment. Castle: Paladin on skill 1. Tomb: Crusader on 0, Paladin and Assassin on 1, Necromancer on 2, with notarget to avoid combat."
 ---
 
 **Why does the counter say 0/0?** Hexen II left Quake’s
@@ -13,7 +13,8 @@ You can uncover a passage without changing that number. Look for the
 pickup message or the moving wall instead.
 
 The first three maps are in the demo. [Inside the castle](#castle-pickups)
-you'll need the full game. For the route between maps, use the
+and in [Mazaera](#mazaera) you'll need the full game. For the route between
+the opening maps, use the
 [castle walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle).
 Type `skill` in the console to check your difficulty without changing it.
 
@@ -113,3 +114,18 @@ stepping into the white teleporter, check two corners:
 
 If your punches go over the lid, crouch and strike from one step back.
 Walk over the dropped item to collect it.
+
+## Mazaera: the two sarcophagi {#mazaera}
+
+In the [Tomb of the High Priest](/play/walkthroughs/#air-and-earth)
+(`meso4`), give each lid about **three seconds** to open and reveal its
+reward. You don't need to hit it.
+
+1. **Mystic Urn.** From the balcony with the Glyphs of the Ancients, drop
+   into the hall and head for the red steps opposite. Get past the wizard
+   and climb to the stone sarcophagus. When the urn appears, jump forward
+   over the rim to collect it.
+2. **Boots of Speed.** Go back through the doorway under the balcony.
+   At the foot of the stairs, turn **right**, away from Air. Walk between
+   the two propped-up lids. The sarcophagus straight ahead opens between
+   two flames. Walk up to the middle of its front edge for the boots.

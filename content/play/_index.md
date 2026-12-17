@@ -16,5 +16,6 @@ See how to [save, load and back up a desktop game](/play/troubleshooting/#deskto
 
 The [Blackmarsh walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle)
 covers the Mill Key, Bones of Loric and Castle Key.
-For the rider mural, the easy Mill Key route and optional pickups, see
-[Blackmarsh secrets](/play/secrets/).
+For the rider mural and the easy Mill Key route, see
+[Blackmarsh secrets](/play/secrets/). In Mazaera, look inside
+[the two sarcophagi](/play/secrets/#mazaera) for an urn and boots.

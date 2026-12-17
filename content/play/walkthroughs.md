@@ -221,6 +221,7 @@ or the [Bridge of Stars](#bridge-of-stars).
    either side passage until the wall slides away. Run down the green stairs
    past the crushing walls. Drop from the balcony and approach the sarcophagus.
    Turn around: the door **under the balcony** now leads to **Air**.
+   For two optional pickups here, see [the two sarcophagi](/play/secrets/#mazaera).
 4. **Court of 1000 Warriors, second entrance.** Return through the Tomb
    entrance to the Palace. Go down to the pyramid again, this time taking
    the dark passage behind it to the portal under the pyramid. In the Court,
