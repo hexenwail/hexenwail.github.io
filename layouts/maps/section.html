@@ -8,46 +8,80 @@
 
   <div class="prose">{{ .Content }}</div>
 
-  {{ $all := .RegularPages }}
+  {{/* Invert only these releases, not the author and tag taxonomies shared
+       with news and tutorials. Each group keeps the same newest-first order. */}}
+  {{ $all := sort .RegularPages "Params.released" "desc" }}
+  {{ $authors := newScratch }}
+  {{ $types := newScratch }}
+  {{ $engines := newScratch }}
+  {{ $vanilla := newScratch }}
+  {{ $praevus := newScratch }}
+  {{ $tags := newScratch }}
+  {{ range $all }}
+    {{ $entry := slice . }}
+    {{ range uniq .Params.authors }}{{ $authors.Add . $entry }}{{ end }}
+    {{ $types.Add .Params.releaseType $entry }}
+    {{ $engines.Add .Params.engine $entry }}
+    {{ $vanilla.Add (cond .Params.vanilla "Vanilla-compatible" "Not vanilla-compatible") $entry }}
+    {{ $praevus.Add (cond .Params.needsPraevus "Required" "Not required") $entry }}
+    {{ with .Params.tags }}{{ range uniq . }}{{ $tags.Add . $entry }}{{ end }}{{ end }}
+  {{ end }}
 
-  <nav class="filters" aria-label="Browse by">
+  {{ $views := slice
+    (dict "id" "by-author" "title" "By author" "groups" $authors.Values)
+    (dict "id" "by-type" "title" "By release type" "groups" $types.Values)
+    (dict "id" "by-engine" "title" "By engine requirement" "groups" $engines.Values)
+    (dict "id" "by-vanilla" "title" "Vanilla compatibility" "groups" $vanilla.Values)
+    (dict "id" "by-praevus" "title" "Portal of Praevus" "groups" $praevus.Values)
+    (dict "id" "by-tag" "title" "By tag" "groups" $tags.Values)
+  }}
+
+  <nav id="browse" class="filters" aria-label="Browse releases">
     <span class="muted small">Browse:</span>
     <a href="#by-date" class="chip">Newest</a>
-    {{ range $t, $p := (index site.Taxonomies "tags") }}
-      <a class="chip" href="{{ "tags/" | relURL }}{{ $t | urlize }}/">{{ $t }} <span class="muted">{{ len $p }}</span></a>
+    {{ range $views }}
+      {{ if .groups }}<a class="chip" href="#{{ .id }}">{{ .title }}</a>{{ end }}
     {{ end }}
   </nav>
 
-  <h2 id="by-date" class="sec-head">All releases, newest first</h2>
+  <h2 id="by-date" class="sec-head">All releases, newest first <span class="muted small">({{ len $all }})</span></h2>
 
-  <div class="db-table-wrap">
+  <div class="db-table-wrap" role="region" aria-labelledby="by-date" tabindex="0">
     <table class="db-table">
       <thead>
-        <tr><th>Release</th><th>Author</th><th>Released</th><th>Type</th><th>Engine</th><th>Classes</th></tr>
+        <tr><th>Release</th><th>Requirements and classes</th></tr>
       </thead>
       <tbody>
-      {{ range (sort $all "Params.released" "desc") }}
+      {{ range $all }}
         <tr>
-          <td><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a></td>
-          <td>{{ delimit .Params.authors ", " }}</td>
-          <td>{{ .Params.released }}</td>
-          <td>{{ .Params.releaseType }}</td>
-          <td>{{ .Params.engine }}</td>
-          <td class="small">{{ if .Params.classes }}{{ delimit .Params.classes ", " }}{{ else }}all{{ end }}</td>
+          <td>
+            <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a> by {{ delimit .Params.authors ", " }}<br>
+            <span class="muted small">{{ .Params.released }} &middot; {{ .Params.releaseType }}</span>
+          </td>
+          <td>
+            {{ .Params.engine }}<br>
+            Portal of Praevus {{ if not .Params.needsPraevus }}not {{ end }}required<br>
+            <span class="muted small">Classes: {{ if .Params.classes }}{{ delimit .Params.classes ", " }}{{ else }}all{{ end }}</span>
+          </td>
         </tr>
       {{ end }}
       </tbody>
     </table>
   </div>
 
-  <h2 class="sec-head">By author</h2>
-  <ul class="listing">
-    {{ range $a, $p := (index site.Taxonomies "authors") }}
-      <li>
-        <strong>{{ $a }}</strong> —
-        {{ range $i, $wp := $p }}{{ if $i }}, {{ end }}<a href="{{ $wp.RelPermalink }}">{{ $wp.Title }}</a>{{ end }}
-      </li>
+  {{ range $view := $views }}
+    {{ with .groups }}
+      <h2 class="sec-head" id="{{ $view.id }}">{{ $view.title }}</h2>
+      <ul class="listing">
+        {{ range $label, $releases := . }}
+          <li id="{{ $view.id }}-{{ $label | anchorize }}">
+            <strong>{{ $label }}</strong> <span class="muted small">({{ len $releases }})</span> —
+            {{ range $i, $release := $releases }}{{ if $i }} &middot; {{ end }}<a href="{{ $release.RelPermalink }}">{{ $release.Title }}</a>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+      <a class="small" href="#browse">Back to browse</a>
     {{ end }}
-  </ul>
+  {{ end }}
 </div>
 {{ end }}
