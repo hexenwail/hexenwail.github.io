@@ -9,8 +9,9 @@ verifiedAgainst: "Castle Key through Eidolon: retail Hexen II map items, trigger
 
 A hub is a group of levels you can travel between. If a door asks for something
 you haven't seen, the answer may be two maps away. In Hexenwail, open the console
-with `~` and type `map` **without a name** to see where you are. Follow the
-portals in the game to keep your progress.
+with `~` and type `map` **without a name** to see where you are.
+[Find that level by name or BSP filename](/raven-maps/). Use the portals
+in the game to keep your progress.
 
 Jump to [the castle gates](#blackmarsh-getting-into-the-castle),
 [inside the castle](#blackmarsh-inside-the-castle), [Mazaera](#mazaera),
@@ -695,8 +696,8 @@ In the expansion, follow the [wind tubes](#sphere-of-order) to
 
 ### Eidolon's Lair: the Sphere of Order {#sphere-of-order}
 
-1. **Wind tubes.** Enter the castle between the statues. At the first
-   junction go right, past the two tubes. Walk up to the switch at the
+1. **Wind tubes (`keep1`).** Enter the castle between the statues. At
+   the first junction go right, past the two tubes. Walk up to the switch at the
    end to open a tube. Double back and take the other branch.
 2. **Throne room.** Take the Sphere of Order and leave by the side door
    opposite the one you came through. Pass the bookcases and the floor
