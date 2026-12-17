@@ -74,7 +74,7 @@
           {{ end }}
           {{ with $download.mirrors }}
           <ul class="bare tight small">
-            {{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+            {{ range . }}<li><a href="{{ .url }}">{{ .label }}{{ with .filename }} ({{ . }}){{ end }}</a></li>{{ end }}
           </ul>
           {{ end }}
         {{ end }}

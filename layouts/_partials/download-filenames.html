@@ -1,0 +1,7 @@
+{{- /* A verified alternate may save identical bytes under a different name.
+       Do not guess a mirror name from attachment endpoints like index.php. */ -}}
+{{- $names := slice (.filename | default (path.Base (urls.Parse .primary).Path)) -}}
+{{- range .mirrors -}}
+  {{- if and .file .filename }}{{ $names = $names | append .filename }}{{ end -}}
+{{- end -}}
+{{- return $names -}}

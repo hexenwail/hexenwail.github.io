@@ -11,16 +11,17 @@
 {{- $sums := newScratch -}}
 {{- range $files -}}
   {{- if not .primary }}{{ continue }}{{ end -}}
-  {{- $name := partial "download-filename.html" . -}}
   {{- $digest := lower (.sha256 | default "") -}}
-  {{- if not (findRE `^[A-Za-z0-9_][A-Za-z0-9_.+ -]*$` $name) -}}
-    {{- errorf "%s: set filename to a plain download name, not a path" .primary -}}
-  {{- else if not (findRE `^[0-9a-f]{64}$` $digest) -}}
-    {{- errorf "%s: direct downloads need a 64-digit SHA-256" $name -}}
-  {{- else if and ($sums.Get $name) (ne ($sums.Get $name) $digest) -}}
-    {{- errorf "%s: different downloads have the same filename but different SHA-256 sums" $name -}}
-  {{- else -}}
-    {{- $sums.Set $name $digest -}}
+  {{- range $name := partial "download-filenames.html" . -}}
+    {{- if not (findRE `^[A-Za-z0-9_][A-Za-z0-9_.+ -]*$` $name) -}}
+      {{- errorf "expected a plain download filename, got %q" $name -}}
+    {{- else if not (findRE `^[0-9a-f]{64}$` $digest) -}}
+      {{- errorf "%s: direct downloads need a 64-digit SHA-256" $name -}}
+    {{- else if and ($sums.Get $name) (ne ($sums.Get $name) $digest) -}}
+      {{- errorf "%s: different downloads have the same filename but different SHA-256 sums" $name -}}
+    {{- else -}}
+      {{- $sums.Set $name $digest -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- $rows := slice -}}

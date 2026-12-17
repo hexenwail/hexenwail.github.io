@@ -29,6 +29,8 @@ On Linux x86-64, put the [gamecode TGZ](/files/#hot-gamecode) and
 [utilities TGZ](/files/#uhexen2-utils-linux) in an empty folder.
 [Verify the downloads](/files/#checksums), then run these commands there.
 You don't need the retail PAKs or a game installation.
+If you chose the alternate download, use `gamedata-src-1.29b.tgz`
+in the first command. Only the filename differs.
 
 ```sh
 tar -xzf hexen2source-gamecode-1.5.9.tgz

@@ -71,6 +71,8 @@ the final part of the URL unless you set `filename:`. For an attachment or
 a URL ending in `/download`, give the actual filename, not a path. Direct
 map downloads are included too. Two entries with the same filename must
 refer to identical bytes.
+If a mirror saves those bytes under another name, put `filename:` on that
+`file: true` link too. Search and the checksum list then cover both names.
 
 To list a standalone map pack under [Map packs](https://hexenwail.github.io/files/#map-packs),
 add its map slug, `guide` and `license` under `packs` in `data/files.yaml`.
