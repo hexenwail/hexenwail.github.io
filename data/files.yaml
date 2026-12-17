@@ -116,15 +116,14 @@ entries:
     author: Inky
     date: "2026-08-20"
     size: "30.2 MB"
-    license: "author's terms — see readme"
+    license: "Inky requests credit and a link to the project"
     essential: false
     desc: >
       Command-line query tool for Hexen II and Quake .map files. Finds entity usage patterns
-      that a plain text search cannot express. Hosted by the author; we link, we do not
-      mirror. The author publishes no checksum: this one was taken from the author's
-      MapSearch1.5.zip on 2026-12-11.
+      that a plain text search cannot express, such as a single flag set in a combination
+      of spawnflags. Checksum is for Inky's MapSearch1.5.zip.
     sha256: "5acbe3418ed3c9a78bcc09bb06ec7932e9972dee11012773b18203682dcfdb93"
-    primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/MapSearch-download.html#1.5"
+    primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/MapSearch1.5.zip"
     mirrors:
       - {label: "Author's page (canonical)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/MapSearch.html"}
 
@@ -146,6 +145,76 @@ entries:
     mirrors:
       - {label: "SourceForge release folder", url: "https://sourceforge.net/projects/quark/files/QuArK/QuArK%206.6.0%20Beta%208/"}
 
+  - id: bsp2mph2
+    category: tools
+    name: "Bsp2mph2 (BSP2MAP for Hexen II)"
+    version: "0.12"
+    author: "Pa3PyX, based on Janis Jagars' BSP2MAP"
+    date: "2002-02-23"
+    size: "22.7 kB"
+    license: "Permissive terms in BSP2MAP.TXT"
+    essential: false
+    desc: >
+      Turn a compiled Hexen II BSP into a .map to study in an editor. Each face becomes
+      a separate brush, so expect leaks if you recompile it. Inky preserved this zip
+      with the executable and C source. Date is from the enclosed readme's timestamp.
+    sha256: "3e7f19d1ab3cb96ed80ff36b5b126ab15542758b6e111a6536780a83f8b2457b"
+    primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/bsp2mph2.zip"
+    mirrors:
+      - {label: "Inky's toolbox (download page)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/toolbox.html#Bsp2mph2"}
+
+  - id: qme
+    category: tools
+    name: "Quake Model Editor (qME)"
+    version: "3.1 preview 2 Lite"
+    author: Rene Post
+    date: "1998-03-18"
+    size: "1.6 MB"
+    license: "Lite for personal use and evaluation; full version sold separately"
+    essential: false
+    desc: >
+      Edit models, paint skins and animate characters on Windows. This preview supports
+      the Hexen II mission pack model format. Keep an MDO master: exporting to MDL
+      drops the editor's joint tracks. The zip includes Lite and a patch for owners
+      of the full 3.0 release.
+    sha256: "a0b258e26f295d3a97755fb1bf7d858e72c3fc33c1d3ef2cfd1c6f3de424aabc"
+    primary: "https://www.quaddicted.com/files/tools/qme31_p2.zip"
+    mirrors:
+      - {label: "Same zip on Quaddicted under qme31.zip", url: "https://www.quaddicted.com/files/tools/qme31.zip"}
+
+  - id: q1mv
+    category: tools
+    name: "Quake 1 Model Viewer"
+    version: "0.50 alpha"
+    author: "Unkle Mike, based on Mete Ciragan's MD2V"
+    date: "2018-11-01"
+    size: "50.9 kB"
+    license: "Copyright Unkle Mike; no license included in the zip"
+    essential: false
+    desc: >
+      Inspect animation frames before scripting a cutscene. Checksum is for Quake
+      Modding's q1mv.zip, containing the Windows viewer.
+    sha256: "30b605a2b377c77cba1561ad6e0f54942b51b357d4a94ef6cc6677ac5be59457"
+    primary: "https://quake.zone/files/download.php?id=5"
+    mirrors:
+      - {label: "Quake Modding (download page)", url: "https://quake.zone/files/?id=5"}
+
+  - id: lmp2pcx
+    category: tools
+    name: LMP2PCX
+    version: "2.0"
+    author: Kevin Waugh
+    date: "1997-06-23"
+    size: "18.1 kB"
+    license: "Free use of generated material; see README.TXT"
+    essential: false
+    desc: >
+      Convert Quake LMP graphics to PCX and back from the command line. Inky uses
+      it to extract conchars.lmp when other image tools can't read the font.
+    sha256: "c5539108679ca47bc53e710440dab32b51298c969fd5b4f1375858829ce1f49c"
+    primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/lmp2pcx2.zip"
+    mirrors:
+      - {label: "Inky's toolbox (download page)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/toolbox.html#Lmp2Pcx"}
 
   - id: siege
     category: mods
