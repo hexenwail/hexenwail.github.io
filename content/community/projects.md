@@ -7,3 +7,4 @@ description: "Engines, map tools and mods. Commit dates refer to the default bra
 ---
 
 For ready-to-run builds and checksums, see [Downloads](/files/).
+If a project has moved, [send us its new address](/contribute/).
