@@ -4,7 +4,7 @@ summary: A pushable wooden barrel that can spill supplies, rats or both.
 body: |
   Leave room for a 26 × 26 × 36 box. An ordinary barrel has a 30% chance of releasing three to six rats. A nonempty `target` makes that certain; a `targetname` does not. For a cache a switch can break, give the barrel a `targetname` and put that name on the switch’s `target`.
 
-  In `demo2`, look for barrels named `t25`. One contains a Disc of Repulsion, another ten blue mana. The [two-player practice room](/modding/co-op-starts/) uses a different reward: a single hit earns enough experience for a new Paladin to level up. In `edicts`, look for `barrel` rather than `obj_barrel`.
+  In `demo2`, look for barrels named `t25`. One contains a Disc of Repulsion, another ten blue mana. In `edicts`, look for `barrel` rather than `obj_barrel`.
 keys:
 - key: origin
   type: vector

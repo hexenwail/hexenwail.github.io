@@ -1,6 +1,6 @@
 ---
-title: "Fixing a leak"
-description: "Reading the pointfile, finding the hole, and the tricks for sealing one you cannot find."
+title: "Finding BSP leaks"
+description: "Use the pointfile to trace a leak from an entity to a gap in the world brushes."
 weight: 20
 updated: "2026-12-17"
 verified: "2026-12-11"
@@ -10,9 +10,8 @@ entities: ["func_illusionary", "func_wall", "info_player_start"]
 tags: ["no-coding", "compiling"]
 ---
 
-`qbsp` says the map *leaked*: some entity can see the void outside the map. The `.bsp` is
-still written, but qbsp deletes the portal file on a leaking map, so `vis` has nothing to
-work with and the map runs unvised, drawing everything everywhere.
+A leak is a path from an entity to the void outside the map. `qbsp` still writes
+the `.bsp` but deletes the portal file, so `vis` cannot calculate visibility.
 
 ## Read the pointfile
 
@@ -34,8 +33,8 @@ obvious. Follow it to where it leaves the map.
    seal the map; entities never do.
 
 {{< note >}}
-Never seal a leak with a giant box around the map. It compiles, it vises, and it will run
-at a fraction of the framerate forever.
+An outer box hides the leak but leaves the space outside the level in the
+visibility calculations. Seal the gap itself.
 {{< /note >}}
 
 ## If the line goes through a wall

@@ -1,13 +1,9 @@
 ---
 title: "Modding & Mapping"
-description: "From a fresh TrenchBroom install to shipping a map — plus the tricks nobody wrote down."
+description: "Map editing, BSP compilation and HexenC for Hexen II."
 ---
 
-Start with [a room you can compile and change](/modding/getting-set-up/).
-If this is your first Hexen II map, [tell us how far you got](/contribute/#reader-test).
-For more worked examples, visit [Inky's Mapping Corner](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/).
-
-Each lesson says when it was checked and which versions were used.
-
-Articles declare the entities they use in their front matter, which is what generates the
-[entity cross-index](/reference/#cross-index) automatically.
+Look up [entity keys and spawnflags](/reference/), see how Raven used them
+in [the original maps](/raven-maps/), or download
+[editable map sources](/modding/getting-set-up/#source-maps).
+For more mapping guides, see [Inky's Mapping Corner](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/).

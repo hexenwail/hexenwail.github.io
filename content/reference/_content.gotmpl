@@ -27,6 +27,7 @@
   }}
   {{ $.AddPage (dict
       "path"        $slug
+      "aliases"     (.aliases | default slice)
       "title"       .name
       "description" .summary
       "content"     $content

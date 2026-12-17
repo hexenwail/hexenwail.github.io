@@ -103,10 +103,11 @@ Keep the installation instructions on the database page so they only need updati
 
 ## Adding a tutorial
 
-One file in `content/modding/`. Two fields matter beyond the prose:
+Use `content/modding/` for workflows that span multiple steps. Put individual
+entity settings and examples in the [entity reference](#adding-an-entity).
+For a guide, include:
 
 - `verified` / `verifiedAgainst` — the date and the engine version you actually tested on.
-  An undated tutorial is how the last generation of documentation became untrustworthy.
 - `entities` — the entity names the article uses. This is what generates the
   [cross-index](/reference/#cross-index); you do not edit that table by hand.
 

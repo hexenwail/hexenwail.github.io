@@ -1,8 +1,9 @@
 name: camera_remote
+aliases: [/modding/camera/]
 category: point
 summary: Briefly show a player the level from another viewpoint, then return to their normal view.
 body: |
-  Give the camera a `targetname` for the trigger and a separate `target` for the aiming point. In `castle4.bsp`, a `trigger_once` calls camera `t19`, which looks at `target_null` named `t33`. The example below uses the same arrangement in the starter room. Walk north from the start to fire it.
+  Give the camera a `targetname` for the trigger and a separate `target` for the aiming point. In [castle4.bsp](/raven-maps/castle4/), a `trigger_once` calls camera `t19`, which looks at `target_null` named `t33`. The [source map](/modding/getting-set-up/#source-maps) `focus.map` uses the same arrangement.
 
   Connect the trigger directly. The camera checks for a player on the entity that fired it. A plain `info_null` is gone by the time the camera looks up the name; use `target_null` for a fixed shot. Put the camera and its subject within sight of the playing area and test the view in game.
 

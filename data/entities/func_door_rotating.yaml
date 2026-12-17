@@ -1,4 +1,5 @@
 name: func_door_rotating
+aliases: [/modding/rotating-doors/]
 category: brush
 games:
 - Hexen II
@@ -6,9 +7,9 @@ games:
 - HexenWorld
 summary: A door that swings about an origin brush instead of sliding.
 body: |
-  Needs an origin brush: the centre of that brush is the hinge. Without one the door turns about the world origin and swings across the map. It turns about the vertical axis unless `X_AXIS` or `Y_AXIS` is set.
+  Texture a small brush entirely with `origin` and include it in the door entity. The centre of that brush is the hinge. Without one the door turns about the world origin. The axis is vertical unless `X_AXIS` or `Y_AXIS` is set.
 
-  The angle to turn is in `flags`, in degrees. Touching rotating doors link like sliding ones. See [Rotating doors](/modding/rotating-doors/).
+  Set the angle in degrees with `flags`. For double doors, put a hinge at each outer edge and set `REVERSE` on one door. Touching doors open together unless you set `DOOR_DONT_LINK` on both.
 keys:
 - key: flags
   type: float

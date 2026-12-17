@@ -1,6 +1,6 @@
 ---
 title: "Hubs and puzzle pieces"
-description: "Connecting maps into a hub, and moving puzzle items between them without losing state."
+description: "Link maps, set arrival points and lock doors with puzzle items."
 weight: 40
 updated: "2026-12-17"
 verified: "2026-12-11"
@@ -10,12 +10,10 @@ entities: ["trigger_changelevel", "info_player_start", "puzzle_piece", "puzzle_s
 tags: ["mapping-academy", "hubs"]
 ---
 
-Hexen II's hub system is its defining structural feature and its least documented one.
+## Linking maps {#what-a-hub-actually-is}
 
-## What a hub actually is
-
-A set of maps that share persistent state: doors you opened stay open, items you dropped
-stay dropped, and puzzle pieces travel with you across the transition.
+In a single-player hub, opened doors stay open and the player carries
+puzzle pieces between maps.
 
 The link between two maps is a `trigger_changelevel` with two keys: `map`, the map to go
 to, and `target`, the name of the spot to arrive at. In the destination, the player
@@ -60,8 +58,8 @@ then give the door brush the matching property:
 }
 ```
 
-Want the bones to appear on an altar after the player opens the door?
-Give the door a `target` and a `puzzle_static_piece` on the altar the matching
+To display the bones on an altar after the door opens, give the door
+a `target` and a `puzzle_static_piece` on the altar the matching
 `targetname`. Set its `puzzle_id` to `keep1`. This displays the model without
 offering a second pickup.
 
