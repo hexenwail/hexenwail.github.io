@@ -11,6 +11,7 @@ modes: ["Single-player"]
 classes: []
 tags: ["karmaverse"]
 download:
+  file: false
   filename: "The map (MEGA)"
   primary: "https://mega.nz/file/EagXxA4R#u6XwtPE9ljQULBhRh_uxTNawMXyP6MWLzwGD6twWHpQ"
   mirrors:

@@ -274,9 +274,16 @@ the unit tests for the checkers. CI (`.github/workflows/ci.yaml`) runs all of it
 every pull request, plus the Nu HTML validator, in four build modes: canonical,
 portable, the published root build, and a subdirectory build. The weekly
 `python3 scripts/check-links.py --external --max-age 90` sweep (Python 3.11
-or newer) flags records due for quarterly review. It streams each primary and
-each `file: true` copy, checking byte count and SHA-256. It checks Discord
-invites through Discord's public API, since even expired invites can load a
-landing page. Rate limits fail the sweep as unverified, not expired. Other
-links are checked with HEAD. This is separate from pull request checks so a
-third-party outage cannot block a typo fix.
+or newer) flags records due for quarterly review. In `data/files.yaml` it
+streams each primary and each `file: true` copy, checking byte count and SHA-256.
+It also checks `download.primary` in `content/maps/*.md`. For a direct file,
+record `sha256` and, if known, an exact `size` such as `"359,696 bytes"`.
+For a landing page, set `file: false` under `download`. The sweep opens
+the page with GET but does not hash the HTML. Omit `download` when no copy
+is known. A shared archive is fetched once; its checksums and exact byte
+counts must agree across records.
+
+The sweep checks Discord invites through Discord's public API, since even
+expired invites can load a landing page. Rate limits fail the sweep as
+unverified, not expired. Other links are checked with HEAD. This is separate
+from pull request checks so a third-party outage cannot block a typo fix.

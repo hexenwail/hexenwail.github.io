@@ -75,7 +75,7 @@ screenshots:
 download:
   filename: "yourmap-1.0.zip"
   primary:  "https://..."
-  size:     "12 MB"
+  size:     "12,582,912 bytes"
   sha256:   "..."
   mirrors:
     - {label: "Internet Archive", url: "https://..."}
@@ -86,10 +86,14 @@ minimum engine version in `engine` if one is required. Replace today's date
 in `released` with the original release date, not the archive upload date.
 A year alone is fine if that is all you can verify. Omit `version` if unknown.
 
-Set `download.primary` to the download URL. Give the size and SHA-256 of the
-**file the player downloads**. If it is a collection, name the folder to extract
-in the notes. For a lost release, remove the whole `download` block rather
-than leaving the URL blank. Cite the surviving announcement in `sources` instead.
+Set `download.primary` to the download URL. For a direct link, give the
+SHA-256 of the **file the player downloads** and its exact size in bytes.
+For a link to a download page, add `file: false` under `download` so the
+weekly check tests the page without comparing its HTML to the archive.
+
+For a collection, name the folder to extract in the notes. For a lost
+release, remove the whole `download` block and cite the surviving
+announcement in `sources`.
 
 Put the example JPEG at `static/images/your-map/entrance.jpg`. Use `alt` to
 describe the scene and `caption` for location or credit. Omit `screenshots`

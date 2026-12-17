@@ -11,6 +11,7 @@ modes: ["Single-player"]
 classes: []
 tags: ["egyptian", "debut"]
 download:
+  file: false
   filename: "ModDB page"
   primary: "https://www.moddb.com/mods/the-tomb-of-osiris"
 sources:

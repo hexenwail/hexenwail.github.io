@@ -16,6 +16,7 @@ screenshots:
     alt: "A necromancer faces a giant spider in a torchlit stone chamber."
     caption: "Inky’s Wheel Of Karma running in Hexenwail."
 download:
+  file: false
   filename: "ModDB page"
   primary: "https://www.moddb.com/mods/wheel-of-karma-a-tulku-odyssey"
   mirrors:
