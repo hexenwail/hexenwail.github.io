@@ -72,18 +72,19 @@ jobs:
       # every target, so check them against the real address.
       - name: Published build (https://hexenwail.github.io/)
         run: |
-          hugo --gc --cleanDestinationDir --baseURL "https://hexenwail.github.io/"
-          python3 scripts/check-links.py --public public --max-age 180
+          base=https://hexenwail.github.io/
+          hugo --gc --cleanDestinationDir --baseURL "$base"
+          python3 scripts/check-links.py --public public --max-age 180 --base-url "$base"
           python3 scripts/check-feeds.py --public public
 
-      # The checker's --base-path mode still has to work, for whoever serves
-      # the site from a subdirectory of their own. Note relativeURLs is NOT
+      # Check a host and subdirectory different from production. relativeURLs is NOT
       # used here: combined with a subdirectory baseURL, Hugo emits the prefix
       # twice and every link breaks. Absolute is correct when the path is known.
       - name: Subdirectory baseURL still works
         run: |
-          hugo --gc --cleanDestinationDir --baseURL "https://example.org/sub/"
-          python3 scripts/check-links.py --public public --max-age 180 --base-path /sub
+          base=https://example.org/sub/
+          hugo --gc --cleanDestinationDir --baseURL "$base"
+          python3 scripts/check-links.py --public public --max-age 180 --base-url "$base"
 
   external-links:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

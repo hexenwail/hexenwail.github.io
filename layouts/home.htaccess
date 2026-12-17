@@ -3,7 +3,7 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 {{ range hugo.Data.oldlinks -}}
-{{- $target := partial "legacy-target.html" . -}}
+{{- $target := partial "legacy-target.html" . | strings.TrimPrefix "/" | relURL -}}
 {{- $bare := .from | strings.TrimPrefix "/" | strings.TrimSuffix "/" -}}
 {{- $rx := replaceRE `\.` `\.` $bare -}}
 {{ if hasSuffix .from "/" -}}

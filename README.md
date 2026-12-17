@@ -69,8 +69,9 @@ organisation's user site would also move its project sites, the engine's browser
 `/hexenwail/` included, which is one reason not to add one.)
 
 A subdirectory deployment is a genuinely different build from a root one (every
-internal link gains the prefix), so CI still builds one and `check-links.py
---base-path` validates it. Note that `relativeURLs` is *not* the tool for that case:
+internal link gains the prefix). Pass the same URL to Hugo's `--baseURL` and
+`check-links.py --base-url`, e.g. `https://example.org/sub/`. Both default
+to `hugo.toml`. Note that `relativeURLs` is *not* the tool for that case:
 combined with a subdirectory baseURL, Hugo emits the prefix twice and every link breaks.
 It is for the case where the subdirectory is unknown, such as a USB stick or a Wayback
 capture, and it is checked separately.
@@ -269,9 +270,10 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 
 `scripts/check-links.py` runs offline and fails the build on:
 
-- an internal link that resolves to no built page (in *either* build mode: relative
-  hrefs are resolved against the page directory, as a browser would)
-- a `_redirects` rule pointing at a missing page
+- a broken internal link or fragment, including absolute links to the same host
+  (the browser game under `/hexenwail/` belongs to a separate Pages site)
+- a canonical URL, link preview or bookmark redirect pointing outside the deployment
+- a `_redirects` rule pointing at a missing page or outside the deployment
 - a legacy bookmark without a redirect to its recorded destination
 - a page without its `/blog/` redirect stub, or a stub that points anywhere but its page
 - anything built under `/hexenwail/`

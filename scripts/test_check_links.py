@@ -49,19 +49,19 @@ def redirect(target: str, script: bool = True) -> str:
     )
 
 
-def good_site() -> dict[str, str]:
+def good_site(base="") -> dict[str, str]:
     """A home page, a section page, a legacy alias page and their stubs."""
     return {
         "card.jpg": "image",
         "index.html": PAGE,
         "news/index.html": PAGE,
         "moved/walk/index.html": PAGE,
-        "walk/index.html": redirect(f"{HOST}/moved/walk/", script=False),
+        "walk/index.html": redirect(f"{HOST}{base}/moved/walk/", script=False),
         "404.html": PAGE,
-        "blog/index.html": redirect(f"{HOST}/"),
-        "blog/news/index.html": redirect(f"{HOST}/news/"),
-        "blog/moved/walk/index.html": redirect(f"{HOST}/moved/walk/"),
-        "blog/walk/index.html": redirect(f"{HOST}/moved/walk/"),
+        "blog/index.html": redirect(f"{HOST}{base}/"),
+        "blog/news/index.html": redirect(f"{HOST}{base}/news/"),
+        "blog/moved/walk/index.html": redirect(f"{HOST}{base}/moved/walk/"),
+        "blog/walk/index.html": redirect(f"{HOST}{base}/moved/walk/"),
     }
 
 
@@ -77,7 +77,9 @@ def run(files: dict[str, str], base_path: str = "") -> list[str]:
             with open(p, "w", encoding="utf-8") as f:
                 f.write(body)
         routes = cl.build_route_set(d)
-        cl.check_internal_links(d, routes, base_path)
+        cl.check_internal_links(d, routes, cl._site_base(HOST + base_path + "/"))
+        if "_redirects" in files:
+            cl.check_redirects(d, routes, base_path)
         cl.check_blog_stubs(d, routes, base_path)
         cl.check_reserved(routes)
     return list(cl.fails)
@@ -85,7 +87,7 @@ def run(files: dict[str, str], base_path: str = "") -> list[str]:
 
 class InternalLinks(unittest.TestCase):
     def test_project_files_and_directory_redirect(self):
-        site = good_site()
+        site = good_site("/sub")
         site["news/index.html"] = (
             '<a href="room.wad">Textures</a><a href="/sub/room.map">Map</a>'
             '<a href="/sub/news">News</a>')
@@ -97,7 +99,7 @@ class InternalLinks(unittest.TestCase):
         self.assertIn("/news/room.wad", fails[0])
 
     def test_fragments_are_scoped_to_the_destination(self):
-        site = good_site()
+        site = good_site("/sub")
         site["index.html"] = (
             '<a href="/sub/news?year=1#caf%C3%A9">Article</a>'
             '<h2 id="here">Home</h2><a href="#here">Here</a>')
@@ -110,6 +112,31 @@ class InternalLinks(unittest.TestCase):
         self.assertEqual(len(fails), 2, fails)
         self.assertTrue(any("no #here in /news/index.html" in f for f in fails))
         self.assertTrue(any("no #café in /index.html" in f for f in fails))
+
+    def test_absolute_links_follow_the_published_host_and_subdirectory(self):
+        site = good_site("/sub")
+        site["news/index.html"] = '<h2 id="café">News</h2>'
+        site["index.html"] = (
+            f'<a href="{HOST}/sub/news/?year=1#caf%C3%A9">News</a>'
+            f'<a href="{HOST}/hexenwail/">Browser game</a>'
+            f'<a href="{HOST}.example.org/elsewhere/">Elsewhere</a>')
+        self.assertEqual(run(site, "/sub"), [])
+        for href in ("//hexenwail.github.io/sub/news/#gone", HOST + "/sub/missing/",
+                     HOST + "/news/", "/news/", "../news/", HOST + "/sub/hexenwail-notes/"):
+            with self.subTest(href=href):
+                site["index.html"] = f'<a href="{href}">Link</a>'
+                self.assertTrue(any(href in f for f in run(site, "/sub")))
+
+    def test_absolute_assets_count_once_and_missing_images_fail(self):
+        site = good_site()
+        site["index.html"] = (f'<script src="{HOST}/app.js"></script>'
+                              f'<script src="{HOST}/app.js?cache=1"></script>'
+                              f'<img src="{HOST}/gone.jpg" width="2" height="2">')
+        site["app.js"] = " " * cl.PAGE_BUDGET
+        fails = run(site)
+        size = cl.PAGE_BUDGET + len(document("index.html", site["index.html"]).encode())
+        self.assertTrue(any(f"{size} bytes" in f for f in fails), fails)
+        self.assertTrue(any("gone.jpg" in f for f in fails), fails)
 
     def test_images_reserve_space_and_content_loads_lazily(self):
         site = good_site()
@@ -148,7 +175,7 @@ class InternalLinks(unittest.TestCase):
 
 class LinkPreviews(unittest.TestCase):
     def test_cards_must_resolve_under_the_public_base(self):
-        site = good_site()
+        site = good_site("/sub")
         name = "news/index.html"
         page = document(name, PAGE, "/sub")
         site[name] = page
@@ -168,6 +195,12 @@ class LinkPreviews(unittest.TestCase):
         site[name] = page.replace('content="' + HOST + '/news/"', 'content="' + HOST + '/"')
         self.assertIn("og:url", run(site)[0])
 
+    def test_matching_preview_on_the_wrong_host_is_not_this_page(self):
+        site = good_site()
+        name = "news/index.html"
+        site[name] = document(name, PAGE).replace(HOST, "https://staging.example.org")
+        self.assertTrue(any("canonical URL" in f for f in run(site)))
+
     def test_body_examples_cannot_supply_missing_metadata(self):
         site = good_site()
         name = "news/index.html"
@@ -180,15 +213,16 @@ class LinkPreviews(unittest.TestCase):
 
 class SearchLinks(unittest.TestCase):
     def test_results_resolve_from_the_index_in_each_build(self):
-        site = good_site()
-        site["news/index.html"] = '<h2 id="café">News</h2><h3 id="A+B">Details</h3>'
-        site["search-index.json"] = json.dumps({"docs": [
+        docs = json.dumps({"docs": [
             {"u": "./"}, {"u": "news/"}, {"u": "news/?year=1#caf%C3%A9"},
             {"u": "./news#A+B"},
         ]})
         for base, index in [("", "/search-index.json"), ("", "../search-index.json"),
                             ("/sub", "/sub/search-index.json")]:
             with self.subTest(index=index):
+                site = good_site(base)
+                site["news/index.html"] = '<h2 id="café">News</h2><h3 id="A+B">Details</h3>'
+                site["search-index.json"] = docs
                 site["search/index.html"] = f'<a href="{index}" hidden></a>'
                 site["blog/search/index.html"] = redirect(f"{HOST}{base}/search/")
                 self.assertEqual(run(site, base), [])
@@ -216,7 +250,7 @@ class SearchLinks(unittest.TestCase):
         self.assertIn("duplicate search result", fails[0])
 
     def test_result_must_stay_under_the_index_directory(self):
-        site = good_site()
+        site = good_site("/sub")
         for href in ("https://example.org/news/", "//example.org/news/", "javascript:alert(1)",
                      "/news/", "../news/", "%2e%2e/news/", r"\\example.org\news", "#top"):
             with self.subTest(href=href):
@@ -287,13 +321,27 @@ class BlogStubs(unittest.TestCase):
         fails = run(site)
         self.assertTrue(any("same URL" in f for f in fails), fails)
 
+    def test_redirects_cannot_silently_leave_the_site(self):
+        for name, dest in (("walk/index.html", "/moved/walk/"), ("blog/news/index.html", "/news/")):
+            site = good_site()
+            site[name] = redirect("https://elsewhere.test" + dest)
+            self.assertTrue(any(name in f for f in run(site)), name)
+
+    def test_server_rules_require_a_local_destination_under_the_base(self):
+        site = good_site("/sub")
+        site["_redirects"] = "/old/ /sub/news/ 301"
+        self.assertEqual(run(site, "/sub"), [])
+        for url in ("https://elsewhere.test/sub/news/", "//elsewhere.test/sub/news/", "/news/"):
+            site["_redirects"] = f"/old/ {url} 301"
+            self.assertTrue(any("_redirects" in f for f in run(site, "/sub")), url)
+
     def test_subdirectory_build(self):
         site = {
             "card.jpg": "image",
             "index.html": PAGE,
             "news/index.html": PAGE,
-            "blog/index.html": redirect("https://example.org/sub/"),
-            "blog/news/index.html": redirect("https://example.org/sub/news/"),
+            "blog/index.html": redirect(f"{HOST}/sub/"),
+            "blog/news/index.html": redirect(f"{HOST}/sub/news/"),
         }
         self.assertEqual(run(site, base_path="/sub"), [])
 
