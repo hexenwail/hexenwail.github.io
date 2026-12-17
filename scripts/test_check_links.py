@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Tests for check-links.py's redirects, reserved paths and download metadata.
+"""Tests for check-links.py's site, metadata and outbound checks.
 
 Run: python3 scripts/test_check_links.py
 """
 import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
+from io import BytesIO
 import os
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("check_links", os.path.join(HERE, "check-links.py"))
@@ -216,6 +219,65 @@ class Downloads(unittest.TestCase):
         for suffix in ("", "#download"):
             with self.subTest(suffix=suffix):
                 self.assertTrue(self.check(mirrors=[{"url": self.entry["primary"] + suffix}]))
+
+
+class DiscordSweep(unittest.TestCase):
+    url = "https://discord.gg/Ab-C9"
+    api = "https://discord.com/api/v10/invites/Ab-C9"
+
+    def setUp(self):
+        cl.fails.clear()
+        cl.warns.clear()
+        self.addCleanup(cl.fails.clear)
+        self.addCleanup(cl.warns.clear)
+
+    def check(self, result, url=None):
+        cl.fails.clear()
+        with patch.object(cl.urllib.request, "urlopen", side_effect=[result]) as fetch:
+            cl.check_external({"places": [{"url": url or self.url}]}, None)
+        return fetch.call_args.args[0]
+
+    def test_invite_uses_api_not_landing_page(self):
+        for url in (self.url, "https://discord.com/invite/Ab-C9/?src=web#join"):
+            with self.subTest(url=url):
+                req = self.check(BytesIO(b'{"code":"Ab-C9","guild":{"name":"FTE"},"expires_at":null}'), url)
+                self.assertEqual(cl.fails, [])
+                self.assertEqual((req.get_method(), req.full_url), ("GET", self.api))
+
+    def test_unrelated_site_still_uses_head(self):
+        url = "https://discord.gg.example.org/Ab-C9"
+        req = self.check(BytesIO(), url)
+        self.assertEqual(cl.fails, [])
+        self.assertEqual((req.get_method(), req.full_url), ("HEAD", url))
+
+    def test_unknown_invite_and_api_failures_are_distinct(self):
+        for status, reason in ((404, "unknown or expired"), (429, "rate limited"), (503, "cannot verify")):
+            with self.subTest(status=status):
+                self.check(HTTPError(self.api, status, "", {}, None))
+                self.assertIn(self.url, cl.fails[0])
+                self.assertIn(reason, cl.fails[0])
+                self.assertIn(f"HTTP {status}", cl.fails[0])
+        self.check(URLError("connection refused"))
+        self.assertIn("cannot verify", cl.fails[0])
+
+    def test_success_requires_the_requested_server_invite(self):
+        for body in (b"<html>join</html>", b"null", b'{"code":"Ab-C9"}',
+                     b'{"code":"Ab-C9","guild":{"name":"FTE"}}' + b" " * 262144,
+                     b'{"code":"different","guild":{"name":"FTE"}}'):
+            with self.subTest(body=body):
+                self.check(BytesIO(body))
+                self.assertIn(self.url, cl.fails[0])
+
+    def test_expiration_is_checked_even_on_success(self):
+        for expires, error in (("2000-01-01T00:00:00+00:00", "expired"), ("invalid", "invalid"),
+                               ("9999-01-01T00:00:00+00:00", None)):
+            with self.subTest(expires=expires):
+                self.check(BytesIO(b'{"code":"Ab-C9","guild":{"name":"FTE"},"expires_at":"%s"}'
+                                   % expires.encode()))
+                if error:
+                    self.assertIn(error, cl.fails[0])
+                else:
+                    self.assertEqual(cl.fails, [])
 
 
 class DownloadSweep(unittest.TestCase):

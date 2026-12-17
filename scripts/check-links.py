@@ -11,8 +11,8 @@ Checks:
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
      site is designed around; letting it go unmeasured defeats the point.
-  5. --external verifies primary and mirror files against size and SHA-256 and probes
-     community and fallback links with HEAD. Off by default for offline builds.
+  5. --external verifies primary and mirror files against size and SHA-256, checks
+     Discord invites via the API and probes other links with HEAD. Off by default.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
      on a page that exists. See layouts/_partials/blog-stubs.html.
@@ -30,12 +30,13 @@ import datetime as dt
 import hashlib
 from http.client import HTTPException
 from html.parser import HTMLParser
+import json
 import os
 import posixpath
 import re
 import sys
 import urllib.error
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 import urllib.request
 
 PAGE_BUDGET = 200_000
@@ -343,6 +344,53 @@ def check_verified(community_yaml, max_age: int) -> int:
     return n
 
 
+def _check_discord_invite(url: str, path: str) -> None:
+    # Discord serves a successful landing page even for unknown invites.
+    match = re.fullmatch(r"/([A-Za-z0-9_-]+)/?", path)
+    if not match:
+        fail(f"{url}: malformed Discord invite URL")
+        return
+    code = match[1]
+    req = urllib.request.Request(f"https://discord.com/api/v10/invites/{code}",
+                                 headers={"User-Agent": "thyrion-linkcheck"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            limit = 256 * 1024
+            body = response.read(limit + 1)
+            if len(body) > limit:
+                fail(f"{url}: oversized Discord invite response")
+                return
+            invite = json.loads(body)
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        if exc.code == 404:
+            fail(f"{url}: unknown or expired Discord invite (HTTP 404)")
+        else:
+            reason = "rate limited" if exc.code == 429 else "API request failed"
+            fail(f"{url}: cannot verify Discord invite: {reason} (HTTP {exc.code})")
+        return
+    except (OSError, HTTPException) as exc:
+        fail(f"{url}: cannot verify Discord invite: {type(exc).__name__}")
+        return
+    except ValueError:
+        fail(f"{url}: invalid JSON from Discord")
+        return
+
+    guild = invite.get("guild") if isinstance(invite, dict) else None
+    if not isinstance(guild, dict) or not guild.get("name") or invite.get("code") != code:
+        fail(f"{url}: Discord did not return the requested server invite")
+        return
+    expires = invite.get("expires_at")
+    if expires is not None:
+        try:
+            expired = dt.datetime.fromisoformat(expires) <= dt.datetime.now(dt.timezone.utc)
+        except (TypeError, ValueError):
+            fail(f"{url}: invalid Discord invite expiration")
+            return
+        if expired:
+            fail(f"{url}: Discord invite expired at {expires}")
+
+
 def check_external(community_yaml, files_yaml) -> int:
     urls = set()
     downloads = {}
@@ -367,6 +415,14 @@ def check_external(community_yaml, files_yaml) -> int:
         if "EXAMPLE" in u and u not in downloads:
             warn(f"placeholder URL still present: {u}")
             continue
+        if u not in downloads:
+            parts = urlsplit(u)
+            if parts.hostname == "discord.gg":
+                _check_discord_invite(u, parts.path)
+                continue
+            if parts.hostname == "discord.com" and parts.path.startswith("/invite/"):
+                _check_discord_invite(u, parts.path.removeprefix("/invite"))
+                continue
         # A 200 response can be a landing page, or a newer build under the
         # same filename. Landing pages do not promise a particular file.
         method = "GET" if u in downloads else "HEAD"
