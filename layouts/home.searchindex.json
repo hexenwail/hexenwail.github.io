@@ -2,10 +2,22 @@
        no query ever leaving the visitor's browser. */ -}}
 {{- $docs := slice -}}
 {{- $pages := where site.Pages "Kind" "in" (slice "page" "section") -}}
-{{- range where $pages "Section" "ne" "moved" -}}
+{{- range $pages -}}
   {{- $section := .Section | default "page" -}}
   {{- $url := strings.TrimPrefix site.Home.RelPermalink .RelPermalink -}}
   {{- $extra := slice -}}
+  {{- if eq $section "moved" -}}
+    {{- range hugo.Data.oldlinks -}}
+      {{- $old := print .host .from -}}
+      {{- $terms := slice (print "http://www." $old) (print "https://" $old) -}}
+      {{- range .chapters -}}
+        {{- $terms = $terms | append .title (print $old .file) (print "http://www." $old .file) -}}
+      {{- end -}}
+      {{- $docs = $docs | append (dict "t" $old "d" .note "s" "moved"
+            "u" (printf "%s#%s" $url (trim .from "/"))
+            "x" (delimit $terms " " | lower) "b" "" "h" "") -}}
+    {{- end -}}
+  {{- end -}}
   {{- with .Params.entities }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.authors  }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.tags     }}{{ $extra = $extra | append . }}{{ end -}}

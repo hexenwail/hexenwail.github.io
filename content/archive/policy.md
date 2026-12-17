@@ -23,8 +23,9 @@ rules:
 
 ## Dead-link handling
 
-Where we have no equivalent page for an old URL, the redirect points at the Wayback capture
-rather than returning a 404.
+An old address goes straight to its replacement when we have one. Otherwise
+it opens the matching entry in [Old HexenWorld links](/moved/), where you
+can choose whether to visit the Internet Archive.
 
 ## Permission log
 

@@ -3,34 +3,51 @@
   {{ partial "breadcrumb.html" . }}
   <header class="doc-head">
     <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    <p class="lede">{{ .Description }}</p>
   </header>
-
   <div class="prose">{{ .Content }}</div>
 
-  {{ range .RegularPages.GroupByParam "legacyHost" }}
-    <h2 class="sec-head">{{ .Key }}</h2>
-    <div class="db-table-wrap">
-      <table class="db-table">
-        <thead><tr><th>Old path</th><th>What was there</th><th>Now</th></tr></thead>
-        <tbody>
-          {{ range .Pages }}
-            <tr>
-              <td class="mono small">{{ .Params.legacyPath }}</td>
-              <td>{{ .Params.note }}</td>
-              <td class="small">
-                {{ with .Params.target }}
-                  <a href="{{ . | relURL }}">{{ . }}</a>
-                {{ else }}
-                  <span class="badge badge-warn">no equivalent</span>
-                {{ end }}
-                <br><a href="{{ .Params.wayback }}">Wayback capture</a>
-              </td>
-            </tr>
+  {{ $hosts := slice }}
+  {{ range hugo.Data.oldlinks }}{{ $hosts = $hosts | append .host }}{{ end }}
+  {{ range uniq $hosts }}
+    <h2 class="sec-head">{{ . }}</h2>
+    <ul class="listing">
+    {{ range where hugo.Data.oldlinks "host" . }}
+      {{ $entry := . }}
+      {{ $id := trim .from "/" }}
+      <li class="directory-entry" id="{{ $id }}">
+        <strong class="mono">{{ .from }}</strong> — {{ .note }}
+        <div>
+          {{ with .to }}
+            {{ $page := site.GetPage . }}
+            <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a> ·
           {{ end }}
-        </tbody>
-      </table>
-    </div>
+          <a href="{{ .wayback }}">Wayback: {{ .from }}</a>
+        </div>
+        {{ with .chapters }}
+          <p>Open a chapter without the original frames:</p>
+          <div class="filters">
+            {{ range . }}
+              <a class="chip" href="https://web.archive.org/web/{{ .capture }}/http://www.hexenworld.com/walk/{{ .file }}">{{ .title }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
+      </li>
+
+      {{/* Keep the original bookmark and the former explanation page, including
+           their /blog/ addresses. Each goes straight to the same destination. */}}
+      {{ $target := partial "legacy-target.html" . }}
+      {{ $stub := partial "blog-stub-page.html" (dict "target" (absURL (strings.TrimPrefix "/" $target)) "title" .note) }}
+      {{ $paths := slice .from (printf "/moved/%s/" (partial "legacy-slug.html" .)) }}
+      {{ range .chapters }}{{ $paths = $paths | append (print $entry.from .file) }}{{ end }}
+      {{ range $paths }}
+        {{ $file := strings.TrimPrefix "/" . }}
+        {{ if hasSuffix $file "/" }}{{ $file = print $file "index.html" }}{{ end }}
+        {{ (resources.FromString $file $stub).Publish }}
+        {{ (resources.FromString (print "blog/" $file) $stub).Publish }}
+      {{ end }}
+    {{ end }}
+    </ul>
   {{ end }}
 </div>
 {{ end }}

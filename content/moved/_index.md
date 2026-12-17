@@ -1,14 +1,10 @@
 ---
-title: "Old links"
-description: "Where the pages of hexenworld.com and hexenworld.org went, and what to do when we have no equivalent."
+title: "Old HexenWorld links"
+description: "Find a current guide or an archived copy of a page from hexenworld.com or hexenworld.org."
 ---
 
-Two decades of forum posts, wikis and bookmarks point at paths on hosts that no longer
-exist. This is the map.
+For **Hexen II**, see the [campaign walkthroughs](/play/walkthroughs/),
+[secrets](/play/secrets/) and [console cheats](/play/cheats/).
+Andoria and Cloud Fortress are in [The Spirit Shrine’s Heretic II guide](#walk).
 
-Where we have an equivalent page, the entry links to it. Where we do not — and for a lot
-of this material we never will — the entry links to the Internet Archive capture instead.
-A dead link that explains itself is worth more than a 404.
-
-The same table generates the server-level redirect rules (`_redirects` and `.htaccess`) at
-build time, so the two can never disagree.
+Missing a bookmark? [Send the original URL](/contribute/).

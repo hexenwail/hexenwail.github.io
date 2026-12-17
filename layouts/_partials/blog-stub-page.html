@@ -1,4 +1,4 @@
-{{- /* One /blog/ redirect stub; see blog-stubs.html. Same three mechanisms as
+{{- /* Shared by /blog/ and legacy redirects. Same three mechanisms as
        Hugo's alias page (refresh, canonical, noindex), plus a script so the
        #fragment of a deep link survives the hop, and a visible link for a
        browser that honours neither. */ -}}
@@ -10,7 +10,7 @@
     <link rel="canonical" href="{{ .target }}">
     <meta name="robots" content="noindex">
     <meta http-equiv="refresh" content="0; url={{ .target }}">
-    <script>location.replace({{ .target }} + location.hash);</script>
+    <script>location.replace({{ .target }}{{ if not (in .target "#") }} + location.hash{{ end }});</script>
   </head>
   <body>
     <p>This page has moved to <a href="{{ .target }}">{{ .target }}</a>.</p>

@@ -6,12 +6,11 @@
   /blog/. It is served from the root now, and links to the old address are all
   over forums, chat logs and bookmarks. This writes, for the page being
   rendered, public/blog/<its path>, a page that sends the visitor on to where
-  the page lives now. Each of the page's aliases (the legacy hexenworld paths
-  from data/oldlinks.yaml) gets one too, pointing straight at the final page
-  rather than at another redirect.
+  the page lives now. Each page alias goes straight to the final page.
+  The legacy directory emits its own stubs for former HexenWorld URLs.
 
   It runs from baseof.html, so it covers every page that renders HTML,
-  including generated ones (reference entities, /moved/ pages, tags), without
+  including generated ones (reference entities and tags), without
   a list that could fall out of date. The stubs are plain HTML for the same
   reason the alias pages are: GitHub Pages reads no redirect rules, and a stub
   works on any host. scripts/check-links.py asserts that every page has its

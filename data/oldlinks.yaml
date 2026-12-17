@@ -2,8 +2,7 @@
 #
 # Two decades of forum posts, wikis and bookmarks point at hexenworld.com and
 # hexenworld.org paths. Both hosts are gone. Where we have an equivalent page we
-# send people to it; where we do not, we send them to the Wayback capture rather
-# than returning a 404. A dead link that explains itself beats a dead link.
+# send people to it; otherwise they land on the archive entry at /moved/.
 #
 #   from:    the legacy path, as it appeared on the old host
 #   host:    which dead site it belonged to
@@ -19,8 +18,24 @@
 
 - from: /walk/
   host: hexenworld.com
-  wayback: "https://web.archive.org/web/2001/http://www.hexenworld.com/walk/"
-  note: "Walkthroughs for the retail campaign, plus cheats and secrets pages."
+  wayback: "https://web.archive.org/web/20011220142251/http://www.hexenworld.com/walk/"
+  note: "TheGUF’s Spirit Shrine: Heretic II walkthroughs, not Hexen II."
+  # Image map: https://web.archive.org/web/20010630092427/http://www.hexenworld.com/walk/contents.html
+  chapters:
+    - {file: springs.html, title: SilverSpring, capture: "20020313054930"}
+    - {file: swamps.html, title: Darkmire Swamps, capture: "20020313054913"}
+    - {file: andoria.html, title: Andoria, capture: "20020313061921"}
+    - {file: kell.html, title: Kell Caves, capture: "20010729074050"}
+    - {file: canyon.html, title: "Katlit’k Canyon", capture: "20020313062156"}
+    - {file: hive.html, title: "K’chekrik Hive", capture: "20020313054053"}
+    - {file: ogle.html, title: Ogle Mines, capture: "20020313054555"}
+    - {file: cloud.html, title: Cloud Fortress, capture: "20020313052656"}
+    - {file: faq.html, title: FAQ, capture: "20020313052830"}
+    - {file: tactics.html, title: Tactics, capture: "20020313055519"}
+    - {file: maps.html, title: Map names, capture: "20020313054356"}
+    - {file: cheats.html, title: Cheats, capture: "20020313053259"}
+    - {file: files.html, title: Files and links, capture: "20020313053242"}
+    - {file: contents.html, title: Original menu, capture: "20010630092427"}
 
 - from: /hexdev/
   host: hexenworld.com
@@ -54,20 +69,32 @@
 
 - from: /siege/
   host: hexenworld.com
-  to: /maps/
-  wayback: "https://web.archive.org/web/2001/http://www.hexenworld.com/siege/"
+  to: /maps/siege/
+  wayback: "https://web.archive.org/web/19990222120429/http://hexenworld.com:80/siege/main.html"
   note: "Siege mod hub: attacker/defender guides, class docs, archives."
 
 - from: /hwctf/
   host: hexenworld.com
-  to: /maps/
-  wayback: "https://web.archive.org/web/2001/http://www.hexenworld.com/hwctf/"
+  to: /maps/hexenworld-ctf/
+  wayback: "https://web.archive.org/web/19991018194453/http://hexenworld.com:80/hwctf/"
   note: "HexenWorld CTF — design docs and rules."
+
+- from: /kingdoms/
+  host: hexenworld.com
+  to: /maps/rival-kingdoms/
+  wayback: "https://web.archive.org/web/20010108092200/http://www.hexenworld.com/kingdoms/"
+  note: "Rival Kingdoms releases and patches."
+
+- from: /nikz/ghost.html
+  host: hexenworld.com
+  to: /maps/ghost/
+  wayback: "https://web.archive.org/web/19991105104803/http://www.hexenworld.com/nikz/ghost.html"
+  note: "Phoenikz’s Ghost rules and server settings."
 
 - from: /features/
   host: hexenworld.com
-  to: /archive/interviews/
-  wayback: "https://web.archive.org/web/2001/http://www.hexenworld.com/features/"
+  to: /archive/features/
+  wayback: "https://web.archive.org/web/19991103214129/http://hexenworld.com:80/articles.shtml"
   note: "Articles and interviews, incl. E3 Heretic II coverage."
 
 - from: /skins/
@@ -92,6 +119,24 @@
   to: /community/
   wayback: "https://web.archive.org/web/2001/http://www.hexenworld.com/board/"
   note: "The message board, 100k+ posts. Not rebuilt — see the community page."
+
+- from: /privateers-hold/
+  host: hexenworld.org
+  to: /maps/privateers-hold/
+  wayback: "https://web.archive.org/web/20240105195902/https://hexenworld.org/privateers-hold/"
+  note: "IronFox’s Privateer’s Hold release."
+
+- from: /the-tomb-of-osiris/
+  host: hexenworld.org
+  to: /maps/tomb-of-osiris/
+  wayback: "https://web.archive.org/web/20221002160256/https://hexenworld.org/the-tomb-of-osiris/"
+  note: "Garyou’s The Tomb of Osiris release."
+
+- from: /tales-of-the-arabian-deadly-nights/
+  host: hexenworld.org
+  to: /maps/arabian-deadly-nights/
+  wayback: "https://web.archive.org/web/20231002181538/https://hexenworld.org/tales-of-the-arabian-deadly-nights/"
+  note: "Review of Tales of the Arabian Deadly Nights."
 
 - from: /downloads/
   host: hexenworld.org
