@@ -16,6 +16,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/ctf/h2ctf_20.zip"
   size: "7,667,671 bytes"
   sha256: "1acf495662e662af27f3da0fb727406a9e4def51eebbc83bd6b33acb9fbee27d"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/hexenc/ctf/h2ctf_20.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/hexenc/ctf/h2ctf_20.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/ctf/h2ctf_20.txt"}
 ---

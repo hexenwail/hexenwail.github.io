@@ -15,6 +15,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/sprgnth2.zip"
   size: "699,614 bytes"
   sha256: "d9ca5c0c822882a4f3a3b12882682f930aa4ab9e56b367a6fe1c20f69a440833"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/hexenc/weapons/sprgnth2.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/hexenc/weapons/sprgnth2.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/sprgnth2.txt"}
   - {label: "idgames2 archive listing", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/"}

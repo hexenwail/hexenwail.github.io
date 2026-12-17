@@ -15,6 +15,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/levels/deathmatch/agony2.zip"
   size: "967,702 bytes"
   sha256: "b273ca105000d675180509ed7594ddedd2003271cafcc693017a1f463d83042d"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/levels/deathmatch/agony2.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/levels/deathmatch/agony2.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/levels/deathmatch/agony2.txt"}
   - {label: "idgames2 archive listing", url: "https://www.quaddicted.com/files/idgames2/hexen2/levels/deathmatch/"}

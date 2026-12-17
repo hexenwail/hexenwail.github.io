@@ -15,6 +15,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/levels/a-c/buriedspire.zip"
   size: "855,693 bytes"
   sha256: "eb85ba1c74cedbcc84893d130b4085e6d3c073ef1fd95a7488051221a6769f25"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/levels/a-c/buriedspire.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/levels/a-c/buriedspire.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/levels/a-c/buriedspire.txt"}
   - {label: "idgames2 archive listing", url: "https://www.quaddicted.com/files/idgames2/hexen2/levels/a-c/"}

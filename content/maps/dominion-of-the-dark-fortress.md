@@ -15,6 +15,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/levels/siege/siege1vlit8.zip"
   size: "1,376,445 bytes"
   sha256: "517ebf718aba39a31371ddd9b332f97502771b0146c432730145b870ac60eeed"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/levels/siege/siege1vlit8.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/levels/siege/siege1vlit8.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/levels/siege/siege1vlit8.txt"}
   - {label: "Siege class guide", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/siege%2Fsiege.htm"}
