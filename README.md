@@ -288,10 +288,11 @@ portable, the published root build, and a subdirectory build. The weekly
 `python3 scripts/check-links.py --external --max-age 90` sweep (Python 3.11
 or newer) flags records due for quarterly review. In `data/files.yaml` it
 streams each primary and each `file: true` copy, checking byte count and SHA-256.
-It compares all four Hexenwail packages with GitHub's latest release, so
-working links to an obsolete version still fail the sweep. Update each
-version, primary URL, size and checksum together, including the shared
-release and checksum links. A GitHub API failure means the release could
+It compares all four Hexenwail packages with GitHub's latest release and
+reads the shared `SHA256SUMS` file. Each filename must appear exactly once
+with the same digest. Working links to an obsolete version still fail the
+sweep. Update each version, primary URL, size and checksum together, including
+the shared release and checksum links. A GitHub API failure means the release could
 not be verified, not that a package is obsolete.
 It also checks `download.primary` in `content/maps/*.md`. For a direct file,
 record `sha256` and, if known, an exact `size` such as `"359,696 bytes"`.
