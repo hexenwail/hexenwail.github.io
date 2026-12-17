@@ -1,0 +1,158 @@
+name: trigger_multiple
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A volume that fires its targets every time it is entered.
+body: |
+  Fires its targets on touch, then cannot fire again for `wait` seconds. With `health` it must be killed each time. `lighttoggle` makes it fade every light with a matching `style` (33 to 63) between two levels. It can also require puzzle pieces, like a door.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Fired on touch.
+- key: wait
+  type: float
+  default: '0.2'
+  desc: Seconds between firings.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds after activation before firing.
+- key: health
+  type: float
+  default: '0'
+  desc: If set, must be killed to fire.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 1 secret, 2 beep beep, 3 large switch.
+- key: puzzle_piece_1
+  type: string
+  default: ''
+  desc: puzzle_id of a piece the player must carry; also puzzle_piece_2 to _4.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: notouch
+  desc: Only fired by other entities (use trigger_relay instead).
+- bit: '1'
+  value: '2'
+  name: monstertouch
+  desc: Only monsters set it off.
+- bit: '2'
+  value: '4'
+  name: pushtouch
+  desc: Fired by pushable objects.
+- bit: '3'
+  value: '8'
+  name: deactivated
+  desc: Starts inactive. Use trigger_activate to enable touch.
+- bit: '4'
+  value: '16'
+  name: remove_pp
+  desc: Takes the puzzle pieces when it fires.
+- bit: '5'
+  value: '32'
+  name: no_pp
+  desc: Fires only for a player without the pieces.
+- bit: '6'
+  value: '64'
+  name: lighttoggle
+  desc: Toggles lights with a matching style.
+- bit: '7'
+  value: '128'
+  name: lightstartlow
+  desc: Those lights start at the lower value.
+related:
+- trigger_once
+- trigger_relay
+- trigger_activate
+- trigger_deactivate
+- func_pressure
+example: |
+  {
+  "classname" "trigger_multiple"
+  "target" "ambush_spawn"
+  "wait" "5"
+  }
+ravenMaps:
+- map: keep3.bsp
+  count: 9
+- map: tibet2.bsp
+  count: 9
+- map: tibet4.bsp
+  count: 9
+- map: tibet3.bsp
+  count: 6
+- map: tower.bsp
+  count: 6
+- map: egypt5.bsp
+  count: 5
+- map: romeric3.bsp
+  count: 5
+- map: ravdm1.bsp
+  count: 4
+- map: tibet1.bsp
+  count: 4
+- map: tibet7.bsp
+  count: 4
+- map: village2.bsp
+  count: 4
+- map: keep1.bsp
+  count: 3
+- map: keep4.bsp
+  count: 3
+- map: ravdm3.bsp
+  count: 3
+- map: tibet5.bsp
+  count: 3
+- map: tibet9.bsp
+  count: 3
+- map: keep2.bsp
+  count: 2
+- map: keep5.bsp
+  count: 2
+- map: meso4.bsp
+  count: 2
+- map: village4.bsp
+  count: 2
+- map: castle5.bsp
+  count: 1
+- map: demo1.bsp
+  count: 1
+- map: demo2.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt1.bsp
+  count: 1
+- map: egypt2.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: village3.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

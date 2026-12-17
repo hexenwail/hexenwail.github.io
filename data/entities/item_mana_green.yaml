@@ -1,0 +1,156 @@
+name: item_mana_green
+category: item
+summary: Gives 15 green mana, or 30 with BIG, without changing blue mana.
+body: |
+  Only a player short of green mana can take this pickup. Set `BIG` rather than `count` to change the amount. The game sets the count itself when the item spawns.
+
+  In `meso1.bsp` Raven sets two large green pickups 800 units across from two large blue ones. The example separates the two colours so a player can take one and leave the other. For a pair of ordinary green pickups see [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L6531-L6540).
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire entities with this targetname when the player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+- bit: '1'
+  value: '2'
+  name: BIG
+  desc: Double the model size and give up to 30 green mana instead of 15.
+related:
+- item_mana_blue
+- item_mana_both
+- item_health
+example: |
+  {
+  "classname" "item_mana_green"
+  "origin" "-192 128 48"
+  "spawnflags" "2"
+  }
+  {
+  "classname" "item_mana_blue"
+  "origin" "192 128 48"
+  "spawnflags" "2"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village1.bsp
+  count: 17
+- map: ravdm4.bsp
+  count: 16
+- map: egypt4.bsp
+  count: 15
+- map: egypt6.bsp
+  count: 13
+- map: egypt1.bsp
+  count: 11
+- map: tower.bsp
+  count: 11
+- map: ravdm1.bsp
+  count: 10
+- map: village3.bsp
+  count: 10
+- map: cath.bsp
+  count: 9
+- map: egypt5.bsp
+  count: 9
+- map: meso2.bsp
+  count: 9
+- map: tibet2.bsp
+  count: 9
+- map: castle4.bsp
+  count: 8
+- map: castle5.bsp
+  count: 8
+- map: meso3.bsp
+  count: 8
+- map: tibet5.bsp
+  count: 8
+- map: meso4.bsp
+  count: 7
+- map: keep5.bsp
+  count: 6
+- map: village2.bsp
+  count: 6
+- map: keep2.bsp
+  count: 5
+- map: keep4.bsp
+  count: 5
+- map: meso6.bsp
+  count: 5
+- map: ravdm3.bsp
+  count: 5
+- map: tibet4.bsp
+  count: 5
+- map: tibet9.bsp
+  count: 5
+- map: village4.bsp
+  count: 5
+- map: demo2.bsp
+  count: 4
+- map: egypt2.bsp
+  count: 4
+- map: romeric5.bsp
+  count: 4
+- map: tibet1.bsp
+  count: 4
+- map: egypt7.bsp
+  count: 3
+- map: romeric1.bsp
+  count: 3
+- map: romeric2.bsp
+  count: 3
+- map: romeric3.bsp
+  count: 3
+- map: romeric7.bsp
+  count: 3
+- map: egypt3.bsp
+  count: 2
+- map: keep3.bsp
+  count: 2
+- map: meso1.bsp
+  count: 2
+- map: rider2c.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: tibet7.bsp
+  count: 2
+- map: demo3.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1

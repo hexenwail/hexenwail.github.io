@@ -53,19 +53,22 @@ class EntityFacts(unittest.TestCase):
         make_pak(self.pak, {"maps/a.bsp": make_bsp(ents(3)), "maps/b.bsp": make_bsp(ents(5)),
                             "maps/c.bsp": make_bsp(ents(1)), "maps/d.bsp": make_bsp(ents(1)),
                             "gfx/x.lmp": b"junk"})
-        self.data = os.path.join(d, "entities.yaml")
+        self.directory = os.path.join(d, "entities")
+        os.mkdir(self.directory)
+        self.data = os.path.join(self.directory, "func_door.yaml")
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def run_tool(self, records, *extra):
-        with open(self.data, "w") as f:
-            f.write("# header\n")
-            yaml.safe_dump(records, f)
+        for rec in records:
+            with open(os.path.join(self.directory, rec["name"] + ".yaml"), "w") as f:
+                f.write("# header\n")
+                yaml.safe_dump(rec, f)
         out = io.StringIO()
         with redirect_stdout(out):
             rc = ef.main(["--hc", os.path.join(self.tmp.name, "hc"), "--pak", self.pak,
-                          "--data", self.data, *extra])
+                          "--data", self.directory, *extra])
         return rc, out.getvalue()
 
     def test_counts_per_map(self):
@@ -79,9 +82,9 @@ class EntityFacts(unittest.TestCase):
         want = ef.derive("func_door", q["func_door"], ef.read_counts([self.pak]), [])
         self.assertEqual([(f["value"], f["name"]) for f in want["spawnflags"]],
                          [("1", "START_OPEN"), ("4", "DONT_LINK")])
-        # top three, highest first, ties by name
+        # Include even the fourth map; ties are ordered by filename.
         self.assertEqual([(r["map"], r["count"]) for r in want["ravenMaps"]],
-                         [("b.bsp", 5), ("a.bsp", 3), ("c.bsp", 1)])
+                         [("b.bsp", 5), ("a.bsp", 3), ("c.bsp", 1), ("d.bsp", 1)])
 
     def test_variant_bits_keep_their_games_and_distinct_descriptions(self):
         # Shared bit, renamed bit, and the same editor label on two bits.
@@ -93,7 +96,7 @@ class EntityFacts(unittest.TestCase):
             {"bit": "3", "name": "inactive", "desc": "generic"}]}
         self.assertEqual(self.run_tool([rec], "--write")[0], 0)
         with open(self.data) as f:
-            written = yaml.safe_load(f)[0]
+            written = yaml.safe_load(f)
         variants = ["Portal of Praevus", "HexenWorld"]
         flags = written["spawnflags"]
         self.assertEqual([(f["value"], f["name"], f.get("games"), f["desc"]) for f in flags], [
@@ -110,7 +113,8 @@ class EntityFacts(unittest.TestCase):
     def test_wrong_flag_value_is_reported(self):
         rec = {"name": "func_door", "games": ["Hexen II", "Portal of Praevus"],
                "spawnflags": [{"value": "1", "name": "START_OPEN"}, {"value": "32", "name": "DONT_LINK"}],
-               "ravenMaps": [{"map": "b.bsp", "count": 5}, {"map": "a.bsp", "count": 3}, {"map": "c.bsp", "count": 1}]}
+               "ravenMaps": [{"map": m + ".bsp", "count": n}
+                             for m, n in (("b", 5), ("a", 3), ("c", 1), ("d", 1))]}
         rc, out = self.run_tool([rec])
         self.assertEqual(rc, 1)
         self.assertIn("spawnflags", out)
@@ -119,6 +123,32 @@ class EntityFacts(unittest.TestCase):
         rc, out = self.run_tool([{"name": "trigger_secret"}])
         self.assertEqual(rc, 1)
         self.assertIn("trigger_secret: no QUAKED definition", out)
+
+    def test_bad_filename_does_not_silently_replace_a_page(self):
+        with open(self.data, "w") as f:
+            f.write("name: func_train_mp\n")
+        rc, out = self.run_tool([], "--write")
+        self.assertEqual(rc, 1)
+        self.assertIn("func_door.yaml", out)
+        with open(self.data) as f:
+            self.assertEqual(f.read(), "name: func_train_mp\n")
+
+    def test_gamecode_only_refresh_preserves_map_counts_across_files(self):
+        self.run_tool([{"name": "func_door"}, {"name": "func_train_mp"}], "--write")
+        with open(self.data) as f:
+            rec = yaml.safe_load(f)
+        rec["games"] = ["Hexen II"]
+        with open(self.data, "w") as f:
+            yaml.safe_dump(rec, f)
+        with redirect_stdout(io.StringIO()):
+            rc = ef.main(["--hc", os.path.join(self.tmp.name, "hc"), "--data", self.directory, "--write"])
+        self.assertEqual(rc, 0)
+        with open(self.data) as f:
+            written = yaml.safe_load(f)
+        self.assertEqual(written["games"], ["Hexen II", "Portal of Praevus"])
+        self.assertEqual(written["ravenMaps"][-1], {"map": "d.bsp", "count": 1})
+        with open(os.path.join(self.directory, "func_train_mp.yaml")) as f:
+            self.assertEqual(yaml.safe_load(f)["games"], ["Portal of Praevus"])
 
     def test_write_then_check_is_clean_and_keeps_desc(self):
         rec = {"name": "func_door", "summary": "s", "body": "line one\nline two\n",
@@ -129,12 +159,12 @@ class EntityFacts(unittest.TestCase):
             text = f.read()
         self.assertTrue(text.startswith("# header\n"))
         self.assertIn("body: |", text)
-        written = yaml.safe_load(text)[0]
+        written = yaml.safe_load(text)
         self.assertEqual(written["spawnflags"][0]["desc"], "keep me")
         self.assertEqual(written["spawnflags"][1]["desc"], "")
         out = io.StringIO()
         with redirect_stdout(out):
-            rc = ef.main(["--hc", os.path.join(self.tmp.name, "hc"), "--pak", self.pak, "--data", self.data])
+            rc = ef.main(["--hc", os.path.join(self.tmp.name, "hc"), "--pak", self.pak, "--data", self.directory])
         self.assertEqual(rc, 0, out.getvalue())
 
 

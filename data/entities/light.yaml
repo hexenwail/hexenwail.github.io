@@ -1,0 +1,167 @@
+name: light
+category: light
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: An invisible light, compiled into the lightmap, that can fade when triggered.
+body: |
+  A non-displayed light, 300 bright by default. Triggered, it fades between `lightvalue1` and `lightvalue2` on a 0 to 25 scale (11 equals 300) over `fadespeed` seconds; all lights in one bank need the same values. Coloured light (`_color`) comes from the light compiler, not the game.
+keys:
+- key: light
+  type: float
+  default: '300'
+  desc: Brightness.
+- key: style
+  type: integer
+  default: '0'
+  desc: Light style.
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: Lower fade level, 0 to 25.
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Higher fade level.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Seconds a fade takes.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour, read by ericw-tools' light.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Starts at the lower of the two light values.
+related:
+- light_torch_castle
+- info_null
+example: |
+  {
+  "classname" "light"
+  "light" "220"
+  "_color" "1.0 0.82 0.55"
+  }
+ravenMaps:
+- map: keep2.bsp
+  count: 560
+- map: tibet1.bsp
+  count: 433
+- map: keep5.bsp
+  count: 390
+- map: cath.bsp
+  count: 382
+- map: keep3.bsp
+  count: 345
+- map: tibet7.bsp
+  count: 335
+- map: romeric6.bsp
+  count: 313
+- map: demo2.bsp
+  count: 295
+- map: demo1.bsp
+  count: 284
+- map: village2.bsp
+  count: 279
+- map: tibet4.bsp
+  count: 275
+- map: village1.bsp
+  count: 275
+- map: meso2.bsp
+  count: 255
+- map: demo3.bsp
+  count: 226
+- map: keep1.bsp
+  count: 214
+- map: tibet6.bsp
+  count: 210
+- map: egypt1.bsp
+  count: 205
+- map: thomas.bsp
+  count: 205
+- map: tibet8.bsp
+  count: 197
+- map: tibet3.bsp
+  count: 179
+- map: egypt5.bsp
+  count: 178
+- map: romeric1.bsp
+  count: 170
+- map: egypt4.bsp
+  count: 164
+- map: village5.bsp
+  count: 158
+- map: village4.bsp
+  count: 155
+- map: tibet10.bsp
+  count: 138
+- map: monsters.bsp
+  count: 133
+- map: egypt2.bsp
+  count: 131
+- map: tibet9.bsp
+  count: 131
+- map: ravdm2.bsp
+  count: 130
+- map: village3.bsp
+  count: 129
+- map: romeric5.bsp
+  count: 125
+- map: tibet5.bsp
+  count: 119
+- map: romeric4.bsp
+  count: 114
+- map: romeric3.bsp
+  count: 111
+- map: castle5.bsp
+  count: 102
+- map: ravdm4.bsp
+  count: 99
+- map: castle4.bsp
+  count: 94
+- map: egypt3.bsp
+  count: 94
+- map: keep4.bsp
+  count: 94
+- map: meso9.bsp
+  count: 91
+- map: meso3.bsp
+  count: 89
+- map: tibet2.bsp
+  count: 85
+- map: tower.bsp
+  count: 85
+- map: ravdm1.bsp
+  count: 74
+- map: romeric7.bsp
+  count: 70
+- map: meso1.bsp
+  count: 66
+- map: meso6.bsp
+  count: 65
+- map: egypt6.bsp
+  count: 60
+- map: meso8.bsp
+  count: 59
+- map: meso5.bsp
+  count: 58
+- map: ravdm5.bsp
+  count: 48
+- map: rider1a.bsp
+  count: 45
+- map: rider2c.bsp
+  count: 45
+- map: romeric2.bsp
+  count: 44
+- map: egypt7.bsp
+  count: 38
+- map: eidolon.bsp
+  count: 25
+- map: meso4.bsp
+  count: 24
+- map: ravdm3.bsp
+  count: 15

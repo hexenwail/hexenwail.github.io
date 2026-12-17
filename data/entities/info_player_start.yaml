@@ -1,0 +1,147 @@
+name: info_player_start
+category: point
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Where the player starts a level.
+body: |
+  The normal starting point. Arriving from another map, the player spawns at the `info_player_start` whose `targetname` matches the changelevel's `target`, or at the first one if none matches (see [Hubs and puzzle pieces](/modding/hubs-and-puzzle-pieces/)). `angle` sets the facing.
+keys:
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing on spawn.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a trigger_changelevel's target arrives at.
+related:
+- info_player_coop
+- info_player_deathmatch
+- trigger_changelevel
+example: |
+  {
+  "classname" "info_player_start"
+  "origin" "128 -64 32"
+  "angle" "90"
+  }
+ravenMaps:
+- map: egypt1.bsp
+  count: 4
+- map: meso2.bsp
+  count: 4
+- map: romeric1.bsp
+  count: 4
+- map: village1.bsp
+  count: 4
+- map: castle4.bsp
+  count: 3
+- map: demo1.bsp
+  count: 3
+- map: meso1.bsp
+  count: 3
+- map: meso5.bsp
+  count: 3
+- map: romeric7.bsp
+  count: 3
+- map: tibet1.bsp
+  count: 3
+- map: tibet5.bsp
+  count: 3
+- map: cath.bsp
+  count: 2
+- map: demo2.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 2
+- map: egypt3.bsp
+  count: 2
+- map: egypt4.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: keep3.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: meso3.bsp
+  count: 2
+- map: meso6.bsp
+  count: 2
+- map: romeric2.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: tibet3.bsp
+  count: 2
+- map: tibet4.bsp
+  count: 2
+- map: tibet8.bsp
+  count: 2
+- map: tower.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: castle5.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt5.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: eidolon.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso8.bsp
+  count: 1
+- map: meso9.bsp
+  count: 1
+- map: monsters.bsp
+  count: 1
+- map: ravdm1.bsp
+  count: 1
+- map: ravdm2.bsp
+  count: 1
+- map: ravdm3.bsp
+  count: 1
+- map: ravdm4.bsp
+  count: 1
+- map: ravdm5.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: romeric6.bsp
+  count: 1
+- map: thomas.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: village3.bsp
+  count: 1
+- map: village4.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

@@ -1,0 +1,152 @@
+name: info_player_deathmatch
+category: point
+summary: Marks a possible spawn or respawn position for a deathmatch player.
+body: |
+  Spread starts around the arena. Hexen II looks for the next spot without a player within 64 units, but can reuse the previous spot if it runs out of alternatives. The game removes these markers outside deathmatch, so keep an `info_player_start` for single player.
+
+  `demo1.bsp` has twelve deathmatch starts. See how [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L4515-L4538) varies both position and facing. The example puts players on opposite sides of an arena facing inwards. Add cover between them so neither can shoot straight at the other spawn.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Player position. Leave room for the player above the floor and clear of walls.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees on arrival. 0 faces east and 90 north.
+related:
+- info_player_start
+- info_player_coop
+- trigger_teleport
+example: |
+  {
+  "classname" "info_player_deathmatch"
+  "origin" "-384 0 32"
+  "angle" "0"
+  }
+  {
+  "classname" "info_player_deathmatch"
+  "origin" "384 0 32"
+  "angle" "180"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: tibet2.bsp
+  count: 20
+- map: ravdm2.bsp
+  count: 17
+- map: tibet5.bsp
+  count: 17
+- map: castle4.bsp
+  count: 16
+- map: cath.bsp
+  count: 16
+- map: demo2.bsp
+  count: 16
+- map: egypt1.bsp
+  count: 16
+- map: egypt2.bsp
+  count: 16
+- map: egypt3.bsp
+  count: 16
+- map: eidolon.bsp
+  count: 16
+- map: keep1.bsp
+  count: 16
+- map: keep3.bsp
+  count: 16
+- map: keep4.bsp
+  count: 16
+- map: keep5.bsp
+  count: 16
+- map: meso1.bsp
+  count: 16
+- map: meso9.bsp
+  count: 16
+- map: ravdm5.bsp
+  count: 16
+- map: rider1a.bsp
+  count: 16
+- map: rider2c.bsp
+  count: 16
+- map: romeric2.bsp
+  count: 16
+- map: romeric3.bsp
+  count: 16
+- map: romeric4.bsp
+  count: 16
+- map: romeric5.bsp
+  count: 16
+- map: romeric6.bsp
+  count: 16
+- map: tibet1.bsp
+  count: 16
+- map: tibet3.bsp
+  count: 16
+- map: tibet4.bsp
+  count: 16
+- map: tibet6.bsp
+  count: 16
+- map: tibet7.bsp
+  count: 16
+- map: tibet8.bsp
+  count: 16
+- map: tibet9.bsp
+  count: 16
+- map: village1.bsp
+  count: 16
+- map: village3.bsp
+  count: 16
+- map: village4.bsp
+  count: 16
+- map: egypt5.bsp
+  count: 15
+- map: meso6.bsp
+  count: 15
+- map: ravdm3.bsp
+  count: 15
+- map: tower.bsp
+  count: 15
+- map: village5.bsp
+  count: 15
+- map: egypt4.bsp
+  count: 14
+- map: meso4.bsp
+  count: 14
+- map: romeric1.bsp
+  count: 14
+- map: castle5.bsp
+  count: 13
+- map: meso3.bsp
+  count: 13
+- map: meso8.bsp
+  count: 13
+- map: demo1.bsp
+  count: 12
+- map: village2.bsp
+  count: 12
+- map: ravdm4.bsp
+  count: 11
+- map: keep2.bsp
+  count: 10
+- map: meso2.bsp
+  count: 10
+- map: ravdm1.bsp
+  count: 10
+- map: romeric7.bsp
+  count: 10
+- map: demo3.bsp
+  count: 9
+- map: egypt6.bsp
+  count: 9
+- map: egypt7.bsp
+  count: 8
+- map: meso5.bsp
+  count: 8
+- map: monsters.bsp
+  count: 8
+- map: tibet10.bsp
+  count: 7

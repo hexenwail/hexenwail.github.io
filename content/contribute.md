@@ -100,7 +100,17 @@ One file in `content/modding/`. Two fields matter beyond the prose:
 
 ## Adding an entity
 
-One record in `data/entities.yaml`. The page generates itself.
+Copy `data/entities/func_door.yaml` to `data/entities/<classname>.yaml`.
+Use a lowercase filename and the game's exact spelling in `name`. Set `category`,
+`summary`, `body` and a worked `.map` snippet in `example`. List `keys` with their
+type, default and meaning, and link other classnames in `related`.
+
+Remove the old `games`, `spawnflags` and `ravenMaps` before generating the new
+ones. The command at the top of `scripts/entity-facts.py` reads your own game
+files; add `--write` to update the data. Supply **all three** PAKs together, or
+omit them all to leave the counts alone. Explain each flag in `desc` before
+building. Never commit the PAKs. If you don't have them, send the class name
+and example in an issue and we'll run the extraction.
 
 ## Style
 

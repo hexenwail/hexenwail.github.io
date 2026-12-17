@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="wrap">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1 class="mono">{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </header>
+  <p>Counts are from the shipped BSP, before game rules filter the placements. Choose a class for its keys and worked example.</p>
+  <div class="db-table-wrap" role="region" aria-label="Entity placements" tabindex="0">
+    <table class="db-table">
+      <thead><tr><th>Classname</th><th>Placements</th></tr></thead>
+      <tbody>
+        {{ range .Params.placements }}
+          {{ $page := site.GetPage (printf "/reference/%s" (lower .name)) }}
+          <tr><td><a class="mono" href="{{ $page.RelPermalink }}">{{ .name }}</a></td><td>{{ .count }}</td></tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  <p><a href="{{ .Parent.RelPermalink }}">All shipped maps</a></p>
+</div>
+{{ end }}

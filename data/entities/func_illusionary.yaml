@@ -1,0 +1,89 @@
+name: func_illusionary
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A brush that looks solid but can be walked through.
+body: |
+  Drawn but never collided with. Like every brush entity it does not seal the map: a leak can pass straight through it (see [Fixing a leak](/modding/fixing-leaks/)).
+keys: []
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: TRANSLUCENT
+  desc: Drawn translucent.
+- bit: '1'
+  value: '2'
+  name: LIGHT
+  desc: Drawn at a fixed light level.
+related:
+- func_wall
+example: |
+  {
+  "classname" "func_illusionary"
+  "spawnflags" "1"
+  }
+ravenMaps:
+- map: keep5.bsp
+  count: 22
+- map: tibet4.bsp
+  count: 9
+- map: cath.bsp
+  count: 5
+- map: demo3.bsp
+  count: 5
+- map: keep3.bsp
+  count: 5
+- map: village2.bsp
+  count: 5
+- map: demo2.bsp
+  count: 3
+- map: keep1.bsp
+  count: 3
+- map: romeric1.bsp
+  count: 3
+- map: romeric4.bsp
+  count: 3
+- map: tibet6.bsp
+  count: 3
+- map: tibet7.bsp
+  count: 3
+- map: village5.bsp
+  count: 3
+- map: demo1.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: egypt6.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: ravdm1.bsp
+  count: 2
+- map: ravdm2.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: tibet1.bsp
+  count: 2
+- map: tibet10.bsp
+  count: 2
+- map: village1.bsp
+  count: 2
+- map: village4.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: tower.bsp
+  count: 1

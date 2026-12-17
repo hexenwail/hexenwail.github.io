@@ -1,0 +1,146 @@
+name: trigger_counter
+category: trigger
+summary: Waits for several inputs before firing a target, optionally in a particular order.
+body: |
+  The counter counts events, not distinct senders. It takes input by name, not by touch. In the example, make two separate button brushes that stay down so one button cannot solve the puzzle by itself. Give the counter its own brush and the door a fourth.
+
+  For an **ordered** puzzle, set `count` to **one less** than the number of inputs. Give the counter and its buttons the same `netname`, and each button an `aflag` starting at 1. A wrong press marks the attempt as failed, but the buttons reset only after the full sequence. In `egypt5.bsp` three buttons feed a counter with `count` 2. See [Inky's illustrated example](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/mapping-tricks-chaining2.html#triggercounter).
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Name the incoming entity targets.
+- key: target
+  type: string
+  default: ''
+  desc: Targetname to fire on success.
+- key: count
+  type: integer
+  default: '2'
+  desc: Number of inputs in normal mode. In ordered mode 2 means three inputs.
+- key: wait
+  type: float
+  default: '-1'
+  desc: Seconds before another success can fire the targets. The default stops after one success.
+- key: netname
+  type: string
+  default: ''
+  desc: Required in ordered mode. Share it with the input buttons, not the output.
+- key: mangle
+  type: vector
+  default: 0 0 0
+  desc: Override the ordered sequence with three aflag values, for example 3 1 2.
+- key: puzzle_id
+  type: string
+  default: ''
+  desc: Alternate targetname to fire on a wrong sequence.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt for success. Also replaces the ordered completion notice.
+- key: msg2
+  type: integer
+  default: '0'
+  desc: Line in strings.txt for an incorrect sequence.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: nomessage
+  desc: Suppress the usual progress and completion notices, not a separate target message.
+- bit: '1'
+  value: '2'
+  name: ordered
+  desc: Check the aflag of each input in order instead of simply counting.
+- bit: '2'
+  value: '4'
+  name: always_return
+  desc: Release linked buttons even after a successful ordered sequence.
+- bit: '3'
+  value: '8'
+  name: deactivated
+  desc: Ignore normal inputs until enabled by trigger_activate.
+related:
+- func_button
+- trigger_once
+- trigger_relay
+- trigger_activate
+example: |
+  {
+  "classname" "func_button"
+  "target" "both"
+  "wait" "-1"
+  }
+  {
+  "classname" "func_button"
+  "target" "both"
+  "wait" "-1"
+  }
+  {
+  "classname" "trigger_counter"
+  "targetname" "both"
+  "count" "2"
+  "target" "vault"
+  }
+  {
+  "classname" "func_door"
+  "targetname" "vault"
+  "angle" "-1"
+  "wait" "-1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: tibet9.bsp
+  count: 5
+- map: tibet2.bsp
+  count: 4
+- map: tibet4.bsp
+  count: 3
+- map: egypt1.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: meso5.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric5.bsp
+  count: 2
+- map: romeric7.bsp
+  count: 2
+- map: tibet7.bsp
+  count: 2
+- map: tibet8.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso8.bsp
+  count: 1
+- map: monsters.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1

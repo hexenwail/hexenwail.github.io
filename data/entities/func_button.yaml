@@ -1,0 +1,150 @@
+name: func_button
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A brush that moves when touched or shot and fires its targets.
+body: |
+  Moves along `angle`, fires its targets, waits and returns. With `health` it can be shot as well as touched; `FIREONLY` makes shooting the only way.
+keys:
+- key: angle
+  type: float
+  default: '0'
+  desc: Direction it moves when pressed.
+- key: target
+  type: string
+  default: ''
+  desc: Fired when pressed.
+- key: speed
+  type: float
+  default: '40'
+  desc: Units per second.
+- key: wait
+  type: float
+  default: '1'
+  desc: Seconds before returning. -1 stays pressed.
+- key: lip
+  type: float
+  default: '4'
+  desc: Units left showing.
+- key: health
+  type: float
+  default: '0'
+  desc: If set, it can be shot.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 0 steam metal, 1 wooden clunk, 2 metallic click, 3 in-out.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: deactivated
+  desc: Does nothing until triggered itself.
+- bit: '1'
+  value: '2'
+  name: FIREONLY
+  desc: Must be shot; touching does nothing.
+- bit: '2'
+  value: '4'
+  name: FIRE_MULTIPLE
+  desc: Can be shot again and again (give it high health).
+- bit: '3'
+  value: '8'
+  name: TOGGLE
+  desc: Wait at each end until activated again, instead of returning on a timer.
+  games:
+  - Portal of Praevus
+related:
+- func_pressure
+- func_angletrigger
+- trigger_once
+example: |
+  {
+  "classname" "func_button"
+  "angle" "90"
+  "target" "chain_step_2"
+  }
+ravenMaps:
+- map: castle5.bsp
+  count: 13
+- map: egypt2.bsp
+  count: 13
+- map: romeric3.bsp
+  count: 13
+- map: romeric2.bsp
+  count: 11
+- map: romeric4.bsp
+  count: 10
+- map: tibet9.bsp
+  count: 9
+- map: egypt5.bsp
+  count: 8
+- map: tibet4.bsp
+  count: 8
+- map: meso2.bsp
+  count: 7
+- map: romeric1.bsp
+  count: 7
+- map: tibet6.bsp
+  count: 7
+- map: demo1.bsp
+  count: 6
+- map: keep4.bsp
+  count: 5
+- map: romeric5.bsp
+  count: 5
+- map: tibet2.bsp
+  count: 5
+- map: egypt4.bsp
+  count: 3
+- map: egypt7.bsp
+  count: 3
+- map: keep5.bsp
+  count: 3
+- map: tower.bsp
+  count: 3
+- map: village3.bsp
+  count: 3
+- map: demo2.bsp
+  count: 2
+- map: egypt1.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: meso1.bsp
+  count: 2
+- map: meso3.bsp
+  count: 2
+- map: meso5.bsp
+  count: 2
+- map: ravdm1.bsp
+  count: 2
+- map: tibet8.bsp
+  count: 2
+- map: village5.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: cath.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: monsters.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: village2.bsp
+  count: 1

@@ -1,0 +1,15 @@
+{{/* Invert the placement counts once, not on every map page. */}}
+{{ $maps := newScratch }}
+{{ range $entity := hugo.Data.entities }}
+  {{ range .ravenMaps }}
+    {{ $maps.Add .map (slice (dict "name" $entity.name "count" .count)) }}
+  {{ end }}
+{{ end }}
+{{ range $bsp, $placements := $maps.Values }}
+  {{ $.AddPage (dict
+      "path" (path.BaseName $bsp)
+      "title" $bsp
+      "description" (printf "%d documented entity classes in %s." (len $placements) $bsp)
+      "params" (dict "placements" $placements)
+  ) }}
+{{ end }}

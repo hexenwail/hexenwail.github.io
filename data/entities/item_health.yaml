@@ -1,0 +1,175 @@
+name: item_health
+category: item
+summary: Restores up to 10 health on contact, without exceeding the player's maximum.
+body: |
+  The player uses the health immediately. At full health the pickup stays put and its targets do not fire, so don't make it the only way to open an exit. In Portal of Praevus and HexenWorld, touching it can also cure poison, even at full health.
+
+  [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L6501-L6515) puts three in a row. In `keep3.bsp` Raven also varies the height of floating pickups. The pair below puts one on the floor and another over a gap, with its centre at z = 96.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire entities with this targetname when the player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- item_mana_both
+- item_armor_helmet
+- trigger_once
+example: |
+  {
+  "classname" "item_health"
+  "origin" "128 0 48"
+  }
+  {
+  "classname" "item_health"
+  "origin" "256 0 90"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village3.bsp
+  count: 41
+- map: keep3.bsp
+  count: 37
+- map: keep2.bsp
+  count: 36
+- map: demo2.bsp
+  count: 32
+- map: tower.bsp
+  count: 28
+- map: demo1.bsp
+  count: 26
+- map: village1.bsp
+  count: 26
+- map: egypt4.bsp
+  count: 23
+- map: egypt5.bsp
+  count: 23
+- map: keep1.bsp
+  count: 21
+- map: village2.bsp
+  count: 21
+- map: rider1a.bsp
+  count: 20
+- map: tibet3.bsp
+  count: 20
+- map: demo3.bsp
+  count: 19
+- map: romeric3.bsp
+  count: 19
+- map: egypt1.bsp
+  count: 18
+- map: keep5.bsp
+  count: 17
+- map: eidolon.bsp
+  count: 16
+- map: romeric2.bsp
+  count: 16
+- map: romeric6.bsp
+  count: 16
+- map: village4.bsp
+  count: 16
+- map: keep4.bsp
+  count: 14
+- map: tibet2.bsp
+  count: 14
+- map: tibet6.bsp
+  count: 14
+- map: tibet7.bsp
+  count: 14
+- map: romeric5.bsp
+  count: 13
+- map: tibet4.bsp
+  count: 13
+- map: meso4.bsp
+  count: 12
+- map: meso9.bsp
+  count: 12
+- map: romeric7.bsp
+  count: 12
+- map: egypt3.bsp
+  count: 11
+- map: ravdm1.bsp
+  count: 11
+- map: tibet5.bsp
+  count: 11
+- map: meso6.bsp
+  count: 10
+- map: tibet1.bsp
+  count: 10
+- map: village5.bsp
+  count: 10
+- map: egypt6.bsp
+  count: 9
+- map: meso5.bsp
+  count: 9
+- map: rider2c.bsp
+  count: 9
+- map: romeric1.bsp
+  count: 9
+- map: tibet9.bsp
+  count: 9
+- map: meso2.bsp
+  count: 8
+- map: ravdm2.bsp
+  count: 8
+- map: ravdm3.bsp
+  count: 8
+- map: tibet10.bsp
+  count: 8
+- map: egypt2.bsp
+  count: 6
+- map: egypt7.bsp
+  count: 6
+- map: ravdm4.bsp
+  count: 6
+- map: tibet8.bsp
+  count: 6
+- map: castle5.bsp
+  count: 5
+- map: meso1.bsp
+  count: 5
+- map: meso3.bsp
+  count: 5
+- map: ravdm5.bsp
+  count: 5
+- map: romeric4.bsp
+  count: 4
+- map: castle4.bsp
+  count: 3

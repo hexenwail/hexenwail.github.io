@@ -1,0 +1,54 @@
+name: func_pressure
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A pressure plate that fires when enough mass rests on it.
+body: |
+  A button pressed by weight: it fires when the things on it weigh at least `mass`, and the weight adds up, so two objects can press a plate one cannot. A player weighs about 60 to 80, a barrel 75 to 95.
+keys:
+- key: mass
+  type: float
+  default: '0'
+  desc: Total mass needed.
+- key: target
+  type: string
+  default: ''
+  desc: Fired when pressed.
+- key: angle
+  type: float
+  default: '0'
+  desc: Direction it moves.
+- key: speed
+  type: float
+  default: '40'
+  desc: Units per second.
+- key: wait
+  type: float
+  default: '1'
+  desc: Seconds before returning. -1 stays down.
+- key: lip
+  type: float
+  default: '4'
+  desc: Units left showing.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 0 steam metal, 1 wooden clunk, 2 metallic click, 3 in-out.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: ACTIVATE
+  desc: Starts inactive; does nothing until triggered itself.
+related:
+- func_button
+example: |
+  {
+  "classname" "func_pressure"
+  "mass" "75"
+  "target" "bridge_extend"
+  }
+ravenMaps:
+- map: egypt5.bsp
+  count: 2

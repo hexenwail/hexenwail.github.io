@@ -1,0 +1,172 @@
+name: breakable_brush
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A window or wall that breaks into chunks when damaged.
+body: |
+  Breaks into chunks of its `thingtype` when its health runs out; health defaults by material (glass 25, grey stone 75, wood 50, metal 100, flesh 30). Touching breakables link, and the spawnflags choose how a group breaks: all at once (`KILLALL`), in priority order set in `frags` (`HIERARCH`, `ORDERED`), or only by manual targeting (`NOLINK`). Targeting a light turns it off when the brush breaks.
+keys:
+- key: thingtype
+  type: integer
+  default: '0'
+  desc: 'Chunk material: 0 glass, 1 grey stone, 2 wood, 3 metal, 4 flesh, and more up to 20 red glass.'
+- key: health
+  type: float
+  default: ''
+  desc: Damage it takes; default depends on thingtype.
+- key: frags
+  type: float
+  default: '0'
+  desc: Break order for HIERARCH and ORDERED.
+- key: netname
+  type: string
+  default: ''
+  desc: Link name for CHECKNAME.
+- key: abslight
+  type: float
+  default: ''
+  desc: Absolute light level.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: KILLALL
+  desc: Breaking one breaks every linked brush.
+- bit: '1'
+  value: '2'
+  name: HIERARCH
+  desc: Linked brushes break by priority in `frags`; lower kills higher.
+- bit: '2'
+  value: '4'
+  name: NOLINK
+  desc: Never link automatically; link by targeting only.
+- bit: '3'
+  value: '8'
+  name: CHECKNAME
+  desc: Link only to touching brushes with the same `netname`.
+- bit: '4'
+  value: '16'
+  name: ORDERED
+  desc: Linked brushes always break in `frags` order, whichever is hit.
+- bit: '5'
+  value: '32'
+  name: TRANSLUCENT
+  desc: Drawn translucent.
+- bit: '6'
+  value: '64'
+  name: INVINCIBLE
+  desc: Cannot be shot, but breaks through its links.
+- bit: '7'
+  value: '128'
+  name: INVISIBLE
+  desc: Not drawn.
+related:
+- func_wall
+example: |
+  {
+  "classname" "breakable_brush"
+  "thingtype" "2"
+  "health" "30"
+  }
+ravenMaps:
+- map: village1.bsp
+  count: 140
+- map: village2.bsp
+  count: 100
+- map: tower.bsp
+  count: 95
+- map: village3.bsp
+  count: 93
+- map: demo2.bsp
+  count: 89
+- map: keep3.bsp
+  count: 88
+- map: keep2.bsp
+  count: 61
+- map: cath.bsp
+  count: 51
+- map: egypt1.bsp
+  count: 50
+- map: egypt3.bsp
+  count: 45
+- map: demo1.bsp
+  count: 43
+- map: village4.bsp
+  count: 42
+- map: egypt2.bsp
+  count: 39
+- map: egypt4.bsp
+  count: 34
+- map: egypt7.bsp
+  count: 32
+- map: egypt5.bsp
+  count: 26
+- map: tibet7.bsp
+  count: 26
+- map: romeric2.bsp
+  count: 24
+- map: demo3.bsp
+  count: 20
+- map: keep1.bsp
+  count: 19
+- map: tibet2.bsp
+  count: 19
+- map: tibet9.bsp
+  count: 19
+- map: egypt6.bsp
+  count: 17
+- map: eidolon.bsp
+  count: 16
+- map: keep4.bsp
+  count: 16
+- map: romeric1.bsp
+  count: 16
+- map: tibet8.bsp
+  count: 16
+- map: keep5.bsp
+  count: 15
+- map: romeric3.bsp
+  count: 15
+- map: romeric5.bsp
+  count: 15
+- map: romeric6.bsp
+  count: 15
+- map: village5.bsp
+  count: 14
+- map: castle4.bsp
+  count: 13
+- map: tibet10.bsp
+  count: 9
+- map: meso5.bsp
+  count: 8
+- map: romeric4.bsp
+  count: 7
+- map: thomas.bsp
+  count: 6
+- map: tibet6.bsp
+  count: 6
+- map: romeric7.bsp
+  count: 5
+- map: tibet1.bsp
+  count: 5
+- map: castle5.bsp
+  count: 4
+- map: meso2.bsp
+  count: 4
+- map: tibet4.bsp
+  count: 4
+- map: meso1.bsp
+  count: 3
+- map: meso6.bsp
+  count: 3
+- map: monsters.bsp
+  count: 3
+- map: meso3.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso8.bsp
+  count: 1
+- map: meso9.bsp
+  count: 1

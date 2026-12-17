@@ -1,0 +1,164 @@
+name: trigger_changelevel
+category: trigger
+summary: Takes the player to another map, optionally at a named entrance.
+body: |
+  Put the exit brush in the **first** map and the start point in the **second**. For a return trip, make another pair in the opposite direction. In `demo1.bsp` the exit to `demo2` targets `demo1`; `demo2.bsp` has a single-player start and eight co-op starts with that name. See [Hubs and puzzle pieces](/modding/hubs-and-puzzle-pieces/) for a second example.
+
+  In single player a missing or unmatched entrance name falls back to the first `info_player_start`. In deathmatch the game uses its map rotation instead. Neither of the end flags in the editor clears hub state.
+keys:
+- key: map
+  type: string
+  default: ''
+  desc: Required destination map name without the maps/ prefix or .bsp extension.
+- key: target
+  type: string
+  default: ''
+  desc: Targetname of the start in the destination. Also fires matching entities in the current map.
+- key: targetname
+  type: string
+  default: ''
+  desc: Lets a player-operated switch fire this exit. Touch still works.
+- key: angle
+  type: float
+  default: '0'
+  desc: Only exit when facing this direction. Use 360 for east; 0 allows any direction.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delays local target actions, not the map change. Delay the input to postpone travel.
+spawnflags:
+- bit: '1'
+  value: '2'
+  name: END_OF_UNIT
+  desc: Unused. Does not start a new unit.
+- bit: '2'
+  value: '4'
+  name: END_OF_EPISODE
+  desc: Unused. Does not start a new episode.
+related:
+- info_player_start
+- info_player_coop
+- trigger_teleport
+example: |
+  // In courtyard.map
+  {
+  "classname" "trigger_changelevel"
+  "map" "crypt"
+  "target" "from_courtyard"
+  }
+  // In crypt.map
+  {
+  "classname" "info_player_start"
+  "targetname" "from_courtyard"
+  "origin" "64 128 32"
+  "angle" "180"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: tibet5.bsp
+  count: 5
+- map: egypt1.bsp
+  count: 4
+- map: village1.bsp
+  count: 4
+- map: castle4.bsp
+  count: 3
+- map: meso1.bsp
+  count: 3
+- map: meso2.bsp
+  count: 3
+- map: meso5.bsp
+  count: 3
+- map: romeric1.bsp
+  count: 3
+- map: romeric7.bsp
+  count: 3
+- map: village2.bsp
+  count: 3
+- map: castle5.bsp
+  count: 2
+- map: cath.bsp
+  count: 2
+- map: demo1.bsp
+  count: 2
+- map: demo2.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 2
+- map: egypt3.bsp
+  count: 2
+- map: egypt4.bsp
+  count: 2
+- map: keep3.bsp
+  count: 2
+- map: meso6.bsp
+  count: 2
+- map: meso8.bsp
+  count: 2
+- map: romeric2.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric5.bsp
+  count: 2
+- map: tibet1.bsp
+  count: 2
+- map: tibet3.bsp
+  count: 2
+- map: tibet4.bsp
+  count: 2
+- map: tibet9.bsp
+  count: 2
+- map: tower.bsp
+  count: 2
+- map: demo3.bsp
+  count: 1
+- map: egypt5.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso9.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: romeric6.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: village3.bsp
+  count: 1
+- map: village4.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

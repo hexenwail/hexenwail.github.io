@@ -1,0 +1,64 @@
+name: func_angletrigger
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A brush that turns a set amount each time it is triggered and fires at a set angle.
+body: |
+  Each use turns it `cnt` degrees. When a turn ends at `mangle` (world angles, 'pitch yaw roll') it fires its targets, and it fires them again when it next turns away. It turns about the vertical axis unless `X_AXIS` or `Y_AXIS` is set, and needs an origin brush. See [Chaining events, part 1](/modding/chaining-events/).
+keys:
+- key: cnt
+  type: float
+  default: '0'
+  desc: Degrees to turn on each use.
+- key: mangle
+  type: vector
+  default: ''
+  desc: Angle at which it fires, relative to the world.
+- key: speed
+  type: float
+  default: '100'
+  desc: Degrees per second.
+- key: dmg
+  type: float
+  default: '2'
+  desc: Damage when blocked.
+- key: target
+  type: string
+  default: ''
+  desc: Fired at the angle.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: REVERSE
+  desc: Turns the other way.
+- bit: '1'
+  value: '2'
+  name: X_AXIS
+  desc: Turn about the X axis.
+- bit: '2'
+  value: '4'
+  name: Y_AXIS
+  desc: Turn about the Y axis.
+related:
+- func_button
+- func_rotating
+- func_door_rotating
+example: |
+  {
+  "classname" "func_angletrigger"
+  "targetname" "statue"
+  "cnt" "90"
+  "mangle" "0 180 0"
+  "target" "portcullis_raise"
+  }
+ravenMaps:
+- map: romeric4.bsp
+  count: 3
+- map: egypt2.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1

@@ -1,0 +1,160 @@
+name: puzzle_piece
+category: item
+summary: Gives a player a named puzzle item that can unlock a door or a trigger.
+body: |
+  Use the model's short ID for the lock, not the pickup message. In `demo1.bsp` the Bones of Loric use `keep1`. The example below makes them available immediately. Set `puzzle_piece_1` on the door to `keep1` too.
+
+  A living player can hold up to eight puzzle pieces and cannot take a second copy of the same ID. In co-op the piece stays for other players and the pickup returns before firing targets. Don't put a required co-op event behind its `target`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Place above the floor, clear of walls.
+- key: puzzle_id
+  type: string
+  default: ''
+  desc: Required. Use the filename stem of a model in models/puzzle, without .mdl. Raven recommends at
+    most five characters.
+- key: netname
+  type: string
+  default: ''
+  desc: Name printed when the player takes the item.
+- key: targetname
+  type: string
+  default: ''
+  desc: With SPAWN, the name to trigger to reveal the item.
+- key: target
+  type: string
+  default: ''
+  desc: Fire matching entities on pickup outside co-op.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove matching entities before firing the target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delay in seconds before applying the target actions.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: SPAWN
+  desc: Start hidden and non-solid. Reveal the piece when triggered.
+- bit: '1'
+  value: '2'
+  name: FLOATING
+  desc: Skip the normal drop to the floor. The game rewrites the flags for item placement, clearing AUTO_GET.
+- bit: '2'
+  value: '4'
+  name: AUTO_GET
+  desc: When SPAWN reveals the piece, attempt pickup for players less than 200 units away. Has no effect
+    by itself.
+- bit: '3'
+  value: '8'
+  name: STICKHERE
+  desc: Skip normal item placement for a visible piece. A hidden SPAWN piece still follows the reveal
+    path.
+  games:
+  - Portal of Praevus
+related:
+- puzzle_static_piece
+- func_door
+- trigger_multiple
+example: |
+  {
+  "classname" "puzzle_piece"
+  "puzzle_id" "keep1"
+  "netname" "Bones of Loric"
+  "origin" "96 64 48"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village3.bsp
+  count: 5
+- map: egypt5.bsp
+  count: 4
+- map: tibet2.bsp
+  count: 4
+- map: demo2.bsp
+  count: 3
+- map: egypt1.bsp
+  count: 3
+- map: egypt4.bsp
+  count: 3
+- map: meso3.bsp
+  count: 3
+- map: romeric5.bsp
+  count: 3
+- map: tibet7.bsp
+  count: 3
+- map: tower.bsp
+  count: 3
+- map: cath.bsp
+  count: 2
+- map: demo1.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 2
+- map: egypt6.bsp
+  count: 2
+- map: keep1.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: keep3.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: meso6.bsp
+  count: 2
+- map: romeric1.bsp
+  count: 2
+- map: romeric4.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: tibet8.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: village4.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: castle5.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: village1.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

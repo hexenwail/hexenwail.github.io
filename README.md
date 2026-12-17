@@ -114,12 +114,13 @@ content/
   play/                       get the game → engines → config → classes → troubleshooting
   maps/                       one file per release; drives the database
   modding/                    tutorials; each declares `entities:` in front matter
-  reference/_content.gotmpl   content adapter: data/entities.yaml → /reference/<name>/
+  reference/_content.gotmpl   content adapter: data/entities/*.yaml → /reference/<name>/
+  raven-maps/_content.gotmpl  reverse lookup: shipped BSP → entity counts
   community/                  directory (data-driven)
   files/                      downloads (data-driven)
   archive/                    preservation policy, history, interviews
 data/
-  entities.yaml               entity schema → generated reference pages
+  entities/                   one YAML file per entity
   files.yaml                  download catalogue
   community.yaml              places / projects / people / servers
 layouts/                      no theme; templates live here
@@ -131,9 +132,10 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
 
 ## The generated things worth noticing
 
-1. **`/reference/`** — entity pages are generated at build time from `data/entities.yaml`
-   by `content/reference/_content.gotmpl`. The old hexenworld.com had ~150 hand-written
-   HTML pages here and they all died together. Adding an entity is now one YAML record.
+1. **`/reference/`** — `content/reference/_content.gotmpl` generates each page from
+   `data/entities/<classname>.yaml`. Run `scripts/entity-facts.py` as described in
+   its header to check the games, flags and placement counts against local sources.
+   `/raven-maps/` lists the same placements by map without shipping game data.
 
 2. **The entity → tutorial cross-index** — Inky's best idea, automated. Tutorials declare
    `entities: [...]` in their front matter; `layouts/reference/section.html` inverts those
