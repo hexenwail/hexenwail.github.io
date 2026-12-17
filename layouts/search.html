@@ -132,6 +132,11 @@
     community: 'Community', page: 'Site'
   };
 
+  // Hugo typesets apostrophes in prose but not in commands or filenames.
+  function apostrophes(text) {
+    return text.replace(/[‘’]/g, "'");
+  }
+
   // Both the index and its results must follow the portable site's base path.
   var indexUrl = document.getElementById('index-url').href;
   document.getElementById('searchbox').hidden = false;
@@ -139,6 +144,15 @@
     .then(function (r) { return r.json(); })
     .then(function (data) {
       docs = data.docs;
+      docs.forEach(function (doc) {
+        // Keep the original title and description for display. The other
+        // search fields are already lowercase and never rendered.
+        doc.titleKey = apostrophes(doc.t.toLowerCase());
+        doc.descriptionKey = apostrophes(doc.d.toLowerCase());
+        doc.x = apostrophes(doc.x);
+        doc.h = apostrophes(doc.h);
+        doc.b = apostrophes(doc.b);
+      });
       status.textContent = docs.length + ' entries indexed. Searches stay in your browser.';
       if (!input.value) input.value = new URLSearchParams(location.search).get('q') || '';
       run(input.value);
@@ -152,13 +166,13 @@
     for (var i = 0; i < terms.length; i++) {
       var t = terms[i];
       var hit = 0;
-      if (doc.t.toLowerCase().indexOf(t) !== -1) hit += 10;
+      if (doc.titleKey.indexOf(t) !== -1) hit += 10;
       if (doc.x.indexOf(t) !== -1) hit += 6;
       if (doc.h.indexOf(t) !== -1) hit += 4;
-      if (doc.d.toLowerCase().indexOf(t) !== -1) hit += 3;
+      if (doc.descriptionKey.indexOf(t) !== -1) hit += 3;
       if (doc.b.indexOf(t) !== -1) hit += 1;
       if (!hit) return 0;               // every term must appear somewhere
-      if (doc.t.toLowerCase() === t) hit += 25;
+      if (doc.titleKey === t) hit += 25;
       s += hit;
     }
     return s;
@@ -171,7 +185,7 @@
   }
 
   function run(q) {
-    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var terms = apostrophes(q.toLowerCase()).split(/\s+/).filter(Boolean);
     if (!docs || !terms.length) { out.innerHTML = ''; fall.hidden = false; return; }
 
     var hits = [];
