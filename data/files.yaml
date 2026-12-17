@@ -13,9 +13,9 @@ categories:
     blurb: >
       Gameplay modifications. Individual map packs live in the Maps & Mods database.
   - id: patches
-    name: Patches & utilities
+    name: Game data, patches & utilities
     blurb: >
-      Small fixes, soundfonts, config bundles.
+      HexenWorld data, small fixes, soundfonts and config bundles.
 
 entries:
   - id: hexenwail
@@ -180,9 +180,9 @@ entries:
     license: GPL-2.0
     essential: false
     desc: >
-      A multi-game engine that also plays Hexen II and HexenWorld. Its tagged releases are
-      named by date. Checksum is for the Windows 64-bit zip; Win32, Linux and web builds
-      are on the release page, and newer nightlies on the project site.
+      A multi-game engine for Hexen II and Portal of Praevus. Its Hexen II
+      multiplayer is incompatible with other engines. The checksum covers the
+      Windows 64-bit ZIP. See the release page for Win32, Linux and web builds.
     sha256: "7da75f5f6a64ee8f988507bccb0081d58e119947b3132d583273840c19cc3fa9"
     primary: "https://github.com/fte-team/fteqw/releases/download/2025-09-27/fteqw-win64-c781d13.zip"
     mirrors:
@@ -443,6 +443,26 @@ entries:
     primary: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip"
     mirrors:
       - {label: "archive.org — hexenworld.org mods", url: "https://archive.org/details/h2_hexenworld_dot_org_mods"}
+
+  - id: hexenworld-pakfiles
+    category: patches
+    name: HexenWorld game data — pak4.pak (TGZ)
+    version: "0.15"
+    author: Raven Software
+    date: "2007-10-05"
+    bytes: 4948641
+    license: "Free beta add-on; no redistribution terms in the archive"
+    essential: false
+    desc: >
+      For Hexenwail with retail Hexen II. Extract beside data1 to install
+      hw/pak4.pak. Hammer of Thyrion 1.5.9 HexenWorld clients already include
+      the same file. The date and checksum refer to the Hammer of Thyrion
+      archive on SourceForge.
+    sha256: "49462cdf984deee7350d03c7d192d1c34d682647ffc9d06de4308e0a7c71c4d9"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hexenworld-pakfiles/hexenworld-pakfiles-0.15.tgz"
+    mirrors:
+      - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/hexenworld-pakfiles-0.15.tgz"}
+      - {label: "SourceForge: package details and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/hexenworld-pakfiles/"}
 
   - id: soundfont
     category: patches
