@@ -33,7 +33,7 @@
               ({{ lang.FormatNumber 0 .bytes }} bytes) &middot; {{ .license }}</p>
             <p>{{ .desc }}</p>
             <p class="mono small break">{{ $filename }}</p>
-            <p class="mono small muted break">sha256:{{ .sha256 }}</p>
+            {{ partial "download-check.html" . }}
           </div>
           <div class="file-links">
             <a class="btn btn-small" href="{{ .primary }}" aria-label="Download {{ $filename }}">Download</a>
@@ -50,6 +50,7 @@
       {{ end }}
     </section>
   {{ end }}
+  <script src="{{ "download-check.js" | relURL }}" defer></script>
 
   <aside class="callout callout-warn">
     <p><strong>We do not host retail game data.</strong> <code>pak0.pak</code> and friends are not ours to distribute.
