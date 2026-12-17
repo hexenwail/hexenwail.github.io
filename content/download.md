@@ -120,6 +120,27 @@ The first command shows the name stored in the PAK. The second writes just
 `maplist.txt` in the current directory. Work in a folder where you won't
 overwrite a file you want to keep.
 
+### Open a Hexen II font or texture {#lmp2pcx}
+
+Use the `lmp2pcx` shipped in **`hexen2-utils`**. It converts every file
+of the selected type in the current directory, not its subdirectories.
+For a **WAD**, try [replacing the starter room's walls](/modding/getting-set-up/#wall-texture).
+For an **LMP**, here's how to inspect the console font on Linux.
+
+Start in a clean `hexen2-1.5.9/utils/` folder, with the retail game at
+`~/hexen2`. Don't run this over a previous extraction.
+
+```sh
+./pakx "$HOME/hexen2/data1/pak0.pak" gfx/menu/conchars.lmp
+cd gfx/menu
+../../lmp2pcx -lmp
+```
+
+Open `outfiles/conchars.tga` or `outfiles/conchars.pcx` under `gfx/menu`.
+You should see a **256 × 128** sheet of characters. If the colours look
+wrong, check for a stray `palette.lmp` in `gfx/menu/`. With no palette
+file there the tool prints `Using embedded hexen2 palette.`
+
 ## HexenWorld utilities
 
 To **join** or **host a match**, get the [client or game server](/play/multiplayer/#hexenworld)
