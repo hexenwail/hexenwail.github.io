@@ -4,9 +4,22 @@ summary: Moves anything entering a brush to a named destination in the same map.
 body: |
   Give the brush a `target` and a single `info_teleport_destination` the matching `targetname`. Keep that name unique: Hexen II uses the first matching entity, even if it is not a destination. To start with the pad off, set `ACTIVATE` and have a `trigger_activate` target the pad. Naming the pad alone does not switch it off.
 
-  The example sends only players to a balcony, facing north. Compare the `tp_3` brush and marker in [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5398-L5417). Keep the landing clear: arriving players can telefrag an occupant.
+  Keep the landing clear: arriving players can telefrag an occupant. Compare the `tp_3` brush and marker in [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5398-L5417).
 
   The two `inactive` entries below are not a typo. Both start the pad disabled. Use value 4 for a map that must also work with the base game's `ACTIVATE` label.
+
+  ## Switch on a balcony teleporter
+
+  Save [switchpad.map](/modding/getting-set-up/switchpad.map) beside [room.wad](/modding/getting-set-up/room.wad).
+  [Compile it](/modding/getting-set-up/#compiling) with `switchpad` instead of `mymap`.
+  Copy `switchpad.bsp` to `data1/maps/` and run `map switchpad` in base Hexen II.
+
+  1. Walk straight over the raised wooden square. Nothing happens. Keep going until the bright wall button slides in. Back onto the square and release the movement keys. You land on the left balcony facing the Tome of Power. Walk forward to collect it.
+  2. In TrenchBroom, trace the three links. The `func_button` targets `arm`, the [trigger_activate](/reference/trigger_activate/) brush above it (`RELAY`, `2`). The relay targets `pad`, the invisible brush above the wood. The button stays in (`wait` `-1`) so it can't toggle the pad off again.
+  3. Follow `balcony` to the [exit marker](/reference/info_teleport_destination/). It's 8 units above the balcony floor, facing north (`angle` `90`) along the ledge, not across its edge.
+  4. On `trigger_teleport`, change `spawnflags` from `5` (`PLAYER_ONLY` + `ACTIVATE`) to `1`. Rebuild, replace the BSP and reload. Now the first crossing takes you upstairs without touching the button. Restore `5` to require the switch.
+
+  Checked 2026-12-17 with ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.6 on Linux.
 keys:
 - key: target
   type: string
@@ -72,13 +85,14 @@ related:
 example: |
   {
   "classname" "trigger_teleport"
+  "targetname" "pad"
   "target" "balcony"
-  "spawnflags" "1"
+  "spawnflags" "5"
   }
   {
   "classname" "info_teleport_destination"
   "targetname" "balcony"
-  "origin" "256 128 136"
+  "origin" "-176 -144 136"
   "angle" "90"
   }
 games:
