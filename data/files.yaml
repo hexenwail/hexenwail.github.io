@@ -2,7 +2,7 @@ categories:
   - id: engines
     name: Engines
     blurb: >
-      Source ports. You need one of these plus your own retail game data.
+      Source ports. Pair one with your retail game data or try Hexenwail with the free demo.
   - id: tools
     name: Mapping & modding tools
     blurb: >
@@ -15,7 +15,7 @@ categories:
   - id: patches
     name: Game data, patches & utilities
     blurb: >
-      HexenWorld data, small fixes, soundfonts and config bundles.
+      The free Hexen II demo, HexenWorld data, small fixes, soundfonts and config bundles.
 
 entries:
   - id: hexenwail
@@ -443,6 +443,25 @@ entries:
     primary: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip"
     mirrors:
       - {label: "archive.org — hexenworld.org mods", url: "https://archive.org/details/h2_hexenworld_dot_org_mods"}
+
+  - id: hexen2-demo
+    category: patches
+    name: Hexen II free demo — three levels (TGZ)
+    version: "1.11 (November 1997)"
+    author: Raven Software
+    date: "2018-06-06"
+    bytes: 13422252
+    license: "Data: Activision sublicense; redistribution requires prior written consent. Engine: GPL-2.0."
+    essential: false
+    desc: >
+      The same Blackmarsh demo that Hexenwail’s installers download. On Windows
+      and Linux, use only hexen2demo_nov1997/data1, not the bundled i586 engine.
+      The date and checksum refer to the Hammer of Thyrion package on SourceForge.
+    sha256: "2df15cde0128b7a036e71995e068ca853f13be8e2b591caac140025d66643fc0"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hexen2Demo-Nov.1997/hexen2demo_nov1997-linux-i586.tgz"
+    mirrors:
+      - {label: "SourceForge: demo packages and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2Demo-Nov.1997/"}
+      - {label: "Activision sublicense (text)", url: "https://github.com/hexenwail/hexenwail/blob/0.8.1.3/assets/demo/HEXEN2_DEMO_LICENSE.txt"}
 
   - id: hexenworld-pakfiles
     category: patches
