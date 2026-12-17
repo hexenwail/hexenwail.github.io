@@ -1,10 +1,10 @@
 ---
 title: "Walkthroughs"
-description: "Hexen II walkthroughs from Blackmarsh to Eidolon, then through Portal of Praevus from the Sphere of Order to Tibet, with a guide to the rest of the expansion."
+description: "Hexen II walkthroughs from Blackmarsh to Eidolon, then through Portal of Praevus from the Sphere of Order to the final fight in Tibet."
 weight: 70
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Castle Key through Eidolon: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4, the Tower gate in castle4 and tower, the switches in castle5, puzzles.txt, Strings.txt and Eidolon's gamecode. Portal of Praevus through the exit to Tulku: keep1–keep5 map geometry, items, triggers and exits in pak3.pak, plus infolist.txt, puzzles.txt and strings.txt. Not a playthrough."
+verifiedAgainst: "Castle Key through Eidolon: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4, the Tower gate in castle4 and tower, the switches in castle5, puzzles.txt, Strings.txt and Eidolon's gamecode. Portal of Praevus: keep1–keep5 and tibet1–tibet10 in pak3.pak, expansion texts and Praevus's gamecode. Tested the Prayer Wheel sequence and Bardo crossing in Hexenwail 0.8.1.4 on Linux using setpos to reach the puzzles. Not a full playthrough."
 ---
 
 A hub is a group of levels you can travel between. If a door asks for something
@@ -15,8 +15,8 @@ portals in the game to keep your progress.
 Jump to [the castle gates](#blackmarsh-getting-into-the-castle),
 [inside the castle](#blackmarsh-inside-the-castle), [Mazaera](#mazaera),
 [Thysis](#thysis), [Septimus](#septimus), [the return to Blackmarsh](#return-to-blackmarsh),
-[Eidolon](#eidolon), [guides by hub](#hexen-ii-by-hub) or
-[Portal of Praevus](#portal-of-praevus).
+[Eidolon](#eidolon), [guides by hub](#hexen-ii-by-hub), [Portal of Praevus](#portal-of-praevus)
+or [Tibet](#tibet).
 
 ## Blackmarsh: getting into the castle
 
@@ -687,7 +687,7 @@ locations apply to all four classes. If a weapon or combat tactic doesn't match
 In the expansion, follow the [wind tubes](#sphere-of-order) to
 [Turnabel](#mages-key), take the [Duke's Keep](#dukes-seal) route to the
 [Catacombs](#chalice-of-st-eric) and carry the burial mask into the
-[Hall of the Dead](#cross-key).
+[Hall of the Dead](#cross-key). The portal there takes you to [Tibet](#tibet).
 
 ### Eidolon's Lair: the Sphere of Order {#sphere-of-order}
 
@@ -776,6 +776,200 @@ In the expansion, follow the [wind tubes](#sphere-of-order) to
    through the opening in the floor and go through the iron door. Defeat
    the Yakman and enter the portal he guarded to reach **Tulku (`tibet1`)**.
 
+### Tibet: Tulku and the Orb of Dakini {#tibet}
+
+The two items you need for the [False Temple](#false-temple) are both in
+the [Ice Caverns](#ice-caverns). Beyond the temple, solve the [Prayer Wheel
+puzzle](#prayer-wheel) and visit [Kalachakra](#kalachakra), [Bardo](#bardo)
+and [Phurbu](#phurbu) for Shiva's three jewels. Then take the [Vajra
+Scepter](#vajra-scepter) and [Bell of Ghanta](#bell-of-ghanta) to the
+guardians [outside Praevus's sanctum](#praevus).
+
+1. **Tulku (`tibet1`).** Facing the locked gates, take the archway on the
+   right. Enter the building under the archers and follow the passage to
+   the **Orb of Dakini**. The floor gives way when you take it. Collect
+   both weapon pieces below and teleport back up.
+2. **Two frozen pools.** Past the statue, shoot the odd-colored diamond
+   on the wall. Skip the cave teleporter on the left. At the first pond,
+   jump up the rocks to the canyon. Take the left fork to the lake with
+   a huge icicle overhead.
+3. **Breaking the ice.** Ride the lift inside the lakeside building and
+   approach the holder with the Orb. When the icicle falls, dive through
+   the hole and swim along the underwater tunnel.
+
+### The Ice Caverns: the Ajanti Dagger and Jade Buddha {#ice-caverns}
+
+1. **Stone of Seldoot (`tibet2`).** Past the grate that shuts behind you,
+   find the junction with stairs up and down. Take the **right** path
+   outside. In the building across the snow, go upstairs and shoot the
+   rope. Drop through the hole the weight makes, take the Stone and smash
+   the barrels blocking the storeroom door.
+2. **Cauldron.** Back at the junction, go **down** the spiral stairs.
+   Cross outside to the next building. At the foot of the steps, enter
+   the right door and place the Stone under the boiler. This thaws a door
+   at the **top** of the spiral stairs. Climb all the way up.
+3. **Ajanti Dagger and Tien's Key.** In the yard, enter the right-hand
+   door. Go downstairs past the meeting room to the altar for the dagger.
+   Search the adjoining rooms for the key beside Tien's body.
+4. **Jade Buddha.** Unlock the other door in the yard. Pass the left turn
+   and stay high. Step on the plate at **each end of the ledge** before
+   dropping to the open tomb for the Buddha. Follow the lower passage back
+   to the yard. Return to the entrance grate for the key's second use.
+5. **Gates of Tulku.** Swim back out of the lake. At the canyon fork,
+   turn left uphill. Go through the wall the golem breaks and take the
+   dagger to the pedestal in front of the gates.
+
+### The False Temple: the Staff of Emperor Lo Pan {#false-temple}
+
+1. **Two courtyards (`tibet3`).** Take the left tunnel to the second yard.
+   Go through the dragon doors, climb the ramp and zigzag stairs and turn
+   **right**. On the upper walkway, take the wooden door at the far right.
+   Walk up to the lever. Drop into the yard and enter the door it opened
+   across from you.
+2. **Staff of Emperor Lo Pan.** Stay upstairs. Take the Staff from the wall
+   opposite the Great Buddha. Drop to the temple floor and leave by the main
+   doors. You're back in the **first** courtyard. Repeat the tunnel, dragon
+   doors and stairs. This time turn **left**.
+3. **Arcane Sacrarium.** Go up the ramp and turn right. Approach the handle,
+   then hurry to the hole in the floor **while the bolt is extended**.
+   The Staff should pin it in place. If it slides back, try again.
+4. **Offering.** Go around and up the next ramp to the button above the
+   lock. Press it and drop through the opening below. Follow the passage
+   to the high ledge in the first yard. Enter the round opening on the left
+   and place the Jade Buddha. Drop down and go **behind the Great Buddha**.
+
+### Courtyards of Tsok: the sixth Prayer Wheel {#prayer-wheel}
+
+1. **Falling blocks (`tibet4`).** Sprint up the stairs even when the
+   camera moves. Hit the switch at the top. In the yard with the helmet,
+   take the left exit. Before entering the building, shoot out the odd
+   panel in the ceiling. Stand under the hole as the ceiling descends,
+   then leave through the other door.
+2. **Path of Light.** Skirt the shafts of light to avoid the traps. From
+   the far end, turn around and shoot the floor under the nearest light.
+   **Shoot the spikes at the bottom** before dropping in.
+3. **Symbolic Room of Kalachakra.** Follow the corridor past the six
+   symbols. Press the button at the end and enter the room. Kill the
+   archers that rise from the floor to raise the stairs. Take the Prayer
+   Wheel and leave by the other door. Beyond the Ring of Turning, take
+   the **right** teleporter. Drop from the roof and enter the building.
+4. **Way of the Wheels.** Save before touching any buttons. From the
+   entrance, look down the aisle with the empty socket on the **far
+   right**. Leave it empty until the **third** press: walking straight
+   into it fits the wheel **and** presses its button. Run into the
+   buttons in this order, counting from the entrance:
+   **middle right** (Se), **far left** (Mu), **far right** (Dong),
+   **near left** (Tong), **near right** (Dru), **middle left** (Ra).
+   Look for **Sequence completed!** If you get **Nothing seemed to
+   happen**, step away, let the buttons reset and start again at Se.
+5. **Book of the Dead.** Take the revealed teleporter, read the book and
+   leave through the hall with two towers for the Temple of Kalachakra.
+
+### Temple of Kalachakra: the Jewel of Buddha {#kalachakra}
+
+1. **Shrine of Shiva (`tibet5`).** Face the statue. The palace door on
+   the left needs all three jewels. Take the doorway on the right and turn
+   right again. At the inscription turn left through the round room.
+2. **Wheel of Time.** Go up the stairs on the right and throw the switch
+   at the end. Go back down past the junction to the door it opened.
+   Throw the switch **opposite the gears** to stop the wheel. Take the
+   Jewel of Buddha from behind it and return to Shiva's **left** pedestal.
+3. **Bardo entrance.** Take the doorway on the right again, but turn
+   **left** up the ramp. Cross the bridge and take the right wooden door.
+
+### Temple of Bardo: the Eyes of Buddha and Sangha Gem {#bardo}
+
+1. **False floor (`tibet6`).** Climb either staircase and head past the
+   red pedestal toward the Eyes. Let the floor drop you. At the three
+   wooden doors, take the single door on the left. In the hall with the
+   breastplate, climb the short steps and shoot the button beyond them.
+   Take the teleporter in the corner where the angled pillar stood.
+2. **Invisible bridge.** Stand between the two flames at the edge. Walk
+   straight toward the gap between the opposite pair. Ignore the floating
+   Tomes. Watch for archers on the far bank. The passage opens on
+   your **right**. Go through and shoot the button to reach the **Eyes
+   of Buddha** from behind. Walk back across the now solid floor.
+3. **Guardian.** Back at the start, face the stone doors and approach the
+   one on the **right** with the Eyes. Turn around and go up the left ramp
+   into the new passage. Follow it to the **Sangha Gem**.
+4. **Return.** When the floor breaks, drop down and take the door. Shoot
+   the button at the dead end and ride the block up. Cross the room with
+   the central pillar and shoot the next button. Approach the guardian
+   again. In Kalachakra, go straight out of the portal room, turn right
+   and return to Shiva's **right** pedestal.
+
+### Temple of Phurbu: the three trials and the Dharma Jewel {#phurbu}
+
+1. **Pillar of Fire (`tibet7`).** Return across the bridge and take the
+   **left** wooden door, where you came out of Bardo. Follow the side hall
+   to Phurbu. Facing the fire, take the right exit and cross the hall to
+   the Invocation Chambers.
+2. **Oil of Anointment.** Turn left at the junction and take the oil from
+   the first small room. Take the nearby teleporter and collect the
+   **Incense of Enlightenment** in the Hidden Supplication Chamber.
+3. **Soul.** Turn right outside the chamber and follow the corridor around
+   it. Pass the stairs on the left and go outside. Wade into the Pool of
+   Cleansing with the oil. Go back inside and down those stairs. At the
+   red altar follow the long red hall back to the fire.
+4. **Mind.** Turn left in the arena to revisit the Invocation Chambers.
+   This time go right at the junction. Place the incense on the altar in
+   the large room on the left. Return to the fire.
+5. **Body.** Go straight across the arena and cross the bridge over ice.
+   Save, then shoot the button to descend. Defeat each wave before looking
+   for the next. Take the teleporter back and **walk into the Pillar of
+   Fire**. Collect the Dharma Jewel and teleport back to the arena.
+6. **Shiva.** Return through the entrance portal to Kalachakra. Place
+   the jewel on the **middle** pedestal. Wait for the door on the left
+   to open.
+
+### Palace of Emperor Egg Chen: the Vajra Scepter and Emperor's Key {#vajra-scepter}
+
+1. **Pool switch (`tibet8`).** Go up to the hall with stone dogs flanking
+   the steps. Turn right and pass through the upper spider room to the
+   bridge. Drop to the pool below and throw the switch beneath the locked
+   door. Return to the start and repeat the route past the dogs. Cross
+   the bridge and take the **Vajra Scepter**.
+2. **Emperor's Key.** Face back toward the bridge and take the left exit
+   through the hall of three statues. Throw the switch above the dogs,
+   drop down and take the key from behind the double doors.
+3. **Portal of Nobility.** Return to the Scepter room and take the other
+   exit. Unlock the door on the right, descend past another pair of dogs
+   and turn left. Skip the bridge on the left. Take the far right passage
+   to **two bridges crossing at different heights**.
+4. **Portal switch.** Drop past the lower bridge into the water. Swim to
+   the gap at the end of the pool and teleport up. Throw the switch to
+   open the door overhead. Cross the lower bridge, climb back up and
+   retrace your steps to the bridge you skipped. Cross it to the portal.
+
+### Palace Inner Chambers: the Bell of Ghanta {#bell-of-ghanta}
+
+1. **Three switches (`tibet9`).** From the starting balcony take the
+   right arch. Walk into the statue to press the button behind it.
+   Return to the balcony and take the left arch. Pass the stone ramps
+   and push the second statue. Leave by the other exit and take either
+   staircase down to the third switch, past the Snow Leopards.
+2. **Bell of Ghanta.** Go back up and climb the stone ramps. Drop through
+   the opening at the top. Cross the bridge and look left. Press **both
+   buttons flanking the door** and collect the Bell. Continue along the
+   hall, step on the plate by the stairs and climb back to the first statue.
+3. **Guardians.** Go downstairs and face the two stone golems. Place the
+   Vajra Scepter in the **left** cradle and the Bell in the **right**.
+   Save before placing the second item: it wakes both guardians and seals
+   the hall. Kill both golems to open the doors between them.
+
+### The Inner Sanctum of Praevus {#praevus}
+
+1. **Supplies (`tibet10`).** Pick up both pieces of your fourth weapon
+   if you're missing it. Take mana and a Tome of Power before stepping
+   into the cylindrical teleporter. The teleporter behind you in the
+   arena leads back to the supplies.
+2. **Praevus.** Use the Tome and fire at Praevus while moving sideways.
+   Save your mana when he spins away or
+   [stops to recharge](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/gamecode/hc/portals/buddha.hc#L146-L196).
+   He can't take damage then. When the glow fades, dodge the wall of fire
+   and resume shooting. Killing Praevus releases the Serpent Riders' souls
+   and ends the expansion.
+
 ### Portal of Praevus guides {#praevus-guides}
 
 See the [RavenGames map list](https://www.heretichexen.com/hexen2/praevus-maplist/)
@@ -784,10 +978,9 @@ covers both hubs:
 
 - [Blackmarsh](https://alexfung.info/favorite/game/praevus.htm) — Includes
   the optional Ring of Flight and the Nightmare entrance in Eidolon's Lair.
-- [Tibet](https://alexfung.info/favorite/game/tibet.htm) — From the Temple of
-  Kalachakra, go to Bardo for the Eyes of Buddha and Phurbu for the incense.
-  Later, bring the Vajra Scepter from the Palace of Emperor Egg Chen into the
-  Palace Inner Chambers. The Bell of Ghanta is in the Inner Chambers themselves.
+- [Tibet](https://alexfung.info/favorite/game/tibet.htm) — Includes the
+  hidden Tome of Power above the False Temple stairs and the optional
+  book puzzle in Phurbu.
 
 For another account of the original campaign, see
 [Eegah's walkthrough](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/30008).
