@@ -84,22 +84,92 @@ entries:
     mirrors: *hexenwail_sources
   - id: uhexen2
     category: engines
-    name: "uHexen2 (Hammer of Thyrion)"
+    name: "uHexen2 (Hammer of Thyrion) — Windows x86-64 ZIP"
     version: "1.5.9"
     author: "O. Sezer et al."
-    date: "2018-06-06"
+    date: "2018-05-31"
     bytes: 5127174
     license: GPL-2.0
     essential: true
     desc: >
-      The portable Hexen II engine that Hexenwail builds on. The download and
-      checksum are for the Windows 64-bit ZIP. The release folder also has
-      builds for Win32, Linux, macOS and the Amiga family.
+      Base package for Hexen II. Run glh2.exe for OpenGL or h2.exe for software
+      rendering. For HexenWorld, also get the Windows add-on below.
     sha256: "938d5e4bc394bd91aafa2e81cea78630bcefd0f00211d59238cf06cbc6c62c2a"
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexen2-1.5.9-win64.zip"
     mirrors:
       - {file: true, label: "Mirror: Internet Archive (Win64)", url: "https://archive.org/download/hexen2-1.5.9-win32/hexen2-1.5.9-win64.zip"}
-      - {label: "SourceForge release folder", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/"}
+      - &hot_win {label: "SourceForge: Windows x86-64 packages", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/Win64/"}
+      - &hot_source {label: "Source code on GitHub", url: "https://github.com/sezero/uhexen2/tree/uhexen2-1.5.9"}
+  - id: uhexen2-hw
+    category: engines
+    name: "uHexen2 HexenWorld add-on — Windows x86-64 ZIP"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 6336065
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      Extract alongside the Windows base package. Includes hw/pak4.pak.
+      Join with glhwcl.exe or hwcl.exe; hwsv.exe is the server.
+    sha256: "4fa2c3253cadcf4d61fed0ddcae8d31f3fab7f2473eea2b168738902f86135d0"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexenworld-1.5.9-win64.zip"
+    mirrors:
+      - *hot_win
+      - *hot_source
+  - id: uhexen2-linux
+    category: engines
+    name: "uHexen2 (Hammer of Thyrion) — Linux x86-64 TGZ"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 4460111
+    license: GPL-2.0
+    essential: false
+    desc: >
+      Base package for Hexen II. Run ./glhexen2 for OpenGL or ./hexen2 for
+      software rendering. See README.deps for required libraries. For HexenWorld,
+      also get the Linux add-on below.
+    sha256: "ec0f5dfe6c2bdf12221ef9f074b126db7ccb0eb94843d7bca7a5f7563802f4fd"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/hexen2-1.5.9-linux-x86_64.tgz"
+    mirrors:
+      - &hot_linux {label: "SourceForge: Linux x86-64 packages", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/"}
+      - *hot_source
+  - id: uhexen2-hw-linux
+    category: engines
+    name: "uHexen2 HexenWorld add-on — Linux x86-64 TGZ"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 6303503
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      Extract alongside the Linux base package. Includes hw/pak4.pak.
+      Join with ./glhwcl or ./hwcl; hwsv is the server.
+    sha256: "88f593fd1a065af89f7378e1aed20bf1b81d73fae9864fd6bd6aa66279803b2c"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/hexenworld-1.5.9-linux-x86_64.tgz"
+    mirrors:
+      - *hot_linux
+      - *hot_source
+  - id: uhexen2-macos
+    category: engines
+    name: "uHexen2 (Hammer of Thyrion) — Mac OS X Intel / PowerPC ZIP"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 30158973
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      Hexen II, Portal of Praevus and HexenWorld apps together, including
+      hw/pak4.pak. Requires your own retail files. No native Apple silicon
+      build in this ZIP; untested on current macOS.
+    sha256: "f2bf660000d4235cf8124bfe551c64e6607fc53967ebf8173ada11f7c9731f85"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/MacOSX/Hexen_II-osx-1.5.9.zip"
+    mirrors:
+      - {label: "SourceForge: Mac OS X package", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/MacOSX/"}
+      - *hot_source
   - id: fteqw
     category: engines
     name: FTEQW
