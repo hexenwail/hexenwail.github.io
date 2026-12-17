@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="wrap">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }} <a href="{{ .Parent.RelPermalink }}">Latest news</a></p>
+  </header>
+  <ol class="listing">
+    {{ range .Parent.RegularPages.ByDate }}
+      <li>
+        <time class="news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> &mdash;
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+    {{ end }}
+  </ol>
+</div>
+{{ end }}

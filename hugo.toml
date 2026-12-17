@@ -128,7 +128,7 @@ uglyURLs = false
   weight = 20
 [[menus.footer]]
   name = "News archive"
-  pageRef = "/news"
+  pageRef = "/news/archive"
   weight = 30
 [[menus.footer]]
   name = "Old hexenworld links"

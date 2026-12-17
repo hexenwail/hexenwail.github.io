@@ -1,6 +1,7 @@
 ---
 title: "News"
-description: "Hammer of Thyrion release announcements, game data updates and ports, oldest to newest, on one page with a feed."
+description: "Hammer of Thyrion releases, game data updates and ports, newest first."
+paginate: true
 ---
 
 Every announcement the Hammer of Thyrion project made, from the day the home page opened

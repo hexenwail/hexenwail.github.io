@@ -21,13 +21,22 @@
   hexenwail/blog repository still has Pages enabled, GitHub serves that
   repository at /blog/ instead, and these files are simply shadowed.
 */ -}}
+{{- $url := .url -}}
+{{- with .page -}}
 {{- if ne .Kind "404" -}}
   {{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
-  {{- $paths := slice (strings.TrimPrefix $base .RelPermalink) -}}
-  {{- range .Aliases -}}
-    {{- $paths = $paths | append (printf "/%s" (strings.TrimPrefix "/" .)) -}}
+  {{- $path := strings.TrimPrefix $base (urls.Parse $url).Path -}}
+  {{- $paths := slice $path -}}
+  {{- if eq $url .Permalink -}}
+    {{- range .Aliases -}}
+      {{- $paths = $paths | append (printf "/%s" (strings.TrimPrefix "/" .)) -}}
+    {{- end -}}
+    {{- /* Hugo also publishes an alias for page one of a paginated list. */ -}}
+    {{- if and .Params.paginate .Paginator.HasNext -}}
+      {{- $paths = $paths | append (printf "%spage/1/" $path) -}}
+    {{- end -}}
   {{- end -}}
-  {{- $ctx := dict "target" .Permalink "title" .Title -}}
+  {{- $ctx := dict "target" $url "title" .Title -}}
   {{- range $paths -}}
     {{- /* Hugo hands aliases back without their trailing slash (/walk), and
            writes any alias without an extension as a directory, so do the same. */ -}}
@@ -38,4 +47,5 @@
       {{- .Publish -}}
     {{- end -}}
   {{- end -}}
+{{- end -}}
 {{- end -}}

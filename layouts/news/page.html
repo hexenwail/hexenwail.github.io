@@ -12,7 +12,12 @@
       </p>
     </header>
 
-    <div class="prose">{{ .Content }}</div>
+    <div class="prose">
+      {{ with .Params.ogImage }}
+        <img src="{{ .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}">
+      {{ end }}
+      {{ .Content }}
+    </div>
 
     {{ with .Params.release }}
       {{ $rel := site.GetPage (printf "/maps/%s" .) }}
