@@ -72,7 +72,29 @@
       <h3 class="cat-head">Guides</h3>
       <ul class="bare tight">
         {{ range (where site.RegularPages "Section" "play").ByTitle }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ $url := .RelPermalink }}
+          <li><a href="{{ $url }}">{{ .Title }}</a>
+            {{ if .Fragments.Identifiers }}
+              <details>
+                <summary>Jump to a section<span class="visually-hidden"> in {{ .Title }}</span></summary>
+                <ul>
+                  {{ range .Fragments.Headings }}
+                    {{ range .Headings }}
+                      <li><a href="{{ $url }}#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a>
+                        {{ with .Headings }}
+                          <ul>
+                            {{ range . }}
+                              <li><a href="{{ $url }}#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>
+                            {{ end }}
+                          </ul>
+                        {{ end }}
+                      </li>
+                    {{ end }}
+                  {{ end }}
+                </ul>
+              </details>
+            {{ end }}
+          </li>
         {{ end }}
       </ul>
 
@@ -163,6 +185,17 @@
       if (s > 0) hits.push({ d: docs[i], s: s });
     }
     hits.sort(function (a, b) { return b.s - a.s || a.d.t.localeCompare(b.d.t); });
+
+    // Link to the strongest match in each guide, not every section that
+    // mentions a common word. Keep individual download results distinct.
+    var guides = new Set();
+    hits = hits.filter(function (hit) {
+      if (hit.d.s !== 'play') return true;
+      var guide = hit.d.u.split('#', 1)[0];
+      if (guides.has(guide)) return false;
+      guides.add(guide);
+      return true;
+    });
 
     fall.hidden = true;
 
