@@ -464,7 +464,69 @@ entries:
       - {label: "Kevin Waugh’s readme", url: "https://www.gamers.org/pub/idgames2/utils/graphics_edit/misc/lmp2pcx2.txt"}
       - {label: "Inky's toolbox (download page)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/toolbox.html#Lmp2Pcx"}
 
+  - id: hexarena
+    guide: "maps/hexarena/#install-and-join"
+    category: mods
+    name: HexArena
+    version: "Beta 2"
+    author: "Christian, BludBath, Desperado, Dark Ravager, Twisted, Utopia and Tominator"
+    date: "2005-02-15"
+    bytes: 4537611
+    license: "No redistribution terms in hexarena.txt"
+    essential: false
+    desc: >
+      Winner stays on for the next HexenWorld duel. This TGZ has the same
+      18 maps and game code as the hexenworld.org collection. Unlike ha2.zip,
+      it includes the guide and uses lowercase filenames, handy on Linux.
+    sha256: "404327b040a52d26e6dc3497e72f1b7b88c73028cf1d4ba28d1ac5351fc85e67"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/HoT%20-%20Other%20content/hexenworld%20mods/hexarena.tgz"
+    mirrors:
+      - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/hexarena.tgz"}
+      - &hot_hw_mods {label: "Hammer of Thyrion (package dates)", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/"}
+
+  - id: dungeonbreak
+    guide: "maps/dungeonbreak/#install-and-join"
+    category: mods
+    name: DungeonBreak
+    version: "30 May 1999 release"
+    author: "Desperado, Phoenikz and Tru ICEDUDE"
+    date: "2005-02-15"
+    bytes: 5387367
+    license: "Readme asks for bug reports and disclaims liability; no redistribution terms stated"
+    essential: false
+    desc: >
+      Imprison the opposing team in HexenWorld. The seven maps and game
+      code match the hexenworld.org collection, but db/hook.cfg uses U
+      instead of Alt to switch hooks. Hosts should replace server.cfg
+      rather than reuse its remote console password.
+    sha256: "dc4145cc21b0bdbbb6e206cf6b50e5aaa57633522ff79b8e959e08457c1fc384"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/HoT%20-%20Other%20content/hexenworld%20mods/dungeonbreak.tgz"
+    mirrors:
+      - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/dungeonbreak.tgz"}
+      - *hot_hw_mods
+
+  - id: hexenworld-ctf
+    guide: "maps/hexenworld-ctf/#install-and-join"
+    category: mods
+    name: HexenWorld CTF
+    version: "0.92 beta"
+    author: "Phoebus, Kor Skarn, Phayyde, Ancient 1, MadMax, Tobey and Headrot"
+    date: "2005-02-15"
+    bytes: 9171004
+    license: "No redistribution terms in the readme"
+    essential: false
+    desc: >
+      Capture the flag with grappling hooks in HexenWorld 0.15. This TGZ
+      has 11 maps. For towerctf and 13 other extra maps, use the hwctf/
+      folder in the hexenworld.org collection. The game code is identical.
+    sha256: "fdd42d88a2f9fbda1dc0c237251112d1be222801f4c4c71a64073af7b28a85b2"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/HoT%20-%20Other%20content/hexenworld%20mods/hwctf.tgz"
+    mirrors:
+      - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/hwctf.tgz"}
+      - *hot_hw_mods
+
   - id: siege
+    guide: "maps/siege/#install-and-join"
     category: mods
     name: Siege
     version: "Hammer of Thyrion package"
@@ -481,9 +543,10 @@ entries:
     primary: "https://downloads.sourceforge.net/project/uhexen2/HoT%20-%20Other%20content/hexenworld%20mods/siege.tgz"
     mirrors:
       - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/siege.tgz"}
-      - {label: "Hammer of Thyrion (download folder)", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/"}
+      - *hot_hw_mods
 
   - id: hexenworld-mods
+    guide: "play/multiplayer/#hexenworld-mods"
     category: mods
     name: "HexenWorld mod collection"
     version: "as archived from hexenworld.org"
