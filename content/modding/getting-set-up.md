@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the pool) on Linux x86-64; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the pool and class pickups) on Linux x86-64; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -14,6 +14,7 @@ entities:
   - func_illusionary
   - func_door_rotating
   - art_tomeofpower
+  - art_HealthBoost
   - info_intermission
   - obj_chest3
   - obj_hedge1
@@ -232,6 +233,40 @@ Unhide the water, save, rebuild and replace the BSP. Run `map pool` and
 pause just inside the water again. This time you sink under the surface:
 the water is now 96 units deep instead of 16, without moving the waterline.
 
+## Give each class a different pickup {#classes}
+
+Save [classes.map](/modding/getting-set-up/classes.map) beside
+[room.wad](/modding/getting-set-up/room.wad). [Compile](#compiling) with
+`classes` instead of `mymap` and copy `classes.bsp` to `data1/maps/`.
+Launch Hexenwail with `-noportals +playerclass 1 +skill 1 +map classes`.
+Look at the two low platforms from the start. Quit and relaunch with
+just the `playerclass` number changed:
+
+| Class | Left | Right |
+| --- | --- | --- |
+| `1` Paladin | Tome | Empty |
+| `2` Crusader | Empty | Flask |
+| `3` Necromancer | Tome | Flask |
+
+In TrenchBroom, select the pickups, not the platforms. The `spawnflags`
+say who **doesn't** get the item. The [Tome of Power](/reference/art_tomeofpower/)
+has `512` (skip Crusader) and the [Quartz Flask](/reference/art_healthboost/)
+has `256` (skip Paladin). The engine checks the class at map load in
+single player only. [Difficulty filters](/reference/#spawn-filters) use
+different values, starting at `4096`.
+
+**Keep the Tome from the Necromancer too.** On the Tome at `-80 64 48`,
+change `spawnflags` from `512` to `1536` (`512 + 1024`). Save, rebuild
+and replace the BSP. Relaunch with `+playerclass 3`: now only the flask
+remains. Try `+skill 0` instead of `+skill 1` and the left platform
+stays empty. If the Crusader gets the book, you replaced `512` instead
+of adding to it.
+
+**Portal of Praevus:** Copy the rebuilt BSP to `portals/maps/` and use
+`-portals +playerclass 5 +skill 1 +map classes`. Press Esc if the menu
+is open. The Demoness shares the Necromancer's `1024` filter, so she
+also sees only the flask.
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -242,6 +277,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | [ladders.map](/modding/getting-set-up/ladders.map) | [Repair a missing clip step](#ladders) without changing the visible ladder. |
 | [hinge.map](/modding/getting-set-up/hinge.map) | [Rehang a swinging door](#hinge) with an `origin` brush and `REVERSE`. |
 | [pool.map](/modding/getting-set-up/pool.map) + [pool.wad](/modding/getting-set-up/pool.wad) | [Build a pool](#water) with a wading shelf, deep water and an exit ramp. |
+| [classes.map](/modding/getting-set-up/classes.map) | [Change pickups by class](#classes) with single-player `spawnflags`. |
 | [three.map](/modding/getting-set-up/three.map) | [Set a three-button combination](/reference/trigger_counter/#set-a-three-button-combination). Try a wrong order, then reverse the solution with `mangle`. |
 | [switchpad.map](/modding/getting-set-up/switchpad.map) | [Switch on a balcony teleporter](/reference/trigger_teleport/#switch-on-a-balcony-teleporter) with a wall button, then try an always-on pad. |
 | [mplift.map](/modding/getting-set-up/mplift.map) | [Make a two-button lift](/reference/func_train_mp/#make-a-two-button-lift) with a faster return trip. **Portal of Praevus:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map mplift`. |
