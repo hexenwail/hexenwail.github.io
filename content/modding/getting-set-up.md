@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier, secret counter and Portal of Praevus objective; 0.8.1.8 for the chest skins) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -17,6 +17,7 @@ entities:
   - art_HealthBoost
   - monster_golem_stone
   - info_intermission
+  - obj_chest2
   - obj_chest3
   - obj_hedge1
   - obj_hedge2
@@ -162,6 +163,24 @@ The bricks return. To use your own design, edit a copy of
 `outfiles/wall.tga` and put it in that same map folder. Keep the
 [map name in the path](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/USAGE.md#external-textures):
 `data1/textures/wall.tga` can change other maps that use `wall` too.
+
+### Swap a chest's model skin {#model-skins}
+
+Open a fresh copy of [mymap.map](/modding/getting-set-up/mymap.map)
+beside `room.wad` in TrenchBroom. Add one [obj_chest2](/reference/obj_chest2/)
+point entity. Set `origin` to `0 96 8`, `angle` to `270` and `skin` to `2`.
+If `skin` isn't listed, add it as a property on the chest.
+
+1. Save, [compile](#compiling) and copy `mymap.bsp` to `data1/maps/`.
+   Launch with `-noportals +playerclass 1 +map mymap`. Look at the front
+   of the chest on legs: it has wooden boards and a metal latch.
+2. Change only `skin` to `1`. Save, rebuild, replace the BSP and run
+   `map mymap`. A winged scarab now spans the front of the same chest.
+
+Use the numbers rather than the names in the original entity notes:
+`0` gives a carved face, not plain wood. These three skins are built
+into `models/chest2.mdl`. The number applies to this chest alone, not
+the room, and other models can use different numbers.
 
 ## Troubleshooting
 

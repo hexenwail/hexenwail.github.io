@@ -1,10 +1,12 @@
 name: obj_chest2
 category: point
-summary: A raised treasure chest with plain, Mesoamerican and Egyptian skins.
+summary: A raised treasure chest with a carved face, a winged scarab or plain wooden boards.
 body: |
   Allow a 32 × 32 × 32 solid box, including the space between the legs. Players can push the whole chest as well as smash it. The finish comes from `skin`, not the map theme, so set it on each chest.
 
-  A chest in `tower.bsp` holds a Stone of Summoning. The example gives that reward to an Egyptian chest. Leave the space above the chest clear for the drop. For the full set of contents see `item_spawner`.
+  A chest in `tower.bsp` holds a Stone of Summoning. The example gives that reward to the scarab chest. Leave the space above the chest clear for the drop. For the full set of contents see `item_spawner`.
+
+  The [original skin labels](https://github.com/hexenwail/hexenwail/blob/0.8.1.8/gamecode/hc/h2/object.hc#L525-L535) don't match the retail model. [Try the three skins in a practice room](/modding/getting-set-up/#model-skins).
 keys:
 - key: origin
   type: vector
@@ -17,7 +19,7 @@ keys:
 - key: skin
   type: integer
   default: '0'
-  desc: 0 for plain, 1 for Mesoamerican, 2 for Egyptian.
+  desc: 0 for a carved face, 1 for a winged scarab, 2 for wooden boards with a metal latch.
 - key: health
   type: float
   default: '25'
@@ -110,7 +112,7 @@ example: |
   "classname" "obj_chest2"
   "origin" "-128 64 4"
   "angle" "90"
-  "skin" "2"
+  "skin" "1"
   "cnt_summon" "1"
   }
 games:
