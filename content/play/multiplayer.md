@@ -3,7 +3,8 @@ title: "Multiplayer"
 description: "Hexen II's own multiplayer and HexenWorld: how to host, how to join, and what each needs."
 weight: 55
 updated: "2026-12-17"
-verified: "2026-12-11"
+verified: "2026-12-17"
+verifiedAgainst: "HexenWorld join: Hexenwail 0.8.1.3 Linux ZIP and hwsv 0.8.1.3 on a local server"
 ---
 
 Hexen II has two kinds of multiplayer, and they do not mix: a server of one kind cannot take
@@ -12,7 +13,7 @@ players of the other.
 | | Hexen II multiplayer | HexenWorld |
 |---|---|---|
 | What it is | the game's own deathmatch and co-op, as shipped | Raven's later QuakeWorld-style fork, built for play over the internet |
-| Extra data | none | `hw/pak4.pak`, free (see below) |
+| Extra data | none | [Free `hw/pak4.pak`](/files/#hexenworld-pakfiles) |
 | Default port | 26900 (UDP) | 26950 (UDP) |
 | Join from the console | `connect host` | `connect hw://host:26950` |
 
@@ -33,21 +34,39 @@ connect 192.0.2.10
 
 ## HexenWorld
 
-HexenWorld needs one extra file, `hw/pak4.pak`. It is free, but on no retail disc: Raven
-released it as a beta add-on. The uHexen2 project hosts it:
-[hexenworld-pakfiles](https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/hexenworld-pakfiles/).
-Extract it so that `pak4.pak` ends up in an `hw/` folder beside `data1/`.
+**Hexenwail includes the client, not the game data.** Start with your
+[complete retail `data1` folder](/play/engines/#where-the-files-go), including
+`pak0.pak` and `pak1.pak`. The free demo isn't enough. Using
+[Hammer of Thyrion](#hammer-of-thyrion)? Its HexenWorld packages already
+include the same `pak4.pak`, so skip this download.
 
-**Join** from **Multiplayer → Join a Game → HexenWorld**, which remembers the servers you
-have used and asks for a new address, or in the console:
+1. Download [HexenWorld 0.15 game data](/files/#hexenworld-pakfiles).
+   The listed SHA-256 is for `hexenworld-pakfiles-0.15.tgz`, not the PAK inside.
+2. Put the TGZ in the folder **containing** `data1`. Open a terminal there
+   and run `tar -xzf hexenworld-pakfiles-0.15.tgz`, or unpack it there with
+   an archive manager. The archive already contains `hw/`.
+3. Check that `hw/pak4.pak` (10,780,245 bytes) sits alongside `data1/pak0.pak`.
+   If you see `hw/hw/pak4.pak`, move the PAK up one level.
+4. Pick a [server](/community/servers/) and install any mod it lists.
+   For example, [Siege](/files/#siege) needs a separate `siege/` folder
+   beside `hw/`. Hexenwail selects the mod when you connect.
+
+**Join** from **Multiplayer → Join a Game → HexenWorld → Connect to address...**
+and enter the server's `host:port`. Or open the console with the key below
+**Esc** and use the directory's Hexenwail command. Replace this example
+address with the server's actual address:
 
 ```
 connect hw://192.0.2.10:26950
 ```
 
-The [HexenWorld client](https://github.com/hexenwail/hexenwail/blob/master/engine/hexenworld/README.md)
-is built into Hexenwail. You don't need a second executable. Don't use FTEQW
-to join these servers: [FTE's own guide](https://fte.triptohell.info/readme#hexen2)
+`Server cannot send skins/base.pcx` is a skin warning, not a failed
+connection. Look for `HexenWorld signon complete:` followed by the map
+name, for example `hwdm1`.
+
+The [`hw://` prefix](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/USAGE.md#multiplayer)
+selects HexenWorld directly. Without a prefix, Hexenwail tries Hexen II first.
+Don't use FTEQW to join these servers: [FTE's own guide](https://fte.triptohell.info/readme#hexen2)
 says its Hexen II multiplayer is incompatible with other engines.
 
 ### Joining with Hammer of Thyrion {#hammer-of-thyrion}
@@ -79,8 +98,8 @@ HexenWorld's game code, `hw/hwprogs.dat`, which is not inside `pak4.pak`.
 Build the server with its game code included and it needs nothing more. They
 are built from the [source repository](https://github.com/hexenwail/hexenwail) with Nix
 (`nix build .#h2ded-bundled`, `nix build .#hwsv-bundled`; `.#h2ded-win64` builds `h2ded`
-for Windows), and are not in the release downloads. Joining a HexenWorld server needs only
-`pak4.pak`: the game code runs on the server.
+for Windows), and are not in the release downloads. Players joining a server
+don't need to install `hwprogs.dat` separately.
 
 ## Finding a game
 
