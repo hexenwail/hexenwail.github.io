@@ -349,9 +349,17 @@ class DownloadSweep(unittest.TestCase):
                 pass
 
             def do_HEAD(self):
-                self.send_error(405)
+                if self.path == "/gone":
+                    self.send_error(403)
+                elif self.path == "/missing":
+                    self.send_error(501)
+                else:
+                    self.send_error(405)
 
             def do_GET(self):
+                if self.path in ("/gone", "/missing", "/removed"):
+                    self.send_error(404)
+                    return
                 if self.path == "/blocked":
                     self.send_error(403)
                     return
@@ -375,10 +383,23 @@ class DownloadSweep(unittest.TestCase):
         self.entry = dict(primary=self.root + "/file", mirrors=[{"url": self.root + "/source"}],
                           bytes=7, sha256=hashlib.sha256(b"archive").hexdigest().upper())
 
-    def test_primary_matches_and_fallback_refuses_head(self):
+    def test_landing_page_accepts_get_but_not_head(self):
         cl.check_external(None, {"entries": [self.entry]})
         self.assertEqual(cl.fails, [])
-        self.assertIn("HEAD refused", cl.warns[0])
+        self.assertEqual(cl.warns, [])
+
+    def test_refused_head_does_not_hide_a_missing_page(self):
+        for path in ("/gone", "/missing", "/removed"):
+            with self.subTest(path=path):
+                cl.fails.clear()
+                url = self.root + path
+                cl.check_external({"people": [{"url": url}]}, None)
+                self.assertIn(f"{url} -> HTTP 404", cl.fails[0])
+
+    def test_blocked_reference_needs_manual_review(self):
+        cl.check_external({"places": [{"url": self.root + "/blocked"}]}, None)
+        self.assertEqual(cl.fails, [])
+        self.assertIn("HTTP 403 on GET", cl.warns[0])
 
     def test_html_success_is_not_the_archive(self):
         cl.check_external(None, {"entries": [self.entry | {"primary": self.root + "/page",
