@@ -51,11 +51,12 @@
     {{- range index hugo.Data.community $group -}}
       {{- $extra = $extra | append .name .desc .role .address .game .region -}}
     {{- end -}}
-  {{- else if and .IsPage (eq $section "play") -}}
+  {{- else if and .IsPage (in (slice "play" "modding") $section) -}}
     {{- /* Split at rendered headings, so custom IDs and Hugo-generated slugs
            both point to the real target. Keep the introduction at the page
            URL. Never match two terms solely in different parts of a guide. */ -}}
     {{- $guide := . -}}
+    {{- $tags := delimit (.Params.tags | default slice) " " | lower -}}
     {{- $parent := "" -}}
     {{- $html := replaceRE `(?s)<h[23] id="([^"]+)"[^>]*>.*?</h[23]>` "\x1e$1\x1f" .Content -}}
     {{- range $i, $part := split $html "\x1e" -}}
@@ -80,10 +81,19 @@
       {{- /* Prefer a named item in a step over a passing mention in the
              bibliography or the hub overview. */ -}}
       {{- $labels := findRE `(?s)<strong>.*?</strong>` $part -}}
+      {{- /* Prefer the step that names an entity or command over its
+             appearance in tutorial metadata or a full source listing. */ -}}
+      {{- $context := $tags -}}
+      {{- if eq $section "modding" -}}
+        {{- $labels = $labels | append (findRE `<code>[^<]+</code>` $part) -}}
+        {{- if not $i -}}
+          {{- $context = delimit $extra " " | lower -}}
+        {{- end -}}
+      {{- end -}}
       {{- $docs = $docs | append (dict
             "t" $title "u" $target "s" $section "d" $desc
             "h" (lower $id) "x" (delimit $labels " " | plainify | htmlUnescape | lower)
-            "b" ($part | plainify | htmlUnescape | lower)
+            "b" (print $context " " ($part | plainify | htmlUnescape | lower))
           ) -}}
     {{- end -}}
     {{- continue -}}
