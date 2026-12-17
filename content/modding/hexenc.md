@@ -1,12 +1,12 @@
 ---
 title: "Building progs.dat and progs2.dat"
-description: "Compile HexenC, change gravity, light a barrel in Blackmarsh, make another drop blue mana and check which program each map loads."
+description: "Compile HexenC, change gravity, light a barrel in Blackmarsh, make another drop blue mana, change helmet repairs and check which program each map loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Reward drop: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
+verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Reward drop and helmet repairs: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
 authors: ["Editor"]
-entities: ["worldspawn", "func_button", "obj_barrel", "item_mana_blue"]
+entities: ["worldspawn", "func_button", "obj_barrel", "item_mana_blue", "item_armor_helmet"]
 tags: ["hexenc", "setup"]
 ---
 
@@ -15,8 +15,9 @@ Lower gravity on `demo1`, [try the jump in Blackmarsh](#jump-test) and
 check that `eidolon` still loads its own program with normal gravity.
 To build just the two programs without Nix or retail data, skip to
 [the Windows compiler](#windows).
-In the same lab, [light one of two identical barrels](#model-light) or
-[make a barrel drop blue mana](#reward-drop).
+In the same lab, [light one of two identical barrels](#model-light),
+[make a barrel drop blue mana](#reward-drop) or
+[change how helmets repair armor](#helmet-repairs).
 
 ## Set up a private game directory
 
@@ -251,6 +252,35 @@ with **Ctrl**. Watch for the blue crystal, then walk through it. Look for
 **You have the Blue Mana** and check that the blue counter goes from
 `000` to `015` on a fresh Paladin. Quit, remove both functions and run
 `compile` to undo.
+
+## Make a helmet repair up to 12 points {#helmet-repairs}
+
+Run `compile && playmoon` **before editing**. At the Blackmarsh start,
+look straight ahead and enter `create item_armor_helmet` in the console.
+Close it, walk over the helmet and hold **Tab** to read its durability.
+Back up to the start without turning and repeat twice. All three helmets
+disappear, each says **You have the Helmet** and the number stays at
+**+20** after the first pickup. Quit.
+
+In `$lab/src/items.hc`, find `armor_touch`. In the `item_armor_helmet`
+branch, replace just `other.armor_helmet = 20;` with:
+
+```c
+if (other.armor_helmet >= 20)
+    return;
+other.armor_helmet += 12;
+if (other.armor_helmet > 20)
+    other.armor_helmet = 20;
+```
+
+`other` is the player. Adding to the existing value preserves what's left
+of a worn helmet. The early `return` matters: even if the number doesn't
+change, the rest of `armor_touch` hides the pickup (`self`) and fires its
+targets.
+
+Run `compile && playmoon` and repeat. Expect **+12**, then **+20**, not
+**+24**. The third helmet stays on the ground with no pickup message.
+To undo, restore the single assignment and run `compile`.
 
 ## Compile both programs on Windows {#windows}
 
