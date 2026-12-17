@@ -1,10 +1,10 @@
 ---
 title: "Walkthroughs"
-description: "Hexen II walkthroughs from Blackmarsh to Eidolon, with puzzle solutions, hub routes and guides to both parts of Portal of Praevus."
+description: "Hexen II walkthroughs from Blackmarsh to Eidolon, then through Portal of Praevus from the Sphere of Order to Tibet, with a guide to the rest of the expansion."
 weight: 70
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Castle Key through Eidolon: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4, the Tower gate in castle4 and tower, the switches in castle5, puzzles.txt, Strings.txt and Eidolon's gamecode; not a playthrough"
+verifiedAgainst: "Castle Key through Eidolon: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4, the Tower gate in castle4 and tower, the switches in castle5, puzzles.txt, Strings.txt and Eidolon's gamecode. Portal of Praevus through the exit to Tulku: keep1–keep5 map geometry, items, triggers and exits in pak3.pak, plus infolist.txt, puzzles.txt and strings.txt. Not a playthrough."
 ---
 
 A hub is a group of levels you can travel between. If a door asks for something
@@ -682,11 +682,108 @@ locations apply to all four classes. If a weapon or combat tactic doesn't match
 
 ## Portal of Praevus
 
-Alex Fung's **Game Guide for Demoness** covers the expansion in two parts:
+**The expansion starts in Blackmarsh, in Eidolon's Lair (`keep1`).** If
+`map` says `eidolon`, you're at the [end of the original game](#eidolon).
+In the expansion, follow the [wind tubes](#sphere-of-order) to
+[Turnabel](#mages-key), take the [Duke's Keep](#dukes-seal) route to the
+[Catacombs](#chalice-of-st-eric) and carry the burial mask into the
+[Hall of the Dead](#cross-key).
 
-- [Blackmarsh](https://alexfung.info/favorite/game/praevus.htm) — This time
-  you **start** in Eidolon's Lair (`keep1`). Look for the Mage's Key in the
-  Village of Turnabel and the Duke's Seal in the Duke's Keep.
+### Eidolon's Lair: the Sphere of Order {#sphere-of-order}
+
+1. **Wind tubes.** Enter the castle between the statues. At the first
+   junction go right, past the two tubes. Walk up to the switch at the
+   end to open a tube. Double back and take the other branch.
+2. **Throne room.** Take the Sphere of Order and leave by the side door
+   opposite the one you came through. Pass the bookcases and the floor
+   grate. Walk up to the pedestal to place the sphere. This is the
+   **Thaumaturgical Conveyance**.
+3. **Village well.** Backtrack to the stairs that just opened, not the
+   spiral stairs around the pillar. Jump into the tube below. At the
+   ledge, ride the second tube. Skip the teleporter in the room where
+   you land. Press the skull button upstairs, go through the bars below
+   and dive into the spring.
+
+### Village of Turnabel: the Mage's Key {#mages-key}
+
+1. **Tavern (`keep2`).** Climb out of the well and follow the path past
+   the Watchman's Log to a switch overlooking the well. Press it, drop
+   down and go through the door it opens. Turn left into the Raven's Nest.
+2. **Wine cellar.** Get behind the bar and climb down the ladder. Facing
+   the two big casks at the end, **smash the one on the right** and pick
+   up the Mage's Key.
+3. **Razumen's lab.** Take the other exit from the tavern, go up the ramp
+   and drop down to the house entrance. Smash the skull behind glass to
+   open the wardrobe passage. Unlock the lab and take the **Jar of Dragon
+   Tongue**. Go back to the bedroom, break the window and climb out.
+   Stay on the upper route past the archers to the double doors.
+
+### The Duke's Keep: the Duke's Seal and the ballista {#dukes-seal}
+
+1. **Razumen's quarters (`keep3`).** Take the left arch at the central
+   pillar. Climb the zigzag ramp, pass the windows and skip the ramp
+   down on the right. Enter the room on the left with the sealed cabinet.
+2. **Duke's Seal.** Break the cracked wall in this room. Follow the
+   passage around and smash through the other end. Approach the cauldron
+   with the Dragon Tongue. Wait for the potion to finish and collect
+   the Duke's Seal beside it. Return to the cabinet for the **Scroll of
+   Enchantment**.
+3. **Magic field.** Leaving the cabinet room, turn left and go through the
+   bedroom to the courtyard. Pass Razumen's body and head for the barn.
+   Go through the hole in the wall to the ballista. Look for **“The
+   ballista is enchanted”**, then climb onto it and fire straight ahead.
+   Break both the field and the door beyond it. Follow the passage down.
+
+### The Catacombs: the Chalice of St. Eric and the burial mask {#chalice-of-st-eric}
+
+1. **Cliff path (`keep4`).** Skip the uphill dead end. Pass the closed
+   grate and go outside. When the gate shuts behind you, edge along the
+   cliff and crouch through the tunnel. Follow the upper tombs to the
+   inscription about a vacant grave. Drop into the gap.
+2. **Chalice of St. Eric.** At the bottom, turn right along the row of
+   graves. Look low on the right inside the empty grave for a button.
+   Press it and take the chalice from behind the grave.
+3. **Altar of the Four Kings.** Go back along the row to the cracked wall
+   at the other end. Break through and climb to the church. Approach the
+   altar with the chalice, then get out of the center aisle. Follow the
+   boulder's path through the wall it smashes.
+4. **Burial Mask of King Lazarus.** Walk up to the lever to start the
+   machinery. Take the right iron door, then turn right at the junction.
+   In the chamber below, break the two small angel statues on opposite
+   walls and shoot both buttons behind them. Take the mask, turn around
+   and descend the new stairs.
+
+### Hall of the Dead: the Cross Key and the way to Tibet {#cross-key}
+
+1. **First bridge (`keep5`).** At the three-way junction, take the left
+   stairs past the grate. Shoot the skull button to lower the bridge.
+   Grab the weapon piece on the ledge beside the bridge, then cross to
+   the open coffins. Smash the cracked bottom of one and drop through.
+2. **Warrior's Tomb.** Go up the ramp and take the left exit from the
+   sunken hall. Jump across the spike trap. Dive through the pool and
+   surface on the far side. Climb onto the first ledge above the water
+   and turn left. Enter the grave that opens on your right.
+3. **Cross Key.** The lower bridge between the towers is an illusion.
+   Drop through it and find the updraft under the near tower. Ride up,
+   shoot the button and cross the **upper** bridge. Drop inside the far
+   tower and step out for the key.
+4. **Cross Lock.** Ride the updraft again and return through the grave.
+   Turn right and follow the waterway up the stairs for the other weapon
+   piece. Walk up to the grate and turn right to get back to the junction.
+   Take the branch marked with a cross. Approach the lock with the key,
+   then go up to the seated skeleton to place the mask.
+5. **King's Tomb.** Return to the room **under the first bridge**. Drop
+   through the opening in the floor and go through the iron door. Defeat
+   the Yakman and enter the portal he guarded to reach **Tulku (`tibet1`)**.
+
+### Portal of Praevus guides {#praevus-guides}
+
+See the [RavenGames map list](https://www.heretichexen.com/hexen2/praevus-maplist/)
+for the expansion's level names. Alex Fung's **Game Guide for Demoness**
+covers both hubs:
+
+- [Blackmarsh](https://alexfung.info/favorite/game/praevus.htm) — Includes
+  the optional Ring of Flight and the Nightmare entrance in Eidolon's Lair.
 - [Tibet](https://alexfung.info/favorite/game/tibet.htm) — From the Temple of
   Kalachakra, go to Bardo for the Eyes of Buddha and Phurbu for the incense.
   Later, bring the Vajra Scepter from the Palace of Emperor Egg Chen into the
