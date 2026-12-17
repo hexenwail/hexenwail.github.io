@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="wrap">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}
+      {{ with site.GetPage "/moved" }}<a href="{{ .RelPermalink }}">Find an old HexenWorld link</a>.{{ end }}
+    </p>
+  </header>
+  {{ $groups := where site.Pages "Kind" "in" (slice "section" "taxonomy") }}
+  <nav class="filters" aria-label="Jump to a section">
+    {{ range $groups.ByTitle }}
+      <a class="chip" href="#{{ .Path | anchorize }}">{{ .Title }}</a>
+    {{ end }}
+  </nav>
+
+  <h2 class="sec-head"><a href="{{ site.Home.RelPermalink }}">Home</a></h2>
+  <ul class="ent-grid">
+    {{ range site.Home.RegularPages.ByTitle }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+  {{ range $groups.ByTitle }}
+    <h2 class="sec-head" id="{{ .Path | anchorize }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ $children := .Pages }}
+    {{ if .IsSection }}{{ $children = .RegularPages }}{{ end }}
+    {{ with $children }}
+      <ul class="ent-grid">
+        {{ range .ByTitle }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

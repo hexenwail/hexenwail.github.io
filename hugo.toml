@@ -134,6 +134,10 @@ uglyURLs = false
   name = "Old hexenworld links"
   pageRef = "/moved"
   weight = 40
+[[menus.footer]]
+  name = "Site map"
+  pageRef = "/sitemap"
+  weight = 50
 
 # Build-time search index + server redirect rules, emitted from the home page.
 [mediaTypes."text/netlify"]
