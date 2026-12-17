@@ -1,0 +1,67 @@
+name: monster_imp_lord
+category: monster
+summary: The large, temporary ally created by the summoning artifact.
+body: |
+  For a fighting lord place `art_summon`, not a live monster. Use the artifact in a high, open room: the projectile needs a solid brush to hit and room above the impact. The [summon assigns a controller and a 30-second lifetime](https://github.com/hexenwail/hexenwail/blob/58701de507c1a676b31c73c455e17fe06e81ff1f/gamecode/hc/h2/invntory.hc#L33-L74). Flight ends if the controller dies, another summon replaces it or time runs out. A bare map monster lacks those assignments.
+
+  A lord can throw either fireballs or ice shards. Its live body is 64 units across, centered on the origin, with a model scale of 2.3. The example instead puts a breakable stone figure beside the usable pickup. Do not use a waking gargoyle as a substitute: waking restores an ordinary imp body and treats a nonzero skin as an ice imp.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Center of a live lord, or the base for a decorative gargoyle.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '600'
+  desc: Health assigned to the live summon, not the decorative statue.
+- key: experience_value
+  type: float
+  default: '3000'
+  desc: Base experience set at spawn in Hexen II.
+- key: wait
+  type: float
+  default: '0'
+  desc: Use -1 with gargoyle for a breakable statue that never wakes. Other values are not delays.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: STAND
+  desc: Suppresses the swoop check, not all flight. The imp can still reposition and shoot.
+- bit: '1'
+  value: '2'
+  name: HOVER
+  desc: Set automatically by the summoning artifact. This alone does not assign an owner or lifetime.
+- bit: '4'
+  value: '16'
+  name: gargoyle
+  desc: Use with wait -1 for an inert stone figure. Waking it does not restore a full-size lord.
+- bit: '6'
+  value: '64'
+  name: FROZEN
+  desc: Listed in the expansion, but imp startup bypasses the ground monster freeze routine.
+  games:
+  - Portal of Praevus
+related:
+- art_summon
+- monster_imp_ice
+- monster_imp_fire
+example: |
+  {
+  "classname" "monster_imp_lord"
+  "origin" "128 64 0"
+  "angle" "270"
+  "spawnflags" "16"
+  "wait" "-1"
+  }
+  {
+  "classname" "art_summon"
+  "origin" "0 64 48"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

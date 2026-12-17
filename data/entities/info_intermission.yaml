@@ -1,0 +1,56 @@
+name: info_intermission
+category: point
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A legacy viewpoint marker. Base Hexen II does not switch the player to it on exit.
+body: |
+  Place the point in open air with a clear sightline if a mod uses intermission cameras. The base game has a selection routine that considers up to the first four markers, then falls back to a player start if there are none. The ordinary changelevel path does **not** call it. Single player changes maps directly, and deathmatch displays the scores without moving players to these markers.
+
+  For a visible preview in single player, the example puts a working `camera_remote` at the same vantage point as the legacy marker. Cross the brush to see the room for three seconds. The remote camera, not `info_intermission`, aims at `target_null`. Keep the camera in sight of the trigger and put any map exit beyond it. The legacy point alone cannot show that view.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Intended camera position. Place it clear of the walls and ceiling.
+- key: mangle
+  type: vector
+  default: 0 0 0
+  desc: Three-component view orientation for camera-aware gamecode. Use this rather than a single angle
+    on the legacy marker. Stock exits do not read it.
+related:
+- camera_remote
+- target_null
+- trigger_changelevel
+- info_player_start
+example: |
+  {
+  "classname" "info_intermission"
+  "origin" "0 -96 112"
+  "mangle" "0 90 0"
+  }
+  {
+  "classname" "trigger_once"
+  "target" "preview"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "camera_remote"
+  "origin" "0 -96 112"
+  "targetname" "preview"
+  "target" "look_at"
+  "wait" "3"
+  }
+  {
+  "classname" "target_null"
+  "origin" "0 96 48"
+  "targetname" "look_at"
+  }

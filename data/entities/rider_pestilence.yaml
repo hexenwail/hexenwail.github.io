@@ -1,0 +1,112 @@
+name: rider_pestilence
+category: monster
+summary: A boar-mounted boss who charges, attacks with swarms and patrols when he loses sight of his prey.
+body: |
+  Pestilence starts standing but already looks for enemies. Once awake, he can chase a visible opponent off the route, then resume patrol. Give the boar a wide run and room to back up. It can switch waypoints within 200 horizontal units.
+
+  In the example the player crosses a brush near the arena entrance to wake him. For a staged entrance, screen the approach too: the trigger cannot prevent earlier detection. In `rider2c.bsp` a relay signals the boar after five seconds.
+
+  Use one network of `rider_path` points. Start at `path_id` 1, give every point a way out and close the loop. A missing start, dead end or broken link can remove the rider. The example assumes an open arena with a floor at Z 0 and room to turn beyond the four points.
+
+  Winning starts a hub intermission and clears puzzle inventory and cross-level triggers. The example uses a named start in the retail destination. Keep that name off local switches: the death sequence can fire it here too.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the boar. Allow 84 units each side in X and Y and at least 100 units above.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. Zero faces east.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire to wake the boar without waiting for him to spot the player.
+- key: map
+  type: string
+  default: ''
+  desc: Destination after the intermission, without maps/ or .bsp.
+- key: target
+  type: string
+  default: ''
+  desc: Targetname of the info_player_start in the destination map. Also used locally on death.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delay in seconds for local death targets, not the map change.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+- key: health
+  type: float
+  default: '4400'
+  desc: Fixed at spawn. Co-op adds 1,000 per counted player, up to four players.
+- key: experience_value
+  type: float
+  default: '1500'
+  desc: Base reward assigned at spawn. The death sequence awards experience to each player.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: TRIGGER_WAIT
+  desc: Does not disable the search for enemies. The boar starts thinking after one second regardless.
+related:
+- rider_path
+- info_player_start
+- trigger_once
+- rider_war
+example: |
+  {
+  "classname" "rider_pestilence"
+  "origin" "0 -512 8"
+  "angle" "0"
+  "map" "romeric1"
+  "target" "riderpest"
+  "targetname" "release_pestilence"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 -512 16"
+  "path_id" "1"
+  "next_path_1" "2"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 512 16"
+  "path_id" "2"
+  "next_path_1" "3"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 512 16"
+  "path_id" "3"
+  "next_path_1" "4"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 -512 16"
+  "path_id" "4"
+  "next_path_1" "1"
+  }
+  {
+  "classname" "trigger_once"
+  "target" "release_pestilence"
+  {
+  ( -112 -800 0 ) ( -112 -784 0 ) ( -112 -800 96 ) wall 0 0 0 1 1 0
+  ( 112 -800 0 ) ( 112 -800 96 ) ( 112 -784 0 ) wall 0 0 0 1 1 0
+  ( -112 -800 0 ) ( -112 -800 96 ) ( 112 -800 0 ) wall 0 0 0 1 1 0
+  ( -112 -784 0 ) ( 112 -784 0 ) ( -112 -784 96 ) wall 0 0 0 1 1 0
+  ( -112 -800 0 ) ( 112 -800 0 ) ( -112 -784 0 ) wall 0 0 0 1 1 0
+  ( -112 -800 96 ) ( -112 -784 96 ) ( 112 -800 96 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: rider2c.bsp
+  count: 1

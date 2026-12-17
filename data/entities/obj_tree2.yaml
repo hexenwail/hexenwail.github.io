@@ -1,0 +1,174 @@
+name: obj_tree2
+category: point
+summary: A broad, leafy tree with separate hit boxes for trunk and crown.
+body: |
+  Place only the tree. For a lawn at Z = 0, put its origin at Z = 16, as in `demo1`. At normal size the trunk blocks a 64 × 64 square from 16 units below its origin to 210 above. The crown has a much larger 280 × 280 box running from 88 to 224 units above the same origin. Keep upper walkways out of it.
+
+  The crown starts with a copy of the trunk’s health. Damage does not pool between them, but breaking either part breaks the other. The example leaves 104 units under the crown and lowers the health of each part to 80.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Trunk reference point, 16 units above the bottom of its normal collision box.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees around the vertical axis.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees, instead of angle. The box stays axis-aligned.
+- key: health
+  type: float
+  default: '1000'
+  desc: Initial hit points for each part. Destroying either part breaks both.
+- key: mass
+  type: float
+  default: '99999'
+  desc: Base mass. Changing it does not make this fixed object pushable.
+- key: scale
+  type: float
+  default: '1'
+  desc: Changes the tree size and the height of the crown above the trunk. Omit for the normal spacing
+    and boxes.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Use fixed model brightness instead of local lighting when nonzero.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name of the main part only. Removing it with killtarget bypasses the paired destruction; use damage
+    instead.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire when the object breaks.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+related:
+- obj_tree
+- obj_hedge3
+- obj_bush1
+example: |
+  {
+  "classname" "obj_tree2"
+  "origin" "192 128 16"
+  "angle" "270"
+  "health" "80"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 9
+- map: demo1.bsp
+  count: 5
+- map: demo3.bsp
+  count: 5
+- map: village2.bsp
+  count: 4
+- map: tower.bsp
+  count: 1
+- map: village3.bsp
+  count: 1

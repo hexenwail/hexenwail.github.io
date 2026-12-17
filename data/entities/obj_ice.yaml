@@ -1,0 +1,164 @@
+name: obj_ice
+category: brush
+summary: A slippery brush that shatters when damaged or triggered.
+body: |
+  Make a solid brush, not a point entity. Add the example to the [starter room](/modding/getting-set-up/mymap.map) as a shallow step on the north side. It uses the same `floor` texture. The slab runs from X = −64 to 64, with its top 8 units above the floor. For a bridge, move it up between two ledges and keep a sealed room with a safe landing underneath. The player can destroy the entire span.
+
+  Walk across the slab to feel the slip. At `friction` 0.1, each grounded touch has about a 90% chance of clearing ground contact. This is not a speed multiplier. For a breakable but grippy slab use 1 instead. A switch targeting `crack_bridge` shatters it immediately, even at full health.
+
+  Map-built ice does not melt on a timer. The game renames it `ice`, so use that name to find it in an edict listing.
+keys:
+- key: health
+  type: float
+  default: '20'
+  desc: Hit points before the ice shatters. Zero restores the default.
+- key: friction
+  type: float
+  default: '0.2'
+  desc: A grounded toucher loses ground contact when a random number from 0 to 1 exceeds this value. Zero
+    selects 0.2; use 1 to disable slipping.
+- key: abslight
+  type: float
+  default: '0.75'
+  desc: Fixed brightness of the ice. Zero selects 0.75.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name from a switch or trigger to break the object immediately.
+- key: inactive
+  type: integer
+  default: '0'
+  desc: Set to 1 to ignore use until enabled by trigger_activate. Does not prevent damage.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire when the object breaks.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: NOTRANS
+  desc: Draw the ice opaque. It remains slippery and breakable.
+related:
+- breakable_brush
+- func_wall
+- func_button
+- obj_webs
+example: |
+  {
+  "classname" "obj_ice"
+  "targetname" "crack_bridge"
+  "health" "30"
+  "friction" "0.1"
+  {
+  ( -64 48 0 ) ( -64 112 0 ) ( -64 48 8 ) floor 0 0 0 1 1 0
+  ( 64 48 0 ) ( 64 48 8 ) ( 64 112 0 ) floor 0 0 0 1 1 0
+  ( -64 48 0 ) ( -64 48 8 ) ( 64 48 0 ) floor 0 0 0 1 1 0
+  ( -64 112 0 ) ( 64 112 0 ) ( -64 112 8 ) floor 0 0 0 1 1 0
+  ( -64 48 0 ) ( 64 48 0 ) ( -64 112 0 ) floor 0 0 0 1 1 0
+  ( -64 48 8 ) ( -64 112 8 ) ( 64 48 8 ) floor 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

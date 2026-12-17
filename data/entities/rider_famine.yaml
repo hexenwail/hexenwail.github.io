@@ -1,0 +1,99 @@
+name: rider_famine
+category: monster
+summary: A mounted boss who pulls at the player and can reappear near a path point.
+body: |
+  Famine fires missiles and can pull a player across the arena. Leave clear ground under every point. When he blinks back in, he searches for a point near his enemy, traces down up to 600 units and checks room for his return. He changes course within 75 horizontal units of a waypoint.
+
+  Use one network of `rider_path` points. Start at `path_id` 1, give every point a way out and close the loop. A missing start, dead end or broken link can remove the rider. The example assumes an open arena with a floor at Z 0 and room to turn beyond the four points.
+
+  Winning starts a hub intermission and clears puzzle inventory and cross-level triggers. The example uses a named start in the retail destination. Keep that name off local switches: the death sequence can fire it here too.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the horse. The initial collision box is 80 × 80 × 100; allow more space for the rider
+    and his return after a blink.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. Zero faces east.
+- key: targetname
+  type: string
+  default: ''
+  desc: Firing this changes the timing of the next action, not whether he starts.
+- key: map
+  type: string
+  default: ''
+  desc: Destination after the intermission, without maps/ or .bsp.
+- key: target
+  type: string
+  default: ''
+  desc: Targetname of the info_player_start in the destination map. Also used locally on death.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delay in seconds for local death targets, not the map change.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+- key: health
+  type: float
+  default: '2200'
+  desc: Fixed at spawn. Co-op adds 1,000 per counted player, up to four players.
+- key: experience_value
+  type: float
+  default: '500'
+  desc: Base reward assigned at spawn. The death sequence awards experience to each player.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: TRIGGER_WAIT
+  desc: Does not keep Famine asleep. The one-second start for co-op health and movement replaces the initial
+    wait.
+related:
+- rider_path
+- info_player_start
+- rider_death
+- rider_war
+example: |
+  {
+  "classname" "rider_famine"
+  "origin" "0 -512 8"
+  "angle" "0"
+  "map" "meso2"
+  "target" "riderfam"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 -512 16"
+  "path_id" "1"
+  "next_path_1" "2"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 512 16"
+  "path_id" "2"
+  "next_path_1" "3"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 512 16"
+  "path_id" "3"
+  "next_path_1" "4"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 -512 16"
+  "path_id" "4"
+  "next_path_1" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: rider1a.bsp
+  count: 1

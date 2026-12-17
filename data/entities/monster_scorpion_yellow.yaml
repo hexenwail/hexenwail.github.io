@@ -1,0 +1,66 @@
+name: monster_scorpion_yellow
+category: monster
+summary: A claw-and-tail attacker that can sidestep incoming shots.
+body: |
+  Give it a level approach and space to dodge sideways. Its eyes sit only 12 units above the floor, so a low wall can interrupt the encounter. The collision box is 32 × 32 × 64, wider than the 20-unit square in the editor.
+
+  This is the lighter of the two scorpions. It normally advances six units per running step compared with the black variant’s eight. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '100'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '60'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+- key: yaw_speed
+  type: float
+  default: '8'
+  desc: Turning step in degrees, set at spawn.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+related:
+- monster_scorpion_black
+- monster_spider_yellow_large
+example: |
+  {
+  "classname" "monster_scorpion_yellow"
+  "origin" "-214 -182 0"
+  "angle" "0"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: meso1.bsp
+  count: 19
+- map: meso3.bsp
+  count: 11
+- map: meso5.bsp
+  count: 9
+- map: meso2.bsp
+  count: 4
+- map: meso4.bsp
+  count: 4

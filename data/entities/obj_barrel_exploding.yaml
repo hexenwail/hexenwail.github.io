@@ -1,0 +1,132 @@
+name: obj_barrel_exploding
+category: point
+summary: A red-marked barrel that detonates when smashed or triggered.
+body: |
+  Allow 26 × 26 × 36 units for the upright barrel. In Hexen II the blast checks for exposed victims within 140 units of its centre. It starts at 100 damage and loses one point for every two units of distance before other damage adjustments. It can set off nearby barrels. Avoid tight clusters and stacks: simultaneous chain reactions can crash the original game.
+
+  Use a switch targeting `blast_gate` to detonate the example, or let the player shoot it. Like one of the barrels in `tower.bsp`, it drops ten blue mana. The explosion replaces the ordinary barrel’s rat release.
+
+  Portal of Praevus staggers damage-triggered blasts by a short random delay. A direct signal detonates the barrel without that delay unless `DROP_USE` changes the signal to a release.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base when upright, centre of the barrel with ON_SIDE.
+- key: angle
+  type: float
+  default: '0'
+  desc: Yaw in degrees. For a barrel on its side this also sets its rolling direction.
+- key: health
+  type: float
+  default: '24'
+  desc: Damage needed to set off the barrel. Zero selects the default.
+- key: mass
+  type: float
+  default: '85'
+  desc: Final weight for pushing and impacts. This overrides any map value.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model multiplier. The barrel keeps its standard box and final mass.
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed light level on the model.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name to detonate the barrel, or release it with DROP_USE.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire on destruction. In Hexen II a killing blow can fire it twice, once on death and once
+    as the object breaks.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before firing targets, displaying a message or removing named entities.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Amount of blue mana to release.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Amount of green mana to release.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Number of Quartz Flasks to release, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Number of Discs of Repulsion to release, up to three in Hexen II.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: DOWNHILL
+  desc: The editor advertises slope movement but the sliding routine is disabled. This does not start
+    a barrel rolling.
+- bit: '1'
+  value: '2'
+  name: NO_DROP
+  desc: Skip the initial move to the floor. The barrel can still fall under gravity.
+- bit: '2'
+  value: '4'
+  name: ON_SIDE
+  desc: Use the rolling pose and a 36 × 26 × 26 box. Start the centre at least 13 units off the floor.
+- bit: '3'
+  value: '8'
+  name: SINK
+  desc: Turn off buoyancy so the barrel can sink instead of bobbing at the surface.
+- bit: '4'
+  value: '16'
+  name: DROP_USE
+  desc: Suspend the barrel until triggered. It then travels down at 200 units per second and detonates
+    on contact. Includes NO_DROP.
+  games:
+  - Portal of Praevus
+- bit: '5'
+  value: '32'
+  name: RESPAWN
+  desc: Create a new barrel at the saved starting position half a second after detonation. It keeps the
+    flags and targetname but not the contents.
+  games:
+  - Portal of Praevus
+related:
+- obj_barrel
+- obj_barrel_indestructible
+- func_button
+- item_spawner
+example: |
+  {
+  "classname" "obj_barrel_exploding"
+  "origin" "192 64 4"
+  "targetname" "blast_gate"
+  "bluemana" "10"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: tower.bsp
+  count: 7
+- map: demo2.bsp
+  count: 4
+- map: romeric2.bsp
+  count: 3
+- map: castle4.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: keep2.bsp
+  count: 1

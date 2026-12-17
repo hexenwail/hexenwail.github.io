@@ -1,0 +1,57 @@
+name: rider_quake_center
+category: point
+summary: An inert quake controller left in the War encounter.
+body: |
+  A `rider_trigger_multiple` in `romeric6.bsp` targets this point beside a group of `rider_quake` brushes. Its use routine exits before it looks for brushes. Changing the radius or chance cannot start a quake.
+
+  For a working replacement, keep the wiring and put `trigger_quake` at the same location. The example gives both points a shared name: a player crossing the brush fires both, but only `trigger_quake` supplies the shake. It does not animate any floor pieces. Omit the inert point on a new map.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre intended for the floor effect. Has no active radius in stock gamecode.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for an incoming event. The event has no effect on this point.
+- key: rt_chance
+  type: float
+  default: '0'
+  desc: Unused here, even though the shipped point has this key.
+related:
+- rider_quake
+- trigger_quake
+- rider_trigger_multiple
+example: |
+  {
+  "classname" "rider_quake_center"
+  "origin" "0 0 8"
+  "targetname" "floor_event"
+  }
+  {
+  "classname" "trigger_quake"
+  "origin" "0 0 8"
+  "targetname" "floor_event"
+  "lifespan" "3"
+  }
+  {
+  "classname" "trigger_once"
+  "target" "floor_event"
+  {
+  ( -112 48 0 ) ( -112 64 0 ) ( -112 48 96 ) wall 0 0 0 1 1 0
+  ( 112 48 0 ) ( 112 48 96 ) ( 112 64 0 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( -112 48 96 ) ( 112 48 0 ) wall 0 0 0 1 1 0
+  ( -112 64 0 ) ( 112 64 0 ) ( -112 64 96 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( 112 48 0 ) ( -112 64 0 ) wall 0 0 0 1 1 0
+  ( -112 48 96 ) ( -112 64 96 ) ( 112 48 96 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric6.bsp
+  count: 1

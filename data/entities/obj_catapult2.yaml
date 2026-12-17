@@ -1,0 +1,100 @@
+name: obj_catapult2
+category: point
+summary: A resettable siege engine that hurls players and objects from its rear cup.
+body: |
+  Reserve a 290 × 290 base, 26 units high, with open sky or a high ceiling. The cup is 120 units behind the origin. For the example facing east, put the passenger on top near `(136, 0)` and aim a button at `launch`. The game throws entities whose origins are within 60 horizontal units of that spot and more than 19.5 units above the base. Keep unrelated objects clear above it too.
+
+  A `trigger_control` aimed at the catapult lets a player operate it with the attack button. A living attacker can also launch the ready machine with a direct, nonlethal melee hit. Allow time for the throw, the `wait` interval and about a second of rewinding before the next shot.
+
+  Distance from the pivot adds to both forward and upward speed. Each launch also varies randomly in all three directions, so provide a broad landing area. Changing `speed` does not improve the accuracy.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base. The engine settles on the ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Launch heading in degrees. Zero throws towards positive X.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a firing switch or a trigger_control brush.
+- key: wait
+  type: float
+  default: '3'
+  desc: Seconds after the throw before rewinding starts. Zero selects three.
+- key: speed
+  type: float
+  default: '300'
+  desc: Base throwing speed. Hexen II forces 300 even if the map specifies another value.
+- key: health
+  type: float
+  default: '1000'
+  desc: Damage needed to break a working catapult.
+- key: mass
+  type: float
+  default: '1000'
+  desc: Weight of the machine. It cannot be steered by pushing and the throw ignores passenger mass.
+- key: thingtype
+  type: integer
+  default: '2'
+  desc: Material for the fragments. Zero selects wood (2); 1 gives grey stone and 3 metal.
+- key: sounds
+  type: integer
+  default: '0'
+  desc: The editor lists sound choices, but the launch, drop and reset use fixed sounds.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire on destruction. In Hexen II a killing blow can fire it twice, once on death and once
+    as the object breaks.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before firing targets, displaying a message or removing named entities.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: '?'
+  desc: An unused editor slot. Hexen II and HexenWorld do not read this bit.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '0'
+  value: '1'
+  name: not_usable
+  desc: Fix the arm in its raised position with an extra solid box. The catapult cannot fire or take damage.
+  games:
+  - Portal of Praevus
+related:
+- trigger_control
+- func_button
+- obj_ballista
+- obj_barrel
+example: |
+  {
+  "classname" "obj_catapult2"
+  "origin" "256 0 4"
+  "angle" "0"
+  "targetname" "launch"
+  "wait" "4"
+  "health" "1500"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1

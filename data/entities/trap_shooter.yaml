@@ -1,0 +1,48 @@
+name: trap_shooter
+category: point
+summary: A repeating spike launcher with a fixed line of fire.
+body: |
+  The timer runs from map start. Place this point inside the east wall opening, not in the stone. Its first spike goes west after 1.5 seconds; subsequent shots are one second apart. For alternating fire, put a second launcher opposite it with `angle` 0 and omit `nextthink`.
+
+  Using a named shooter adds a shot without stopping its timer. Use `trap_spikeshooter` if the corridor should stay safe until a switch is pressed.
+keys:
+- key: angle
+  type: angle
+  default: '0'
+  desc: 'Yaw in degrees: 0 east, 90 north. Use −1 for up or −2 for down.'
+- key: wait
+  type: seconds
+  default: '1'
+  desc: Interval between automatic shots.
+- key: nextthink
+  type: seconds
+  default: '0'
+  desc: Extra offset added to the first interval, not a replacement for it.
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional name for an extra shot on use.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: superspike
+  desc: The special impact handler is disabled; this still fires a normal spike.
+- bit: '1'
+  value: '2'
+  name: laser
+  desc: The laser path is commented out. This does not change the projectile.
+related:
+- trap_spikeshooter
+- trap_spikeshooter_spray
+example: |
+  {
+  "classname" "trap_shooter"
+  "origin" "112 64 32"
+  "angle" "180"
+  "wait" "1"
+  "nextthink" "0.5"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

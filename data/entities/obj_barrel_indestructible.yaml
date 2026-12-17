@@ -1,0 +1,95 @@
+name: obj_barrel_indestructible
+category: point
+summary: A reusable weight that can be shoved, floated or rolled without breaking.
+body: |
+  A normal upright barrel occupies 26 × 26 × 36 units. Place this one near a `func_pressure` plate if the player will need a weight that survives attacks. Its mass is fixed at 95, even if the map supplies a different value. It has no break reward or rat release.
+
+  The example starts on its side. Leave a lane along X and room at one end for the player to push along the lane. A push close to the rolling direction starts it moving; a sideways shove can turn it. A rolling barrel can hurt what it hits, even though the barrel itself survives.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base when upright, centre of the barrel with ON_SIDE.
+- key: angle
+  type: float
+  default: '0'
+  desc: Yaw in degrees. For a barrel on its side this also sets its rolling direction.
+- key: health
+  type: float
+  default: '999999'
+  desc: The game overrides the map value and gives the barrel no destruction action.
+- key: mass
+  type: float
+  default: '95'
+  desc: Final weight, set after scaling. Map values do not change this.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model multiplier. The barrel keeps its standard box and final mass.
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed light level on the model.
+- key: targetname
+  type: string
+  default: ''
+  desc: A name for killtarget removal, or for a release switch with DROP_USE in Portal of Praevus. A normal
+    use signal does not smash it.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: DOWNHILL
+  desc: The editor advertises slope movement but the sliding routine is disabled. This does not start
+    a barrel rolling.
+- bit: '1'
+  value: '2'
+  name: NO_DROP
+  desc: Skip the initial move to the floor. The barrel can still fall under gravity.
+- bit: '2'
+  value: '4'
+  name: ON_SIDE
+  desc: Use the rolling pose and a 36 × 26 × 26 box. Start the centre at least 13 units off the floor.
+- bit: '3'
+  value: '8'
+  name: SINK
+  desc: Turn off buoyancy so the barrel can sink instead of bobbing at the surface.
+- bit: '4'
+  value: '16'
+  name: DROP_USE
+  desc: Keep the barrel suspended until targeted, then send it straight down. Also enables NO_DROP.
+  games:
+  - Portal of Praevus
+- bit: '5'
+  value: '32'
+  name: RESPAWN
+  desc: The replacement option is listed for all barrels, but this one has no destruction action to create
+    a replacement.
+  games:
+  - Portal of Praevus
+related:
+- func_pressure
+- brush_pushable
+- obj_barrel
+- obj_barrel_exploding
+example: |
+  {
+  "classname" "obj_barrel_indestructible"
+  "origin" "-160 0 16"
+  "angle" "0"
+  "spawnflags" "4"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric4.bsp
+  count: 5
+- map: egypt5.bsp
+  count: 4
+- map: demo2.bsp
+  count: 3
+- map: romeric2.bsp
+  count: 2
+- map: village3.bsp
+  count: 1

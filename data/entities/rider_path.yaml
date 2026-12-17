@@ -1,0 +1,89 @@
+name: rider_path
+category: point
+summary: A numbered waypoint for a Horseman or Eidolon.
+body: |
+  Use one network of `rider_path` points. Start at `path_id` 1, give every point a way out and close the loop. A missing start, dead end or broken link can remove the rider. Use unique IDs across the map, not `target` and `targetname`. The first match wins. The four mounted bosses pick randomly from nonzero links 1–4. Eidolon considers up to six links when trying to get closer to his goal. Fill slots in order without gaps for compatibility with the original search.
+
+  The example makes a square circuit on a clear floor at Z 0. Put a ground rider at `0 -512 8` facing east. Allow space beyond the corners: the rider starts turning before reaching the point. Avoid placing narrow trigger brushes right on the corners. Give Death an aerial circuit instead, with points at the heights you want him to fly.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. For example, add `arena progs2.dat` for `maps/arena.bsp` and increase the entry count on the first line.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Steering destination, not a teleport or an exact stop. Height also guides Death and helps place
+    Famine after a blink.
+- key: path_id
+  type: integer
+  default: '0'
+  desc: Unique positive point number. Reserve 1 for the start.
+- key: next_path_1
+  type: integer
+  default: '0'
+  desc: ID to aim for next. Set at least this link on every point.
+- key: next_path_2
+  type: integer
+  default: '0'
+  desc: Optional second destination ID.
+- key: next_path_3
+  type: integer
+  default: '0'
+  desc: Optional third destination ID.
+- key: next_path_4
+  type: integer
+  default: '0'
+  desc: Optional fourth destination ID; the last one read by the mounted riders.
+- key: next_path_5
+  type: integer
+  default: '0'
+  desc: Optional fifth destination for Eidolon only.
+- key: next_path_6
+  type: integer
+  default: '0'
+  desc: Optional sixth destination for Eidolon only.
+related:
+- rider_death
+- rider_famine
+- rider_pestilence
+- rider_war
+- monster_eidolon
+example: |
+  {
+  "classname" "rider_path"
+  "origin" "512 -512 16"
+  "path_id" "1"
+  "next_path_1" "2"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 512 16"
+  "path_id" "2"
+  "next_path_1" "3"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 512 16"
+  "path_id" "3"
+  "next_path_1" "4"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 -512 16"
+  "path_id" "4"
+  "next_path_1" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: meso9.bsp
+  count: 32
+- map: rider2c.bsp
+  count: 20
+- map: rider1a.bsp
+  count: 18
+- map: romeric6.bsp
+  count: 17
+- map: eidolon.bsp
+  count: 16

@@ -86,6 +86,15 @@ class EntityFacts(unittest.TestCase):
         self.assertEqual([(r["map"], r["count"]) for r in want["ravenMaps"]],
                          [("b.bsp", 5), ("a.bsp", 3), ("c.bsp", 1), ("d.bsp", 1)])
 
+    def test_vanilla_requires_compact_declarations_but_not_expansion_exclusives(self):
+        with open(os.path.join(self.tmp.name, "hc", "h2", "a.hc"), "a") as f:
+            f.write("/*QUAKED obj_bonepile(0 .1 .6) (-10 -10 0) (10 10 10)\nBones.\n*/\n")
+        rc, out = self.run_tool([{"name": "func_door"}], "--vanilla", "--write")
+        self.assertEqual(rc, 1)
+        self.assertIn("obj_bonepile: missing Hexen II reference page", out)
+        rc, out = self.run_tool([{"name": "obj_bonepile"}], "--vanilla", "--write")
+        self.assertEqual(rc, 0, out)
+
     def test_variant_bits_keep_their_games_and_distinct_descriptions(self):
         # Shared bit, renamed bit, and the same editor label on two bits.
         for sub in ("portals", "hw"):

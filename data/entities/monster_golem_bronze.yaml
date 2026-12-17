@@ -1,0 +1,67 @@
+name: monster_golem_bronze
+category: monster
+summary: A massive golem with a stomp and a long-range beam.
+body: |
+  Use a tall hall with a clear entrance wider than the 120 × 120 body. Allow at least 190 units of height and room to turn. The spawn health is 650, not the 500 in the editor note.
+
+  Inside 100 units it chooses melee. Between 100 and 256 units it can stomp; farther than 256 it can try the beam against a visible enemy. Leave cover on the long approach. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '650'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '275'
+  desc: Fixed base reward in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+- bit: '1'
+  value: '2'
+  name: STATUE
+  desc: With no patrol, starts still and invulnerable. Fire its targetname with a player trigger to wake
+    it.
+  games:
+  - Portal of Praevus
+related:
+- monster_golem_iron
+- monster_golem_stone
+example: |
+  {
+  "classname" "monster_golem_bronze"
+  "origin" "-2176 1216 208"
+  "angle" "270"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: cath.bsp
+  count: 5
+- map: romeric1.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: tower.bsp
+  count: 1

@@ -15,7 +15,7 @@ Three fields of every record are not opinion, and this script derives them:
 Neither the game code nor the retail data is in this repository (the data is
 not ours to redistribute), so the script takes their paths and is run by hand:
 
-  python3 scripts/entity-facts.py --hc ../hexenwail/gamecode/hc \\
+  python3 scripts/entity-facts.py --hc ../hexenwail/gamecode/hc --vanilla \\
       --pak ~/hexen2/data1/pak0.pak --pak ~/hexen2/data1/pak1.pak \\
       --pak ~/hexen2/portals/pak3.pak            # report mismatches, exit 1 if any
   ... --write                                    # rewrite those three fields
@@ -37,7 +37,8 @@ from pathlib import Path
 import yaml
 
 GAMES = [("h2", "Hexen II"), ("portals", "Portal of Praevus"), ("hw", "HexenWorld")]
-QUAKED = re.compile(r"/\*QUAKED\s+(\S+)\s+\([^)]*\)\s*(?:\?|\([^)]*\)\s*\([^)]*\))?([^\n]*)\n", re.S)
+QUAKED = re.compile(r"/\*QUAKED[ \t]+([^\s(]+)[ \t]*\([^\n)]*\)[ \t]*"
+                    r"(?:\?|\([^\n)]*\)[ \t]*\([^\n)]*\))?([^\n]*)\n")
 
 
 def read_quaked(hc_root: str) -> dict[str, dict]:
@@ -141,6 +142,7 @@ def main(argv=None) -> int:
     ap.add_argument("--pak", action="append", default=[], help="a retail .pak (repeat)")
     ap.add_argument("--data", type=Path, default=Path("data/entities"), help="entity YAML directory")
     ap.add_argument("--write", action="store_true", help="rewrite the derived fields")
+    ap.add_argument("--vanilla", action="store_true", help="require every Hexen II editor declaration")
     args = ap.parse_args(argv)
 
     quaked = read_quaked(args.hc)
@@ -152,6 +154,12 @@ def main(argv=None) -> int:
         sys.exit(f"no entity files under {args.data}")
 
     problems = 0
+    if args.vanilla:
+        files = {path.stem for path in paths}
+        for name, record in sorted(quaked.items()):
+            if "Hexen II" in record["games"] and name.lower() not in files:
+                print(f"{name}: missing Hexen II reference page")
+                problems += 1
     for path in paths:
         text = path.read_text(encoding="utf-8")
         rec = yaml.safe_load(text)

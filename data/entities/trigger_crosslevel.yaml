@@ -1,0 +1,165 @@
+name: trigger_crosslevel
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Stores one or more numbered switches so another map can react to the visit.
+body: |
+  Use the same **flag**, not the same targetname, on the sending brush and the receiving `trigger_crosslevel_target`. Reserve each of the eight switches for a single purpose in the hub. Here a player walking north crosses the shrine brush before the exit. Value 4 is the **third** switch. On arrival in the courtyard, the receiver opens its own gate. The source does not load a map by itself.
+
+  A player touch or a direct input sets all selected switches immediately and disables further touches. A named source can still receive inputs. A direct `trigger_check` input that reports failure instead clears the selected switches and skips local outputs. On map startup a source with **any** selected switch already set skips setup; prefer separate sources for independent events. Changing maps is not itself a reset. The Rider end-of-hub sequence clears all eight switches.
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional input name. Naming the brush does not disable player touch.
+- key: target
+  type: string
+  default: ''
+  desc: Local output after setting the switches, not a cross-map link.
+- key: map
+  type: string
+  default: ''
+  desc: Present on some Raven brushes, but does not restrict which maps can read the switches.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before local outputs only. The saved state changes immediately.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove all local entities with this targetname before firing the target.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replace a nonempty target after sending the first output. In Hexen II this requires zero delay.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+- key: netname
+  type: string
+  default: ''
+  desc: Group name shared with a trigger_check that watches this entity.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: trigger1
+  desc: Set saved switch 1. Enable trigger1 on a receiver in the destination map.
+- bit: '1'
+  value: '2'
+  name: trigger2
+  desc: Set saved switch 2. Enable trigger2 on a receiver in the destination map.
+- bit: '2'
+  value: '4'
+  name: trigger3
+  desc: Set saved switch 3. Enable trigger3 on a receiver in the destination map.
+- bit: '3'
+  value: '8'
+  name: trigger4
+  desc: Set saved switch 4. Enable trigger4 on a receiver in the destination map.
+- bit: '4'
+  value: '16'
+  name: trigger5
+  desc: Set saved switch 5. Enable trigger5 on a receiver in the destination map.
+- bit: '5'
+  value: '32'
+  name: trigger6
+  desc: Set saved switch 6. Enable trigger6 on a receiver in the destination map.
+- bit: '6'
+  value: '64'
+  name: trigger7
+  desc: Set saved switch 7. Enable trigger7 on a receiver in the destination map.
+- bit: '7'
+  value: '128'
+  name: trigger8
+  desc: Set saved switch 8. Enable trigger8 on a receiver in the destination map.
+related:
+- trigger_crosslevel_target
+- trigger_changelevel
+- trigger_check
+- func_door
+example: |
+  // In shrine.map
+  {
+  "classname" "trigger_crosslevel"
+  "spawnflags" "4"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "trigger_changelevel"
+  "map" "courtyard"
+  {
+  ( -80 32 0 ) ( -80 48 0 ) ( -80 32 72 ) wall 0 0 0 1 1 0
+  ( 80 32 0 ) ( 80 32 72 ) ( 80 48 0 ) wall 0 0 0 1 1 0
+  ( -80 32 0 ) ( -80 32 72 ) ( 80 32 0 ) wall 0 0 0 1 1 0
+  ( -80 48 0 ) ( 80 48 0 ) ( -80 48 72 ) wall 0 0 0 1 1 0
+  ( -80 32 0 ) ( 80 32 0 ) ( -80 48 0 ) wall 0 0 0 1 1 0
+  ( -80 32 72 ) ( -80 48 72 ) ( 80 32 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  // In courtyard.map
+  {
+  "classname" "info_player_start"
+  "origin" "0 -80 32"
+  "angle" "90"
+  }
+  {
+  "classname" "trigger_crosslevel_target"
+  "spawnflags" "4"
+  "target" "gate"
+  {
+  ( -96 64 8 ) ( -96 72 8 ) ( -96 64 16 ) wall 0 0 0 1 1 0
+  ( -88 64 8 ) ( -88 64 16 ) ( -88 72 8 ) wall 0 0 0 1 1 0
+  ( -96 64 8 ) ( -96 64 16 ) ( -88 64 8 ) wall 0 0 0 1 1 0
+  ( -96 72 8 ) ( -88 72 8 ) ( -96 72 16 ) wall 0 0 0 1 1 0
+  ( -96 64 8 ) ( -88 64 8 ) ( -96 72 8 ) wall 0 0 0 1 1 0
+  ( -96 64 16 ) ( -96 72 16 ) ( -88 64 16 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_door"
+  "targetname" "gate"
+  "angle" "-1"
+  "spawnflags" "32"
+  "wait" "-1"
+  {
+  ( -64 96 0 ) ( -64 112 0 ) ( -64 96 96 ) wall 0 0 0 1 1 0
+  ( 64 96 0 ) ( 64 96 96 ) ( 64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 96 0 ) ( -64 96 96 ) ( 64 96 0 ) wall 0 0 0 1 1 0
+  ( -64 112 0 ) ( 64 112 0 ) ( -64 112 96 ) wall 0 0 0 1 1 0
+  ( -64 96 0 ) ( 64 96 0 ) ( -64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 96 96 ) ( -64 112 96 ) ( 64 96 96 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: village1.bsp
+  count: 4
+- map: romeric1.bsp
+  count: 2
+- map: romeric2.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric4.bsp
+  count: 2
+- map: tibet2.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: egypt2.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1

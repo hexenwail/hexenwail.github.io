@@ -1,0 +1,60 @@
+name: trigger_setskill
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A difficulty selector implemented in Portal of Praevus, but only an editor declaration in base
+  Hexen II and HexenWorld.
+body: |
+  In **Portal of Praevus**, put this brush across a difficulty lane before the exit, not on top of it. A player crossing the first brush sets the `skill` console variable to the text in `noise`. The second brush loads `trial.bsp`; give that map a normal start and use difficulty exclusions there. Changing the variable does not respawn entities already filtered out of the current map.
+
+  The `keep1.bsp` entity list includes this classname with `noise` 4. A placement is not proof of support: the base game and HexenWorld have the touch and spawn functions commented out. In base Hexen II choose difficulty before loading the map rather than depending on the old `message` field.
+keys:
+- key: noise
+  type: string
+  default: ''
+  desc: 'Portal of Praevus: literal skill value as a string, not a sound or a strings.txt index.'
+- key: message
+  type: integer
+  default: '0'
+  desc: Legacy string index in the disabled Hexen II selector. Not used by the working Praevus version.
+related:
+- trigger_changelevel
+- info_player_start
+- worldspawn
+example: |
+  // In the Portal of Praevus selection map
+  {
+  "classname" "trigger_setskill"
+  "noise" "2"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "trigger_changelevel"
+  "map" "trial"
+  {
+  ( -80 64 0 ) ( -80 80 0 ) ( -80 64 72 ) wall 0 0 0 1 1 0
+  ( 80 64 0 ) ( 80 64 72 ) ( 80 80 0 ) wall 0 0 0 1 1 0
+  ( -80 64 0 ) ( -80 64 72 ) ( 80 64 0 ) wall 0 0 0 1 1 0
+  ( -80 80 0 ) ( 80 80 0 ) ( -80 80 72 ) wall 0 0 0 1 1 0
+  ( -80 64 0 ) ( 80 64 0 ) ( -80 80 0 ) wall 0 0 0 1 1 0
+  ( -80 64 72 ) ( -80 80 72 ) ( 80 64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  // In trial.map
+  {
+  "classname" "info_player_start"
+  "origin" "0 -64 32"
+  "angle" "90"
+  }
+ravenMaps:
+- map: keep1.bsp
+  count: 1

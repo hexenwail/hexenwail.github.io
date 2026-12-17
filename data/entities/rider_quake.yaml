@@ -1,0 +1,47 @@
+name: rider_quake
+category: brush
+summary: A solid floor section from War’s arena. Its quake controller is disabled.
+body: |
+  Use this to identify the three floor pieces in `romeric6.bsp`, not to build a working earthquake. The brush is solid and can have fixed brightness. The only controller that would start it moving, `rider_quake_center`, returns without switching on the movement or touch effect.
+
+  The example makes a 192 × 192 slab with its top at Z 0. Leave a recess for it, use a floor texture from your WAD and keep solid world geometry below it to seal the map. For a normal floor use `func_wall` or world geometry. For a shake, fire `trigger_quake` separately.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Optional brush offset. Leave at zero when drawing the slab in place.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Nonzero selects fixed brightness for the brush. The retail pieces use 0.3.
+- key: rt_chance
+  type: float
+  default: '0'
+  desc: Present on the retail slabs but not read here. Set probabilities on a rider trigger instead.
+related:
+- rider_quake_center
+- trigger_quake
+- func_wall
+- rider_war
+example: |
+  {
+  "classname" "rider_quake"
+  "abslight" "0.3"
+  {
+  ( -96 -96 -16 ) ( -96 96 -16 ) ( -96 -96 0 ) floor 0 0 0 1 1 0
+  ( 96 -96 -16 ) ( 96 -96 0 ) ( 96 96 -16 ) floor 0 0 0 1 1 0
+  ( -96 -96 -16 ) ( -96 -96 0 ) ( 96 -96 -16 ) floor 0 0 0 1 1 0
+  ( -96 96 -16 ) ( 96 96 -16 ) ( -96 96 0 ) floor 0 0 0 1 1 0
+  ( -96 -96 -16 ) ( 96 -96 -16 ) ( -96 96 -16 ) floor 0 0 0 1 1 0
+  ( -96 -96 0 ) ( -96 96 0 ) ( 96 -96 0 ) floor 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric6.bsp
+  count: 3

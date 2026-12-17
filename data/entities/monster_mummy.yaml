@@ -1,0 +1,56 @@
+name: monster_mummy
+category: monster
+summary: An undead archer that can keep fighting after losing limbs.
+body: |
+  Face the mummy down a corridor, with a 32 × 32 × 50 space to stand and a clear line out from its bow. It fires green arrows and may repeat the shot. Losing the left arm changes the firing animation rather than immediately disarming it. A badly injured mummy can crawl.
+
+  Use the spawn values below rather than the older editor estimates of 150 health and 500 experience. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '200'
+  desc: Set by the Hexen II spawn function, replacing a map value.
+- key: experience_value
+  type: float
+  default: '200'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+related:
+- monster_mummy_lord
+- monster_archer
+example: |
+  {
+  "classname" "monster_mummy"
+  "origin" "1540 3182 22"
+  "angle" "270"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 10
+- map: egypt2.bsp
+  count: 7

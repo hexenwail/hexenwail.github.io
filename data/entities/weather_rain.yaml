@@ -1,0 +1,64 @@
+name: weather_rain
+category: brush
+summary: An invisible volume of falling rain or occasional cave drips.
+body: |
+  Fit one brush to the open air between floor and sky. The rain fills the brush bounds, not the shape of a roof, so split the volume around sheltered areas. It starts at map load, not on touch. The default rain sound plays without distance attenuation; avoid stacking many copies.
+
+  The example puts straight drips over a small patch of cave floor. Use `soundtype` 1 for the drip sample and reduce `counter` or raise `wait` for a slower fall. In `castle4.bsp` Raven uses small particle counts and intervals of up to three seconds. Changing just the sound does not thin the rain.
+keys:
+- key: counter
+  type: integer
+  default: '300'
+  desc: Number of particles per emission. Zero resets to 300.
+- key: wait
+  type: float
+  default: '0.1'
+  desc: Seconds between emissions. Zero selects 0.1.
+- key: color
+  type: integer
+  default: '414'
+  desc: The rain effect forces palette number 414, even if a different value was entered.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 0 plays the rain ambience. Use 1 for an initial drip sound and another every 5–30 seconds.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: STRAIGHT
+  desc: Remove sideways drift so drops fall vertically.
+- bit: '1'
+  value: '2'
+  name: NO_SPLAT
+  desc: Skip the extra ground splash particles. Does not mute the sound.
+related:
+- weather_lightning_start
+- light_thunderstorm
+- sound_ambient
+example: |
+  {
+  "classname" "weather_rain"
+  "counter" "5"
+  "wait" "1"
+  "soundtype" "1"
+  "spawnflags" "3"
+  {
+  ( -64 -64 0 ) ( -64 64 0 ) ( -64 -64 120 ) wall 0 0 0 1 1 0
+  ( 64 -64 0 ) ( 64 -64 120 ) ( 64 64 0 ) wall 0 0 0 1 1 0
+  ( -64 -64 0 ) ( -64 -64 120 ) ( 64 -64 0 ) wall 0 0 0 1 1 0
+  ( -64 64 0 ) ( 64 64 0 ) ( -64 64 120 ) wall 0 0 0 1 1 0
+  ( -64 -64 0 ) ( 64 -64 0 ) ( -64 64 0 ) wall 0 0 0 1 1 0
+  ( -64 -64 120 ) ( -64 64 120 ) ( 64 -64 120 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: castle4.bsp
+  count: 17
+- map: eidolon.bsp
+  count: 1
+- map: thomas.bsp
+  count: 1

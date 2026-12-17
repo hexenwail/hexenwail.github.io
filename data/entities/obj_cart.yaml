@@ -1,0 +1,80 @@
+name: obj_cart
+category: point
+summary: A large breakable cart that players can shove across a yard.
+body: |
+  The cart is not centred on its origin. With `angle` 0 or 180 its box reaches 36 units each way in X, 32 towards negative Y and 75 towards positive Y. At other angles the game swaps X and Y rather than rotating the box freely. Leave clearance for the long end even if the model faces the other way.
+
+  One cart in `demo2.bsp` has 75 health and a mass of 300. The example uses that combination for a barricade a player can shift or break. Allow room beside the cart to get a running start.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: The box extends from 10 units below this point to 64 above it. Allow at least 10 units under the
+    origin.
+- key: angle
+  type: float
+  default: '0'
+  desc: Yaw in degrees. Use a cardinal direction to line up the long side.
+- key: health
+  type: float
+  default: '25'
+  desc: Damage needed to break it. Zero selects the default.
+- key: mass
+  type: float
+  default: '7'
+  desc: Weight for pushing and impacts. A mass of 1000 or more prevents walk-pushing.
+- key: scale
+  type: float
+  default: '1'
+  desc: Multiplies the model dimensions and its box. The default mass scales with it unless you set mass
+    explicitly.
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed light level on the model.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget removal. Targeting it directly does not break it or release its contents.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire on destruction. In Hexen II a killing blow can fire it twice, once on death and once
+    as the object breaks.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before firing targets, displaying a message or removing named entities.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+related:
+- obj_bench
+- brush_pushable
+- obj_barrel
+example: |
+  {
+  "classname" "obj_cart"
+  "origin" "128 -96 12"
+  "angle" "0"
+  "health" "75"
+  "mass" "300"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 2
+- map: village3.bsp
+  count: 2
+- map: village1.bsp
+  count: 1
+- map: village2.bsp
+  count: 1

@@ -1,0 +1,94 @@
+name: trigger_monsterjump
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Gives a walking monster a directed jump at a ledge or gap.
+body: |
+  Put a thin brush on the takeoff side, not out in the air. Here the archer starts south of the strip. Give it a reason to run north, for instance a player visible across a short gap just past Y 0. The brush sets horizontal speed even in midair, but only a grounded monster gets a vertical kick. Players, swimmers and flyers do not use it.
+
+  In vanilla Hexen II the touch turns off after the first grounded jump regardless of `wait`. With the Hexenwail jsH2+ correction use `wait` -1 for that behavior, or leave it unset for repeat jumps. Eidolon gets a 30% boost to both speeds; vanilla also changes the stored speeds. In Praevus mission maps the activation test uses **value 4**, not the value 2 printed for ACTIVATE. To arm it remotely there, use 4, give it a `targetname` and fire it from an ordinary trigger.
+keys:
+- key: angle
+  type: float
+  default: '360'
+  desc: Horizontal launch direction in degrees. Zero is converted to east.
+- key: speed
+  type: float
+  default: '200'
+  desc: Horizontal speed in units per second.
+- key: height
+  type: float
+  default: '200'
+  desc: Upward speed in units per second, not the height of the jump.
+- key: wait
+  type: float
+  default: '0'
+  desc: Use -1 to request one jump. Not a cooldown in seconds.
+- key: targetname
+  type: string
+  default: ''
+  desc: Input name for the Praevus mission-map activation mode.
+- key: target
+  type: string
+  default: ''
+  desc: 'Portal of Praevus mission maps: fire on a grounded jump.'
+- key: delay
+  type: float
+  default: '0'
+  desc: 'Praevus mission maps: delay the output in seconds, not the jump.'
+- key: killtarget
+  type: string
+  default: ''
+  desc: 'Praevus mission maps: remove matching entities before firing the jump output.'
+- key: message
+  type: integer
+  default: '0'
+  desc: 'Praevus mission maps: output string index. The jumping monster does not supply a player recipient.'
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: '?'
+  desc: Unnamed position in the Praevus editor declaration. No jump option is tested at this bit.
+  games:
+  - Portal of Praevus
+- bit: '1'
+  value: '2'
+  name: ACTIVATE
+  desc: Intended to wait for an input. The Praevus mission-map code tests 4 instead of this declared value.
+  games:
+  - Portal of Praevus
+related:
+- trigger_push
+- monster_archer
+- monster_eidolon
+- trigger_once
+example: |
+  {
+  "classname" "monster_archer"
+  "origin" "0 -128 24"
+  "angle" "90"
+  }
+  {
+  "classname" "trigger_monsterjump"
+  "angle" "90"
+  "speed" "240"
+  "height" "280"
+  "wait" "-1"
+  {
+  ( -64 -24 0 ) ( -64 0 0 ) ( -64 -24 32 ) wall 0 0 0 1 1 0
+  ( 64 -24 0 ) ( 64 -24 32 ) ( 64 0 0 ) wall 0 0 0 1 1 0
+  ( -64 -24 0 ) ( -64 -24 32 ) ( 64 -24 0 ) wall 0 0 0 1 1 0
+  ( -64 0 0 ) ( 64 0 0 ) ( -64 0 32 ) wall 0 0 0 1 1 0
+  ( -64 -24 0 ) ( 64 -24 0 ) ( -64 0 0 ) wall 0 0 0 1 1 0
+  ( -64 -24 32 ) ( -64 0 32 ) ( 64 -24 32 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: tibet2.bsp
+  count: 10
+- map: tibet9.bsp
+  count: 3
+- map: eidolon.bsp
+  count: 1

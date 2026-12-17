@@ -1,0 +1,125 @@
+name: monster_eidolon
+category: monster
+summary: The final boss. His entrance jump, storm, path network and Chaos Orb are parts of one encounter.
+body: |
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. Use single-player or co-op; the boss and orb are removed in deathmatch.
+
+  Build a runway at Z 128 ending just beyond the jump brush, with a clear landing on the arena floor at Z 0. Leave over 680 units of headroom along the route. Face Eidolon east toward point 1. A player can alert him by sight or by firing `enter_arena` after he initializes. He must cross `trigger_monsterjump` on foot: it starts the roar that ends his initial invulnerability and enables attacks. Keep other monsters away from this one-shot brush.
+
+  Add one named `light_thunderstorm` and one `obj_chaos_orb`. He looks them up by class. At 2,000 accumulated damage his small form can fall and darken the storm lights. For the next stage, let the player get within 1,500 units and look toward both him and the orb. His `target` fires before he grows. Keep the orb out of reach until then: follow the [orb example](/reference/obj_chaos_orb/) to build the matching lift and orb in the central pit. The large form restores health while the orb survives. Destroy the orb, then finish Eidolon to start the ending.
+
+  The example supplies the entrance, storm and four two-way path points. Add the lift and orb from `obj_chaos_orb` and a player start on the arena side. Keep the links clear of the pit; the retail arena has sixteen points.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the small form on the approach. The initial collision box is 80 × 80 × 150.
+- key: angle
+  type: float
+  default: '0'
+  desc: Face down the approach toward the first rider_path.
+- key: targetname
+  type: string
+  default: ''
+  desc: A player event can alert him. A name alone does not prevent sight activation.
+- key: target
+  type: string
+  default: ''
+  desc: Fire the orb lift and other scenery before growth. Cleared after firing; not the path ID.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before firing the stage targets. Keep the reveal in sync with growth.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+- key: health
+  type: float
+  default: '3000'
+  desc: Initial base is 3,000 plus 1,000 per skill level. Co-op adds 1,000 per player up to four. A map
+    value is overwritten.
+- key: experience_value
+  type: float
+  default: '10000'
+  desc: Initial reward set by the game; becomes 100,000 after growth.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: CUTE
+  desc: No special behaviour. It does not change the initial form or skip the entrance.
+- bit: '1'
+  value: '2'
+  name: CUDDLY
+  desc: No special behaviour. It does not make the boss friendly or stationary.
+related:
+- obj_chaos_orb
+- light_thunderstorm
+- rider_path
+- trigger_monsterjump
+- func_door
+example: |
+  {
+  "classname" "monster_eidolon"
+  "origin" "-1040 0 136"
+  "angle" "0"
+  "targetname" "enter_arena"
+  "target" "raise_orb"
+  }
+  {
+  "classname" "trigger_monsterjump"
+  "angle" "360"
+  "wait" "-1"
+  {
+  ( -928 -96 128 ) ( -928 96 128 ) ( -928 -96 224 ) wall 0 0 0 1 1 0
+  ( -904 -96 128 ) ( -904 -96 224 ) ( -904 96 128 ) wall 0 0 0 1 1 0
+  ( -928 -96 128 ) ( -928 -96 224 ) ( -904 -96 128 ) wall 0 0 0 1 1 0
+  ( -928 96 128 ) ( -904 96 128 ) ( -928 96 224 ) wall 0 0 0 1 1 0
+  ( -928 -96 128 ) ( -904 -96 128 ) ( -928 96 128 ) wall 0 0 0 1 1 0
+  ( -928 -96 224 ) ( -928 96 224 ) ( -904 -96 224 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "light_thunderstorm"
+  "origin" "0 0 544"
+  "targetname" "sky_flash"
+  "light" "500"
+  "wait" "100"
+  "lightvalue1" "12"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-704 0 8"
+  "path_id" "1"
+  "next_path_1" "2"
+  "next_path_2" "4"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "0 448 8"
+  "path_id" "2"
+  "next_path_1" "3"
+  "next_path_2" "1"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "704 0 8"
+  "path_id" "3"
+  "next_path_1" "4"
+  "next_path_2" "2"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "0 -448 8"
+  "path_id" "4"
+  "next_path_1" "1"
+  "next_path_2" "3"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: eidolon.bsp
+  count: 1

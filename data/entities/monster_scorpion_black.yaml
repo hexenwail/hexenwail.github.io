@@ -1,0 +1,64 @@
+name: monster_scorpion_black
+category: monster
+summary: The faster, tougher scorpion, with a black skin.
+body: |
+  Set it facing down a wide aisle where it can close the distance and evade projectiles. Its regular running step is eight units, with bursts of ten, and it turns faster than the yellow variety. It has melee attacks rather than a ranged weapon.
+
+  Allow 16 units on each side of the origin and 64 above it. Keep the approach visible from a height of 12 units. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '200'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '150'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+- key: yaw_speed
+  type: float
+  default: '10'
+  desc: Turning step in degrees, set at spawn.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+related:
+- monster_scorpion_yellow
+- monster_spider_red_large
+example: |
+  {
+  "classname" "monster_scorpion_black"
+  "origin" "298 570 224"
+  "angle" "270"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 12
+- map: egypt2.bsp
+  count: 4
+- map: egypt7.bsp
+  count: 2
+- map: meso4.bsp
+  count: 1

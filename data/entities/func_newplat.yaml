@@ -1,0 +1,77 @@
+name: func_newplat
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A two-stop lift with a configurable pause, automatic return or continuous travel.
+body: |
+  Draw this lift at its **starting** landing. Without flags it starts high and goes down first. Set a positive `height`: unlike `func_plat`, this one never works out travel from brush thickness. A living player or pushable object with positive health can start it by contact, even with a `targetname`. A remote input can start the first trip too. In base Hexen II, later remote inputs can be ignored even at rest. Use a return flag rather than counting on a second remote command.
+
+  The example follows `meso3.bsp`: flags 1 and 2, 72 units of travel at 75 units per second. Build the lower deck at Z 16, with an upper landing at Z 88. Stepping on starts the ride, then the lift returns after the pause. Leave clearance beneath it: it damages an obstruction for one point and tries to continue in the same direction.
+keys:
+- key: height
+  type: float
+  default: '0'
+  desc: Required vertical travel in map units. Zero puts both stops at the same height.
+- key: wait
+  type: float
+  default: '3'
+  desc: Seconds at each stop before contact can start another trip or an automatic trip begins.
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional name for a starting input; does not disable the touch field.
+- key: speed
+  type: float
+  default: '150'
+  desc: Vertical speed in map units per second.
+- key: soundtype
+  type: integer
+  default: '2'
+  desc: 'Movement and stop sounds: 1 pulley, 2 chain. Zero selects the chain.'
+- key: t_length
+  type: float
+  default: '80'
+  desc: Legacy value initialized at spawn. Does not control travel or the touch area.
+- key: t_width
+  type: float
+  default: '10'
+  desc: Legacy value initialized at spawn. Does not change the brush width.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_BOTTOM
+  desc: The drawn position is the lower stop. The first move is upward.
+- bit: '1'
+  value: '2'
+  name: STRT_RTRN
+  desc: After the pause at the far stop, return to the original landing without another touch.
+- bit: '2'
+  value: '4'
+  name: CONTINUE
+  desc: After the first trip is started, alternate between both stops, pausing at each. Does not start
+    the first trip by itself.
+related:
+- func_plat
+- func_crusher
+- func_button
+example: |
+  {
+  "classname" "func_newplat"
+  "spawnflags" "3"
+  "height" "72"
+  "speed" "75"
+  "wait" "3"
+  {
+  ( -64 0 0 ) ( -64 112 0 ) ( -64 0 16 ) wall 0 0 0 1 1 0
+  ( 64 0 0 ) ( 64 0 16 ) ( 64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 0 0 ) ( -64 0 16 ) ( 64 0 0 ) wall 0 0 0 1 1 0
+  ( -64 112 0 ) ( 64 112 0 ) ( -64 112 16 ) wall 0 0 0 1 1 0
+  ( -64 0 0 ) ( 64 0 0 ) ( -64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 0 16 ) ( -64 112 16 ) ( 64 0 16 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: meso3.bsp
+  count: 1

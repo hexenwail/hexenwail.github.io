@@ -1,0 +1,177 @@
+name: obj_flag
+category: point
+summary: A waving flag on a fixed, breakable pole.
+body: |
+  The pole extends about 64 units below the origin, while the collision box starts at the origin and runs up 160 units. For the example, put the foot on a parapet at Z = 0. Allow space for the cloth to swing outside the 32 × 32 box. No trigger is needed to start it waving.
+
+  To make a shootable signal, give the flag a `target` matching a door’s `targetname`. In `village1` three enlarged flags have separate targets: `t85`, `t86` and `t87`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Pole reference point. The model extends about 64 units below it.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees around the vertical axis.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees, instead of angle. The box stays axis-aligned.
+- key: skin
+  type: integer
+  default: '0'
+  desc: Choose one of the three flag skins, 0 to 2.
+- key: health
+  type: float
+  default: '50'
+  desc: Hit points before breaking. Zero selects the default.
+- key: mass
+  type: float
+  default: '1000'
+  desc: Base mass. Changing it does not make this fixed object pushable.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model and box multiplier, 0.01 to 2.5. An unspecified mass scales with the box.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Use fixed model brightness instead of local lighting when nonzero.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget to remove this prop without breaking it. A normal use signal does nothing.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire when the object breaks.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+related:
+- obj_fence
+- func_door
+- trigger_counter
+example: |
+  {
+  "classname" "obj_flag"
+  "origin" "96 64 64"
+  "angle" "135"
+  "skin" "1"
+  "health" "20"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: thomas.bsp
+  count: 6
+- map: keep2.bsp
+  count: 4
+- map: village1.bsp
+  count: 4
+- map: demo2.bsp
+  count: 3
+- map: village2.bsp
+  count: 2
+- map: village3.bsp
+  count: 1

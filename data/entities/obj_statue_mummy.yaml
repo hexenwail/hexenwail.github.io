@@ -1,0 +1,169 @@
+name: obj_statue_mummy
+category: point
+summary: A standing mummy statue whose head can break off separately.
+body: |
+  The body makes its own matching head. At normal size the 52 × 52 body box rises 130 units from the floor. The head box starts at 132 and ends at 162. The stonework itself rises to about 198, so allow more headroom than the collision boxes need.
+
+  Aim high to knock off just the head. Destroying the body also breaks the attached head. The example gives each part 50 hit points; for a much tougher pair see the 1,000-point statues in `egypt1` that fire `t28` and `t29`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Foot of the body. The head is positioned automatically.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees, copied to the head.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees, instead of angle. The box stays axis-aligned.
+- key: health
+  type: float
+  default: '200'
+  desc: Starting hit points for each of the two parts, not a shared pool.
+- key: mass
+  type: float
+  default: '150'
+  desc: Base mass of the body. Neither part of the assembled statue has a push action.
+- key: scale
+  type: float
+  default: '1'
+  desc: Enlarges or shrinks both models and the offset to the head. Omit for the original boxes.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Nonzero fixes brightness on the body. The separately created head does not inherit this value.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name of the main part only. Removing it with killtarget bypasses the paired destruction; use damage
+    instead.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired when the body breaks. The separate head does not inherit this key.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+related:
+- obj_statue_mummy_head
+- obj_statue_tut
+- obj_statue_snake
+example: |
+  {
+  "classname" "obj_statue_mummy"
+  "origin" "96 96 0"
+  "angle" "180"
+  "health" "50"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 3
+- map: egypt6.bsp
+  count: 3
+- map: egypt4.bsp
+  count: 2
+- map: egypt5.bsp
+  count: 2

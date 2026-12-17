@@ -1,0 +1,54 @@
+name: monster_golem_crystal
+category: monster
+summary: A translucent golem that cannot be hurt until triggered.
+body: |
+  Give it a `targetname` and fire that name from a switch or player trigger. This makes it vulnerable and changes its lighting; it does not wake a dormant statue. The golem can already chase, rush and strike while invulnerable. Without an activation the fight cannot be won by ordinary damage.
+
+  Place the origin at the feet despite the offset editor box. Allow 48 × 48 × 80 and a clear lane. The example uses the name `ben` from `village2`; set the switch target to `ben`. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '400'
+  desc: Set by the Hexen II spawn function, replacing a map value.
+- key: experience_value
+  type: float
+  default: '650'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name to enable damage. Further uses do not switch immunity back on.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not control invulnerability. Use targetname to make the golem vulnerable.
+related:
+- monster_golem_stone
+- trigger_once
+example: |
+  {
+  "classname" "monster_golem_crystal"
+  "origin" "-1116 -468 -600"
+  "angle" "270"
+  "targetname" "ben"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village2.bsp
+  count: 1

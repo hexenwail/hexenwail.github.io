@@ -1,0 +1,226 @@
+name: obj_webs
+category: point
+summary: A cobweb that can sway, tear on contact or support a player.
+body: |
+  Place the origin in the centre, not at the bottom. An ordinary upright web looks only a few units thick but starts with a 50-unit cube for collision. With no options it is translucent, motionless and passable. `skin` 4 switches to a model about fifteen times larger without enlarging that box.
+
+  The example combines SOLID and FLAT (1 + 16) to bridge a 48-unit gap. Centre the gap on X = 96 and set the ledges at Z = 64. The top of the web is two units above its origin, level with the ledges. Shoot through the 10 hit points to remove the crossing.
+
+  For a web that stirs as you walk through it, use TOUCHMOVE alone. In `tower`, one uses `skin` 3, `scale` 2.2 and `v_angle_y` 90. For constant motion choose ANIMATE instead.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the web, including when horizontal.
+- key: angle
+  type: float
+  default: '0'
+  desc: Yaw in degrees. Nonzero overrides v_angle_y.
+- key: v_angle
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees. Use this or set the components separately.
+- key: v_angle_x
+  type: float
+  default: '0'
+  desc: Pitch, replaced by 90 with FLAT.
+- key: v_angle_y
+  type: float
+  default: '0'
+  desc: Yaw used when angle is zero or absent.
+- key: v_angle_z
+  type: float
+  default: '0'
+  desc: Roll, cleared by FLAT.
+- key: frame
+  type: integer
+  default: '0'
+  desc: Initial pose. Leave at 0 for a still web; animation uses frames 1 to 100.
+- key: skin
+  type: integer
+  default: '0'
+  desc: 0 clustered webs, 1 corner web on the right as viewed from the front, 2 wispy cobwebs, 3 single
+    web, 4 oversized model.
+- key: health
+  type: float
+  default: '0'
+  desc: Zero ignores damage. A positive value enables damage and a touch volume; add SOLID for a blocking
+    target.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model and normal box multiplier. Use 0.01 to 2.5. FLAT replaces the box after scaling.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Nonzero fixes model brightness. In Hexen II and HexenWorld use NOTRANS as well, since translucency
+    replaces the fixed-light setting.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget to remove this prop without breaking it. A normal use signal does nothing.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire when the object breaks.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: SOLID
+  desc: Block movement. By itself this also treats moving actors touching the web as grounded.
+- bit: '1'
+  value: '2'
+  name: ANIMATE
+  desc: Loop the movement in frames 1 through 100, starting immediately.
+- bit: '2'
+  value: '4'
+  name: WEAK
+  desc: Break on contact with a moving entity. Ignores stationary movement types, push/pull objects and
+    other webs. Replaces the SOLID touch effect.
+- bit: '3'
+  value: '8'
+  name: TOUCHMOVE
+  desc: Play one cycle on contact, then wait for another touch. Use alone; it replaces the other touch
+    effects.
+- bit: '4'
+  value: '16'
+  name: FLAT
+  desc: Set pitch to 90°, clear roll and give the web a 50 × 50 × 4 box regardless of scale. Add SOLID
+    to stand on it.
+- bit: '5'
+  value: '32'
+  name: NOTRANS
+  desc: Leave off translucency. Does not make the web block movement.
+related:
+- monster_spider_red_small
+- obj_corpse2
+- obj_ice
+example: |
+  {
+  "classname" "obj_webs"
+  "origin" "96 0 62"
+  "skin" "3"
+  "spawnflags" "17"
+  "health" "10"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep4.bsp
+  count: 12
+- map: village5.bsp
+  count: 10
+- map: cath.bsp
+  count: 3
+- map: keep2.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
+- map: village2.bsp
+  count: 1

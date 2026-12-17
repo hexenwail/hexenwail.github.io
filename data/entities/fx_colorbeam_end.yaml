@@ -1,0 +1,48 @@
+name: fx_colorbeam_end
+category: point
+summary: The receiving point for decorative rays in Portal of Praevus.
+body: |
+  **Use Portal of Praevus.** Hexen II and HexenWorld list the pair in their editor comments but the spawn functions are commented out. Their damaging sunbeam and lightning pairs are not safe substitutes for a decorative effect.
+
+  Put the end in open air just in front of the receiving object. Give it a unique `targetname`. The source uses the first matching point, so use two sources, not two destinations with the same name, for a forked effect.
+
+  The example brings red and green beams together at a prism. Both start automatically after four seconds. Set colour, duration and interval separately on each source; no trigger or solid brush is needed at the focus.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Destination of the visible stream. Leave the point in open air.
+- key: targetname
+  type: string
+  default: ''
+  desc: Required. Set the target of each fx_colorbeam_start to this name.
+related:
+- fx_colorbeam_start
+- weather_sunbeam_end
+- weather_lightning_end
+example: |
+  {
+  "classname" "fx_colorbeam_end"
+  "origin" "0 96 96"
+  "targetname" "prism"
+  }
+  {
+  "classname" "fx_colorbeam_start"
+  "origin" "-96 -96 48"
+  "target" "prism"
+  "color" "0"
+  "wait" "4"
+  "lifespan" "2"
+  }
+  {
+  "classname" "fx_colorbeam_start"
+  "origin" "96 -96 48"
+  "target" "prism"
+  "color" "2"
+  "wait" "4"
+  "lifespan" "2"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

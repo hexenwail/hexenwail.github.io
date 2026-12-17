@@ -1,0 +1,51 @@
+name: misc_fountain
+category: point
+summary: A continuous spray of colored particles from a point.
+body: |
+  Put the origin just clear of a spout. Set all three of `movedir`, `color` and `cnt` explicitly: the editor suggestions are not filled in at spawn. The effect begins immediately and has no trigger switch. It supplies neither a pool nor a solid fixture.
+
+  The example uses the upward spray in `romeric3`. For a ceiling outlet, try `angles` of `180 0 0`, `movedir` of `1 1 2` and `cnt` of `2`, as in `keep1`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Emission point at the mouth of the spout.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees. The spray follows the local up axis.
+- key: movedir
+  type: vector
+  default: 0 0 0
+  desc: Local right and forward spread, then upward force. Raise the third component for a taller jet.
+- key: color
+  type: float
+  default: '0'
+  desc: Particle color number, not RGB. The retail fountains use 407.
+- key: cnt
+  type: float
+  default: '0'
+  desc: Particles per emission, sent as a byte. Use a whole number from 1 to 255; zero emits none.
+related:
+- weather_rain
+- monster_fish
+example: |
+  {
+  "classname" "misc_fountain"
+  "origin" "1480 1024 -208"
+  "angles" "0 0 0"
+  "movedir" "1 1 1"
+  "color" "407"
+  "cnt" "18"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep1.bsp
+  count: 4
+- map: romeric3.bsp
+  count: 1
+- map: village4.bsp
+  count: 1

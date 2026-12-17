@@ -1,0 +1,59 @@
+name: info_player_start2
+category: point
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: An old episode-return marker, not a second selectable single-player entrance.
+body: |
+  The marker can exist in a map, but the single-player start search looks for `info_player_start`, not `info_player_start2`. Naming the latter does not change that. In the retail maps, one exit from `tibet5.bsp` names `tibet5a`; `tibet6.bsp` has that name on this legacy class and a normal start named `tibet5`.
+
+  For a working return, make the exit’s `target` match a normal start’s `targetname` in the destination. The example leaves the old marker nearby for comparison. The player arrives at X 64, not X -64. Give the actual start a clear floor and headroom. If the name does not match, the game falls back to the first normal start; a level with only the legacy marker is missing a usable start.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position of the historical return marker. Does not choose a spawn location.
+- key: angle
+  type: float
+  default: '0'
+  desc: Intended facing in degrees. Set this on the actual info_player_start to control arrival.
+- key: targetname
+  type: string
+  default: ''
+  desc: Legacy entrance label. The single-player search only compares names on normal starts.
+related:
+- info_player_start
+- trigger_changelevel
+- info_player_coop
+example: |
+  // In vault.map
+  {
+  "classname" "trigger_changelevel"
+  "map" "hall"
+  "target" "from_vault"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  // In hall.map
+  {
+  "classname" "info_player_start2"
+  "origin" "-64 32 32"
+  "targetname" "from_vault"
+  "angle" "90"
+  }
+  {
+  "classname" "info_player_start"
+  "origin" "64 32 32"
+  "targetname" "from_vault"
+  "angle" "90"
+  }
+ravenMaps:
+- map: tibet6.bsp
+  count: 1

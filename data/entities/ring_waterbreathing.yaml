@@ -1,0 +1,76 @@
+name: Ring_WaterBreathing
+category: item
+summary: Extends a dive by about a minute after the player’s normal breath runs out.
+body: |
+  Place the ring on the bank before a long underwater route. It starts full and only spends charge while the player is completely submerged and out of air. Surfacing restores the normal 12-second breath allowance and saves the remaining charge for later dives. It does not protect against liquid damage such as lava.
+
+  A second pickup refills the reserve rather than adding a second minute. In deathmatch the ring returns after 60 seconds. For co-op, give each swimmer a way to reach air even if someone else takes the ring.
+
+  The example hangs at z = −32, just below a water surface at z = 0. Put it in the swimmer’s path rather than near the bottom of a deep shaft.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: The floor search starts six units above this point. Without FLOATING, keep a floor within 256
+    units below the start or the pickup is removed.
+- key: angle
+  type: float
+  default: '0'
+  desc: Starting yaw in degrees. Players can collect it from any side.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a killtarget can use to remove the pickup.
+- key: target
+  type: string
+  default: ''
+  desc: Fire matching entities when a player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait after collection before displaying the message, removing entities and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player on collection.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Name to use on the next collection. In Hexen II the first target must be set and delay must be
+    zero.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Keep the pickup suspended six units above its map origin instead of placing it on the floor.
+related:
+- Ring_Flight
+- Ring_Regeneration
+- Ring_Turning
+example: |
+  {
+  "classname" "Ring_WaterBreathing"
+  "origin" "64 -128 -38"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1

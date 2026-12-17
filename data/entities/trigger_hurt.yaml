@@ -1,0 +1,78 @@
+name: trigger_hurt
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: An invisible hazard that deals damage on contact, then pauses for the whole volume.
+body: |
+  Lay a shallow brush just above a visible hazard. The example makes a strip across a floor at Z 0. Set `dmg` explicitly: leaving it out in base Hexen II or HexenWorld means **1000**, not the 5 in the editor note. `demo3.bsp` uses several brushes set to 15.
+
+  The first damageable thing to touch the brush switches it off for everyone for one second. Use separate brushes for hazards that need independent timing. Only Portal of Praevus adds an adjustable interval, a health floor and victim filters. For a switchable Praevus trap, name the brush, set INACTIVE and aim a `trigger_activate` at that name.
+keys:
+- key: dmg
+  type: float
+  default: '1000'
+  desc: Damage per hit before normal damage handling. Portal of Praevus defaults to 5.
+- key: wait
+  type: float
+  default: '1'
+  desc: Seconds between hits. Fixed at one in Hexen II and HexenWorld; configurable in Portal of Praevus.
+- key: level
+  type: float
+  default: '0'
+  desc: 'Portal of Praevus: limit the requested damage to the victim’s health minus this value.'
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for removal by killtarget or, in Portal of Praevus, for activation controls.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: PLAYER_ONLY
+  desc: Only players can take damage. Do not combine with MONSTER_ONLY.
+  games:
+  - Portal of Praevus
+- bit: '1'
+  value: '2'
+  name: MONSTER_ONLY
+  desc: Require a monster. Leave both victim filters clear to affect other damageable objects too.
+  games:
+  - Portal of Praevus
+- bit: '3'
+  value: '8'
+  name: INACTIVE
+  desc: Suppress damage until enabled by trigger_activate.
+  games:
+  - Portal of Praevus
+related:
+- trigger_activate
+- trigger_deactivate
+- func_crusher
+- trigger_push
+example: |
+  {
+  "classname" "trigger_hurt"
+  "dmg" "15"
+  {
+  ( -80 -24 0 ) ( -80 24 0 ) ( -80 -24 8 ) wall 0 0 0 1 1 0
+  ( 80 -24 0 ) ( 80 -24 8 ) ( 80 24 0 ) wall 0 0 0 1 1 0
+  ( -80 -24 0 ) ( -80 -24 8 ) ( 80 -24 0 ) wall 0 0 0 1 1 0
+  ( -80 24 0 ) ( 80 24 0 ) ( -80 24 8 ) wall 0 0 0 1 1 0
+  ( -80 -24 0 ) ( 80 -24 0 ) ( -80 24 0 ) wall 0 0 0 1 1 0
+  ( -80 -24 8 ) ( -80 24 8 ) ( 80 -24 8 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: demo3.bsp
+  count: 3
+- map: egypt5.bsp
+  count: 2
+- map: tibet4.bsp
+  count: 2
+- map: keep5.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tower.bsp
+  count: 1

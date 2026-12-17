@@ -1,0 +1,110 @@
+name: func_rotating_movechain
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Attaches a spinning, optionally damaging brush to another moving entity.
+body: |
+  Give exactly one mover and its attachment a shared `netname`. Put the mover **first** in the entity list. The attachment looks up the first match as it spawns, and can otherwise find itself. Keep each pair’s name unique. A `func_train` rewrites its own `netname`, so the example uses a sliding door as the carriage. A small `origin` brush in the rotating entity sets the pivot.
+
+  Here the player starts the carriage and blade together by crossing one trigger. They travel 144 units east, while the blade spins around its centre once per second. The blade is a touch volume, not a solid barrier; `dmg` applies on contact, not on blocking. Give the blade a different `targetname` to arm it separately. Subsequent uses do not switch it off. Leaving it unnamed defers its damage and sound setup about three seconds, but its angular velocity is already set.
+keys:
+- key: netname
+  type: string
+  default: ''
+  desc: Required shared name. The first matching entity becomes the owner and carries the brush.
+- key: targetname
+  type: string
+  default: ''
+  desc: If named, wait for an input to start the spin, sound and damage. Following the owner starts immediately.
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Pivot in map coordinates. Use a small axial origin brush within the entity to set it.
+- key: avelocity
+  type: vector
+  default: 0 0 0
+  desc: Spin rates in degrees per second, in pitch, yaw, roll order.
+- key: dmg
+  type: float
+  default: '0'
+  desc: Contact damage after activation. Zero leaves the brush harmless.
+- key: noise
+  type: string
+  default: ''
+  desc: Optional already precached movement sound. Set a positive wait with it.
+- key: noise1
+  type: string
+  default: ''
+  desc: Optional already precached impact sound for contact with a damageable entity.
+- key: wait
+  type: float
+  default: '0'
+  desc: Seconds between movement sounds. A movement sound with zero wait causes an error. Not a damage
+    cooldown.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: NOANGLECHAIN
+  desc: Follow the owner’s displacement without adding its changes in angle to the brush’s own spin.
+related:
+- func_door
+- func_rotating
+- func_crusher
+- trigger_once
+example: |
+  {
+  "classname" "trigger_once"
+  "target" "start_saw"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_door"
+  "targetname" "start_saw"
+  "netname" "carriage"
+  "spawnflags" "36"
+  "angle" "360"
+  "level" "152"
+  "lip" "8"
+  "speed" "72"
+  "wait" "-1"
+  {
+  ( -80 16 0 ) ( -80 48 0 ) ( -80 16 16 ) wall 0 0 0 1 1 0
+  ( -64 16 0 ) ( -64 16 16 ) ( -64 48 0 ) wall 0 0 0 1 1 0
+  ( -80 16 0 ) ( -80 16 16 ) ( -64 16 0 ) wall 0 0 0 1 1 0
+  ( -80 48 0 ) ( -64 48 0 ) ( -80 48 16 ) wall 0 0 0 1 1 0
+  ( -80 16 0 ) ( -64 16 0 ) ( -80 48 0 ) wall 0 0 0 1 1 0
+  ( -80 16 16 ) ( -80 48 16 ) ( -64 16 16 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_rotating_movechain"
+  "netname" "carriage"
+  "targetname" "start_saw"
+  "avelocity" "0 360 0"
+  "dmg" "10"
+  {
+  ( -104 24 32 ) ( -104 40 32 ) ( -104 24 40 ) wall 0 0 0 1 1 0
+  ( -40 24 32 ) ( -40 24 40 ) ( -40 40 32 ) wall 0 0 0 1 1 0
+  ( -104 24 32 ) ( -104 24 40 ) ( -40 24 32 ) wall 0 0 0 1 1 0
+  ( -104 40 32 ) ( -40 40 32 ) ( -104 40 40 ) wall 0 0 0 1 1 0
+  ( -104 24 32 ) ( -40 24 32 ) ( -104 40 32 ) wall 0 0 0 1 1 0
+  ( -104 24 40 ) ( -104 40 40 ) ( -40 24 40 ) wall 0 0 0 1 1 0
+  }
+  {
+  ( -76 28 32 ) ( -76 36 32 ) ( -76 28 40 ) origin 0 0 0 1 1 0
+  ( -68 28 32 ) ( -68 28 40 ) ( -68 36 32 ) origin 0 0 0 1 1 0
+  ( -76 28 32 ) ( -76 28 40 ) ( -68 28 32 ) origin 0 0 0 1 1 0
+  ( -76 36 32 ) ( -68 36 32 ) ( -76 36 40 ) origin 0 0 0 1 1 0
+  ( -76 28 32 ) ( -68 28 32 ) ( -76 36 32 ) origin 0 0 0 1 1 0
+  ( -76 28 40 ) ( -76 36 40 ) ( -68 28 40 ) origin 0 0 0 1 1 0
+  }
+  }

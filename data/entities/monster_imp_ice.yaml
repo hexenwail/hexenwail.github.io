@@ -1,0 +1,104 @@
+name: monster_imp_ice
+category: monster
+summary: A flying imp that scatters ice shards in a volley.
+body: |
+  The example starts airborne, like the ice imp in `castle4`. Allow 16 units to either side, 36 above the origin and enough space below to dive. A narrow doorway can catch the outer shards of its volley. Cold resistance reduces damage from the ice mace; it is not immunity to all ice attacks.
+
+  For a surprise attack use `gargoyle` instead. An unnamed statue can wake when watched, approached closely or hurt. A named one waits for a player trigger. The stone shell adds 100 health until it breaks. Only the decorative form with `wait` of -1 survives deathmatch startup.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the flying body. A stone start shifts the origin up by 14 units.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '100'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '500'
+  desc: Base experience set at spawn in Hexen II.
+- key: targetname
+  type: string
+  default: ''
+  desc: For a live gargoyle, fire this name from a player trigger to break the stone shell. A name suspends
+    the initial search.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on death. With the unlisted pickup bit (32), also the destination for a carried enemy.
+- key: wait
+  type: float
+  default: '0'
+  desc: Use -1 with gargoyle for a breakable statue that never wakes. Other values are not delays.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: STAND
+  desc: Suppresses the swoop check, not all flight. The imp can still reposition and shoot.
+- bit: '1'
+  value: '2'
+  name: HOVER
+  desc: Start in the air rather than waiting to take off. Leave clearance below the imp.
+- bit: '4'
+  value: '16'
+  name: gargoyle
+  desc: Starts as a pushable stone figure. With wait -1 it stays stone; otherwise it can awaken.
+- bit: '6'
+  value: '64'
+  name: FROZEN
+  desc: Listed in the expansion, but imp startup bypasses the ground monster freeze routine.
+  games:
+  - Portal of Praevus
+related:
+- monster_imp_fire
+- monster_imp_lord
+- trigger_once
+example: |
+  {
+  "classname" "monster_imp_ice"
+  "origin" "1000 976 -568"
+  "angle" "0"
+  "spawnflags" "2"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 16
+- map: romeric2.bsp
+  count: 13
+- map: egypt4.bsp
+  count: 12
+- map: tibet2.bsp
+  count: 11
+- map: castle4.bsp
+  count: 9
+- map: castle5.bsp
+  count: 6
+- map: tibet1.bsp
+  count: 6
+- map: egypt6.bsp
+  count: 5
+- map: monsters.bsp
+  count: 4
+- map: tibet9.bsp
+  count: 4
+- map: egypt5.bsp
+  count: 3
+- map: romeric3.bsp
+  count: 2
+- map: romeric5.bsp
+  count: 2
+- map: romeric7.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 1
+- map: tower.bsp
+  count: 1

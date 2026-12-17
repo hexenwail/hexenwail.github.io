@@ -1,0 +1,78 @@
+name: Ring_Regeneration
+category: item
+summary: Heals one point at a time and saves unused healing for the next injury.
+body: |
+  The ring starts working on pickup, restoring one health point about once a second until the player reaches normal maximum health. Its charge pays for about 150 points of healing. Waiting at full health costs nothing. Another ring replaces the remaining charge with a full reserve.
+
+  Place it before a series of smaller fights rather than as emergency healing in the middle of one. Unlike `item_health`, a player at full health can still take it and fire its targets. The example fires `open_infirmary` on pickup. In deathmatch the ring returns after a minute.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: The floor search starts six units above this point. Without FLOATING, keep a floor within 256
+    units below the start or the pickup is removed.
+- key: angle
+  type: float
+  default: '0'
+  desc: Starting yaw in degrees. Players can collect it from any side.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a killtarget can use to remove the pickup.
+- key: target
+  type: string
+  default: ''
+  desc: Fire matching entities when a player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait after collection before displaying the message, removing entities and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player on collection.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Name to use on the next collection. In Hexen II the first target must be set and delay must be
+    zero.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Keep the pickup suspended six units above its map origin instead of placing it on the floor.
+related:
+- item_health
+- art_HealthBoost
+- Ring_Turning
+example: |
+  {
+  "classname" "Ring_Regeneration"
+  "origin" "96 128 40"
+  "target" "open_infirmary"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: castle4.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: village2.bsp
+  count: 1

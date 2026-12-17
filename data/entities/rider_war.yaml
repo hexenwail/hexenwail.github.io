@@ -1,0 +1,115 @@
+name: rider_war
+category: monster
+summary: A mounted axe thrower who needs a start signal and a wide circuit.
+body: |
+  Give War a `targetname` and fire it from the arena entrance. His normal start only sets up health. The signal schedules movement one second later. Allow the health setup to run first, especially in co-op. The example delays the entrance signal by 1.5 seconds. In `romeric6.bsp` a delayed relay targets both War and a rotating door.
+
+  War turns slowly and picks a new point within 200 horizontal units. Put any `rider_trigger_once` or `rider_trigger_multiple` across the middle of a long approach, not where you hope he will turn.
+
+  Use one network of `rider_path` points. Start at `path_id` 1, give every point a way out and close the loop. A missing start, dead end or broken link can remove the rider. The example assumes an open arena with a floor at Z 0 and room to turn beyond the four points.
+
+  Winning starts a hub intermission and clears puzzle inventory and cross-level triggers. The example uses a named start in the retail destination. Keep that name off local switches: the death sequence can fire it here too.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the horse. Allow a 100 × 100 × 124 collision box and room for the rider above.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. Zero faces east.
+- key: targetname
+  type: string
+  default: ''
+  desc: Required for the start signal. Use a one-shot trigger, not a constantly firing volume.
+- key: map
+  type: string
+  default: ''
+  desc: Destination after the intermission, without maps/ or .bsp.
+- key: target
+  type: string
+  default: ''
+  desc: Targetname of the info_player_start in the destination map. Also used locally on death.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delay in seconds for local death targets, not the map change.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+- key: health
+  type: float
+  default: '6000'
+  desc: Fixed at spawn. Co-op adds 1,000 per counted player, up to four players.
+- key: experience_value
+  type: float
+  default: '2000'
+  desc: Base reward assigned at spawn. The death sequence awards experience to each player.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: TRIGGER_WAIT
+  desc: Used in romeric6.bsp. Clearing the bit does not bypass the need to fire War’s targetname.
+related:
+- rider_path
+- info_player_start
+- trigger_once
+- rider_trigger_multiple
+- rider_trigger_once
+example: |
+  {
+  "classname" "rider_war"
+  "origin" "0 -512 8"
+  "angle" "0"
+  "map" "cath"
+  "target" "riderwar"
+  "targetname" "release_war"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 -512 16"
+  "path_id" "1"
+  "next_path_1" "2"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 512 16"
+  "path_id" "2"
+  "next_path_1" "3"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 512 16"
+  "path_id" "3"
+  "next_path_1" "4"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 -512 16"
+  "path_id" "4"
+  "next_path_1" "1"
+  }
+  {
+  "classname" "trigger_once"
+  "target" "release_war"
+  "delay" "1.5"
+  {
+  ( -112 -800 0 ) ( -112 -784 0 ) ( -112 -800 96 ) wall 0 0 0 1 1 0
+  ( 112 -800 0 ) ( 112 -800 96 ) ( 112 -784 0 ) wall 0 0 0 1 1 0
+  ( -112 -800 0 ) ( -112 -800 96 ) ( 112 -800 0 ) wall 0 0 0 1 1 0
+  ( -112 -784 0 ) ( 112 -784 0 ) ( -112 -784 96 ) wall 0 0 0 1 1 0
+  ( -112 -800 0 ) ( 112 -800 0 ) ( -112 -784 0 ) wall 0 0 0 1 1 0
+  ( -112 -800 96 ) ( -112 -784 96 ) ( 112 -800 96 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric6.bsp
+  count: 1

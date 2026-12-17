@@ -1,0 +1,51 @@
+name: monster_fish
+category: monster
+summary: A small, harmless swimmer that can follow other fish.
+body: |
+  Place each fish entirely underwater. Allow a 20 × 20 × 16 body and open water for turns. Fish pause, pick unobstructed directions and swim in short runs. At the end of a run they look within 100 units for another fish to follow.
+
+  Use separate origins as in this pair. No path or trigger is needed. A lethal hit removes the fish.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Center of the fish, at least 8 units below the surface.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '1'
+  desc: Set by the Hexen II spawn function, replacing a map value.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on death. This is not a patrol route.
+- key: skin
+  type: float
+  default: '0'
+  desc: Spawn forces the bright skin. The darker option in the editor notes is overwritten.
+related:
+- monster_hydra
+- misc_fountain
+example: |
+  {
+  "classname" "monster_fish"
+  "origin" "1096 -104 -96"
+  "angle" "90"
+  }
+  {
+  "classname" "monster_fish"
+  "origin" "1152 -104 -96"
+  "angle" "90"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric7.bsp
+  count: 7
+- map: romeric1.bsp
+  count: 2

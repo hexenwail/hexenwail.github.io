@@ -1,0 +1,88 @@
+name: monster_hydra
+category: monster
+summary: An aquatic hunter that charges, spits and lashes out with tentacles.
+body: |
+  Submerge the entire body in a pool with an open lane toward the player. The runtime box extends 30 units to either side and 24 up and down. Leave more room to turn and approach the surface.
+
+  The hydra waits for a target, then swims after it. Set the initial facing toward the route into the pool. The editor lists land and flight flags, but the hydra uses its own swimming states. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Center of the submerged body.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '125'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '50'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on death. This is not a patrol route.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+- key: yaw_speed
+  type: float
+  default: '5'
+  desc: Initial turning step in degrees. A charge raises it to 8 and finishing the charge resets it to
+    5.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: STAND
+  desc: Does not hold the hydra in place once it sees a target.
+- bit: '1'
+  value: '2'
+  name: HOVER
+  desc: No flying start. The hydra always starts swimming.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: Ignored by the swimming AI.
+- bit: '3'
+  value: '8'
+  name: PLAY_DEAD
+  desc: No dead starting pose or recovery routine.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Does not stop the hydra looking for prey.
+related:
+- monster_fish
+- misc_fountain
+example: |
+  {
+  "classname" "monster_hydra"
+  "origin" "1538 1665 -201"
+  "angle" "225"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 6
+- map: meso3.bsp
+  count: 3
+- map: egypt4.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric4.bsp
+  count: 2
+- map: cath.bsp
+  count: 1

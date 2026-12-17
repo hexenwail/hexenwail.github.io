@@ -1,0 +1,53 @@
+name: weather_dust
+category: brush
+summary: A Portal of Praevus brush that sheds dust from its upper face when disturbed.
+body: |
+  **Use Portal of Praevus for this example.** Hexen II and HexenWorld have an editor entry but the spawn routine is commented out. For visible drifting particles in the base game use `fx_smoke_generator` instead.
+
+  Span the part of a passage that players will touch. The example reaches from floor level to Z 96, so the dust starts overhead. With `count` 100, each eligible touch makes a burst; the brush then ignores touches for 0.2–0.7 seconds. Other trigger volumes do not set it off. For a remote burst, give it a `targetname` and fire it from a relay.
+
+  For dust that starts only after a collapse, set `spawnflags` to 8, name the brush and point a `trigger_activate` at it. Activation enables the brush; it does not itself make dust.
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional name for a remote burst or an activation switch.
+- key: color
+  type: integer
+  default: '285'
+  desc: Particle palette number. Add 256 for the translucent range. Zero selects 285 in the expansion
+    code.
+- key: count
+  type: float
+  default: '50'
+  desc: Chance per attempt in percent, not the number of puffs. Zero selects 50; use 100 for every touch.
+spawnflags:
+- bit: '3'
+  value: '8'
+  name: INACTIVE
+  desc: Suppress bursts until a trigger_activate toggles this named brush on.
+  games:
+  - Portal of Praevus
+related:
+- trigger_activate
+- trigger_relay
+- fx_smoke_generator
+- weather_rain
+example: |
+  {
+  "classname" "weather_dust"
+  "count" "100"
+  "color" "346"
+  {
+  ( -112 48 0 ) ( -112 96 0 ) ( -112 48 96 ) wall 0 0 0 1 1 0
+  ( 112 48 0 ) ( 112 48 96 ) ( 112 96 0 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( -112 48 96 ) ( 112 48 0 ) wall 0 0 0 1 1 0
+  ( -112 96 0 ) ( 112 96 0 ) ( -112 96 96 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( 112 48 0 ) ( -112 96 0 ) wall 0 0 0 1 1 0
+  ( -112 48 96 ) ( -112 96 96 ) ( 112 48 96 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

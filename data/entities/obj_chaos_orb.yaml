@@ -1,0 +1,86 @@
+name: obj_chaos_orb
+category: point
+summary: Eidolon’s destructible power source. Reveal it on a lift as he grows.
+body: |
+  Use this with the [monster_eidolon setup](/reference/monster_eidolon/), not as a standalone breakable. Eidolon finds the first orb by class and supplies its sounds. Keep it hidden until he fires `raise_orb`. The boss can recover damage while the orb lives; destroying it resets his health for the final fight and starts another roar. Ordinary lightning damage skips both him and the orb.
+
+  Cut a central pit just wider than the example lift. Put its floor below Z −208 and keep the shaft clear to Z 0. Give the door and orb the same unique `netname`, with the door earlier in the entity list. The orb attaches to the first match. The door travels up 176 units (184 minus an 8-unit lip), carrying the orb from the pit to floor level. Use a floor texture from your WAD. The door’s `targetname`, not its `netname`, matches Eidolon’s `target`.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the orb, at the initial height of the platform top. Its box is 96 × 96 × 123.
+- key: netname
+  type: string
+  default: ''
+  desc: Movement link. Share only with the supporting mover; this is not how the boss finds the orb.
+- key: health
+  type: float
+  default: '2000'
+  desc: Fixed on spawn. Expose it to player fire after the first phase.
+- key: dmg
+  type: float
+  default: '200'
+  desc: Base blast damage on destruction. Set to 200 at spawn; leave players room to back away.
+- key: target
+  type: string
+  default: ''
+  desc: Optional local event on destruction, separate from the lift input.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to delay that target, not the boss’s reaction.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: JEAN
+  desc: Unused. Does not attach the orb to a mover.
+- bit: '1'
+  value: '2'
+  name: LUC
+  desc: Unused. Does not alter damage or health.
+- bit: '2'
+  value: '4'
+  name: PICARD
+  desc: Unused. Does not select an owner.
+related:
+- monster_eidolon
+- light_thunderstorm
+- func_door
+- rider_path
+example: |
+  {
+  "classname" "func_door"
+  "targetname" "raise_orb"
+  "netname" "orb_lift"
+  "angle" "-1"
+  "level" "184"
+  "lip" "8"
+  "wait" "-1"
+  {
+  ( -80 -80 -208 ) ( -80 80 -208 ) ( -80 -80 -176 ) floor 0 0 0 1 1 0
+  ( 80 -80 -208 ) ( 80 -80 -176 ) ( 80 80 -208 ) floor 0 0 0 1 1 0
+  ( -80 -80 -208 ) ( -80 -80 -176 ) ( 80 -80 -208 ) floor 0 0 0 1 1 0
+  ( -80 80 -208 ) ( 80 80 -208 ) ( -80 80 -176 ) floor 0 0 0 1 1 0
+  ( -80 -80 -208 ) ( 80 -80 -208 ) ( -80 80 -208 ) floor 0 0 0 1 1 0
+  ( -80 -80 -176 ) ( -80 80 -176 ) ( 80 -80 -176 ) floor 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "obj_chaos_orb"
+  "origin" "0 0 -176"
+  "netname" "orb_lift"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: eidolon.bsp
+  count: 1

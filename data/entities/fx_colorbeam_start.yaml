@@ -1,0 +1,80 @@
+name: fx_colorbeam_start
+category: point
+summary: Projects a harmless coloured ray in Portal of Praevus.
+body: |
+  **Use Portal of Praevus.** Hexen II and HexenWorld list the pair in their editor comments but the spawn functions are commented out. Their damaging sunbeam and lightning pairs are not safe substitutes for a decorative effect.
+
+  Place this point in front of a lens, give the opposite lens an `fx_colorbeam_end` and keep the line between them clear. Walking through the ray does not fire anything. The example uses a separate touch brush to light a blue beam for three seconds. To pulse automatically, remove `STARTOFF` and set a positive `wait`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Source of the stream. Leave more than 15 units between points.
+- key: target
+  type: string
+  default: ''
+  desc: Required. Match the targetname of the fx_colorbeam_end. The first match supplies the endpoint.
+- key: targetname
+  type: string
+  default: ''
+  desc: Incoming signal for a triggered burst. A name by itself does not prevent automatic firing.
+- key: wait
+  type: float
+  default: '5'
+  desc: 'Positive: seconds until the first automatic burst and between bursts. Zero becomes 5. Use -1
+    for one burst per signal.'
+- key: lifespan
+  type: float
+  default: '0'
+  desc: Seconds to keep refreshing the stream at 0.2-second intervals. Zero sends a single pulse.
+- key: color
+  type: integer
+  default: '0'
+  desc: 'Beam skin: 0 red, 1 blue, 2 green, 3 white or 4 yellow. Not a palette entry.'
+- key: noise
+  type: string
+  default: ''
+  desc: The colour beam sends no sound for either editor choice. Use sound_maker on the same signal for
+    a cue.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: STARTOFF
+  desc: Wait for the first signal. A positive wait then repeats the effect; this is not an on/off toggle.
+related:
+- fx_colorbeam_end
+- trigger_once
+- sound_maker
+- weather_sunbeam_start
+example: |
+  {
+  "classname" "fx_colorbeam_start"
+  "origin" "-104 96 64"
+  "target" "blue_lens"
+  "targetname" "show_blue"
+  "color" "1"
+  "lifespan" "3"
+  "wait" "-1"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "fx_colorbeam_end"
+  "origin" "104 96 64"
+  "targetname" "blue_lens"
+  }
+  {
+  "classname" "trigger_once"
+  "target" "show_blue"
+  {
+  ( -112 48 0 ) ( -112 64 0 ) ( -112 48 96 ) wall 0 0 0 1 1 0
+  ( 112 48 0 ) ( 112 48 96 ) ( 112 64 0 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( -112 48 96 ) ( 112 48 0 ) wall 0 0 0 1 1 0
+  ( -112 64 0 ) ( 112 64 0 ) ( -112 64 96 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( 112 48 0 ) ( -112 64 0 ) wall 0 0 0 1 1 0
+  ( -112 48 96 ) ( -112 64 96 ) ( 112 48 96 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
