@@ -20,7 +20,7 @@ categories:
 entries:
   - id: hexenwail
     category: engines
-    name: Hexenwail
+    name: Hexenwail — Windows x86-64 ZIP
     version: "0.8.1.3"
     author: bobberb
     date: "2026-12-17"
@@ -28,15 +28,59 @@ entries:
     license: GPL-2.0-or-later
     essential: true
     desc: >
-      A GL 4.3 / SDL3 modernization of uHexen2 for current PCs and the Steam Deck: render
-      scale, display presets, gamepads, and a browser build. Checksum is for the Windows
-      64-bit zip; the Linux zip, AppImage and Flatpak are on the release page, each listed
-      in its SHA256SUMS.
+      Extract the ZIP and keep the DLLs and gamecode folder beside hexenwail.exe.
+      For the free demo, run get_demo.cmd in a fresh folder. Requires OpenGL 4.3.
     sha256: "9fe90d4be42691f530e29081df9c9d43b2cdb50b8fab4f4ab4b8a84f842c9f67"
     primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.3/hexenwail-0.8.1.3-windows-x86_64.zip"
-    mirrors:
+    mirrors: &hexenwail_sources
       - {label: "GitHub release page", url: "https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.3"}
       - {label: "SHA256SUMS", url: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.3/SHA256SUMS"}
+  - id: hexenwail-linux
+    category: engines
+    name: Hexenwail — Linux x86-64 ZIP
+    version: "0.8.1.3"
+    author: bobberb
+    date: "2026-12-17"
+    size: "21.3 MB"
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      Extract into your game folder. For the free demo, run ./linux-x86_64/get_demo.sh
+      from the unpack directory. This release needs glibc 2.43 or newer. On older
+      systems, use the Flatpak below.
+    sha256: "91a7428fce15beffbaeb146986b2a38017f810521d53a0a2d8e8330f6635c0ba"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.3/hexenwail-0.8.1.3-linux-x86_64.zip"
+    mirrors: *hexenwail_sources
+  - id: hexenwail-appimage
+    category: engines
+    name: Hexenwail — Linux x86-64 AppImage
+    version: "0.8.1.3"
+    author: bobberb
+    date: "2026-12-17"
+    size: "12.7 MB"
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      Run chmod +x on the file, then launch it with --get-demo to fetch the free demo.
+      Like the Linux ZIP, this build needs glibc 2.43 or newer.
+    sha256: "1a4caeef2172b7aa4940310ecdf9bfb38b7e6a6e23100185e9111e55b67cc0e7"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.3/hexenwail-0.8.1.3-x86_64.AppImage"
+    mirrors: *hexenwail_sources
+  - id: hexenwail-flatpak
+    category: engines
+    name: Hexenwail — Linux x86-64 Flatpak
+    version: "0.8.1.3"
+    author: bobberb
+    date: "2026-12-17"
+    size: "7.1 MB"
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      A local bundle, not a Flathub listing. Install with flatpak install --user
+      followed by the filename. Flatpak supplies a separate runtime.
+    sha256: "ee9685c33827c97cb2441103e30ecc85526a5e7154fa81ed8d7bf91abe572ece"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.3/hexenwail-0.8.1.3.flatpak"
+    mirrors: *hexenwail_sources
   - id: uhexen2
     category: engines
     name: "uHexen2 (Hammer of Thyrion)"
@@ -230,7 +274,7 @@ entries:
       (siege.tgz) includes four maps, the game code and a guide. It still needs
       Hexen II and HexenWorld. The date is the SourceForge upload.
     sha256: "00e0fe0cc41ed26c2af230f3cfb36d38a577fffc42436a597703827f9548c004"
-    primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/siege.tgz/download"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/HoT%20-%20Other%20content/hexenworld%20mods/siege.tgz"
     mirrors:
       - {label: "Hammer of Thyrion (download folder)", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/"}
 

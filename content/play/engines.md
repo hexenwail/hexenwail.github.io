@@ -22,8 +22,7 @@ The rest of this page installs Hexenwail. The other engines carry their own inst
 
 ## Windows
 
-1. Download `hexenwail-<version>-windows-x86_64.zip` from the
-   [releases page](https://github.com/hexenwail/hexenwail/releases).
+1. Download the [Windows x86-64 ZIP](/files/#hexenwail).
 2. Extract it into your Hexen II folder, the one that holds `data1`. It does not replace
    anything: Raven's `glh2.exe` stays where it is. Keep the bundled DLLs and the `gamecode`
    folder beside `hexenwail.exe`.
@@ -47,14 +46,13 @@ newer. Run `getconf GNU_LIBC_VERSION` in a terminal. If the version is older
 
 Pick one:
 
-- **AppImage**: one file. `chmod +x` it and put it in your Hexen II folder, beside `data1`,
+- [**AppImage**](/files/#hexenwail-appimage): one file. `chmod +x` it and put it in your Hexen II folder, beside `data1`,
   or keep the game data in `~/.hexen2/data1/`. `--get-demo` fetches the free demo.
-- **Flatpak**: download the `.flatpak` from the
-  [latest release](https://github.com/hexenwail/hexenwail/releases/latest) and run
+- [**Flatpak**](/files/#hexenwail-flatpak): download the `.flatpak` and run
   `flatpak install` followed by the filename. Put `data1/` and `portals/` under
   `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/`. Hexenwail is not on Flathub:
   install the next bundle the same way, including `--user` if you used it originally.
-- **Zip**: `hexenwail-<version>-linux-x86_64.zip`, extracted into your Hexen II folder. The
+- [**ZIP**](/files/#hexenwail-linux): `hexenwail-<version>-linux-x86_64.zip`, extracted into your Hexen II folder. The
   engine is `linux-x86_64/bin/hexenwail`; start it from the Hexen II folder,
   `./linux-x86_64/bin/hexenwail`, because it reads game data from the folder it is started
   in, not the one it sits in (or pass `-basedir <folder>`).
@@ -62,7 +60,7 @@ Pick one:
 All three need an OpenGL 4.3 driver and the usual desktop libraries (X11 or Wayland, audio).
 
 **Free demo with the Linux ZIP:** download the
-[Linux x86-64 ZIP](/files/#hexenwail) and extract it into a new folder.
+[Linux x86-64 ZIP](/files/#hexenwail-linux) and extract it into a new folder.
 Open a terminal in that folder, where you can see `linux-x86_64`, and run:
 
 ```sh

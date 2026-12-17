@@ -3,9 +3,12 @@
 
 Run: python3 scripts/test_check_links.py
 """
+import hashlib
+from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
 import os
 import tempfile
+import threading
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -203,6 +206,58 @@ class Downloads(unittest.TestCase):
         for suffix in ("", "#download"):
             with self.subTest(suffix=suffix):
                 self.assertTrue(self.check(mirrors=[{"url": self.entry["primary"] + suffix}]))
+
+
+class DownloadSweep(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_HEAD(self):
+                self.send_error(405)
+
+            def do_GET(self):
+                if self.path == "/blocked":
+                    self.send_error(403)
+                    return
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"<html>moved</html>" if self.path == "/page" else b"archive")
+
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        cls.root = f"http://127.0.0.1:{server.server_port}"
+        thread = threading.Thread(target=server.serve_forever, args=(0.01,))
+        thread.start()
+        cls.addClassCleanup(server.server_close)
+        cls.addClassCleanup(thread.join)
+        cls.addClassCleanup(server.shutdown)
+
+    def setUp(self):
+        cl.fails.clear()
+        cl.warns.clear()
+        self.addCleanup(cl.fails.clear)
+        self.addCleanup(cl.warns.clear)
+        self.entry = dict(primary=self.root + "/file", mirrors=[{"url": self.root + "/source"}],
+                          sha256=hashlib.sha256(b"archive").hexdigest().upper())
+
+    def test_primary_matches_and_fallback_refuses_head(self):
+        cl.check_external(None, {"entries": [self.entry]})
+        self.assertEqual(cl.fails, [])
+        self.assertIn("HEAD refused", cl.warns[0])
+
+    def test_html_success_is_not_the_archive(self):
+        cl.check_external(None, {"entries": [self.entry | {"primary": self.root + "/page"}]})
+        self.assertIn("expected SHA-256", cl.fails[0])
+
+    def test_refused_download_is_a_failure(self):
+        cl.check_external(None, {"entries": [self.entry | {"primary": self.root + "/blocked"}]})
+        self.assertIn("HTTP 403", cl.fails[0])
+
+    def test_two_versions_cannot_share_a_url_with_different_hashes(self):
+        cl.check_external(None, {"entries": [self.entry | {"sha256": "0" * 64}, self.entry]})
+        self.assertIn("conflicting SHA-256", cl.fails[0])
 
 
 if __name__ == "__main__":
