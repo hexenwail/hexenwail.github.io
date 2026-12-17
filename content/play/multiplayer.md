@@ -78,6 +78,7 @@ These HexenWorld packages already include `hw/pak4.pak`.
 | Platform | Downloads | Client (OpenGL or software) |
 |---|---|---|
 | Linux x86-64 | [Base TGZ](/files/#uhexen2-linux) **and** [HexenWorld TGZ](/files/#uhexen2-hw-linux) | `./glhwcl` or `./hwcl` |
+| Linux 32-bit x86 | [Base TGZ](/files/#uhexen2-linux-i586) **and** [HexenWorld TGZ](/files/#uhexen2-hw-linux-i586) | `./glhwcl` or `./hwcl` |
 | Windows x86-64 | [Base ZIP](/files/#uhexen2) **and** [HexenWorld ZIP](/files/#uhexen2-hw) | `glhwcl.exe` or `hwcl.exe` |
 | Windows 32-bit | [Base ZIP](/files/#uhexen2-win32) **and** [HexenWorld ZIP](/files/#uhexen2-hw-win32) | `glhwcl.exe` or `hwcl.exe` |
 | Mac OS X | [One ZIP](/files/#uhexen2-macos) (untested on current macOS) | `HexenWorld Client gl.app` or `HexenWorld Client.app` |
