@@ -25,7 +25,7 @@ categories:
   - id: patches
     name: Game data, patches & utilities
     blurb: >
-      The free Hexen II demo, HexenWorld data, small fixes, soundfonts and config bundles.
+      The free Hexen II demo, Hammer of Thyrion updates, HexenWorld data and a MIDI soundfont.
 
 packs:
   - map: fortress-of-four-doors
@@ -727,6 +727,26 @@ entries:
     mirrors:
       - {label: "SourceForge: demo packages and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2Demo-Nov.1997/"}
       - {label: "Activision sublicense (text)", url: "https://github.com/hexenwail/hexenwail/blob/0.8.1.3/assets/demo/HEXEN2_DEMO_LICENSE.txt"}
+
+  - id: hot-gamedata
+    guide: "download/#game-data"
+    category: patches
+    name: Hammer of Thyrion game data update
+    version: "1.29b"
+    author: "Raven Software and Hammer of Thyrion contributors"
+    date: "2018-05-31"
+    bytes: 3703272
+    license: "No separate redistribution terms in the archive"
+    essential: false
+    desc: >
+      Compiled gamecode, map fixes, configs and patch data for existing
+      installations. Not a game installer. No engine, retail PAKs or
+      HexenWorld pak4.pak. The 1.5.9 binaries already ship the matching code.
+    sha256: "a1ac5f4df654b1cca692f858c2e4bb70cfdc3e2504e9462a1635a49137963ff6"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/gamedata-1.29b/gamedata-all-1.29b.tgz"
+    mirrors:
+      - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/gamedata-all-1.29b.tgz"}
+      - {label: "SourceForge: release notes and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/gamedata-1.29b/"}
 
   - id: hexenworld-pakfiles
     category: patches
