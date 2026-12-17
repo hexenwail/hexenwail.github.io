@@ -503,7 +503,7 @@ def _check_discord_invite(url: str, path: str) -> None:
             fail(f"{url}: Discord invite expired at {expires}")
 
 
-def _map_downloads(directory):
+def _map_records(directory):
     """Read only the YAML front matter, not links or examples in the page body."""
     try:
         import yaml  # type: ignore
@@ -532,6 +532,12 @@ def _map_downloads(directory):
         if not isinstance(mirrors, list):
             fail(f"{path}: download.mirrors must be a list")
             continue
+        yield path, download
+
+
+def _map_downloads(records):
+    for path, download in records:
+        mirrors = download.get("mirrors", [])
         # Map sizes are display text. Only exact byte counts bound the read.
         exact = re.fullmatch(r"([0-9]+(?:,[0-9]{3})*) bytes", str(download.get("size", "")))
         size = int(exact[1].replace(",", "")) if exact else None
@@ -664,7 +670,38 @@ def _check_hexenwail_release(files_yaml):
         return manifest, expected
 
 
-def _check_release_sums(url, response, expected):
+def _check_site_sums(public, files_yaml, records):
+    expected = {}
+
+    def include(entry):
+        primary = entry.get("primary")
+        digest = entry.get("sha256")
+        if not _web_url(primary) or not isinstance(digest, str):
+            fail("direct download needs a public HTTP(S) URL and SHA-256")
+            return
+        name = entry.get("filename") or posixpath.basename(unquote(urlsplit(primary).path))
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+ -]*", name):
+            fail("expected a plain download filename")
+        elif name in expected and expected[name] != digest.lower():
+            fail(f"{name}: conflicting SHA-256 checksums")
+        else:
+            expected[name] = digest.lower()
+
+    for entry in files_yaml.get("entries", []):
+        include(entry)
+    for _, entry in records:
+        if entry.get("file", True) is True:
+            include(entry)
+
+    path = Path(public) / "files/sha256sums.txt"
+    try:
+        with path.open("rb") as fh:
+            _check_sums(path, fh, expected, exact=True)
+    except OSError as exc:
+        fail(f"{path}: {exc.strerror}")
+
+
+def _check_sums(url, response, expected, *, exact=False):
     # Check the file a player uses with sha256sum -c, not just its URL.
     limit = 64 * 1024
     body = response.read(limit + 1)
@@ -684,6 +721,9 @@ def _check_release_sums(url, response, expected):
             fail(f"{url}:{n}: duplicate checksum for {name}")
             return
         sums[name] = digest.lower()
+    if exact:
+        for name in sorted(sums.keys() - expected.keys()):
+            fail(f"{url}: unexpected checksum for {name}")
     for name, digest in expected.items():
         if name not in sums:
             fail(f"{url}: missing checksum for {name}")
@@ -779,7 +819,7 @@ def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums
                     if u in downloads or u in listings:
                         fail(f"{u}: checksum list cannot also be a download or server list")
                     else:
-                        _check_release_sums(u, response, expected)
+                        _check_sums(u, response, expected)
                     continue
                 if u in listings and u in downloads:
                     fail(f"{u}: a server list cannot also be a file download")
@@ -843,12 +883,17 @@ def main() -> int:
 
     n_alias = check_aliases(args.public, oldlinks_yaml, base_path)
     n_dl = check_downloads(files_yaml)
+    records = _map_records("content/maps")
+    if args.external:
+        records = list(records)  # Also needed by the network sweep.
+    if files_yaml:
+        _check_site_sums(args.public, files_yaml, records)
     n_ver = check_verified(community_yaml, args.max_age)
     n_ext = 0
     if args.external:
         release_sums = _check_hexenwail_release(files_yaml) if files_yaml else None
         n_ext = int(bool(files_yaml))  # latest-release API
-        n_ext += check_external(community_yaml, files_yaml, _map_downloads("content/maps"),
+        n_ext += check_external(community_yaml, files_yaml, _map_downloads(records),
                                 release_sums=release_sums, directory_links=_directory_links(args.public))
 
     print(f"routes:            {len(routes)}")

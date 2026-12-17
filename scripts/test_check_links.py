@@ -291,6 +291,30 @@ class Downloads(unittest.TestCase):
                 self.assertIn("bytes", self.check(bytes=invalid)[0])
         self.assertIn("boolean", self.check(mirrors=[{"url": HOST + "/copy", "file": "true"}])[0])
 
+    def test_site_checksums_cover_direct_files_once_and_only_those_files(self):
+        digest = self.entry["sha256"].lower()
+        files = {"entries": [self.entry, self.entry | dict(primary=HOST + "/download.php?id=2",
+                                                            filename="second pack.zip")]}
+        maps = [("shared.md", self.entry), ("map.md", dict(primary=HOST + "/map.zip", sha256=digest)),
+                ("page.md", dict(primary=HOST + "/home", file=False, sha256=digest))]
+        with tempfile.TemporaryDirectory() as public:
+            path = Path(public) / "files/sha256sums.txt"
+            path.parent.mkdir()
+
+            def check(*names):
+                cl.fails.clear()
+                path.write_text("".join(f"{digest}  {name}\n" for name in names), encoding="utf-8")
+                cl._check_site_sums(public, files, maps)
+                return cl.fails
+
+            names = ["game.zip", "second pack.zip", "map.zip"]
+            self.assertEqual(check(*names), [])
+            self.assertIn("missing checksum for map.zip", check(*names[:-1])[0])
+            self.assertIn("unexpected checksum for home", check(*names, "home")[0])
+            self.assertIn("duplicate checksum", check(*names, "game.zip")[0])
+            maps[1][1]["sha256"] = "f" * 64
+            self.assertIn("incorrect SHA-256 for map.zip", check(*names)[0])
+
     def test_future_check_cannot_hide_a_stale_record(self):
         cl.check_verified({"servers": [{"name": "test", "verified": "9999-01-01"}]}, 90)
         self.assertIn("future", cl.fails[0])
@@ -656,7 +680,7 @@ class MapSweep(unittest.TestCase):
 
     def sweep(self, body=b"archive", files=None, community=None):
         with patch.object(cl.urllib.request, "urlopen", side_effect=lambda *a, **kw: BytesIO(body)) as fetch:
-            cl.check_external(community, files, cl._map_downloads(self.maps))
+            cl.check_external(community, files, cl._map_downloads(cl._map_records(self.maps)))
         return [(c.args[0].get_method(), c.args[0].full_url) for c in fetch.call_args_list]
 
     def test_shared_archive_keeps_file_checks_across_catalogues(self):
