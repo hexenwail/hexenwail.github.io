@@ -1,11 +1,11 @@
 ---
 title: "Walkthroughs"
-description: "Walkthroughs for Blackmarsh and Mazaera, from the Mill Key to the Well of Souls, plus guides to every hub of Hexen II and Portal of Praevus."
+description: "Walkthroughs for Blackmarsh, Mazaera and Thysis, from the Mill Key to Pestilence's Lair, plus guides to every hub of Hexen II and Portal of Praevus."
 aliases: ["/play/secrets/"]
 weight: 70
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Castle Key through Mazaera: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3 and clues in Strings.txt; not a playthrough"
+verifiedAgainst: "Castle Key through Thysis: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2 and clues in Strings.txt; not a playthrough"
 ---
 
 A hub is a group of levels you can travel between. If a door asks for something
@@ -15,7 +15,8 @@ portals in the game to keep your progress.
 
 Jump to [the castle gates](#blackmarsh-getting-into-the-castle),
 [inside the castle](#blackmarsh-inside-the-castle), [Mazaera](#mazaera),
-[guides by hub](#hexen-ii-by-hub) or [Portal of Praevus](#portal-of-praevus).
+[Thysis](#thysis), [guides by hub](#hexen-ii-by-hub) or
+[Portal of Praevus](#portal-of-praevus).
 
 ## Blackmarsh: getting into the castle
 
@@ -235,6 +236,152 @@ or the [Bridge of Stars](#bridge-of-stars).
    lava. After killing him, press Fire at the ending message to continue to
    Thysis, in the **Temple of Horus (`egypt1`)**.
 
+## Thysis: the two crowns {#thysis}
+
+The Temple of Horus is your crossroads. Open it with the **Eye of Horus**,
+then collect four jars for the boat in the [Palace](#scarab-and-first-jar):
+one there, one in the [Ancient Temple](#ancient-temple) and two in the
+[Pyramid](#pyramid-of-anubis). The boat takes you to the [Lower Crown and
+the sundial](#lower-crown). Set the time there before going after the
+[Upper Crown and Pestilence](#upper-crown).
+
+### The Eye of Horus
+
+1. **Temple of Horus (`egypt1`).** Go left at the inscriptions inside the
+   temple, then left at the Pharaoh statue. Descend to the obelisk and go
+   under the balcony to a small pyramid. Jump against the ankh on the right
+   wall. Crouch inside and push the right wall back to find the **Eye**.
+   Press the button behind it to stop the snake trap and open the way down.
+2. **Key of Anubis.** Cross the red bridge to the locked door. Turn around,
+   look down to the right and drop onto the beam with mana. Break the cracked
+   wall for the key. Drop to the bottom and take the blue teleporter. Cross
+   the bridge again and unlock the **Chamber of the Sun**. Remember this
+   door: the Staff will be here later.
+3. **Ankh platform.** Take the teleporter inside, drop from the amulet ledge
+   and follow the new passage to the jackal bust. Walk up to it to place
+   the Eye. Exit through the bars and climb through the other gate. As you
+   enter the room with two pedestals, the Palace is on the left, the Pyramid
+   straight ahead and the Temple of Nefertum on the right.
+
+### The Scarab of Time and Qebhsenuef {#scarab-and-first-jar}
+
+1. **Palace of the Pharaoh (`egypt4`).** Before going upstairs, press the
+   small button by the right pipe and jump in. Break the submerged box on
+   the left of the pool for the **Scarab of Time**.
+2. **Twin statues.** Swim through the underwater bird mural. Break the
+   cracked wall on the left below the waterline. Take the first right up
+   to the red wall, then step on the plate behind the statues. **This opens
+   the jar room.** Swim back through the crack and this time go straight
+   to the blue teleporter.
+3. **Pharaoh's Key.** Go upstairs and take the right door. Keep off the
+   carpet between the statues. Jump against the button on the left pillar
+   by the throne and go underneath the throne for the key.
+4. **Qebhsenuef Canopic Jar.** Unlock the bedroom across the hall. Shoot the
+   scarab above the bath and descend to the boat. Take the left door, climb
+   the ramps and smash the vases overlooking the twin statues. Carry the jar
+   down to the matching face of the pedestal by the boat. Return to Horus.
+
+### The Guardian Key and Imsethy {#ancient-temple}
+
+1. **Temple of Nefertum (`egypt3`).** Follow the ruined hall to the outdoor
+   ramps. Climb either one and take the blue teleporter on the right. At the
+   Wheel of Ages, approach the wall about the lost Scarab, not the center of
+   the wheel. Go through the opening on the right to the Time Portal of Set.
+2. **Ancient Temple of Nefertum (`egypt2`).** Down the first ramp, break
+   the cracked yellow wall on the left where the passage was blocked in the
+   present. Drop down, turn left facing the statue and pass the four snakes.
+   Climb to the barred jar and press the button to open the approach from
+   the other side. Go back to the snakes and take the new portal.
+3. **The Shrine of Naos (`egypt7`).** Smash the vases and step on the
+   exposed plate. Climb through the sarcophagus to the blue teleporter.
+   Descend to the seated statue and press between its feet. In the room
+   with a small building, look along the far wall for a raised panel in the
+   painting. Press it and ride the lift inside the building. Teleport to
+   the statue's lap for the **Guardian Key**.
+4. **Rough Cut Gem.** Return to the Ancient Temple. Near the four snakes,
+   push the wall by the statue where you first dropped down. Follow the
+   main hall outside, climb a ramp and take the **left** corridor to the
+   locked bird door. Press the button inside the right coffin to stop the
+   fire. Climb onto the other coffin, hit the button under the beam and
+   climb back on for the gem. **Take it before leaving for the jar.**
+5. **Imsethy Canopic Jar.** Save before the nine plates. Facing the jar,
+   step on **one plate per row**, nearest row first. Try **middle, right,
+   right**. The other possible paths are **left, left, middle** and
+   **right, middle, left**. Let each plate sink before moving. If you're
+   teleported outside, reload and try another path. Jumping straight to
+   the jar won't bypass the trap.
+6. **Ancient wheel.** Take the jar and go through the bars back to the
+   snakes. Return to the temple ramps and take the blue teleporter. Press
+   the eye button until the wheel reads **Hippopotamus**. Step back between
+   presses. Facing the wheel from the button, hit the scarab on the right
+   wall and take the portal back to the present. Leave the ruined temple
+   for Horus.
+
+### The Pyramid of Anubis: Hapy and Duamutef {#pyramid-of-anubis}
+
+1. **Dark Pharaoh's Scepter (`egypt5`).** From the entrance, jump across
+   the pillars to the mural above the ramp. Go through and skirt the red
+   carpet: it drops you onto spikes. Facing the floating scepter, push the
+   bloody handprint on the right wall. Press the ankh down the passage,
+   then collect the lowered scepter and return to the entrance.
+2. **Serpent's Eye Gem.** Go down the ramp through the door and turn left.
+   Approach the bars on the way to the snake fountain. Inside, put the
+   Rough Cut Gem in front of the square pillar. Press a button on each of
+   its four sides, then jump to **pick up the cut gem**.
+3. **Hapy Canopic Jar.** Turn left out of the cutting room and take the
+   door on the left down the hall. Approach the pedestal to raise the
+   bridge. Cross to wake the cobra, back away and kill it. Collect the jar
+   where it stood.
+4. **Coffin passage.** Take the hall to the right of the snake fountain.
+   Climb the sand to the ledge behind the coffin. Facing the statue, press
+   **middle** (its legs), **left**, then **right** (by the sand). Drop
+   through the coffin, turn left twice and go upstairs. Let the beam across
+   the pit break under you.
+5. **Duamutef Canopic Jar.** Push a barrel onto each of the two plates.
+   Through the door, climb to the jackal bust in the light. Approach it
+   with the scepter, then climb the new ramp beyond it. Take the jar on
+   the left. Past the bars, walk through the painted woman at the left
+   edge of the mural. Climb the stairs and push the handprint to return
+   to the fountain. Head back to Horus.
+
+### The boat, the sundial and the Lower Crown {#lower-crown}
+
+1. **Palace.** Return through the bedroom to the boat. Walk around the
+   pedestal to place the remaining jars. If the boat isn't ready, check
+   each face for the name of the missing jar. Board the boat and ride to
+   the stairs. Take the **red** portal. Blue takes you back to the jars.
+2. **Temple of Light (`egypt6`).** Go right upstairs and drop into the pit
+   around the central tower. Through the arch, go up the left ramp to a
+   trench. Climb the little steps on the right at its end and throw the
+   switch. Back in the trench, one passage leads to the **Key of Ra** by
+   a statue. Take the other back through the wall to the entrance stairs.
+3. **Noon.** Upstairs, go around the pit and down the far ramp to unlock
+   the Sun Door. Press the sundial button, backing off between presses.
+   Stop at **12 o'clock**. This frees the Staff back in Horus.
+4. **Lower Crown.** Follow the ramps down on the right to the bars until
+   you hear a door open above you. Return to the pit without pressing the
+   sundial again. Jump into the opening in the central tower and drop to
+   the crown. Take the blue teleporter, return to the Palace and use its
+   blue teleporter to get back to the boat. Retrace your steps to Horus.
+
+### The Upper Crown and Pestilence {#upper-crown}
+
+1. **Staff of Nefertum.** Return to the small pyramid and cross the red
+   bridge. Approach the sealed door inside the Chamber of the Sun. Take
+   the Staff when the wall breaks and teleport back toward the ankh.
+2. **Upper Crown.** In the **present-day** Temple of Nefertum (`egypt3`),
+   walk onto the wheel to place the Staff. Press the revealed button until
+   you reach **Isis**, two steps past Gemini. Wait for the crown to appear
+   across the wheel and collect it.
+3. **Temple of Horus.** Approach both pedestals to return the crowns.
+   Save before the red portal below. Wait for the ankh platform to descend,
+   then jump forward into the lower hall before it carries you back up.
+4. **Pestilence's Lair (`rider2c`).** Move into the arena and circle the
+   obelisk to dodge the boar's charge. Grab supplies in the passage behind
+   the entrance, but keep moving: the flies can follow you in. Kill
+   Pestilence and press Fire at the ending message to enter Septimus in
+   **The Hall of Heroes (`romeric1`)**.
+
 ## Hexen II by hub
 
 The links below go to **Alex Fung's Game Guide for Assassins**. The puzzle
@@ -247,10 +394,10 @@ locations apply to all four classes. If a weapon or combat tactic doesn't match
 - [Mazaera](https://alexfung.info/favorite/game/hexen22.htm) — For more help
   with the moving platforms, see the Test of Fire. For a route that takes
   Earth before Air, see [Lord Zero's guide, section 9.2.4](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176).
-- [Thysis](https://alexfung.info/favorite/game/hexen23.htm) — Bring both crowns
-  to the Temple of Horus. The Upper Crown is in the Temple of Nefertum (`egypt3`),
-  **not** the Ancient Temple of Nefertum (`egypt2`). The Lower Crown is in the
-  Temple of Light (`egypt6`).
+- [Thysis](https://alexfung.info/favorite/game/hexen23.htm) — See the Gemini
+  Pool for the hidden route behind the twin statues. For more on avoiding
+  the carpet trap while getting the scepter, see
+  [Lord Zero's guide, section 9.3.4.9](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176).
 - [Septimus](https://alexfung.info/favorite/game/hexen24.htm) — For the two bars,
   visit Gardens of Athena (`romeric2`) for gold and Forum of Zeus (`romeric3`)
   for silver. Both connect to the Hall of Heroes.
