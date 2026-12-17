@@ -2,7 +2,7 @@
 title: "Preservation policy"
 description: "What we mirror, what we only link, and how we credit it."
 weight: 10
-updated: "2026-08-13"
+updated: "2026-12-17"
 ---
 
 Preservation done carelessly is just copying other people's work onto your own domain. The
@@ -28,7 +28,14 @@ rather than returning a 404.
 
 ## Permission log
 
-| Work | Author | Status | Date |
-|---|---|---|---|
-| Mapping tips &amp; tricks | Inky | Request sent | 2026-08-13 |
-| Brian Raffel interview | Inky | Request sent | 2026-08-13 |
+The earlier log recorded requests on 13 August 2026 for Inky's mapping tips
+and Brian Raffel interview. We have no confirmation that those messages were
+sent. Neither entry is a grant of permission.
+
+| Work | Author | Status |
+|---|---|---|
+| Mapping tips &amp; tricks | Inky | Link only; request unconfirmed |
+| Brian Raffel interview | Inky | Link only; request unconfirmed |
+| Kevin Schilder and Degorram interviews | Inky | Link only; no permission recorded |
+
+To correct a credit, document a grant or ask for removal, [contact the site](/contribute/).

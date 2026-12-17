@@ -92,8 +92,8 @@ unless something tests it.
 
 ## Why it is built this way
 
-Two Hexen II community hubs have died: Raven's official hexenworld.com (dynamic; absorbed
-into GameSpy in 2002, gone) and hexenworld.org (WordPress; offline since ~March 2025). The
+Two Hexen II community hubs have died: Raven's official hexenworld.com (redirecting to
+PlanetHeretic by July 2000) and hexenworld.org (WordPress; offline since ~March 2025). The
 only Hexen II resource still standing after two decades is Inky's hand-written static
 Mapping Corner. That is an architecture argument, and this repo takes it:
 

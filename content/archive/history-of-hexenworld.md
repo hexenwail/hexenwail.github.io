@@ -2,21 +2,18 @@
 title: "A short history of HexenWorld"
 description: "Raven's official site, the GameSpy years, hexenworld.org, and two disappearances."
 weight: 20
-updated: "2026-08-13"
+updated: "2026-12-17"
 ---
-
-Nobody has written this down, and it is being forgotten in real time.
 
 ## 1997–1999: the official site
 
 hexenworld.com launched as **Raven Software's official Hexen II site** — "your first stop
 for official Hexen II news, maps, walkthroughs, interviews, files, forums, and more."
 
-The 1999 front page carried: Current News, News Archive, MessageBoard, Articles, Classes,
-`.plan` Updates, Contact, the official FAQ, Hosted Sites, a WebRing, the File Archive, User
-Maps, Siege, Community, Walkthroughs, Servers, Tech Help and Configuration. Raven staff
-`.plan` files — Kenn Hoekstra, Jake Simpson, Eric Biessman, Rick Johnson, Marcus Whitlock —
-were syndicated onto the front page.
+The [10 October 1999 front page](https://web.archive.org/web/19991010165521/http://hexenworld.com:80/)
+put a message board, classes, the official FAQ, files, walkthroughs and a WebRing
+within a click of the news. A sidebar showed the names and times of the latest
+[Raven `.plan` updates](/archive/plans/), with links to HexenFinger.
 
 ## 1999–2000: the hosted-site era
 
@@ -27,17 +24,25 @@ Glyphs. Mapping: Mapper's Shrine, The Citadel, The Workshop, HexDev. Reference: 
 Serpent's Tale, Mythos. Plus walkthroughs, skins, a QuickPoll, a featured screenshot, IRC
 and a guestbook.
 
-## 2001: absorption
+## Summer 2000: the front door changes {#2001-absorption}
 
-By February 2001, the earliest capture of that year, hexenworld.com's front page was titled
-"PlanetHeretic - A Member of the GameSpy Network", and it stayed so in every capture
-through 2004. From 2005 the address redirected to planetheretic.com, and by 2018 it went
-straight to gamespy.com. The community's front door had become one property of a network,
-and it closed when the network did.
+On [21 June 2000](https://web.archive.org/web/20000621154147/http://www.hexenworld.com:80/)
+the masthead still said HexenWorld. Alongside a poll on new deathmatch maps and
+news from RavenHurst, the page already carried a GameSpy Network menu. Joining
+the network and losing the separate front page were two different events.
 
-Sources: Wayback captures of the front page from
+By [7 July](https://web.archive.org/web/20000707001940/http://www.hexenworld.com:80/)
+the same address returned a redirect to `www.planetheretic.com`. The snapshots
+bracket the switch; they do not give an exact launch day.
+
+On [18 October](https://web.archive.org/web/20001018023704/http://hexenworld.com:80/)
+the address served PlanetHeretic itself. The new page still listed Raven updates
+and linked to hosted projects such as Tales of Parthoris and The Down, now under
+the PlanetHeretic name. That branding is still there in
 [February 2001](https://web.archive.org/web/20010202075400/http://hexenworld.com:80/) and
 [June 2004](https://web.archive.org/web/20040605084842/http://www.hexenworld.com/).
+From 2005 the address redirected to planetheretic.com, and by 2018 it went
+straight to gamespy.com.
 
 ## 2020s: hexenworld.org
 

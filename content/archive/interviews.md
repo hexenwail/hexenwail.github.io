@@ -2,13 +2,13 @@
 title: "Interviews"
 description: "Primary-source conversations with the people who made Hexen II and kept it alive."
 weight: 30
-updated: "2026-08-13"
+updated: "2026-12-17"
 ---
 
 ## Held elsewhere — linked, not copied
 
 Inky conducted three exclusive interviews and hosts them himself. They are linked here
-under the [policy](/archive/policy/); mirroring is pending his permission.
+under the [policy](/archive/policy/). We do not have permission on record to mirror them.
 
 - **Brian Raffel** — Raven Software co-founder.
   [Read at the Mapping Corner](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/interview-brianraffel.html)
@@ -40,7 +40,6 @@ summaries are ours; each title links to the capture, where the interview itself 
 
 ## `.plan` archives
 
-Raven staff `.plan` files were syndicated onto the hexenworld.com front page throughout
-1999–2000: Kenn Hoekstra, Jake Simpson, Eric Biessman, Rick Johnson, Marcus Whitlock,
-Michael Raymond-Judy. These are primary development-history sources; recovering them from
-Wayback captures has not started yet.
+For day-to-day notes from the developers, see the
+[Raven `.plan` archive](/archive/plans/). Each entry links to the surviving text
+and distinguishes the date of the post from the date of the capture.
