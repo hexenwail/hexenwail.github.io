@@ -257,6 +257,42 @@ entries:
     sha256: "166109ab47657d291142992070bcb661e3029708916e152c690473dfb0f74f15"
     primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-Linux.zip"
     mirrors: *ericw_sources
+  - id: uhexen2-utils
+    category: tools
+    name: "Hammer of Thyrion utilities — Windows x86-64 ZIP"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 301751
+    license: "GPL-2.0 (tools); palette © Raven Software"
+    essential: false
+    desc: >
+      In hexen2-1.5.9/utils, use paklist.exe to list PAK contents, pakx.exe to
+      extract files and bspinfo.exe to inspect a compiled map. Includes Hammer
+      of Thyrion’s hcc.exe, not Hexenwail’s patched HexenC compiler.
+    sha256: "2256fff3ca26b2a7e49d75e24b24d31f8256f31ad6a84397ef2ddfd865da88ec"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexen2-utils-1.5.9-win64.zip"
+    mirrors:
+      - *hot_win
+      - *hot_source
+  - id: uhexen2-utils-linux
+    category: tools
+    name: "Hammer of Thyrion utilities — Linux x86-64 TGZ"
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 227129
+    license: "GPL-2.0 (tools); palette © Raven Software"
+    essential: false
+    desc: >
+      In hexen2-1.5.9/utils, use ./paklist to list PAK contents, ./pakx to
+      extract files and ./bspinfo to inspect a compiled map. Includes Hammer
+      of Thyrion’s hcc, not Hexenwail’s patched HexenC compiler.
+    sha256: "ad2b8806619093e713ded830565040663dc5c504b6b98c6746b2be44c56037be"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/hexen2-utils-1.5.9-linux-x86_64.tgz"
+    mirrors:
+      - *hot_linux
+      - *hot_source
   - id: mapsearch
     category: tools
     name: MapSearch
