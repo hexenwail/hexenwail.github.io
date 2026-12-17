@@ -5,9 +5,14 @@ description: "Add a map, a news post, a tutorial, or a correction — with or wi
 
 ## If you do not use git
 
-Message us on [Discord](/community/) or open an issue. Tell us what is wrong or what is
-missing and we will do the git part. This is a completely normal way to contribute here and
-you are not imposing.
+Send a message on [Discord](/community/) or
+[open a website issue](https://github.com/hexenwail/hexenwail.github.io/issues/new).
+We can do the git part. Include the name you want credited and:
+
+- **Correction:** the page URL, what should change and your source.
+- **Map or mod:** the title, author, release date, engine requirements and a download link.
+- **News:** what happened, when, and a link to the announcement.
+- **Tutorial:** the steps, the game and tool versions you tested, and when you tested them.
 
 ## If you do use git
 
@@ -52,6 +57,13 @@ download:
     - {label: "Internet Archive", url: "https://..."}
 ```
 
+## Adding news
+
+Use `content/news/` and include the title, date, authors and tags. If the release has
+a database page, set `release` to its filename without `.md`. For example,
+`release: "privateers-hold"` links to [Privateer's Hold](/maps/privateers-hold/).
+Keep the installation instructions on the database page so they only need updating once.
+
 ## Adding a tutorial
 
 One file in `content/modding/`. Two fields matter beyond the prose:
@@ -67,6 +79,7 @@ One record in `data/entities.yaml`. The page generates itself.
 
 ## Style
 
+- The title is the page heading. Start sections with `##` and subsections with `###`.
 - Screenshots: 1600×900 or wider, JPEG, under 400 KB.
 - Credit authors by the name they use, and link their own site over ours.
 - Date anything that can go stale.
@@ -74,5 +87,7 @@ One record in `data/entities.yaml`. The page generates itself.
 
 ## Licensing
 
-Site code and prose are contributed under the repository's stated licence. Third-party
-maps, mods and tools keep their own terms — we index them, we do not relicense them.
+The website has no blanket licence for its code or prose. The engine's GPL does not
+cover everything on this site. Submit your own work or include the source and
+permission to publish it. If permission is unclear, send a link instead of a copy.
+Third-party maps, mods and tools keep their own terms.
