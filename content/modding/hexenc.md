@@ -1,12 +1,12 @@
 ---
 title: "Building progs.dat and progs2.dat"
-description: "Compile HexenC, change gravity, light one of two barrels in Blackmarsh and check which program each map loads."
+description: "Compile HexenC, change gravity, light a barrel in Blackmarsh, make another drop blue mana and check which program each map loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
+verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Reward drop: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
 authors: ["Editor"]
-entities: ["worldspawn", "func_button"]
+entities: ["worldspawn", "func_button", "obj_barrel", "item_mana_blue"]
 tags: ["hexenc", "setup"]
 ---
 
@@ -15,7 +15,8 @@ Lower gravity on `demo1`, [try the jump in Blackmarsh](#jump-test) and
 check that `eidolon` still loads its own program with normal gravity.
 To build just the two programs without Nix or retail data, skip to
 [the Windows compiler](#windows).
-For a second exercise, [light one of two identical barrels](#model-light).
+In the same lab, [light one of two identical barrels](#model-light) or
+[make a barrel drop blue mana](#reward-drop).
 
 ## Set up a private game directory
 
@@ -214,6 +215,42 @@ run `create lamp_pair` again for each value. In `r_dlightinfo`, look for
 This is a local Hexenwail client effect. A dedicated server won't send these
 [model overrides](https://github.com/hexenwail/hexenwail/blob/master/docs/MODELPIMP.md)
 to players. Remove the added block and rebuild to undo the exercise.
+
+## Make one barrel drop blue mana {#reward-drop}
+
+An ordinary [barrel](/reference/obj_barrel/) can already hold supplies.
+Here we'll give just one barrel a different rule: one hit breaks it,
+releasing [blue mana](/reference/item_mana_blue/) instead of risking a
+swarm of rats. Append this to `$lab/src/barrel.hc` in the Linux lab:
+
+```c
+void reward_break()
+{
+    LooseDropOne(LOOSE_MANA_BLUE, 15, 0, 0);
+    chunk_death();
+}
+
+void reward_barrel()
+{
+    setorigin(self, '-876 -1992 8');
+    obj_barrel();
+    self.health = 1;
+    self.th_die = reward_break;
+}
+```
+
+`obj_barrel()` sets up the normal barrel, so replace its `th_die` callback
+**after** that call. `LooseDropOne` in `items.hc` creates a pickup worth
+15 mana before `chunk_death()` breaks the barrel apart. The last two
+arguments are the drop index and starting angle. The first item (index
+`0`) pops straight up.
+
+Run `compile && playmoon`. Stay at the Blackmarsh start and enter
+`create reward_barrel` in the console. Close it and punch the barrel
+with **Ctrl**. Watch for the blue crystal, then walk through it. Look for
+**You have the Blue Mana** and check that the blue counter goes from
+`000` to `015` on a fresh Paladin. Quit, remove both functions and run
+`compile` to undo.
 
 ## Compile both programs on Windows {#windows}
 
