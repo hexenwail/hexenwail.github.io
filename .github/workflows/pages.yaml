@@ -86,7 +86,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir snapshot
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > snapshot/pages.zip
+          # The download endpoint can still return 404 just after finalization.
+          # Retry only that response, always for the ID from this upload.
+          for delay in 1 3 9 stop; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+                > snapshot/pages.zip 2> snapshot/download.log; then
+              break
+            fi
+            cat snapshot/download.log >&2
+            if [[ $delay == stop ]] || ! grep -Fq '(HTTP 404)' snapshot/download.log; then
+              exit 1
+            fi
+            sleep "$delay"
+          done
           unzip -p snapshot/pages.zip artifact.tar > snapshot/artifact.tar
           cmp "$RUNNER_TEMP/artifact.tar" snapshot/artifact.tar
           mkdir restored
