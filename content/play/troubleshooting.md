@@ -26,6 +26,15 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
   (double-click it); on Linux, from your Hexen II folder, `./linux-x86_64/get_demo.sh`
   (the AppImage: `--get-demo`).
 
+### The demo installed in `data1/data1` {#nested-demo}
+
+The Windows zip for 0.8.1.1 already has a `data1` folder with a README.
+Its `get_demo.cmd` can put the demo in a second `data1` folder inside it.
+If you see `data1\data1\pak0.pak`, move the **contents** of the inner folder
+up one level, so `data1\pak0.pak` sits under the folder with `hexenwail.exe`.
+You do not need to download it again. Do not overwrite existing game files;
+keep the demo separate from a retail installation.
+
 ## No music
 
 A new Hexen II install starts with *Music Volume* at zero: Raven's `default.cfg` sets it

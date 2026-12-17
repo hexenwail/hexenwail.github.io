@@ -101,8 +101,8 @@ Mapping Corner. That is an architecture argument, and this repo takes it:
   host, or from the Wayback Machine, unchanged.
 - **Content in git** as Markdown and YAML. Fork the repo, keep the site.
 - **No JavaScript required** for any content page.
-- **Nothing that rots quietly.** Every outbound link carries a `verified:` date; every
-  download carries a checksum and two mirrors.
+- **Nothing that rots quietly.** Community directory records carry a `verified:` date;
+  downloads have a SHA-256 and at least two distinct links, not necessarily two mirrors.
 
 ## Layout
 
