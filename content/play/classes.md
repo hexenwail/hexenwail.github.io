@@ -1,22 +1,110 @@
 ---
 title: "The classes"
-description: "Paladin, Crusader, Necromancer, Assassin — and the Demoness in Portal of Praevus."
+description: "Choose a Hexen II class by how you like to fight. Compare opening tactics, level-up abilities, weapons and starting stats."
 weight: 40
-updated: "2026-12-11"
-verified: "2026-12-11"
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexen II and Portal of Praevus gamecode in Hexenwail 0.8.1.3"
 ---
 
-hexenworld.com had a Classes page and it is one of the few pieces of that site that is
-still searched for. Here it is again, rewritten, with the numbers read out of the game code
-itself (`stats.hc` and `weapons.hc` in the HexenC source).
+For a first trip through [Blackmarsh](/play/walkthroughs/#blackmarsh-getting-into-the-castle),
+try the **Paladin** if you like fighting up close or the **Crusader** if you want
+a cheap ranged attack as soon as you find your second weapon. Pick the
+**Necromancer** for explosive spells or the **Assassin** for ambushes. With
+*Portal of Praevus*, the **Demoness** can shoot from the start.
+
+These are the campaign rules in Hexenwail 0.8.1.3, not HexenWorld.
+
+## Paladin
+
+Draw one enemy round a corner and meet it with your Gauntlets. You have the
+highest health rolls but the lowest mana capacity. When you find the
+[Vorpal Sword](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/vorpal.hc#L409-L424),
+keep swinging even if you run out of blue mana: the blade still hits, just
+less hard. Save green mana for enemies out of reach. The Double Bladed Axe
+[throws a blade](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/axe.hc#L147-L181).
+
+At **level 3** you can explore underwater without drowning. From **level 6**,
+[Divine Intervention](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/damage.hc#L128-L159)
+can save you from a killing blow, but don't count on it.
+
+## Crusader
+
+Use the Warhammer to knock lighter enemies back, then step away between swings.
+Once you have the Ice Staff, keep your distance: each ordinary shot costs just
+one blue mana. If you're out, a **Tome of Power** lets you
+[throw the hammer](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/warhamer.hc#L533-L549)
+for free.
+
+Reaching **level 3** and every level after it
+[refills health and both kinds of mana](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/stats.hc#L351-L360).
+From **level 6**, kills can leave a cross. Pick it up for
+[Holy Strength](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/soul.hc#L1-L30):
+30 seconds of double damage.
+
+## Necromancer
+
+You have the highest mana capacity, but you start with a short-reach Sickle.
+Once you find Magic Missiles, back up and aim at the front of a tight group.
+The blast can catch neighbours too. A
+[Tome of Power](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/magicmis.hc#L263-L285)
+turns one missile for two blue mana into three for ten.
+
+From **level 3**, look for skulls after a kill. Collect these
+[soul spheres](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/soul.hc#L63-L90)
+quickly: the health and mana they restore dwindle to nothing in 15 seconds.
+From **level 6**, Sickle hits have a chance to drain life.
+
+## Assassin
+
+Use the Katar (punch dagger) on isolated enemies. With the Crossbow, let a
+target come closer before you shoot so the
+[three bolts](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/crossbow.hc#L394-L420)
+have less room to spread. Step behind cover between volleys.
+
+Don't rely on stealth right away. At **level 3**, stop attacking and
+[stand still in deep shadow](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/specials.hc#L20-L70)
+to hide. The wait gets shorter as you level up. From **level 6**, strike
+from behind with the Katar for a chance at a critical backstab.
+
+## Demoness — Portal of Praevus only
+
+The expansion requires `portals/pak3.pak`. Your starting weapon, BloodFire,
+costs no mana. Strafe just outside melee range rather than firing from across
+the room: [the shots weaken in flight](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/bldrain.hc#L111-L146)
+and eventually disappear.
+
+From **level 3**, [hold jump as you descend](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/client.hc#L2349-L2363)
+to glide. From **level 6**, a hit that leaves you below half health can
+[restore blue mana](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/allplay.hc#L138-L173).
+At **level 7** it starts restoring green mana too.
+
+## Weapons and mana
+
+You start with slot 1. The same [weapon pickup](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/items.hc#L383-L457)
+gives each class a different weapon. Slot 2 comes with 25 blue mana and slot 3
+with 25 green. Find **both pieces** to use slot 4; each piece gives 25 of
+each colour, up to your limit.
+
+| Class | 1 · Free | 2 · Blue | 3 · Green | 4 · Both |
+|---|---|---|---|---|
+| Paladin | Gauntlets | Vorpal Sword | Double Bladed Axe | Purifier |
+| Crusader | Warhammer | Ice Staff | Meteor Staff | SunStaff |
+| Necromancer | Sickle | Magic Missiles | Bone Shard | Raven Staff |
+| Assassin | Katar | Crossbow | Grenades | Scarab Staff |
+| Demoness | BloodFire | Acid Rune | Firestorm | Tempest Staff |
+
+A Tome of Power changes how weapons fire and often raises the mana cost.
+With the Tome active, the [Tempest Staff](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/weapons.hc#L492-L503)
+needs only two of each colour to start firing instead of six, but holding
+fire spends mana on each lightning strike.
 
 ## Starting stats
 
-You do not start with fixed stats. When you create a character the game rolls each one
-inside a range that belongs to your class, so two Paladins can begin with different health.
-These are the ranges as the game code writes them:
+The game rolls these stats for a new character. **Max mana** is the limit
+for **each** colour, not the amount you start with or a shared pool.
 
-| Class | Health | Mana | Strength | Intelligence | Wisdom | Dexterity |
+| Class | Health | Max mana | Strength | Intelligence | Wisdom | Dexterity |
 |---|---|---|---|---|---|---|
 | Paladin | 70–85 | 84–94 | **15–18** | 6–10 | 6–10 | 10–13 |
 | Crusader | 65–75 | 88–98 | 12–15 | 10–13 | **15–18** | 6–10 |
@@ -24,76 +112,12 @@ These are the ranges as the game code writes them:
 | Assassin | 65–75 | 92–102 | 10–13 | 6–10 | 12–15 | **15–18** |
 | Demoness | 65–75 | 90–100 | 11–14 | 9–13 | 11–14 | 9–13 |
 
-The bottom number of each range never comes up. The roll (`stats_compute`) scales a random
-number across one more than the range, caps it at the top and rounds up, so it lands on the
-lowest value only if the random number is exactly zero. The top value is the most likely
-roll, twice as likely as each value between: a Paladin's Strength is 16, 17 or 18, and 18
-half the time.
+The [base game](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/stats.hc#L61-L177)
+and [expansion](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/stats.hc#L74-L198)
+use the ranges above, but the rolls favour the high end. The game rounds up
+and caps the result, so a Paladin is much more likely to roll 18 Strength
+than 15.
 
-Each class has one stat at the top of the scale, shown in bold. The Paladin alone starts
-with more health. The Demoness has no peak and no weak spot: every stat sits in the middle.
-
-Levelling up adds health and maximum mana each time, more of both up to level 10 and a fixed
-amount per level after that. The Paladin gains the most health per level and the least mana;
-the Necromancer gains the most mana.
-
-## Weapons and mana
-
-Every class carries four weapons, in the same four slots, and pays for them the same way:
-
-| Slot | Costs |
-|---|---|
-| 1 | nothing: always usable |
-| 2 | blue mana |
-| 3 | green mana |
-| 4 | blue **and** green mana |
-
-Under a **Tome of Power** each weapon fires its powered-up shot, with its own mana
-requirement: usually higher, but not always (the Demoness's Tempest Staff needs less mana
-to fire when tomed).
-
-## Paladin
-
-The highest Strength, the most health to start with, and the most gained per level.
-
-1. Gauntlets
-2. Vorpal Sword
-3. Axe
-4. Purifier
-
-## Crusader
-
-The highest Wisdom.
-
-1. Warhammer
-2. Ice Mace
-3. Meteor Staff
-4. Sunstaff
-
-## Necromancer
-
-The most mana, the highest Intelligence and the lowest Strength.
-
-1. Sickle
-2. Magic Missile
-3. Bone Shards
-4. Raven Staff
-
-## Assassin
-
-The highest Dexterity.
-
-1. Punch Dagger
-2. Crossbow
-3. Grenades
-4. Scarab Staff
-
-## Demoness — Portal of Praevus only
-
-The fifth class arrives with the mission pack and needs `portals/pak3.pak`. Her stats are
-the most even of all five (see the table above).
-
-1. Blood Rain
-2. Acid Rune
-3. Fire Storm
-4. Tempest Staff
+[Level gains](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/stats.hc#L377-L414)
+vary through level 10, then become fixed. The Paladin has the largest health
+gains and the Necromancer the largest mana gains. Maximum health stops at 150.
