@@ -8,7 +8,7 @@ description: "Henk Jonas has ported the engine to PalmOS."
 Henk Jonas's Palm OS port is called **ZHexen 2**. Look for the **2**:
 the similarly named ZHexen plays the first game.
 
-### Installing the archived version
+## Installing the archived version
 
 1. Get [ZHexen 2 version 1.5 from PalmDB](https://palmdb.net/app/zhexen-2).
    Unpack `zhexen2-1-5.zip` on your computer.
