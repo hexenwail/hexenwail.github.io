@@ -1,7 +1,10 @@
 ---
 title: "SuperNecro"
-description: "The Necromancer attacks at least twice as fast without spending ammunition."
+description: "The Necromancer fires faster without spending mana."
 authors: ["JFK"]
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.8 on Linux: SuperNecro1.zip checksum, Raven Staff and Bone Shard mana in retail Blackmarsh"
 released: "1997-09-22"
 version: "1.0"
 releaseType: "Mod"
@@ -9,7 +12,7 @@ engine: "Hexen II"
 vanilla: true
 needsPraevus: false
 modes: ["Single-player"]
-classes: []
+classes: ["Necromancer"]
 tags: ["necromancer", "weapons", "hexenc"]
 download:
   filename: "SuperNecro1.zip"
@@ -23,8 +26,20 @@ sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/SuperNecro1.txt"}
 ---
 
-The normal firing threshold still applies. Pick up a weapon and enough ammunition for
-one ordinary shot. Once you can fire, the weapon leaves that supply intact.
+## Try rapid fire in Blackmarsh
 
-Unzip into `snecro/`, start with `-game snecro` and choose the Necromancer to see the
-changes.
+1. Extract `SuperNecro1.zip` into a new `snecro/` folder beside `data1/`.
+   You need `snecro/progs.dat`. Don't replace the one in `data1/`.
+2. Start Hexenwail with `-noportals -game snecro +playerclass 3 +map demo1`.
+   If you see `Host_LoadStrings: couldn't load strings.txt`, restore the
+   retail `strings.txt` in `data1/`.
+3. Open the console with the key below **Esc**, enter `impulse 9` and
+   close it. Wait for the winged Raven Staff to come up.
+4. Aim at the statue and hold fire. The staff fires repeatedly while
+   **both mana counters stay full**. Press **3** to try Bone Shard:
+   the volleys leave your green mana untouched.
+
+Playing without the cheat? Pick up the weapon and enough mana for one
+normal shot. The mod still checks that you can afford it.
+
+**Back to Hexen II:** quit and restart without `-game snecro`.

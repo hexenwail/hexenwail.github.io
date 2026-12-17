@@ -2,13 +2,16 @@
 title: "Lightning Sorcery"
 description: "Lightning replaces the Necromancer’s Bone Shards attack."
 authors: ["Matt “punk” Wright"]
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.8 on Linux: lightng.zip checksum, slot 3 lightning and stock Bone Shard in retail Blackmarsh"
 released: "1997-09"
 releaseType: "Mod"
 engine: "Hexen II"
 vanilla: true
 needsPraevus: false
 modes: ["Single-player"]
-classes: []
+classes: ["Necromancer"]
 tags: ["necromancer", "weapons", "debut", "hexenc"]
 download:
   filename: "lightng.zip"
@@ -23,10 +26,20 @@ sources:
   - {label: "idgames2 archive listing", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/"}
 ---
 
-Wright’s first Hexen II mod changes the third weapon slot. Unpack into `lightng/`,
-start with `-game lightng` and choose the Necromancer.
+## Cast lightning in Blackmarsh
 
-For a quick look, the author suggests using `impulse 9` to get the weapons and
-switching to weapon 3.
+1. Extract `lightng.zip` into a new `lightng/` folder beside `data1/`.
+   Check the spelling: `lightng/progs.dat`, not `lightning/progs.dat`.
+2. Start Hexenwail with `-noportals -game lightng +playerclass 3 +map demo1`.
+   If you see `Host_LoadStrings: couldn't load strings.txt`, restore the
+   retail `strings.txt` in `data1/`.
+3. Open the console with the key below **Esc**, enter `impulse 9` and
+   close it. Wait for the winged Raven Staff, then press **3** to
+   bring up the open spellbook.
+4. Fire at the statue by the ramp. **Bright blue arcs** replace the
+   flying bone shards. The spell still spends green mana.
 
-The readme is undated. The month listed here comes from the idgames2 archive.
+**Back to Hexen II:** quit and restart without `-game lightng`.
+
+This was Wright’s first Hexen II mod. The release month comes from
+the idgames2 archive, not the undated readme.
