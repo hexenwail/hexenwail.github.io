@@ -16,6 +16,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/misc/xability.zip"
   size: "362,179 bytes"
   sha256: "b2effb7e060b1bfad39ee5afa7a442cc392642e076163d034674172c26b5a7ba"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/hexenc/misc/xability.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/hexenc/misc/xability.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/misc/xability.txt"}
 ---

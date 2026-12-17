@@ -16,6 +16,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/leech.zip"
   size: "359,696 bytes"
   sha256: "8d3fa967c506902859a75ad4a68b06520e645824d81da117a16191aa0e59ed3d"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/hexenc/weapons/leech.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/hexenc/weapons/leech.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/leech.txt"}
 ---

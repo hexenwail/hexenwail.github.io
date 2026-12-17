@@ -16,6 +16,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/monsters/redmed05.zip"
   size: "917,011 bytes"
   sha256: "d5bdd6fb15fa50b7bd15425d1ecd5e61cd3141c662dbbe1bd30e12dccd8be738"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/hexenc/monsters/redmed05.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/hexenc/monsters/redmed05.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/monsters/redmed05.txt"}
 ---

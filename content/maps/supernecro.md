@@ -16,6 +16,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/SuperNecro1.zip"
   size: "358,136 bytes"
   sha256: "f6a329cfd6ae864680852ae055fdad86c37218d4b26707ec5016a6f71aec4fd8"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/hexenc/weapons/SuperNecro1.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/hexenc/weapons/SuperNecro1.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/weapons/SuperNecro1.txt"}
 ---

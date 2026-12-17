@@ -15,6 +15,9 @@ download:
   primary: "https://www.quaddicted.com/files/idgames2/hexen2/levels/deathmatch/h2ndm.zip"
   size: "751,872 bytes"
   sha256: "d24e19532ca8073eb982e24fb1ecd0449eaa4f6e69fb9ecd51a462987241202b"
+  mirrors:
+    - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/hexen2/levels/deathmatch/h2ndm.zip"}
+    - {file: true, label: "Mirror: FU Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/hexen2/levels/deathmatch/h2ndm.zip"}
 sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/levels/deathmatch/h2ndm.txt"}
 ---
