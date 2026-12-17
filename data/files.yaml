@@ -339,13 +339,14 @@ entries:
     license: "Inky requests credit and a link to the project"
     essential: false
     desc: >
-      Command-line query tool for Hexen II and Quake .map files. Finds entity usage patterns
-      that a plain text search cannot express, such as a single flag set in a combination
-      of spawnflags. Checksum is for Inky's MapSearch1.5.zip.
+      Search Hexen II and Quake .map sources on Windows x86-64. Find which
+      trigger targets a monster or check for one spawnflag even when others
+      are set. Does not read compiled BSPs.
     sha256: "5acbe3418ed3c9a78bcc09bb06ec7932e9972dee11012773b18203682dcfdb93"
     primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/MapSearch1.5.zip"
     mirrors:
       - {label: "Author's page (canonical)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/MapSearch.html"}
+      - {label: "Inky’s source code", url: "https://github.com/Inky-Inky/MapSearch"}
 
   - id: quark
     category: tools
