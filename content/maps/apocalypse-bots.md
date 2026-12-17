@@ -4,7 +4,7 @@ description: "Fill empty deathmatch slots with computer opponents. The first pub
 authors: ["M. “Doomwolf” Hutchings"]
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 Linux ZIP: apocbot-0.2.0.tgz failed to load on ravdm1"
+verifiedAgainst: "Linux: Hexenwail 0.8.1.6 failed at startup; development build with #989 loaded ravdm1, added and cleared bots, then started ravdm2"
 released: "2002-04-08"
 version: "0.2.0 alpha"
 releaseType: "Mod"
@@ -28,12 +28,32 @@ sources:
   - {label: "Project news, April 2002", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/apocbot%2Fhtml%2Fprojnews.html"}
 ---
 
-**Using Hexenwail 0.8.1.6 on Linux?** This package stopped before `ravdm1`
-loaded with [a gamecode error at statement 66895](https://github.com/hexenwail/hexenwail/issues/976).
-For an offline match, use [CronosBot](/maps/cronosbot/#play-offline-on-linux) instead.
+## Play offline on Linux
 
-The original instructions call for `-listen -game apocbot`. The host can use `apoc_add` for one
-opponent, `apoc_add_max` to fill the game or `apoc_kill_all` to clear the bots.
+**Hexenwail 0.8.1.6 stops at statement 66895.** Use [CronosBot](/maps/cronosbot/#play-offline-on-linux)
+on that release. For Apocalypse Bots, use a build with the
+[gamecode loader fix](https://github.com/hexenwail/hexenwail/pull/989).
+You don't need to patch the mod.
 
-Bots do not follow you to the next level. Set `temp1` to the number that should join at
-the start of each map. Item use is incomplete in this alpha.
+1. Unpack `apocbot-0.2.0.tgz` in a temporary folder. Beside your retail
+   `data1/`, create `apocbot/` and copy the mod's `progs.dat` and
+   `autoexec.cfg` into it. The second file defines the bot commands.
+2. From the folder containing `data1/` and `apocbot/`, run the fixed
+   executable with a separate profile. Replace `hexenwail` with its path
+   if it isn't on your `PATH`:
+
+   ```sh
+   hexenwail -basedir "$PWD" -userdir "$PWD/apocbot-profile" \
+     -noportals -noudp -game apocbot -listen 4 +deathmatch 1 +coop 0 +map ravdm1
+   ```
+
+3. In **Atrium of Immolation**, open the console with the key below
+   **Esc**, enter `apoc_add` and close the console. Look for a name
+   followed by **has entered the game**. If the command is unknown,
+   `impulse 200` adds a bot without the config file.
+4. `apoc_add_max` fills the remaining slots, for three opponents in this
+   four-player match. `apoc_kill_all` leaves you alone in the arena.
+
+Bots don't follow you between levels. To start the next arena with bots,
+enter `temp1 2` and then `map ravdm2`. Set `temp1 0` before loading
+another map to start alone.
