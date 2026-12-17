@@ -210,7 +210,27 @@ entries:
     mirrors:
       - *hot_linux
       - *hot_source
+  - id: uhexen2-universal
+    guide: "play/engines/#macos"
+    category: engines
+    name: "uHexen2 — macOS Apple silicon and Intel DMG"
+    version: "1.5.10-20261120"
+    author: "Hammer of Thyrion contributors; build by Mac Source Ports"
+    date: "2026-11-20"
+    bytes: 7501335
+    license: "GPL-2.0 (engine)"
+    essential: false
+    desc: >
+      One OpenGL app for arm64 and x86-64 Macs. Copy your retail data1
+      folder to ~/Library/Application Support/Hexen2/ before opening it.
+      No game data or HexenWorld client included.
+    sha256: "cb3e245f3122e8679c33428d64022b0b65df3bf3d03bd26f1d6a38bf74288ba7"
+    primary: "https://github.com/MacSourcePorts/MSPBuildSystem/releases/download/uhexen2_1.5.10-20261120/uhexen2-1.5.10-20261120.dmg"
+    mirrors:
+      - {label: "Mac Source Ports installation instructions", url: "https://www.macsourceports.com/game/hexen2/"}
+      - {label: "Build and checksum", url: "https://github.com/MacSourcePorts/MSPBuildSystem/releases/tag/uhexen2_1.5.10-20261120"}
   - id: uhexen2-macos
+    guide: "play/engines/#macos"
     category: engines
     name: "uHexen2 (Hammer of Thyrion) — Mac OS X Intel / PowerPC ZIP"
     version: "1.5.9"

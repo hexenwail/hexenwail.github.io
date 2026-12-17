@@ -4,7 +4,7 @@ description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is f
 weight: 20
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.3 demo: Win64 under Wine 11, installer in PowerShell 7 on Linux. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc or native Windows test"
+verifiedAgainst: "Hexenwail 0.8.1.3 demo: Win64 under Wine 11, installer in PowerShell 7 on Linux. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc or native Windows test. Mac Source Ports 1.5.10-20261120: bundle and instructions checked, not run on macOS"
 ---
 
 The 1997 executable does not work well on modern systems. These engines read
@@ -13,7 +13,7 @@ the original game data, but they don't all speak the same multiplayer protocol.
 | Engine | Best for | State |
 |---|---|---|
 | [**Hexenwail**](https://github.com/hexenwail/hexenwail) | modern PCs and the Steam Deck: OpenGL 4.3, gamepads, high resolutions | active |
-| [**uHexen2 / Hammer of Thyrion**](#hammer-of-thyrion) | the reference engine; separate HexenWorld client used for the [public server checks](/community/servers/) | last release 1.5.9, 2018 |
+| [**uHexen2 / Hammer of Thyrion**](#hammer-of-thyrion) | native [Mac app](#macos); separate HexenWorld client used for the [public server checks](/community/servers/) | upstream 1.5.9 release; newer Mac Source Ports build |
 | [**Shanjaq's uHexen2 fork**](#shanjaq) | mods that specifically call for this fork | archived Windows development build |
 | [**FTEQW**](#fteqw) | a multi-game engine for Hexen II and Portal of Praevus; [not network-compatible with other Hexen II engines](https://fte.triptohell.info/readme#hexen2) | active |
 | [Hexenwail in the browser](https://hexenwail.github.io/hexenwail/) | trying it without installing anything | active |
@@ -29,7 +29,7 @@ copied the files from CD, [check the PAK versions](#cd-patch) before playing.
 - **Windows:** launch `glh2.exe` (OpenGL) or `h2.exe` (software).
 - **Linux:** check `README.deps` for the SDL 1.2, Ogg/Vorbis and libmad
   libraries. From `hexen2-1.5.9`, run `./glhexen2` or `./hexen2`.
-- **Mac:** see the [Mac OS X bundle](#macos) below.
+- **Mac:** choose the [bundle for your Mac](#macos) below.
 
 For **HexenWorld**, [get the matching client](/play/multiplayer/#hammer-of-thyrion).
 The Windows and Linux base packages alone can't join those servers.
@@ -181,15 +181,27 @@ After launch, [start a new game](#first-game).
 
 ## macOS
 
-Hexenwail has no macOS build. Try the [browser version](https://hexenwail.github.io/hexenwail/)
-or the [uHexen2 1.5.9 Mac OS X ZIP](/files/#uhexen2-macos). The 2018 apps
-contain Intel and PowerPC code, not native Apple silicon code. We haven't
-tested them on current macOS.
+On **Apple silicon or a 64-bit Intel Mac**, use the
+[Mac Source Ports DMG](/files/#uhexen2-universal). It runs Hammer of
+Thyrion, not Hexenwail. For Hexenwail itself, use the
+[browser version](https://hexenwail.github.io/hexenwail/).
 
-The ZIP's `README.txt` says to move the whole `Hexen II` folder to
-`/Applications`, put your retail `pak0.pak` and `pak1.pak` in its `data1`
-folder and open `Hexen II gl.app` or `Hexen II.app`. The HexenWorld client
-is in the same ZIP.
+1. Open the DMG and drag `uhexen2.app` to **Applications**.
+2. In Finder, press **Command+Shift+G**, enter
+   `~/Library/Application Support/` and press **Return**. Create a folder
+   named `Hexen2` there if it doesn't exist.
+3. Copy your [complete retail `data1` folder](/play/get-the-game/#what-you-actually-need)
+   into `Hexen2`. Check that `Hexen2/data1/pak0.pak` and `Hexen2/data1/pak1.pak`
+   are both there. Open `uhexen2` from **Applications**.
+
+[Mac Source Ports](https://www.macsourceports.com/game/hexen2/) uses this
+Library folder, **not** a folder beside the app. Its DMG has no HexenWorld client.
+
+**Older Intel and PowerPC Macs:** the [1.5.9 ZIP](/files/#uhexen2-macos)
+includes HexenWorld but has no native Apple silicon build. Its `README.txt`
+says to move the whole `Hexen II` folder to `/Applications`, put your retail
+`pak0.pak` and `pak1.pak` in its `data1` folder and open `Hexen II gl.app`
+or `Hexen II.app`. Neither package was playtested here on macOS.
 
 ## Where the files go
 
