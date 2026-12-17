@@ -1,7 +1,8 @@
 {{- /* Build-time search index. No search server, no third-party widget,
        no query ever leaving the visitor's browser. */ -}}
 {{- $docs := slice -}}
-{{- range where site.RegularPages "Section" "ne" "moved" -}}
+{{- $pages := where site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- range where $pages "Section" "ne" "moved" -}}
   {{- $section := .Section | default "page" -}}
   {{- $extra := slice -}}
   {{- with .Params.entities }}{{ $extra = $extra | append . }}{{ end -}}
@@ -13,23 +14,43 @@
   {{- with .Params.classes  }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.modes    }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.related  }}{{ $extra = $extra | append . }}{{ end -}}
-  {{- /* Entity key and spawnflag names live in template-rendered tables, not in
-         .Plain, so index them explicitly — "targetname" and "START_OPEN" are
-         exactly the things someone types while staring at an editor. */ -}}
-  {{- range .Params.keys       }}{{ $extra = $extra | append .key  }}{{ end -}}
-  {{- range .Params.spawnflags }}{{ $extra = $extra | append .name }}{{ end -}}
+  {{- /* Include the facts rendered by templates, not just the Markdown. */ -}}
+  {{- with .Params.games }}{{ $extra = $extra | append . }}{{ end -}}
+  {{- with .Params.example }}{{ $extra = $extra | append . }}{{ end -}}
+  {{- range .Params.ravenMaps }}{{ $extra = $extra | append .map }}{{ end -}}
+  {{- range .Params.keys }}{{ $extra = $extra | append .key .type .default .desc }}{{ end -}}
+  {{- range .Params.spawnflags }}{{ $extra = $extra | append .name .value .desc }}{{ end -}}
   {{- if .Params.spawnflags }}{{ $extra = $extra | append "spawnflags" }}{{ end -}}
   {{- if .Params.keys       }}{{ $extra = $extra | append "keys" }}{{ end -}}
+  {{- if and .IsPage (eq $section "maps") -}}
+    {{- with .Params.released }}{{ $extra = $extra | append . }}{{ end -}}
+    {{- with .Params.version }}{{ $extra = $extra | append . }}{{ end -}}
+    {{- if .Params.vanilla }}{{ $extra = $extra | append "vanilla-compatible" }}{{ end -}}
+    {{- if .Params.needsPraevus }}{{ $extra = $extra | append "requires Portal of Praevus" }}{{ end -}}
+    {{- if not .Params.classes }}{{ $extra = $extra | append "Paladin Crusader Necromancer Assassin" }}{{ end -}}
+    {{- with .Params.download }}{{ $extra = $extra | append .filename .sha256 }}{{ end -}}
+    {{- range .Params.screenshots }}{{ $extra = $extra | append .caption }}{{ end -}}
+    {{- with .Params.readme }}{{ $extra = $extra | append . }}{{ end -}}
+  {{- else if and .IsSection (eq $section "files") -}}
+    {{- range hugo.Data.files.entries -}}
+      {{- $extra = $extra | append .name .version .author .desc .license .sha256 -}}
+    {{- end -}}
+  {{- else if and .IsSection (eq $section "community") -}}
+    {{- range hugo.Data.community -}}
+      {{- range . }}{{ $extra = $extra | append .name .desc .role .address .game .region }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
   {{- $headings := slice -}}
-  {{- range .Fragments.Headings }}{{ $headings = $headings | append .Title }}{{ end -}}
+  {{- /* HeadingsMap includes nested headings, even when the first is an h2. */ -}}
+  {{- range .Fragments.HeadingsMap }}{{ $headings = $headings | append (.Title | plainify | htmlUnescape) }}{{ end -}}
   {{- $docs = $docs | append (dict
         "t" .Title
-        "u" .RelPermalink
+        "u" (strings.TrimPrefix site.Home.RelPermalink .RelPermalink)
         "s" $section
         "d" (.Description | default "")
-        "h" (delimit $headings " ")
-        "x" (delimit $extra " ")
-        "b" (.Plain | plainify | truncate 1200 "")
+        "h" (delimit $headings " " | lower)
+        "x" (delimit $extra " " | lower)
+        "b" (.Plain | htmlUnescape | lower)
       ) -}}
 {{- end -}}
 {{- dict "count" (len $docs) "docs" $docs | jsonify -}}

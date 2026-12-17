@@ -7,9 +7,9 @@
       {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
     </header>
 
-    <form class="searchbox" id="searchbox" role="search" onsubmit="return false;">
+    <form class="searchbox" id="searchbox" role="search" onsubmit="return false;" hidden>
       <label class="visually-hidden" for="q">Search the site</label>
-      <input type="search" id="q" name="q" autocomplete="off" spellcheck="false"
+      <input type="search" id="q" autocomplete="off" spellcheck="false"
              placeholder="entity name, map, author, &ldquo;rotating door&rdquo;&hellip;">
       <p class="muted small" id="searchstatus">Loading index&hellip;</p>
     </form>
@@ -34,6 +34,11 @@
 
     <section id="fallback">
       <h2 class="sec-head">Browse everything</h2>
+      <nav class="filters">
+        {{ range site.Sections.ByTitle }}
+          {{ if ne .Section "moved" }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+        {{ end }}
+      </nav>
 
       <h3 class="cat-head">Entities ({{ len (where site.RegularPages "Section" "reference") }})</h3>
       <ul class="ent-grid">
@@ -103,13 +108,16 @@
     community: 'Community', page: 'Site'
   };
 
-  fetch(document.getElementById('index-url').href)
+  // Both the index and its results must follow the portable site's base path.
+  var indexUrl = document.getElementById('index-url').href;
+  document.getElementById('searchbox').hidden = false;
+  fetch(indexUrl)
     .then(function (r) { return r.json(); })
     .then(function (data) {
       docs = data.docs;
       status.textContent = docs.length + ' pages indexed. Type to search.';
-      var q = new URLSearchParams(location.search).get('q');
-      if (q) { input.value = q; run(q); }
+      if (!input.value) input.value = new URLSearchParams(location.search).get('q') || '';
+      run(input.value);
     })
     .catch(function () {
       status.textContent = 'Could not load the search index — use the lists below.';
@@ -121,10 +129,10 @@
       var t = terms[i];
       var hit = 0;
       if (doc.t.toLowerCase().indexOf(t) !== -1) hit += 10;
-      if (doc.x.toLowerCase().indexOf(t) !== -1) hit += 6;
-      if (doc.h.toLowerCase().indexOf(t) !== -1) hit += 4;
+      if (doc.x.indexOf(t) !== -1) hit += 6;
+      if (doc.h.indexOf(t) !== -1) hit += 4;
       if (doc.d.toLowerCase().indexOf(t) !== -1) hit += 3;
-      if (doc.b.toLowerCase().indexOf(t) !== -1) hit += 1;
+      if (doc.b.indexOf(t) !== -1) hit += 1;
       if (!hit) return 0;               // every term must appear somewhere
       if (doc.t.toLowerCase() === t) hit += 25;
       s += hit;
@@ -170,7 +178,7 @@
     order.forEach(function (k) {
       html += '<h2 class="sec-head">' + esc(LABELS[k] || k) + '</h2><ul class="listing">';
       groups[k].forEach(function (d) {
-        html += '<li><a href="' + esc(d.u) + '"><strong>' + esc(d.t) + '</strong></a>';
+        html += '<li><a href="' + esc(new URL(d.u, indexUrl).href) + '"><strong>' + esc(d.t) + '</strong></a>';
         if (d.d) html += '<br><span class="muted">' + esc(d.d) + '</span>';
         html += '</li>';
       });
