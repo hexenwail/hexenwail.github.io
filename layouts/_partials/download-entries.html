@@ -1,23 +1,24 @@
-{{- /* Keep the archive, mirrors and checksum on the map page. Only the
-       choice of standalone packs and their distribution terms live here. */ -}}
+{{- /* Map and mod pages own the download metadata. The catalogue selects
+       standalone archives and supplies their category, guide and terms. */ -}}
 {{- $entries := hugo.Data.files.entries -}}
-{{- range hugo.Data.files.packs -}}
+{{- range hugo.Data.files.from_maps -}}
   {{- $pack := . -}}
   {{- with site.GetPage (printf "/maps/%s" .map) -}}
     {{- $file := .Params.download -}}
-    {{- if or (not $file) (eq $file.file false) (not $file.mirrors) (not (findRE `^[1-9][0-9]*(,[0-9]{3})* bytes$` ($file.size | default ""))) -}}
-      {{- errorf "%s: listed map packs need a direct download, an exact byte count and a fallback" .File.Path -}}
+    {{- if or (not $file) (eq $file.file false) (not (where $file.mirrors "file" true)) (not (findRE `^[1-9][0-9]*(,[0-9]{3})* bytes$` ($file.size | default ""))) -}}
+      {{- errorf "%s: listed maps and mods need a direct download, an exact byte count and a file mirror" .File.Path -}}
       {{- continue -}}
     {{- end -}}
     {{- $entries = $entries | append (merge $file (dict
-          "id" $pack.map "category" "map-packs" "name" .Title
+          "id" $pack.map "category" $pack.category "name" .Title
           "version" (.Params.version | default (delimit .Params.modes ", "))
           "author" (delimit .Params.authors ", ") "date" .Params.released
           "bytes" (int (replace (strings.TrimSuffix " bytes" $file.size) "," ""))
-          "license" $pack.license "desc" .Description "guide" $pack.guide
+          "license" $pack.license "desc" .Description
+          "guide" (printf "maps/%s/#%s" $pack.map $pack.guide)
         )) -}}
   {{- else -}}
-    {{- errorf "data/files.yaml: unknown map pack %q" $pack.map -}}
+    {{- errorf "data/files.yaml: unknown map or mod %q" $pack.map -}}
   {{- end -}}
 {{- end -}}
 {{- /* Check the rows readers see, including fields inherited from map pages.

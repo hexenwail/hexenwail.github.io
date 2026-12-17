@@ -79,11 +79,12 @@ refer to identical bytes.
 If a mirror saves those bytes under another name, put `filename:` on that
 `file: true` link too. Search and the checksum list then cover both names.
 
-To list a standalone map pack under [Map packs](https://hexenwail.github.io/files/#map-packs),
-add its map slug, `guide` and `license` under `packs` in `data/files.yaml`.
+To list a standalone map pack or mod already in [Maps & Mods](https://hexenwail.github.io/maps/),
+add its `map` slug, `category` (`map-packs` or `mods`), `guide` heading ID
+(without `#`) and `license` under `from_maps` in `data/files.yaml`.
 Keep the title, description, authors, release date, version (or game modes),
-direct download, exact size (e.g. `751,872 bytes`), SHA-256 and mirrors on
-the map page. Don't add a second copy under `entries`.
+direct download, exact size (e.g. `751,872 bytes`), SHA-256 and at least one
+distinct `file: true` mirror on the map page. Don't duplicate it under `entries`.
 
 For `data/community.yaml`, record `verified:` on the day you checked the
 destination, not the day you edited the file. Review at least quarterly:

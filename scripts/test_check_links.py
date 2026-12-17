@@ -810,6 +810,21 @@ class MapSweep(unittest.TestCase):
         self.assertIn("pack.md", cl.fails[0])
         self.assertIn("file: true", cl.fails[0])
 
+    def test_map_mirrors_must_offer_distinct_downloads(self):
+        for duplicate in (self.url, self.url + "#copy", self.url + "?v=2#other"):
+            with self.subTest(duplicate=duplicate):
+                cl.fails.clear()
+                self.page("mod", f"""download:
+  primary: {self.url}
+  sha256: {self.digest}
+  size: 7 bytes
+  mirrors:
+    - {{url: "{self.url}?v=2", file: true}}
+    - {{url: "{duplicate}", file: true}}""")
+                list(cl._map_records(self.maps))
+                self.assertEqual(len(cl.fails), 1)
+                self.assertIn("mirrors[1] must be distinct", cl.fails[0])
+
     def test_invalid_mirror_cannot_silently_skip_verification(self):
         for link, error in (("{url: https://user@example.org/copy}", "without credentials"),
                             ("{url: https://example.org/copy, file: 'true'}", "boolean"),
