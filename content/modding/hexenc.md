@@ -1,10 +1,10 @@
 ---
 title: "Building progs.dat and progs2.dat"
-description: "Compile HexenC, change gravity, light a barrel in Blackmarsh, make another drop blue mana, change helmet repairs and check which program each map loads."
+description: "Compile HexenC, change gravity and the jump sound, light a barrel in Blackmarsh, make another drop blue mana, change helmet repairs and check which program each map loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Reward drop and helmet repairs: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
+verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Jump sound (SDL disk capture), reward drop and helmet repairs: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
 authors: ["Editor"]
 entities: ["worldspawn", "func_button", "obj_barrel", "item_mana_blue", "item_armor_helmet"]
 tags: ["hexenc", "setup"]
@@ -15,7 +15,8 @@ Lower gravity on `demo1`, [try the jump in Blackmarsh](#jump-test) and
 check that `eidolon` still loads its own program with normal gravity.
 To build just the two programs without Nix or retail data, skip to
 [the Windows compiler](#windows).
-In the same lab, [light one of two identical barrels](#model-light),
+In the same lab, [give jumps a two-note sound](#jump-sound),
+[light one of two identical barrels](#model-light),
 [make a barrel drop blue mana](#reward-drop) or
 [change how helmets repair armor](#helmet-repairs).
 
@@ -107,7 +108,7 @@ Check that `Gamecode:` names `moon/progs.dat` for `demo1` and
 
 ### Try the jump in the Linux client {#jump-test}
 
-Extract the [0.8.1.6 Linux x86-64 ZIP](/files/#hexenwail-linux) into
+Extract the [0.8.1.6 Linux x86-64 ZIP](https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.6) into
 `$lab/game` so `linux-x86_64` sits beside `moon`. Leave the bundled
 programs in place. Define this command and run it once **before** editing:
 
@@ -165,6 +166,51 @@ path and rebuild rather than setting `sv_gravity 240` by hand.
 To undo, remove the two lines and rebuild. Save your edited source somewhere
 permanent before the temporary directory is cleared. Nothing was installed
 in your regular game.
+
+## Play a custom WAV when you jump {#jump-sound}
+
+In the Linux lab, make a rising two-note chirp. This writes a mono,
+8-bit PCM WAV at 22,050 Hz inside `moon`, leaving the original grunt intact.
+
+```bash
+mkdir -p "$lab/game/moon/sound/player"
+python3 - "$lab/game/moon/sound/player/lift.wav" <<'PY'
+import math, sys, wave
+with wave.open(sys.argv[1], 'wb') as w:
+    w.setparams((1, 1, 22050, 0, 'NONE', ''))
+    for hz in (660, 990):
+        w.writeframes(bytes(round(128 + 80 * math.sin(math.tau * hz * i / 22050))
+                            for i in range(4410)))
+PY
+```
+
+In `$lab/src/precache.hc`, **after** the line that precaches
+`player/paljmp.wav`, add:
+
+```c
+precache_sound ("player/lift.wav");
+```
+
+This registers the sound at map load. Both calls use paths relative to
+`sound/`. In `$lab/src/client.hc`, find `PlayerJump` and change only the
+`player/paljmp.wav` line to:
+
+```c
+sound (self, CHAN_JUMP, "player/lift.wav", 1, ATTN_NORM);
+```
+
+Keep the old precache: `impulse.hc` still uses the grunt. The Assassin
+has a separate jump sound.
+
+Redefine [playmoon](#jump-test) by pasting the function again **without
+`-nosound`**. Run `compile && playmoon`. At the Blackmarsh start, tap
+**/** as the Paladin. Expect two rising notes at takeoff instead of the
+grunt. We recorded 660 Hz followed by 990 Hz, each lasting 0.2 seconds.
+If it's quiet, enter `soundlist` in the console and look for
+`player/lift.wav`. That checks loading, not whether you triggered the jump.
+
+Quit, put `player/paljmp.wav` back in `PlayerJump`, remove the added
+precache line and run `compile`. You can now delete `lift.wav`.
 
 ## Light one barrel in Blackmarsh {#model-light}
 
