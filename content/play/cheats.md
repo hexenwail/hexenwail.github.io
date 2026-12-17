@@ -3,35 +3,51 @@ title: "Cheats"
 description: "Hexenwail console commands for health, god mode, monster targeting and walking through walls."
 weight: 90
 updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux with retail Hexen II 1.11 (single-player, skills 1 and 3); multiplayer limits checked in the server source"
 ---
 
-Save in a separate slot first. In a running **single-player** game, press `~`,
-type one command, press Enter and close the console with `~`. These commands
-work on the first three difficulties (`skill` 0, 1 or 2). On the hardest one
-the engine ignores them without an error.
+**Save in a separate slot before turning cheats on.** In a running single-player
+game, press `~`, type a command and press Enter. Press `~` again to play.
 
-| Command | Effect | How to undo it |
+To check where you are without restarting, enter these commands **on their own**:
+
+- `skill` prints the difficulty, for example `"skill" is "1"`. The four cheats
+  below work on 0, 1 and 2. On 3 (the hardest), nothing changes and there's no
+  error message.
+- `map` prints a usage hint, then the level title and short name, for example
+  `Current level: Blackmarsh [ demo1 ]`. **Adding a map name starts a new game.**
+
+| Command | Effect | What to look for |
 | --- | --- | --- |
-| `give h 100` | Sets health **to** 100. If you had 120, you lose 20. | Reload your save to restore the old value. |
-| `god` | Protects you from ordinary damage. | Type `god` again and look for `godmode OFF`. |
-| `notarget` | Stops monsters from picking you as a new target. It doesn't stop a projectile already in flight. | Type `notarget` again. |
-| `noclip` | Lets you fly through solid walls. | Move into open space just above a floor, then type `noclip` again. |
+| `give h 100` | Sets health **to** 100, not up by 100. | Check the health display. `give h 120` followed by `give h 100` costs you 20 health. |
+| `god` | Protects you from ordinary damage. | `godmode ON` or `godmode OFF` |
+| `notarget` | Stops monsters from picking you as a new target. It won't stop a projectile already in flight. | `notarget ON` or `notarget OFF` |
+| `noclip` | Lets you fly through walls. | `noclip ON` or `noclip OFF` |
 
-For example, to scout a room behind a locked door, turn on `notarget`, then
-`noclip`. Look around and return through the same door before turning both off.
-Flying through a doorway can skip the trigger that starts a lift or advances a
-puzzle. If something no longer works, reload and walk the route normally.
+The last three commands are switches. Typing one again **changes** its state;
+the message tells you the new state. To get clear of a wall, turn on `noclip`,
+move into open space just above a floor, then enter `noclip` again and look for
+`noclip OFF`. Bypassing a door can skip a puzzle trigger. If the puzzle stops
+working, load your earlier save and take the normal route.
 
-**No response?** Check the difficulty with `skill`. All four commands are blocked
-in deathmatch. In co-op the Hexen II server also blocks `god` and `noclip`, but
-not `notarget` or `give h`. These are Hexenwail's Hexen II rules, not a guide to
-HexenWorld servers. Old Quake ammo recipes such as `give s 50` do nothing here.
+**Loading a save restores health and all three switches as they were when you
+saved.** If you saved with `noclip` on, you'll still be flying after you load.
+Turn it off before saving again, or load the slot from before you used cheats.
+
+**Looking for mana?** `give m 100` does nothing in this engine. Neither
+do Quake ammo commands like `give s 50`.
 
 ## Visiting a level
 
-`map` alone prints the current level and its short name. **Adding a name starts
-a new game on that map** and discards unsaved progress. For instance, `map demo2`
-starts Barbican without your trip through Blackmarsh. To carry puzzle items
-between maps, use the exits in the [walkthrough](/play/walkthroughs/).
+`map demo2` starts a fresh game in Barbican with all three switches off. You
+lose unsaved progress and don't bring your Blackmarsh inventory. To carry
+puzzle items between maps, use the exits in the [walkthrough](/play/walkthroughs/).
 
-Source: Hexenwail's [console command handlers](https://github.com/hexenwail/hexenwail/blob/4d6ea76edc7e4b3eca6fb51846bc1d73ad7e1354/engine/hexen2/host_cmd.c).
+## Multiplayer limits
+
+Hexen II deathmatch blocks all four commands. Co-op blocks `god` and `noclip`;
+`notarget` and `give h` still depend on the server's difficulty. These are the
+rules in Hexenwail's [built-in server](https://github.com/hexenwail/hexenwail/blob/28d2d14a3ac0c32a01ec2594bc5428912ddf4cc7/engine/hexen2/host_cmd.c)
+and [dedicated server](https://github.com/hexenwail/hexenwail/blob/28d2d14a3ac0c32a01ec2594bc5428912ddf4cc7/engine/hexen2/server/host_cmd.c),
+not HexenWorld rules.
