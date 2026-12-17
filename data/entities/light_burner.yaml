@@ -1,0 +1,105 @@
+name: light_burner
+category: light
+summary: A standing brazier with a separate flame and optional contact damage.
+body: |
+  Put the origin at the rim, 52 units above the floor. Adjust `abslight` if the bowl looks too bright: all 21 braziers in `tibet3.bsp` use 0.4. This changes neither the flame model nor the light baked onto the floor.
+
+  The flame sits six units above the rim and is a separate static model. Switching the brazier to zero changes the bowl and the light, but leaves that flame visible. For a fire that must visibly go out, use a brush bowl with `light_flame_small_yellow` instead.
+
+  The example uses `DAMAGE` for contact at the flame. This is separate from `health`, which lets the player break the bowl.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the rim. The bowl extends 52 units down.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: health
+  type: float
+  default: '0'
+  desc: Positive hit points make the fixture breakable. Give it a unique targetname so breaking it darkens
+    only its own style. No automatic skin change.
+- key: abslight
+  type: float
+  default: '0.75'
+  desc: Fixed brightness of the lit fixture, not the room. Zero selects 0.75.
+- key: dmg
+  type: float
+  default: '0.2'
+  desc: Damage per touch with DAMAGE, at most once every 0.05 seconds. Zero selects 0.2.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+- bit: '1'
+  value: '2'
+  name: DAMAGE
+  desc: Create a contact damage field six units above the rim. It does not fill the editor box.
+related:
+- light
+- light_palace_torch
+- light_flame_small_yellow
+- light_candle
+example: |
+  {
+  "classname" "light_burner"
+  "origin" "160 48 52"
+  "light" "230"
+  "abslight" "0.4"
+  "spawnflags" "2"
+  "dmg" "0.5"
+  }
+games:
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: tibet1.bsp
+  count: 44
+- map: tibet2.bsp
+  count: 35
+- map: tibet8.bsp
+  count: 23
+- map: tibet3.bsp
+  count: 21
+- map: tibet5.bsp
+  count: 19
+- map: tibet7.bsp
+  count: 10
+- map: tibet4.bsp
+  count: 7

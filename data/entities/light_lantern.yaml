@@ -1,0 +1,81 @@
+name: light_lantern
+category: light
+summary: A wall lantern that can dim without disappearing.
+body: |
+  Place the origin near the top of the lantern and turn the mount with `angle`. Allow about 39 units below it. `tibet2.bsp` uses three facing the same way. The placements in `keep2.bsp` and `keep4.bsp` do not mean the Hexen II game code defines this class.
+
+  The lantern uses one model for both states. Switching to zero removes the fixed glow, not the fixture or the fire sound. The editor lists `abslight`, but the lantern always sets it to 0.75. For more or less light on the surrounding wall, change `light`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position near the top of the hanging fixture.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: health
+  type: float
+  default: '0'
+  desc: Positive hit points make the fixture breakable. Give it a unique targetname so breaking it darkens
+    only its own style. No automatic skin change.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+related:
+- light
+- light_torch_castle
+- light_candle
+- light_palace_torch
+example: |
+  {
+  "classname" "light_lantern"
+  "origin" "-80 128 136"
+  "angle" "180"
+  "light" "210"
+  }
+games:
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep2.bsp
+  count: 10
+- map: keep4.bsp
+  count: 5
+- map: tibet2.bsp
+  count: 3

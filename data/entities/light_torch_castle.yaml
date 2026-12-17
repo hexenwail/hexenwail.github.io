@@ -1,0 +1,128 @@
+name: light_torch_castle
+category: light
+summary: A metal castle torch that can be switched or shot out.
+body: |
+  Align the bracket with the wall using `angle`. Leave about 28 units below the origin for the metalwork. Level zero shows the unlit bracket; two nonzero fade levels keep the flame visible.
+
+  In `thomas.bsp` six torches start low on style 33 and respond to a relay. For a pair, fire `west_gallery` from one switch. Leave `style` unset on both so the compiler groups them. If you also give them `health`, destroying either one darkens the shared light, not just its own pool.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Torch position, near the flame rather than the bottom of the bracket.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: health
+  type: float
+  default: '0'
+  desc: Positive hit points make the fixture breakable. Give it a unique targetname so breaking it darkens
+    only its own style. No automatic skin change.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+related:
+- light
+- light_torch_rome
+- light_lantern
+- trigger_relay
+example: |
+  {
+  "classname" "light_torch_castle"
+  "origin" "96 -240 88"
+  "angle" "90"
+  "targetname" "west_gallery"
+  "spawnflags" "1"
+  "light" "225"
+  }
+  {
+  "classname" "light_torch_castle"
+  "origin" "224 -240 88"
+  "angle" "90"
+  "targetname" "west_gallery"
+  "spawnflags" "1"
+  "light" "225"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep5.bsp
+  count: 71
+- map: village2.bsp
+  count: 52
+- map: ravdm3.bsp
+  count: 51
+- map: tower.bsp
+  count: 44
+- map: keep1.bsp
+  count: 40
+- map: village1.bsp
+  count: 34
+- map: demo2.bsp
+  count: 30
+- map: keep4.bsp
+  count: 30
+- map: demo1.bsp
+  count: 27
+- map: village3.bsp
+  count: 27
+- map: cath.bsp
+  count: 25
+- map: demo3.bsp
+  count: 17
+- map: keep2.bsp
+  count: 16
+- map: ravdm2.bsp
+  count: 16
+- map: castle4.bsp
+  count: 15
+- map: castle5.bsp
+  count: 15
+- map: village4.bsp
+  count: 15
+- map: eidolon.bsp
+  count: 13
+- map: thomas.bsp
+  count: 12
+- map: village5.bsp
+  count: 12
+- map: rider1a.bsp
+  count: 2

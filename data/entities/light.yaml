@@ -4,30 +4,52 @@ games:
 - Hexen II
 - Portal of Praevus
 - HexenWorld
-summary: An invisible light, compiled into the lightmap, that can fade when triggered.
+summary: An invisible point light or spotlight that can fade when triggered.
 body: |
-  A non-displayed light, 300 bright by default. Triggered, it fades between `lightvalue1` and `lightvalue2` on a 0 to 25 scale (11 equals 300) over `fadespeed` seconds; all lights in one bank need the same values. Coloured light (`_color`) comes from the light compiler, not the game.
+  For steady illumination, place the origin in open space and set `light`. The compiler lights the surfaces; the game removes the unnamed point. To aim a spotlight, give it a `target` matching the `targetname` of an `info_null` at the centre of the beam.
+
+  To switch a light, give the **light** a `targetname` instead. Leave `style` at zero so the stock compiler assigns a switchable style (32–63). Lights with one name share a style. Match their fade settings and `START_LOW` flags. In `tibet7.bsp`, 17 invisible lights and 12 large yellow flames start low on style 32. The example below needs a switch targeting `vault_lights`.
+
+  `lightvalue1` and `lightvalue2` scale the baked light; 11 is a style level, not a replacement for `light` 300. The game starts at the brighter end unless told otherwise. An ordinary trigger fades toward the other end; a `breakable_brush` firing the bank sets it straight to zero.
+
+  The stock compiler reads **any** BSP key beginning with `light` as brightness, taking the last one. If you set custom fade levels, check that `light` comes last among those keys in the compiled entity lump.
 keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position of the light source.
 - key: light
-  type: float
+  type: integer
   default: '300'
-  desc: Brightness.
+  desc: Baked brightness. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Aim the beam at the named entity. Omit for light in all directions.
+- key: angle
+  type: float
+  default: '0'
+  desc: Full cone angle in degrees with a target. Zero gives a 40-degree cone.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Use a different name for each independently controlled bank.
 - key: style
   type: integer
   default: '0'
-  desc: Light style.
+  desc: Steady by default. Use 1 for flicker on an unnamed light. Switching requires a style of at least 32.
 - key: lightvalue1
   type: float
   default: '0'
-  desc: Lower fade level, 0 to 25.
+  desc: First fade endpoint, 0 (dark) to 25 (brightest).
 - key: lightvalue2
   type: float
   default: '11'
-  desc: Higher fade level.
+  desc: Second endpoint, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
 - key: fadespeed
   type: float
   default: '1'
-  desc: Seconds a fade takes.
+  desc: Nominal fade time in seconds. The steps accelerate, so the light can finish sooner.
 - key: _color
   type: vector
   default: 1 1 1
@@ -36,13 +58,19 @@ spawnflags:
 - bit: '0'
   value: '1'
   name: START_LOW
-  desc: Starts at the lower of the two light values.
+  desc: Start a named light at the lower endpoint instead of the higher one.
 related:
 - light_torch_castle
+- light_flame_large_yellow
+- light_thunderstorm
+- func_button
 - info_null
 example: |
   {
   "classname" "light"
+  "origin" "64 128 160"
+  "targetname" "vault_lights"
+  "spawnflags" "1"
   "light" "220"
   "_color" "1.0 0.82 0.55"
   }

@@ -1,0 +1,96 @@
+name: light_candle
+category: light
+summary: A Portal of Praevus candle whose model stays in place when switched off.
+body: |
+  For a candle on a table 64 units high, place its origin about 16 units above the tabletop. The example softens the model with `abslight` and limits its pool of light with `light`. The two settings are independent.
+
+  Four candles in `tibet2.bsp` share style 35. Switching changes the light on the room and removes the model’s fixed glow at zero, but there is no separate extinguished model. The fire sound is not switched off. `dmg` alone does not create a burn field, even though two candles in `tibet6.bsp` have that key.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: About 16 units above the surface supporting the candle.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: health
+  type: float
+  default: '0'
+  desc: Positive hit points make the fixture breakable. Give it a unique targetname so breaking it darkens
+    only its own style. No automatic skin change.
+- key: abslight
+  type: float
+  default: '0.75'
+  desc: Fixed brightness of the lit fixture, not the room. Zero selects 0.75.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+related:
+- light
+- light_flame_small_yellow
+- light_lantern
+- light_burner
+example: |
+  {
+  "classname" "light_candle"
+  "origin" "96 48 80"
+  "light" "120"
+  "abslight" "0.45"
+  }
+games:
+- Portal of Praevus
+ravenMaps:
+- map: tibet6.bsp
+  count: 83
+- map: tibet4.bsp
+  count: 56
+- map: tibet5.bsp
+  count: 43
+- map: tibet3.bsp
+  count: 40
+- map: tibet2.bsp
+  count: 39
+- map: tibet7.bsp
+  count: 28
+- map: tibet8.bsp
+  count: 27
+- map: tibet9.bsp
+  count: 14
+- map: tibet1.bsp
+  count: 2

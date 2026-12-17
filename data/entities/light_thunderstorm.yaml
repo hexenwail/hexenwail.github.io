@@ -1,0 +1,86 @@
+name: light_thunderstorm
+category: light
+summary: Flashes a bank of lights with thunder and can send damaging lightning down from above.
+body: |
+  Give the storm a `targetname` even if no switch will fire it. An unnamed storm is removed. A named storm starts checking for flashes by itself. To light a whole courtyard, share its name with ordinary `light` points. In `eidolon.bsp`, the storm shares style 32 with seventeen lights.
+
+  Place the storm high above the open area. `wait` is a threshold, not a delay in seconds. A higher value skips more flashes. Firing the storm directly forces a flash, or a strike with `LIGHTNING`, regardless of the normal chance. In `tibet10.bsp` a relay targets a storm with `wait` 100.
+
+  The example produces thunder without dangerous bolts. To add strikes, set `LIGHTNING`. A `dmg` of zero then selects the default chance rather than disabling strikes.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre and starting height for the storm. Lightning traces down from this height.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Full spotlight cone angle in degrees with a target. Zero selects 40 degrees.
+- key: targetname
+  type: string
+  default: ''
+  desc: Required. Lights with the same name can share the flashes.
+- key: style
+  type: integer
+  default: '0'
+  desc: Leave at zero for the compiler to assign a switchable style to the named storm.
+- key: lightvalue1
+  type: float
+  default: '11'
+  desc: Resting style level between flashes. Use 1 to 25; zero resets to 11.
+- key: wait
+  type: float
+  default: '33'
+  desc: A random roll from 0 to 100 must reach this value for an automatic flash. Zero resets to 33.
+- key: dmg
+  type: float
+  default: '10'
+  desc: Percentage chance of a strike per automatic flash with LIGHTNING, not the damage dealt.
+- key: frags
+  type: float
+  default: '1000'
+  desc: Maximum horizontal offset for the start of a bolt. Branches can spread farther.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: LIGHTNING
+  desc: Allow damaging strikes on random flashes and force one on direct use.
+related:
+- light
+- trigger_relay
+- trigger_once
+example: |
+  {
+  "classname" "light_thunderstorm"
+  "origin" "320 192 480"
+  "targetname" "court_storm"
+  "light" "640"
+  "wait" "85"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: eidolon.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: thomas.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tower.bsp
+  count: 1

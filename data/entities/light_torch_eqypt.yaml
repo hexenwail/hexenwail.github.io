@@ -1,0 +1,95 @@
+name: light_torch_eqypt
+category: light
+summary: A wooden Egyptian torch with a separate unlit model. Keep the spelling eqypt.
+body: |
+  Use `light_torch_eqypt`, with a **q** rather than a **g**. Turn the bracket with `angle`. Despite the editor note, the torch always sets its lit model brightness to 0.75. Change `light` for the illumination on the wall.
+
+  In `rider2c.bsp`, eight Egyptian torches start low across three switchable styles. For a procession of lights, give each group a different `targetname`. Target `first_arch` to light the example and any matching torches; at zero the wooden holder remains.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Mounting point. Allow about 20 units below it for the holder.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: health
+  type: float
+  default: '0'
+  desc: Positive hit points make the fixture breakable. Give it a unique targetname so breaking it darkens
+    only its own style. No automatic skin change.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+related:
+- light
+- light_torch_castle
+- light_torch_meso
+- light_torch_rome
+- trigger_relay
+example: |
+  {
+  "classname" "light_torch_eqypt"
+  "origin" "-208 80 96"
+  "angle" "180"
+  "targetname" "first_arch"
+  "spawnflags" "1"
+  "light" "240"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt2.bsp
+  count: 36
+- map: egypt5.bsp
+  count: 29
+- map: egypt4.bsp
+  count: 22
+- map: egypt7.bsp
+  count: 20
+- map: rider2c.bsp
+  count: 18
+- map: egypt1.bsp
+  count: 16
+- map: egypt3.bsp
+  count: 8
+- map: egypt6.bsp
+  count: 8

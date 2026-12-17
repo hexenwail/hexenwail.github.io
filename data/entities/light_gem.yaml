@@ -1,0 +1,85 @@
+name: light_gem
+category: light
+summary: A glowing gem that disappears when its light goes out.
+body: |
+  Use the gem as a silent indicator. Mount it just clear of the wall and turn the model with `angle`. For a tilted gem, use `angles_x` for pitch. The gems in `meso3.bsp` include several different wall orientations.
+
+  Fire `seal_lit` from the switch that solves a puzzle. The gem starts hidden and appears as soon as the style reaches level 1. For a gem that only dims, choose two nonzero levels. The light on the walls fades, but the visible model keeps its own brightness of 0.75.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the gem light.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: angles_x
+  type: float
+  default: '0'
+  desc: Pitch in degrees. Use 90 or 270 to turn the gem onto a horizontal surface.
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+related:
+- light
+- light_flame_small_yellow
+- light_torch_meso
+- trigger_counter
+example: |
+  {
+  "classname" "light_gem"
+  "origin" "-144 192 104"
+  "angle" "90"
+  "targetname" "seal_lit"
+  "spawnflags" "1"
+  "light" "95"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: meso3.bsp
+  count: 17
+- map: tibet9.bsp
+  count: 6
+- map: meso6.bsp
+  count: 3
+- map: tibet8.bsp
+  count: 1

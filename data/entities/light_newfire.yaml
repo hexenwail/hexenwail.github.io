@@ -1,0 +1,85 @@
+name: light_newfire
+category: light
+summary: A tall Portal of Praevus fire with a translucent, flickering model in steady use.
+body: |
+  Allow far more headroom than the editor box suggests. The model reaches about 244 units above its origin. The only shipped placement, in `tibet7.bsp`, uses `light` 700. Use a smaller value to keep the glow local without shrinking the fire.
+
+  Leave this unnamed and below style 32 for the translucent flicker. The switchable version uses fixed model lighting when lit and hides the model at zero. Neither the model flicker nor the looping fire sound requires an animated light style.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the fire, about six units above its lowest point.
+- key: light
+  type: integer
+  default: '300'
+  desc: Brightness baked into the map. Zero selects the stock default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional aiming point for a spotlight. Use the targetname of an info_null.
+- key: angle
+  type: float
+  default: '0'
+  desc: Model yaw in degrees. With a target, also the full spotlight cone angle (0 selects 40).
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a switch targets. Lights sharing the name should use the same fade settings.
+- key: style
+  type: integer
+  default: '0'
+  desc: Steady by default. Leave at zero with a targetname for an automatic switchable style (32–63).
+- key: lightvalue1
+  type: float
+  default: '0'
+  desc: First switchable style level, 0 (dark) to 25 (brightest).
+- key: lightvalue2
+  type: float
+  default: '11'
+  desc: Second style level, 0 to 25. Zero selects 11, so use lightvalue1 for darkness.
+- key: fadespeed
+  type: float
+  default: '1'
+  desc: Nominal seconds for the first fade. The model reuses this setting when fired, so later fades can
+    take a different time.
+- key: dmg
+  type: float
+  default: '0.2'
+  desc: Portal of Praevus only. Damage per touch with HURT, at most once every 0.05 seconds. Zero selects
+    0.2.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Model brightness in the lit state of a switchable fire. The ordinary flicker uses its own lighting.
+- key: _color
+  type: vector
+  default: 1 1 1
+  desc: Colour of the baked light with ericw-tools' light, not a game setting.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_LOW
+  desc: Start a switchable style (32 or above) at the lower endpoint instead of the higher one.
+- bit: '1'
+  value: '2'
+  name: HURT
+  desc: Create a contact damage field at the origin. It does not fill the editor box.
+related:
+- light
+- light_flame_large_yellow
+- light_flame_small_yellow
+- light_burner
+example: |
+  {
+  "classname" "light_newfire"
+  "origin" "-128 96 14"
+  "light" "420"
+  "spawnflags" "2"
+  "dmg" "1"
+  }
+games:
+- Portal of Praevus
+ravenMaps:
+- map: tibet7.bsp
+  count: 1
