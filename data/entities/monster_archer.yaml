@@ -1,0 +1,130 @@
+name: monster_archer
+category: monster
+summary: A ranged guard that can hold a position or patrol.
+body: |
+  A bowman that fires red or green arrows. For a guard on a narrow balcony, set `STUCK` and point him into the room. Blackmarsh (`demo1`) has several such guards, including one facing south as in the example.
+
+  Allow a 32 × 32 × 50 box. A `targetname` alone does not stop an archer spotting the player. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position at the base of the monster.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '80'
+  desc: Fixed in Hexen II and HexenWorld. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '25'
+  desc: Set at spawn. This is the base reward before player modifiers.
+- key: target
+  type: string
+  default: ''
+  desc: Name of the first path_corner for a ground patrol. Also fires on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: A player can alert the archer by firing this name.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not make this monster wait for a trigger.
+- bit: '1'
+  value: '2'
+  name: STUCK
+  desc: Stops walking and running. Allow room for small attack movements.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: Allow the monster to consider jumping over obstacles.
+- bit: '3'
+  value: '8'
+  name: PLAY_DEAD
+  desc: Avoid on archers. They have no get-up animation for this flag.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Not a sleep switch for this monster.
+- bit: '5'
+  value: '32'
+  name: NO_DROP
+  desc: Skip the initial drop to the floor. Does not switch off gravity.
+  games:
+  - Portal of Praevus
+- bit: '6'
+  value: '64'
+  name: FROZEN
+  desc: Start frozen. Give the archer a targetname and fire it with a player trigger to thaw him.
+  games:
+  - Portal of Praevus
+related:
+- monster_archer_lord
+- monster_archer_ice
+- trigger_once
+example: |
+  {
+  "classname" "monster_archer"
+  "origin" "0 88 8"
+  "angle" "270"
+  "spawnflags" "2"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village2.bsp
+  count: 38
+- map: demo1.bsp
+  count: 25
+- map: keep2.bsp
+  count: 25
+- map: demo2.bsp
+  count: 22
+- map: village1.bsp
+  count: 22
+- map: village3.bsp
+  count: 19
+- map: demo3.bsp
+  count: 17
+- map: egypt3.bsp
+  count: 15
+- map: keep1.bsp
+  count: 15
+- map: keep3.bsp
+  count: 15
+- map: village4.bsp
+  count: 10
+- map: meso2.bsp
+  count: 9
+- map: meso3.bsp
+  count: 9
+- map: village5.bsp
+  count: 9
+- map: keep4.bsp
+  count: 8
+- map: meso1.bsp
+  count: 8
+- map: meso4.bsp
+  count: 8
+- map: meso8.bsp
+  count: 7
+- map: cath.bsp
+  count: 6
+- map: keep5.bsp
+  count: 5
+- map: meso5.bsp
+  count: 4
+- map: tibet4.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1

@@ -1,0 +1,106 @@
+name: monster_spider_red_large
+category: monster
+summary: A large red spider with 175 health. Hunts on the ground or springs from a wall or ceiling.
+body: |
+  The toughest spider. In `romeric1`, one faces west from a wall and waits for `t41`; others on the same map have no name and pick their own moment to spring.
+
+  Allow a 32 × 32 × 26 box for a ground spider. For a wall ambush, face it away from the wall. At startup it moves 22 units backwards. Put its origin 30 units from the wall to leave 8 units after that move. Give it a `targetname` to wait for a signal instead of watching for prey. Damage can knock it loose early. Spiders are removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position at the base of the monster.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees. Use -2 to face down from the ceiling.
+- key: health
+  type: float
+  default: '175'
+  desc: Fixed in Hexen II and HexenWorld. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '225'
+  desc: Set at spawn. This is the base reward before player modifiers.
+- key: target
+  type: string
+  default: ''
+  desc: Name of the first path_corner for a ground patrol. Also fires on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: For ONWALL, match this to the trigger’s target to control the leap.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not make this monster wait for a trigger.
+- bit: '1'
+  value: '2'
+  name: STUCK
+  desc: Does not anchor a spider. Use ONWALL instead.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: Already enabled for spiders. This is separate from the leap off a wall.
+- bit: '3'
+  value: '8'
+  name: PLAY_DEAD
+  desc: Does not start the spider lying still. Use a named ONWALL spider for a timed attack.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Not a sleep switch for this monster.
+- bit: '5'
+  value: '32'
+  name: ONWALL
+  desc: Hang from a wall or ceiling until an enemy is found or a trigger fires.
+related:
+- monster_spider_red_small
+- monster_spider_yellow_large
+- monster_spider_yellow_small
+- trigger_once
+example: |
+  {
+  "classname" "monster_spider_red_large"
+  "origin" "98 0 64"
+  "angle" "180"
+  "spawnflags" "32"
+  "targetname" "t41"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric1.bsp
+  count: 21
+- map: keep5.bsp
+  count: 18
+- map: romeric3.bsp
+  count: 17
+- map: romeric7.bsp
+  count: 16
+- map: romeric2.bsp
+  count: 15
+- map: keep2.bsp
+  count: 11
+- map: keep4.bsp
+  count: 10
+- map: keep1.bsp
+  count: 9
+- map: romeric5.bsp
+  count: 9
+- map: tower.bsp
+  count: 8
+- map: romeric4.bsp
+  count: 7
+- map: tibet8.bsp
+  count: 6
+- map: castle5.bsp
+  count: 4
+- map: tibet9.bsp
+  count: 3
