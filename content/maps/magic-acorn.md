@@ -2,6 +2,9 @@
 title: "Magic Acorn"
 description: "Plant a short-lived tree to block a doorway, delay a pursuer or reach a ledge."
 authors: ["Brian “The Tick” Waak"]
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.8 on Linux: acorn.zip checksum, pickup and tree growth in Blackmarsh, return to stock"
 released: "1997-12-03"
 version: "1.0"
 releaseType: "Mod"
@@ -23,9 +26,23 @@ sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/misc/acorn.txt"}
 ---
 
-Throw the acorn onto open ground. A tree grows on the spot, stays long enough to use as
-an obstacle or a lift, then withers away.
+## Plant a tree in Blackmarsh
 
-Run with `-game Acorn` if you unpacked the files into `Acorn/`. Use `create art_acorn`
-to place a pickup. The acorn does not display properly in the inventory, so use
-`impulse 115` to throw one.
+1. Create `Acorn/` beside `data1/`. Extract `progs.dat` and
+   `models/a_acorn.mdl` from `acorn.zip` into it. You should have
+   `Acorn/progs.dat` and `Acorn/models/a_acorn.mdl`. If Hexenwail can't
+   load `strings.txt`, check the lowercase spelling of `data1/strings.txt`.
+2. Start Hexenwail with `-noportals -game Acorn +map demo1`. Turn left
+   toward the open paving between the arch and the gravestones.
+3. Open the console with the key below **Esc**, enter `impulse 43` and
+   close it to get 20 acorns along with the other artifacts. For just one,
+   use `create art_acorn` instead and walk over the pickup.
+4. The acorn has no inventory slot. Enter `impulse 115` and close the
+   console to throw one. `19 left.` confirms the first throw from a full
+   supply. Green sparks mark where the tree will grow.
+
+Throw straight at the statue base and the acorn can turn back into a
+pickup. Collect it and try open ground. For a lift, walk onto the sprout
+as it grows. The tree eventually withers.
+
+**Back to Hexen II:** quit and restart without `-game Acorn`.
