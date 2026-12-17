@@ -99,6 +99,12 @@ With no game data installed, the launcher offers to download the demo.
 Already have the game? Put your complete `data1` folder under
 `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/` first.
 
+## Linux: `libOpenGL.so.0` not found
+
+On Debian, install `libopengl0` with `sudo apt install libopengl0`.
+This library can be missing even if `libgl1` is installed. Launch the game
+again without rerunning the demo installer.
+
 ## It will not start: "Couldn't create gl context" or "Required GL 4.3 shader functions not found"
 
 Hexenwail needs OpenGL 4.3. A missing or incompatible driver can also give
