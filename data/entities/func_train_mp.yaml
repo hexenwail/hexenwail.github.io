@@ -9,9 +9,24 @@ body: |
 
   The first `path_corner` places the train and can set its starting angles. Leave the train unnamed to start automatically, or name it to wait for a trigger. Keep the corners linked, even at a stop. The first corner's `wait` only matters when the train returns there. A rotating brush needs an origin brush.
 
-  For one trip per trigger, use `TOGGLE` with a non-zero `wait`, as on the `t60` prayer wheel in `tibet4.bsp`. It uses `func_train` under mission-pack rules, with `-3` at both corners. A zero wait on the train and corners bypasses the stop check entirely. Without `TOGGLE`, `-3` alone stops the train but a normal use does not schedule the next leg. Compare the [Portal of Praevus](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/portals/plats_mp.hc#L48-L627) and [HexenWorld](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/hw/plats_mp.hc#L53-L632) train code.
+  For one trip per trigger, use `TOGGLE` with a non-zero `wait`, as on the `t60` prayer wheel in `tibet4.bsp`. It uses `func_train` under mission-pack rules, with `-3` at both corners. Compare the [Portal of Praevus](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/portals/plats_mp.hc#L48-L627) and [HexenWorld](https://github.com/hexenwail/hexenwail/blob/2086fc1fc9e37c510b29610fc857f41b8e924c97/gamecode/hc/hw/plats_mp.hc#L53-L632) train code.
 
-  For the example use the lift brush from `func_train`, the two barge stops from [path_corner](/reference/path_corner/) and a button targeting `barge`.
+  ## Make a two-button lift
+
+  Save [mplift.map](/modding/getting-set-up/mplift.map) beside [room.wad](/modding/getting-set-up/room.wad).
+  [Compile it](/modding/getting-set-up/#compiling) with `mplift` instead of `mymap`.
+  Copy `mplift.bsp` to `portals/maps/` and launch Hexenwail with `-portals +playerclass 1 +map mplift`.
+
+  You start on the lift. Walk into the tiled button ahead and release the key. The lift rises 128 units in two seconds and stays level with the ledge. Walk forward to collect the Tome of Power, then back straight across the lift into the button on the opposite wall. It takes you down. Press the first button again to repeat the trip.
+
+  Both [buttons](/reference/func_button/) target `lift`, not a floor. The train targets `bottom` to set its starting position. The two [path_corner](/reference/path_corner/) points target each other. Their heights (`8` and `136`) mark the **underside** of the eight-unit slab.
+
+  **Change the return speed.** In TrenchBroom, add `speed` `32` to `top` and `speed` `128` to `bottom`. Rebuild, replace the BSP and run `map mplift`. The **destination** sets the speed, so the ride now takes four seconds up and one down. Set both: an omitted speed keeps the previous one.
+
+  - **It goes straight back down.** Check `wait` on the train, not the buttons. With no waits on the corners, changing the train's `wait` from `-3` to `0` skips the stop check even with `TOGGLE`. Restore `-3`.
+  - **The second button moves but the lift stays upstairs.** With `wait` `-3` alone, pressing the button doesn't restart the train. Restore `TOGGLE` (`spawnflags` `2`) on the train.
+
+  Checked 2026-12-17 with ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.6 on Linux.
 keys:
 - key: target
   type: string
@@ -109,15 +124,37 @@ spawnflags:
 related:
 - path_corner
 - func_train
+- func_button
 - worldspawn
 example: |
   {
   "classname" "func_train_mp"
-  "targetname" "barge"
-  "target" "barge_corner_1"
+  "targetname" "lift"
+  "target" "bottom"
+  "wait" "-3"
   "speed" "64"
   "spawnflags" "2"
   "soundtype" "2"
+  {
+  ( -88 -108 8 ) ( -88 108 8 ) ( -88 -108 16 ) ceil 0 0 0 1 1 0
+  ( 88 -108 8 ) ( 88 -108 16 ) ( 88 108 8 ) ceil 0 0 0 1 1 0
+  ( -88 -108 8 ) ( -88 -108 16 ) ( 88 -108 8 ) ceil 0 0 0 1 1 0
+  ( -88 108 8 ) ( 88 108 8 ) ( -88 108 16 ) ceil 0 0 0 1 1 0
+  ( -88 -108 8 ) ( 88 -108 8 ) ( -88 108 8 ) ceil 0 0 0 1 1 0
+  ( -88 -108 16 ) ( -88 108 16 ) ( 88 -108 16 ) ceil 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "path_corner"
+  "targetname" "bottom"
+  "target" "top"
+  "origin" "-88 -108 8"
+  }
+  {
+  "classname" "path_corner"
+  "targetname" "top"
+  "target" "bottom"
+  "origin" "-88 -108 136"
   }
 ravenMaps:
 - map: thomas.bsp
