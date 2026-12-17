@@ -364,6 +364,17 @@ def check_reserved(routes: set[str]) -> None:
                 fail(f"built {r}, but {res} belongs to another Pages site on this host")
 
 
+def _check_copy_labels(owner, mirrors):
+    # A missing file marker downgrades a promised copy to a page probe.
+    for i, link in enumerate(mirrors):
+        if not isinstance(link, dict):
+            fail(f"{owner}: mirrors[{i}] must be a link record")
+            continue
+        label = str(link.get("label", "")).strip()
+        if re.match(r"^(mirror|alternate)\s*:", label, re.I) and link.get("file") is not True:
+            fail(f"{owner}: mirrors[{i}] labelled '{label}' needs file: true for checksum verification")
+
+
 def check_downloads(files_yaml) -> int:
     if not files_yaml:
         return 0
@@ -376,14 +387,18 @@ def check_downloads(files_yaml) -> int:
             fail(f"download '{name}': sha256 must be 64 hex chars")
         if type(e.get("bytes")) is not int or e["bytes"] <= 0:
             fail(f"download '{name}': bytes must be a positive integer")
-        for m in e.get("mirrors", []):
+        links = e.get("mirrors", [])
+        _check_copy_labels(f"download '{name}'", links)
+        mirrors = []
+        for m in links:
+            if not isinstance(m, dict):
+                continue
             if not isinstance(m.get("file", False), bool):
                 fail(f"download '{name}': file must be a boolean")
+            mirrors.append(m.get("url"))
         primary = e.get("primary")
-        mirrors = [m.get("url") for m in e.get("mirrors", [])]
-        if any(not isinstance(u, str) or not re.fullmatch(r"https?://[^/?#\s]+\S*", u)
-               for u in [primary, *mirrors]):
-            fail(f"download '{name}': primary and additional links must be HTTP(S) URLs")
+        if not _web_url(primary) or not all(map(_web_url, mirrors)):
+            fail(f"download '{name}': primary and additional links must be HTTP(S) URLs without credentials")
         elif not mirrors or len({u.partition("#")[0] for u in [primary, *mirrors]}) != 1 + len(mirrors):
             fail(f"download '{name}': needs distinct primary and additional links")
     return n
@@ -532,6 +547,7 @@ def _map_records(directory):
         if not isinstance(mirrors, list):
             fail(f"{path}: download.mirrors must be a list")
             continue
+        _check_copy_labels(path, mirrors)
         yield path, download
 
 
@@ -784,8 +800,10 @@ def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums
     for e in (files_yaml or {}).get("entries", []):
         digest, size = e.get("sha256"), e.get("bytes")
         for link in [{"url": e.get("primary"), "file": True}, *e.get("mirrors", [])]:
+            if not isinstance(link, dict):
+                continue
             url = link.get("url")
-            if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+            if not _web_url(url):
                 continue  # check_downloads already reports invalid entries
             if link.get("file") is True and isinstance(digest, str) and type(size) is int and size > 0:
                 add(url, digest, size)

@@ -291,6 +291,22 @@ class Downloads(unittest.TestCase):
                 self.assertIn("bytes", self.check(bytes=invalid)[0])
         self.assertIn("boolean", self.check(mirrors=[{"url": HOST + "/copy", "file": "true"}])[0])
 
+    def test_advertised_mirrors_cannot_be_checked_as_pages(self):
+        for label in ("Mirror: archive", "Alternate: snapshot"):
+            copy = {"url": HOST + "/backup", "label": label}
+            with self.subTest(label=label):
+                self.assertIn("file: true", self.check(mirrors=[copy])[0])
+                self.assertIn("file: true", self.check(mirrors=[copy | {"file": False}])[0])
+                self.assertEqual(self.check(mirrors=[copy | {"file": True}]), [])
+
+    def test_rejects_private_catalogue_links_before_fetching(self):
+        link = {"url": "https://user@example.org/copy", "file": True}
+        self.assertIn("without credentials", self.check(mirrors=[link])[0])
+        with patch.object(cl.urllib.request, "urlopen", return_value=BytesIO(b"archive")) as fetch:
+            cl.check_external(None, {"entries": [self.entry | {"mirrors": [link]}]})
+        self.assertEqual([call.args[0].full_url for call in fetch.call_args_list], [self.entry["primary"]])
+        self.assertNotIn("user@", str(cl.fails))
+
     def test_site_checksums_cover_direct_files_once_and_only_those_files(self):
         digest = self.entry["sha256"].lower()
         files = {"entries": [self.entry, self.entry | dict(primary=HOST + "/download.php?id=2",
@@ -706,6 +722,16 @@ class MapSweep(unittest.TestCase):
                 self.assertEqual(len(self.sweep(body)), 3)
                 self.assertEqual(len(cl.fails), 1)
                 self.assertIn(f"{self.url}/copy: {error}", cl.fails[0])
+
+    def test_map_mirror_needs_checksum_marker_even_offline(self):
+        self.page("pack", f"""download:
+  primary: {self.url}
+  sha256: {self.digest}
+  mirrors:
+    - {{label: "Mirror: archive", url: {self.url}/copy}}""")
+        list(cl._map_records(self.maps))
+        self.assertIn("pack.md", cl.fails[0])
+        self.assertIn("file: true", cl.fails[0])
 
     def test_invalid_mirror_cannot_silently_skip_verification(self):
         for link, error in (("{url: https://user@example.org/copy}", "without credentials"),
