@@ -2,7 +2,7 @@
 <aside class="callout callout-link">
   <p><strong>Entities used in this article:</strong></p>
   <p>
-    {{ range . }}
+    {{ range uniq . }}
       {{ $p := site.GetPage (printf "/reference/%s" (. | urlize)) }}
       {{ if or (not $p) (ne $p.Title .) }}
         {{ errorf "%s: unknown or incorrectly capitalized entity %q" $.File.Path . }}

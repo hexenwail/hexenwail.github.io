@@ -209,10 +209,11 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
    shipped example or a tutorial for each record and checks exact classname case.
    `/raven-maps/` lists the same placements by map without shipping game data.
 
-2. **The entity → tutorial cross-index** — Inky's best idea, automated. Tutorials declare
-   `entities: [...]` in their front matter; `layouts/reference/section.html` inverts those
-   declarations into a table. It cannot disagree with the tutorials because it is derived
-   from them.
+2. **The [entity → tutorial cross-index](https://hexenwail.github.io/reference/#cross-index).**
+   List the classnames a tutorial explains in `entities: [...]`. Link to the
+   entity from each exercise under a level-two or level-three heading. The
+   index and the entity's **Related guides** then point to those headings
+   instead of the top of the tutorial.
 
 3. **`/moved/` — the old-link map.** `data/oldlinks.yaml` records the legacy paths people
    still link to (`hexenworld.com/h2entities/`, `/walk/`, `/siege/`, `hexenworld.org/downloads/`,

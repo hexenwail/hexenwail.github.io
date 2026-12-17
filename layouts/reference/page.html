@@ -83,7 +83,7 @@
         {{ end }}
 
         {{ $name := .Title }}
-        {{ $uses := where (where site.RegularPages "Section" "modding") "Params.entities" "intersect" (slice $name) }}
+        {{ $uses := index (partialCached "entity-guides.html" site) $name }}
         {{ if not (or $uses .Params.ravenMaps .Params.sourceMaps) }}
           {{ errorf "%s: supply a tutorial, an editable example or a shipped map placement" $name }}
         {{ end }}

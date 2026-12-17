@@ -46,22 +46,17 @@
   {{ end }}
 
   <h2 class="sec-head" id="cross-index">Guides by entity</h2>
-  <div class="db-table-wrap">
-    <table class="db-table">
-      <thead><tr><th>Entity</th><th>Guide</th></tr></thead>
-      <tbody>
-      {{ range $ents.ByTitle }}
-        {{ $name := .Title }}
-        {{ $uses := where (where site.RegularPages "Section" "modding") "Params.entities" "intersect" (slice $name) }}
-        {{ if $uses }}
-          <tr>
-            <td><a class="mono" href="{{ .RelPermalink }}">{{ $name }}</a></td>
-            <td>{{ range $uses }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><br>{{ end }}</td>
-          </tr>
-        {{ end }}
+  {{ $guides := partialCached "entity-guides.html" site }}
+  <ul class="listing guide-index">
+    {{ range $ents.ByTitle }}
+      {{ $entity := . }}
+      {{ with index $guides .Title }}
+        <li>
+          <a class="mono" href="{{ $entity.RelPermalink }}">{{ $entity.Title }}</a>
+          <div>{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+        </li>
       {{ end }}
-      </tbody>
-    </table>
-  </div>
+    {{ end }}
+  </ul>
 </div>
 {{ end }}

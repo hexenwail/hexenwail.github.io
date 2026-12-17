@@ -1,0 +1,26 @@
+{{- /* Split the rendered guide at h2/h3 headings. Keep the introduction at
+       the page URL and use Hugo's real IDs, including explicit overrides. */ -}}
+{{- $guide := . -}}
+{{- $sections := slice -}}
+{{- $parent := "" -}}
+{{- $html := replaceRE `(?s)<h[23] id="([^"]+)"[^>]*>.*?</h[23]>` "\x1e$1\x1f" .Content -}}
+{{- range $i, $part := split $html "\x1e" -}}
+  {{- $id := "" -}}
+  {{- $title := $guide.Title -}}
+  {{- $desc := $guide.Description -}}
+  {{- if $i -}}
+    {{- $fields := split $part "\x1f" -}}
+    {{- $id = index $fields 0 -}}
+    {{- $part = index $fields 1 -}}
+    {{- $heading := index $guide.Fragments.HeadingsMap $id -}}
+    {{- $title = $heading.Title | plainify | htmlUnescape -}}
+    {{- $desc = $guide.Title -}}
+    {{- if eq $heading.Level 2 -}}
+      {{- $parent = $title -}}
+    {{- else if $parent -}}
+      {{- $desc = printf "%s › %s" $desc $parent -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $sections = $sections | append (dict "id" $id "title" $title "desc" $desc "body" $part) -}}
+{{- end -}}
+{{- return $sections -}}
