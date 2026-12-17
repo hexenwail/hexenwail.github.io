@@ -2,7 +2,7 @@
 title: "Get the game"
 description: "Where to buy Hexen II and Portal of Praevus, and what each package actually contains."
 weight: 10
-updated: "2026-12-13"
+updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
@@ -34,8 +34,11 @@ fetches it for you on the first visit. The demo cannot run mods.
 
 ## What you actually need
 
-- `data1/pak0.pak` and `data1/pak1.pak`: the base game.
-- `portals/pak3.pak`: Portal of Praevus, if you have it.
+- **Base game:** the complete `data1` folder. Keep `PROGS.DAT`, `PROGS2.DAT`,
+  `Hexen.rc` and `Strings.txt` alongside `pak0.pak` and `pak1.pak`. The paks
+  alone can get you to a menu but cannot start a map.
+- **Portal of Praevus:** the complete `portals` folder, including `pak3.pak`
+  and its own `progs.dat`, next to `data1`.
 
 On Steam the files are in the game's install folder (**Manage → Browse local files**); on
 GOG, in the folder you installed to. Copy `data1` (and `portals`) next to your chosen
