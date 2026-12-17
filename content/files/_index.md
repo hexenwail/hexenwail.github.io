@@ -45,7 +45,9 @@ and packs inside larger collections, browse [Maps & Mods](/maps/).
 
 **Single-player:** plant a [Magic Acorn](#magic-acorn), throw
 [the Eye of Ra](#eye-of-ra) or shrink yourself with
-[the Orb of the Meek](#orb-of-the-meek). For a different weapon, choose your class:
+[the Orb of the Meek](#orb-of-the-meek). [Extra Abilities](#extra-abilities)
+gives each class a new skill, like trading health for mana as a Necromancer.
+For a different weapon, choose your class:
 
 - **Paladin:** spend blue mana on impact with [Super Gauntlets](#super-gauntlets).
 - **Crusader:** spend EXP to throw the Warhammer with [Weapon Leech](#weapon-leech).
