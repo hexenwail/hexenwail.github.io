@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the pool, class pickups and monster barrier) on Linux x86-64; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups and monster barrier) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -126,6 +126,30 @@ TrenchBroom and change its `origin` from `0 0 128` to `96 0 128`. Save,
 rerun all three commands and replace the BSP in `data1/maps`. Reload with
 `map mymap`. Facing north from the start, the wall on your right should
 now be brighter than the one on your left.
+
+### Change the walls without rebuilding {#wall-texture}
+
+Use the floor tiles as a temporary wall texture in **just this room**.
+You don't need to edit the BSP or install an image editor.
+
+1. Extract the [Linux Hexen II utilities](/files/#uhexen2-utils-linux).
+   In a new folder put a copy of `room.wad` and the `lmp2pcx` program
+   from `hexen2-1.5.9/utils/`. This isn't the standalone Quake converter.
+2. In that folder run `./lmp2pcx -wad`. Look for `room.wad` and `6 lumps`
+   in the output. Open `outfiles/floor.tga` to see the dark square tiles.
+3. Beside `data1/maps/`, create `data1/textures/mymap/`. Copy
+   `floor.tga` there and rename **the copy** to `wall.tga`. Don't
+   overwrite an existing replacement. The folder names the map and the
+   filename names the surface to replace.
+4. Start Hexenwail with `-noportals +developer 1 +map mymap`. Where
+   there were bricks you should now see floor tiles. Look in the console
+   for `IMG: "wall" replaced by textures/mymap/wall.tga (64x64)`.
+
+Quit, move your `wall.tga` out of the game and start the map again.
+The bricks return. To use your own design, edit a copy of
+`outfiles/wall.tga` and put it in that same map folder. Keep the
+[map name in the path](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/USAGE.md#external-textures):
+`data1/textures/wall.tga` can change other maps that use `wall` too.
 
 ## Troubleshooting
 
