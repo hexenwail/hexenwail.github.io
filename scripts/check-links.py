@@ -418,25 +418,35 @@ def _map_downloads(directory):
         if not isinstance(download, dict):
             fail(f"{path}: expected a download record")
             continue
-        url = download.get("primary")
-        if not isinstance(url, str) or not re.fullmatch(r"https?://[^/?#\s@]+(?:[/?#]\S*)?", url):
-            fail(f"{path}: download.primary must be an HTTP(S) URL without credentials")
-            continue
-        direct = download.get("file", True)
-        if not isinstance(direct, bool):
-            fail(f"{path}: download.file must be a boolean")
-            continue
-        if not direct:
-            yield url, None, None
-            continue
-        digest = download.get("sha256")
-        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
-            fail(f"{path}: download.sha256 must be 64 hex chars for a direct file")
+        mirrors = download.get("mirrors", [])
+        if not isinstance(mirrors, list):
+            fail(f"{path}: download.mirrors must be a list")
             continue
         # Map sizes are display text. Only exact byte counts bound the read.
         exact = re.fullmatch(r"([0-9]+(?:,[0-9]{3})*) bytes", str(download.get("size", "")))
         size = int(exact[1].replace(",", "")) if exact else None
-        yield url, digest, size
+        digest = download.get("sha256")
+        # Primaries default to a file; mirrors are references unless explicitly
+        # marked as byte-identical copies, just like the downloads catalogue.
+        for i, link in enumerate([download, *mirrors]):
+            field = f"download.mirrors[{i - 1}]" if i else "download"
+            if not isinstance(link, dict):
+                fail(f"{path}: {field} must be a link record")
+                continue
+            key = "url" if i else "primary"
+            url = link.get(key)
+            if not isinstance(url, str) or not re.fullmatch(r"https?://[^/?#\s@]+(?:[/?#]\S*)?", url):
+                fail(f"{path}: {field}.{key} must be an HTTP(S) URL without credentials")
+                continue
+            direct = link.get("file", i == 0)
+            if not isinstance(direct, bool):
+                fail(f"{path}: {field}.file must be a boolean")
+            elif not direct:
+                yield url, None, None
+            elif not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+                fail(f"{path}: download.sha256 must be 64 hex chars for a direct file")
+            else:
+                yield url, digest, size
 
 
 def check_external(community_yaml, files_yaml, map_downloads=()) -> int:

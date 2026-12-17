@@ -16,6 +16,8 @@ download:
   primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexen2%20mods/apocbot-0.2.0.tgz/download"
   size: "382,823 bytes"
   sha256: "d09f80d409b2052832e517fb4b16a0fdfcce133bf6452064e9d65ffc90283615"
+  mirrors:
+    - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/apocbot-0.2.0.tgz"}
 sources:
   - {label: "Archived apocbot/manual.txt", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/apocbot%2Fmanual.txt"}
   - {label: "Hammer of Thyrion downloads", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexen2%20mods/"}

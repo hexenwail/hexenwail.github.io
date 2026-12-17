@@ -15,6 +15,8 @@ download:
   primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexen2%20mods/fo4d.tgz/download"
   size: "8,423,879 bytes"
   sha256: "15a8363dcf290f73acef0f6792899577be896af898c2f19030101b712b9b2cd7"
+  mirrors:
+    - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/fo4d.tgz"}
 sources:
   - {label: "Archived fo4d/readme.txt", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/fo4d%2Freadme.txt"}
   - {label: "Hammer of Thyrion downloads", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexen2%20mods/"}
