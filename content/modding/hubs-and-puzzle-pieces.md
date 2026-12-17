@@ -1,71 +1,87 @@
 ---
 title: "Hubs and puzzle pieces"
-description: "Link maps, set arrival points and lock doors with puzzle items."
+description: "Build two connected maps. Carry the Bones of Loric from one room to the other, unlock a door and check what persists on a return trip."
 weight: 40
 updated: "2026-12-17"
-verified: "2026-12-11"
-verifiedAgainst: "the Hexen II game code in Hexenwail, TrenchBroom 2026.2 and ericw-tools 2.0.0-alpha11 sources (no test compile)"
+verified: "2026-12-17"
+verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.3 on Linux with retail Hexen II"
 authors: ["Editor"]
 entities: ["trigger_changelevel", "info_player_start", "puzzle_piece", "puzzle_static_piece", "func_door"]
 tags: ["mapping-academy", "hubs"]
 ---
 
-## Linking maps {#what-a-hub-actually-is}
+## Build both rooms
 
-In a single-player hub, opened doors stay open and the player carries
-puzzle pieces between maps.
+Save [hubgate.map](/modding/hubs-and-puzzle-pieces/hubgate.map),
+[hubbones.map](/modding/hubs-and-puzzle-pieces/hubbones.map) and
+[room.wad](/modding/getting-set-up/room.wad) in one working folder. You can
+edit and reuse both maps. With [ericw-tools on your path](/modding/getting-set-up/#compiling),
+run these commands there:
 
-The link between two maps is a `trigger_changelevel` with two keys: `map`, the map to go
-to, and `target`, the name of the spot to arrive at. In the destination, the player
-spawns at the `info_player_start` whose `targetname` equals that `target`, or at the first
-`info_player_start` in the map if none does.
-
-```ini
-{
-"classname" "trigger_changelevel"
-"map" "tomb2"
-"target" "from_tomb1"
-}
+```sh
+qbsp -hexen2 hubgate.map
+vis hubgate.bsp
+light -extra4 hubgate.bsp
+qbsp -hexen2 hubbones.map
+vis hubbones.bsp
+light -extra4 hubbones.bsp
 ```
 
-In single player every such transition saves the state of the map you leave and restores
-the one you enter if you have been there before, which is what makes the hub persistent.
-The `END_OF_UNIT` and `END_OF_EPISODE` flags still show in the editor, but the code that
-read them is commented out.
+Copy **both** BSPs to `data1/maps/`. Start a single-player game with
+`-noportals +map hubgate`. You can also enter `map hubgate` in the console
+while playing the base game. Save any game in progress first.
+
+1. Walk straight into the closed door. It should ask for the Bones of Loric.
+2. Walk backwards through the arch behind you. This takes you to `hubbones`.
+3. Walk straight ahead over the low step to pick up the bones. Continue
+   through the far arch. You arrive back in `hubgate`, facing the door.
+4. Touch the door again. It rises, revealing the bones on an altar.
+5. Make the same round trip. The step should now be empty and the door
+   should still be open.
+
+## Linking maps {#what-a-hub-actually-is}
+
+Open the maps in TrenchBroom. Each exit is a **brush** tied to
+[`trigger_changelevel`](/reference/trigger_changelevel/). Its `map` is the
+destination BSP name without the extension. Its `target` matches the
+`targetname` of an [`info_player_start`](/reference/info_player_start/)
+in the **other** map.
+
+- **Outward:** in `hubgate`, set `map` to `hubbones` and `target` to
+  `from_gate`. In `hubbones`, name the start at `0 -144 32` `from_gate`.
+- **Return:** in `hubbones`, set `map` to `hubgate` and `target` to
+  `from_bones`. In `hubgate`, name the start at `0 -112 32` `from_bones`.
+
+The return start is 112 units behind the unnamed start at `0 0 32`,
+but clear of the exit brush. A start touching an exit can send the
+player straight back. Keep the entrance name unique: `target` can
+also fire matching entities in the map you're leaving.
+
+In single player the game saves the map you leave and restores it on
+your next visit. A door that normally closes after a few seconds still
+closes. This one stays up because it's a [puzzle door](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/doors.hc#L988-L992).
+The editor's `END_OF_UNIT` and `END_OF_EPISODE` flags
+[don't clear the hub](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/client.hc#L349-L369).
 
 ## Puzzle pieces
 
-Hexen II does not use keys the way Quake does. A piece is a `puzzle_piece` entity whose
-`puzzle_id` names it (five characters or fewer) and whose `netname` is what the player
-sees on pickup. A door asks for up to four pieces by id, in `puzzle_piece_1` to
-`puzzle_piece_4`. `no_puzzle_msg` is what a player without them is told; like `message`,
-it is a line number in `strings.txt`, not the text itself.
+Follow `keep1` through the two maps. Three different entities use it:
 
-Use a real model name: the Bones of Loric in `demo1` use `keep1`, which
-selects `models/puzzle/keep1.mdl`. Place the pickup away from the door,
-then give the door brush the matching property:
+- **Pickup:** the [`puzzle_piece`](/reference/puzzle_piece/) in `hubbones`
+  uses `puzzle_id` = `keep1` to load `models/puzzle/keep1.mdl`. `netname`
+  is the name printed on pickup. Changing that text won't change the lock.
+- **Lock:** the [`func_door`](/reference/func_door/) in `hubgate` requires
+  `puzzle_piece_1` = `keep1`. Its `no_puzzle_msg` is `21`, the line number
+  in the base game's `Strings.txt`, not the message itself. `angle` = `-1`
+  makes the door rise. `remove_pp` (64) takes the piece when the door opens.
+- **Display:** the door's `target` is `altar`. A
+  [`puzzle_static_piece`](/reference/puzzle_static_piece/) with that
+  `targetname` shows the `keep1` model above the plinth. It's not another
+  pickup. Set its height yourself; it won't drop to the floor.
 
-```ini
-{
-"classname" "puzzle_piece"
-"puzzle_id" "keep1"
-"netname" "Bones of Loric"
-"origin" "0 0 32"
-}
-{
-"classname" "func_door"
-"puzzle_piece_1" "keep1"
-}
-```
-
-To display the bones on an altar after the door opens, give the door
-a `target` and a `puzzle_static_piece` on the altar the matching
-`targetname`. Set its `puzzle_id` to `keep1`. This displays the model without
-offering a second pickup.
-
-Two door spawnflags change what happens to the pieces: `remove_pp` takes them from the
-player when the door opens, and `no_pp` inverts the test, so the door opens only for a
-player who does not carry them all.
+To require two items, add a second pickup with a different model ID and put
+that ID in `puzzle_piece_2` on the same door. The door checks up to four
+IDs. Leave `no_pp` (128) off: it reverses the test.
 
 ## Common failures
 
