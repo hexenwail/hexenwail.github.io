@@ -1,4 +1,5 @@
 name: func_angletrigger
+aliases: [/modding/chaining-events/]
 category: brush
 games:
 - Hexen II
@@ -6,7 +7,9 @@ games:
 - HexenWorld
 summary: A brush that turns a set amount each time it is triggered and fires at a set angle.
 body: |
-  Each use turns it `cnt` degrees. When a turn ends at `mangle` (world angles, 'pitch yaw roll') it fires its targets, and it fires them again when it next turns away. It turns about the vertical axis unless `X_AXIS` or `Y_AXIS` is set, and needs an origin brush. See [Chaining events, part 1](/modding/chaining-events/).
+  Each use turns the brush `cnt` degrees. The pivot is the centre of an [origin brush](/reference/func_door_rotating/). The axis is vertical unless `X_AXIS` or `Y_AXIS` is set.
+
+  The brush fires its targets when it reaches `mangle` (world angles, pitch yaw roll) and again when it turns away. Starting at yaw 0, two button presses turn the statue below to 180 degrees. The door's `wait -1` keeps it open on the third press.
 keys:
 - key: cnt
   type: float
@@ -47,11 +50,21 @@ related:
 - func_door_rotating
 example: |
   {
+  "classname" "func_button"
+  "target" "statue"
+  }
+  {
   "classname" "func_angletrigger"
   "targetname" "statue"
   "cnt" "90"
   "mangle" "0 180 0"
   "target" "portcullis_raise"
+  }
+  {
+  "classname" "func_door"
+  "targetname" "portcullis_raise"
+  "angle" "-1"
+  "wait" "-1"
   }
 ravenMaps:
 - map: romeric4.bsp

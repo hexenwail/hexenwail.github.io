@@ -1,17 +1,38 @@
 ---
-title: "Getting set up: TrenchBroom to first compile"
-description: "Install the editor and compilers, configure them for Hexen II, and run your own map."
+title: "Compiling Hexen II maps with TrenchBroom and ericw-tools"
+description: "Set up the editor, compile a .map file and load the BSP in Hexenwail."
+aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
 verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1 on Linux (starter map); TrenchBroom 2026.2 manual and Hexen 2 game config (editor steps)"
 authors: ["Editor"]
-entities: ["worldspawn", "info_player_start", "light"]
+entities:
+  - worldspawn
+  - info_player_start
+  - light
+  - info_intermission
+  - obj_chest3
+  - obj_hedge1
+  - obj_hedge2
+  - obj_hedge3
+  - obj_playerhead_necromancer
+  - monster_imp_lord
+  - obj_ice
+  - trap_shooter
+  - trap_spikeshooter_spray
+  - misc_fireball
+  - func_rotating_movechain
+  - monster_medusa_red
+  - monster_raven
+  - func_door_smashing
+  - art_sword_and_crown
+  - misc_noisemaker
+  - weather_dust
+  - fx_colorbeam_start
+  - fx_colorbeam_end
 tags: ["setup", "trenchbroom"]
 ---
-
-Start with a room known to compile, then change it. If you can walk around the
-room and see your change, the editor, compilers and game agree on which map to use.
 
 ## What you need
 
@@ -48,8 +69,8 @@ missing in the editor, select `wad` in the entity properties and use **+** to
 locate the file. Choose a path relative to the map so the folder stays portable.
 
 {{< note >}}
-The single most common mistake: pointing the game path at `data1` instead of at the folder
-*containing* `data1`. TrenchBroom looks for `data1` inside the path you give it.
+Set the game path to the folder **containing** `data1`. If you select `data1`
+itself, TrenchBroom looks for `data1/data1`.
 {{< /note >}}
 
 ## What's in the room?
@@ -77,7 +98,7 @@ vis   mymap.bsp
 light -extra4 mymap.bsp
 ```
 
-## Run it and make a change
+## Loading the BSP
 
 Create `maps` inside `data1` if needed. Copy **`mymap.bsp`** there, not the
 `.map` or the WAD: the compiled map includes the textures. The final path in
@@ -85,13 +106,8 @@ the example is `C:\Games\Hexen2\data1\maps\mymap.bsp`.
 
 Launch Hexenwail with `-noportals +map mymap`. If you're already playing Hexen II,
 open the console with the key below Esc, type `map mymap` and press Enter.
-You should be able to walk up to a brick wall. Now move the light
-to `96 0 128` in the editor, save, repeat **all three** commands, replace the BSP
-and run `map mymap` again. The east wall should now be brighter than the west.
 
-Ready to add an enemy? Build a [spider ambush](/modding/spider-ambush/) in this room.
-
-## When it does not work
+## Troubleshooting
 
 - **Leaked.** See [Fixing a leak](/modding/fixing-leaks/).
 - **Missing textures.** Look for WAD warnings in `qbsp`'s output. The editor can
@@ -101,3 +117,23 @@ Ready to add an enemy? Build a [spider ambush](/modding/spider-ambush/) in this 
   directories the running engine actually searches.
 - **Black.** You forgot the `light` entity, or skipped the light stage.
 - **Silent.** That is not a map problem — see [audio setup](/play/configuration/).
+- **No spawn function.** A classname can be in the editor but missing from
+  the game code. In base Hexen II this includes `func_door_smashing`,
+  `art_sword_and_crown`, `misc_noisemaker`, `weather_dust`, `fx_colorbeam_start`
+  and `fx_colorbeam_end`. Check the console on map load. Use `edicts` to list
+  live entities; some change names at startup, e.g. `obj_ice` becomes `ice`.
+
+## Source maps
+
+Save these files beside [room.wad](/modding/getting-set-up/room.wad).
+Replace `mymap` with the filename stem in the [compile commands](#compiling).
+
+| Source | Entities and settings |
+| --- | --- |
+| [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
+| [ambush.map](/modding/spider-ambush/ambush.map) | [Wall spider](/reference/monster_spider_yellow_small/) activated by `trigger_once` |
+| [twofaces.map](/modding/secret-room/twofaces.map) | [Sliding panel](/reference/func_door_secret/) and [passable wall](/reference/func_illusionary/) |
+| [signs.map](/modding/signposting/signs.map), [gated.map](/modding/signposting/gated.map) | [Plaque](/reference/plaque/) readable immediately or after `trigger_activate` |
+| [tasks.map](/modding/signposting/tasks.map) | [Objective](/reference/trigger_objective/) set and cleared by separate triggers. **Portal of Praevus only:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map tasks`. |
+| [lvuptest.map](/modding/co-op-starts/lvuptest.map) | Two [co-op starts](/reference/info_player_coop/) and breakable barrels worth 2,000 base XP each. Start the [server](/play/multiplayer/#dedicated-servers) with `+deathmatch 0 +coop 1 +map lvuptest`. |
+| [gallery.map](/modding/entity-lab/gallery.map) | Entities absent from the retail maps, including [ice](/reference/obj_ice/), [spike launchers](/reference/trap_shooter/) and a [rotating attachment](/reference/func_rotating_movechain/) |

@@ -1,4 +1,5 @@
 name: info_player_coop
+aliases: [/modding/co-op-starts/]
 category: point
 summary: Gives co-op players separate places to arrive at the same entrance.
 body: |

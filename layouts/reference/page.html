@@ -76,7 +76,7 @@
           {{ errorf "%s: supply a tutorial example or a shipped map placement" $name }}
         {{ end }}
         {{ with $uses }}
-          <h2 class="sec-head">Talked about in</h2>
+          <h2 class="sec-head">Related guides</h2>
           <ul class="bare tight">
             {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
           </ul>

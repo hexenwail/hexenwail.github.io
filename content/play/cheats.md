@@ -31,8 +31,7 @@ HexenWorld servers. Old Quake ammo recipes such as `give s 50` do nothing here.
 
 `map` alone prints the current level and its short name. **Adding a name starts
 a new game on that map** and discards unsaved progress. For instance, `map demo2`
-starts Barbican without your trip through Blackmarsh. Use it to practise the
-[catapult jump](/play/secrets/), not to carry a puzzle item between maps.
-For that, use the exits in the [walkthroughs](/play/walkthroughs/).
+starts Barbican without your trip through Blackmarsh. To carry puzzle items
+between maps, use the exits in the [walkthrough](/play/walkthroughs/).
 
 Source: Hexenwail's [console command handlers](https://github.com/hexenwail/hexenwail/blob/4d6ea76edc7e4b3eca6fb51846bc1d73ad7e1354/engine/hexen2/host_cmd.c).

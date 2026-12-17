@@ -1,8 +1,9 @@
 name: monster_spider_yellow_small
+aliases: [/modding/spider-ambush/]
 category: monster
 summary: A small yellow spider with 30 health. Hunts on the ground or springs from a wall or ceiling.
 body: |
-  The weakest spider. In `demo1` two spiders face south from walls: one waits for `t68`, the other has no name. Try both setups in [the ambush room](/modding/spider-ambush/).
+  Two spiders face south from walls in [demo1](/raven-maps/demo1/). One waits for `t68`; the other has no name. The `AMBUSH` flag alone does not make a spider wait for a trigger.
 
   Allow a 24 × 24 × 16 box for a ground spider. For a wall ambush, face it away from the wall. At startup it moves 22 units backwards. Put its origin 30 units from the wall to leave 8 units after that move. Give it a `targetname` to wait for a signal instead of watching for prey. Damage can knock it loose early. Spiders are removed in deathmatch.
 keys:

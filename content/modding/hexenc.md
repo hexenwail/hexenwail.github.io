@@ -1,6 +1,6 @@
 ---
-title: "Your first HexenC mod: compile progs.dat"
-description: "Give one map low gravity, build both Hexen II programs and prove the server loaded your copies."
+title: "Building progs.dat and progs2.dat"
+description: "Compile HexenC, select the right program for each map and check which one the server loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
@@ -10,10 +10,9 @@ entities: ["worldspawn", "func_button"]
 tags: ["hexenc", "setup"]
 ---
 
-Make jumps last longer on `demo1` without changing the map or the engine.
-HexenC is the language of the game rules. Its compiler turns `.hc` files into
-bytecode that the server runs. We'll watch the server set gravity to `240`
-instead of `800`, then load a second map to check that the change stays local.
+HexenC compiles to bytecode that the server runs. The example below changes
+gravity on `demo1` and checks that `eidolon` still loads its own program
+with normal gravity.
 
 ## Set up a private game directory
 
@@ -39,7 +38,7 @@ inside it. The links let the server read your maps without copying the PAKs.
 The two PAKs alone aren't enough: without the loose `strings.txt` the server
 stops at `Host_LoadStrings`. Edit only the copy in `src`.
 
-### Keep the second program in play
+### Selecting progs2.dat with maplist.txt {#keep-the-second-program-in-play}
 
 Most maps run `progs.dat`. A list inside retail `pak0.pak` selects
 `progs2.dat` for others, including `eidolon`. A mod with its own `progs.dat`
@@ -130,7 +129,7 @@ show you what it set. To undo, remove the two lines and rebuild. Save your
 edited source somewhere permanent before the temporary directory is cleared.
 Nothing was installed in your regular game.
 
-## Find your next edit
+## Source files and compilers {#find-your-next-edit}
 
 - **Build order:** the first line of `progs.src` names the output; the rest
   lists sources in order. Compare `progs2.src`: both include `world.hc`, but

@@ -25,14 +25,10 @@
     {{ range $ents.ByTitle }}<li><a class="mono" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
   </ul>
 
-  <h2 class="sec-head" id="cross-index">Entity &rarr; tutorial cross-index</h2>
-  <p class="muted">
-    Inky's trick, generated instead of hand-maintained: each tutorial declares the entities it uses in its front matter,
-    and this table is inverted from those declarations at build time. It cannot go stale.
-  </p>
+  <h2 class="sec-head" id="cross-index">Guides by entity</h2>
   <div class="db-table-wrap">
     <table class="db-table">
-      <thead><tr><th>Entity</th><th>Talked about in</th></tr></thead>
+      <thead><tr><th>Entity</th><th>Guide</th></tr></thead>
       <tbody>
       {{ range $ents.ByTitle }}
         {{ $name := .Title }}

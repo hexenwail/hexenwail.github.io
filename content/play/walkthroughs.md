@@ -1,6 +1,7 @@
 ---
 title: "Walkthroughs"
 description: "From the Mill Key to the Castle Key, plus a guide to each hub of Hexen II and Portal of Praevus."
+aliases: ["/play/secrets/"]
 weight: 70
 updated: "2026-12-17"
 ---
@@ -18,8 +19,9 @@ with the first one and come back for the second. Here's what to bring on each tr
 1. **Barbican (`demo2`): Mill Key.** Ride the catapult over the wall. Look for
    a way into the fort below the waterline in the moat. Lower the drawbridge
    with the lever beyond the sword rack to save yourself the swim next time.
-   Search the [wall by the swords](/play/secrets/) for the ballista. Aim it at
-   the seal on the Old Tower. Check the tower and its teleporter for the key.
+   Facing the swords, break the vases on the left and hit the mark behind
+   them. Climb the hidden stairs and fire the ballista at the seal on the
+   Old Tower. Check the tower and its teleporter for the key.
 2. **Blackmarsh (`demo1`): Bones of Loric.** Search the water under the wooden
    bridge for a switch and take the teleporter it reveals. In the wheel room,
    walk into the lever to open the burial chamber. Stand in the middle of the red
@@ -33,6 +35,14 @@ with the first one and come back for the second. Here's what to bring on each tr
 5. **Barbican: Castle Key.** Cross the drawbridge and look for the Mithril Wall
    by the moat on the right. Take the potion to the wall, collect the key beyond
    it and head for the castle entrance. The next map is King's Court (`village1`).
+
+### Hidden pickups {#hidden-pickups}
+
+- **Barbican — Glyph.** On the catapult at the cave exit, face the wall and
+  press Fire. Tap Back in midair to land on the ledge just right of the
+  launch line. Brake earlier if you overshoot, later if you hit the wall.
+- **The Mill — Mystic Urn.** Follow the ramp on the right past the wooden
+  door for the Bones of Loric. The urn is on the highest ledge.
 
 ## Hexen II by hub
 
@@ -75,4 +85,4 @@ Looking for an old hexenworld.com bookmark? Try the
 [archived `/walk/` index](https://web.archive.org/web/2001/http://www.hexenworld.com/walk/);
 not all its links may have survived.
 
-[Secrets](/play/secrets/) · [Cheats](/play/cheats/)
+[Console cheats](/play/cheats/)

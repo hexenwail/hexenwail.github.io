@@ -1,10 +1,13 @@
 name: plaque
+aliases: [/modding/signposting/]
 category: brush
 summary: A sign that shows a line of text to the player who walks up to read it.
 body: |
   Make a shallow, rectangular brush that stands proud of the wall. The player must touch its box and look at a plaque. The game checks 25 units ahead at eye level, then tries 30 units lower and higher. Back away or turn until all three checks miss to dismiss the text. Keep signs apart: the checks can hit a neighbouring plaque.
 
   The example fits the north wall of the [starter room](/modding/getting-set-up/). It uses the same short entry as a plaque in `demo1.bsp`. Check the active game's `strings.txt` before changing the number. A negative index or one past the table can stop the game.
+
+  `message` counts from 1 in `strings.txt`. For a persistent [Portal of Praevus objective](/reference/trigger_objective/), `frags` counts from 0 in `infolist.txt`. Include blank lines in both counts.
 
   For a sign that becomes readable later, set `deactivated`, give it a `targetname` and aim a `trigger_activate` at it, as in `village2.bsp`. Use `ONCE` on the trigger to avoid switching it off again. An ordinary button skips inactive targets. Unlocking the sign does not display the text or fire another event.
 
