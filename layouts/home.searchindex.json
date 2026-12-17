@@ -98,6 +98,7 @@
     {{- end -}}
     {{- continue -}}
   {{- end -}}
+  {{- range .Params.sourceMaps }}{{ $extra = $extra | append (path.Base .path) }}{{ end -}}
   {{- $headings := slice -}}
   {{- /* HeadingsMap includes nested headings, even when the first is an h2. */ -}}
   {{- range .Fragments.HeadingsMap }}{{ $headings = $headings | append (.Title | plainify | htmlUnescape) }}{{ end -}}

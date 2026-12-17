@@ -3,6 +3,24 @@
   This is the "data, not pages" rule from the epic — the old hexenworld.com shipped ~150
   hand-written HTML files here, and every one of them rotted independently.
 */}}
+{{/* Index the editable examples once. A guide can discuss a class that isn't
+     in its map, so use the actual classname lines, not tutorial metadata. */}}
+{{ $sources := newScratch }}
+{{ range os.ReadDir "static/modding" }}
+  {{ if not .IsDir }}{{ continue }}{{ end }}
+  {{ $dir := path.Join "modding" .Name }}
+  {{ range os.ReadDir (path.Join "static" $dir) }}
+    {{ if or .IsDir (ne (path.Ext .Name) ".map") }}{{ continue }}{{ end }}
+    {{ $src := path.Join $dir .Name }}
+    {{ $counts := newScratch }}
+    {{ range findRESubmatch `(?m)^[ \t]*"classname"[ \t]+"([^"]+)"` (os.ReadFile (path.Join "static" $src)) }}
+      {{ $counts.Add (index . 1) 1 }}
+    {{ end }}
+    {{ range $name, $count := $counts.Values }}
+      {{ $sources.Add $name (slice (dict "path" $src "count" $count)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ range $slug, $entity := hugo.Data.entities }}
   {{ if ne $slug (lower .name) }}
     {{ errorf "data/entities/%s.yaml: name %q must match the filename" $slug .name }}
@@ -24,6 +42,7 @@
       "related"     .related
       "example"     .example
       "ravenMaps"   .ravenMaps
+      "sourceMaps"  ($sources.Get .name)
   }}
   {{ $.AddPage (dict
       "path"        $slug

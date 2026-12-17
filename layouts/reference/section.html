@@ -25,6 +25,26 @@
     {{ range $ents.ByTitle }}<li><a class="mono" href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
   </ul>
 
+  {{ $maps := newScratch }}
+  {{ range $ents.ByTitle }}
+    {{ $entity := . }}
+    {{ range .Params.sourceMaps }}
+      {{ $maps.Add .path (slice $entity) }}
+    {{ end }}
+  {{ end }}
+  <h2 class="sec-head" id="source-maps">Editable maps</h2>
+  <p>Download a map and <a href="{{ "modding/getting-set-up/room.wad" | relURL }}" download>room.wad</a> to the same folder.
+    See the <a href="{{ "modding/getting-set-up/" | relURL }}#source-maps">build notes</a> for paired maps and game modes.
+    <a href="{{ "modding/fixing-leaks/" | relURL }}">leak.map leaks on purpose</a>.</p>
+  {{ range $path, $entities := $maps.Values }}
+    <h3 class="cat-head"><a href="{{ $path | relURL }}" download>{{ path.Base $path }}</a></h3>
+    <ul class="ent-grid">
+      {{ range $entities }}
+        <li><a class="mono" href="{{ .RelPermalink }}#source-maps">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+
   <h2 class="sec-head" id="cross-index">Guides by entity</h2>
   <div class="db-table-wrap">
     <table class="db-table">
