@@ -1,0 +1,184 @@
+name: art_tomeofpower
+category: item
+summary: Gives a Tome of Power for 30 seconds of powered weapon attacks or an escape from sheep form.
+body: |
+  The effect follows the player through weapon changes. Using a Tome as a sheep ends the transformation instead. In Hexen II and Portal of Praevus sheep cannot collect artifacts, so place the Tome before the polymorph threat. Players can carry 15. On `tibet10.bsp` Portal of Praevus renews Tomes after 60 seconds even outside deathmatch.
+
+  HexenWorld normally allows two. With `tomemode 1` players toggle power by reselecting their weapon and inventory Tomes serve as sheep cures. With `tomemode 2` a pickup unlocks that toggle for the current weapon rather than adding a Tome to inventory.
+
+  Two Tomes in `tibet6.bsp` have targets. Here taking the book starts a delayed relay to a door named `arena_gate`. Provide another way in for a player already carrying the limit.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire on successful pickup, not on inventory use. A full stack leaves the pickup and its targets
+    alone.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- art_polymorph
+- art_manaboost
+- trigger_relay
+- func_door
+example: |
+  {
+  "classname" "art_tomeofpower"
+  "origin" "192 64 48"
+  "target" "book_taken"
+  }
+  {
+  "classname" "trigger_relay"
+  "origin" "192 64 112"
+  "targetname" "book_taken"
+  "delay" "2"
+  "target" "arena_gate"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 5
+- map: eidolon.bsp
+  count: 5
+- map: village5.bsp
+  count: 5
+- map: egypt4.bsp
+  count: 4
+- map: tibet8.bsp
+  count: 4
+- map: tower.bsp
+  count: 4
+- map: demo1.bsp
+  count: 3
+- map: demo2.bsp
+  count: 3
+- map: egypt2.bsp
+  count: 3
+- map: keep1.bsp
+  count: 3
+- map: keep5.bsp
+  count: 3
+- map: tibet3.bsp
+  count: 3
+- map: tibet7.bsp
+  count: 3
+- map: village1.bsp
+  count: 3
+- map: village3.bsp
+  count: 3
+- map: egypt5.bsp
+  count: 2
+- map: egypt6.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: keep3.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: meso2.bsp
+  count: 2
+- map: meso8.bsp
+  count: 2
+- map: meso9.bsp
+  count: 2
+- map: ravdm1.bsp
+  count: 2
+- map: ravdm2.bsp
+  count: 2
+- map: ravdm3.bsp
+  count: 2
+- map: ravdm4.bsp
+  count: 2
+- map: ravdm5.bsp
+  count: 2
+- map: rider2c.bsp
+  count: 2
+- map: tibet1.bsp
+  count: 2
+- map: tibet10.bsp
+  count: 2
+- map: tibet2.bsp
+  count: 2
+- map: tibet4.bsp
+  count: 2
+- map: tibet5.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: tibet9.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: castle5.bsp
+  count: 1
+- map: cath.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: meso1.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: monsters.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: village4.bsp
+  count: 1

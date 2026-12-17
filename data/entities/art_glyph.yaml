@@ -1,0 +1,177 @@
+name: art_glyph
+category: item
+summary: Gives a Glyph of the Ancients whose attack depends on the player class.
+body: |
+  The Assassin sets a tripwire, the Crusader plants a timed bomb, the Paladin launches a fireball and the Necromancer lays a proximity mine. The Demoness in Portal of Praevus and HexenWorld releases poison gas. Each use costs one glyph.
+
+  In Hexen II and Portal of Praevus the Crusader takes five at a time, up to 50. All five must fit, so a player holding 46 leaves the pickup behind. Other classes take one up to 15. HexenWorld gives every class one up to five.
+
+  `demo3.bsp` has three floating glyphs. The example puts a pair at z = 48 on either side of a doorway. Leave room to retreat from a bomb as well as a clear shot through the opening.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire on successful pickup, not on inventory use. A full stack leaves the pickup and its targets
+    alone.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- art_blastradius
+- art_summon
+- art_polymorph
+example: |
+  {
+  "classname" "art_glyph"
+  "origin" "-64 128 42"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "art_glyph"
+  "origin" "64 128 42"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: eidolon.bsp
+  count: 12
+- map: village3.bsp
+  count: 11
+- map: ravdm2.bsp
+  count: 10
+- map: tibet7.bsp
+  count: 9
+- map: village5.bsp
+  count: 9
+- map: egypt4.bsp
+  count: 8
+- map: egypt5.bsp
+  count: 8
+- map: romeric2.bsp
+  count: 8
+- map: tibet2.bsp
+  count: 8
+- map: demo2.bsp
+  count: 7
+- map: village1.bsp
+  count: 7
+- map: village4.bsp
+  count: 7
+- map: egypt1.bsp
+  count: 6
+- map: keep1.bsp
+  count: 6
+- map: keep3.bsp
+  count: 6
+- map: meso9.bsp
+  count: 6
+- map: rider2c.bsp
+  count: 6
+- map: tibet1.bsp
+  count: 6
+- map: tibet3.bsp
+  count: 6
+- map: tibet4.bsp
+  count: 6
+- map: castle5.bsp
+  count: 5
+- map: egypt6.bsp
+  count: 5
+- map: keep5.bsp
+  count: 5
+- map: ravdm4.bsp
+  count: 5
+- map: romeric6.bsp
+  count: 5
+- map: tibet10.bsp
+  count: 5
+- map: meso1.bsp
+  count: 4
+- map: meso2.bsp
+  count: 4
+- map: meso3.bsp
+  count: 4
+- map: meso4.bsp
+  count: 4
+- map: meso5.bsp
+  count: 4
+- map: meso6.bsp
+  count: 4
+- map: ravdm3.bsp
+  count: 4
+- map: romeric1.bsp
+  count: 4
+- map: romeric3.bsp
+  count: 4
+- map: romeric4.bsp
+  count: 4
+- map: romeric5.bsp
+  count: 4
+- map: romeric7.bsp
+  count: 4
+- map: tibet9.bsp
+  count: 4
+- map: village2.bsp
+  count: 4
+- map: cath.bsp
+  count: 3
+- map: demo1.bsp
+  count: 3
+- map: demo3.bsp
+  count: 3
+- map: egypt2.bsp
+  count: 3
+- map: ravdm5.bsp
+  count: 3
+- map: tibet5.bsp
+  count: 3
+- map: tibet8.bsp
+  count: 3
+- map: keep4.bsp
+  count: 2
+- map: ravdm1.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: tower.bsp
+  count: 2
+- map: egypt3.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
