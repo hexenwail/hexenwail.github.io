@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the pool and class pickups) on Linux x86-64; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the pool, class pickups and monster barrier) on Linux x86-64; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -15,6 +15,7 @@ entities:
   - func_door_rotating
   - art_tomeofpower
   - art_HealthBoost
+  - monster_golem_stone
   - info_intermission
   - obj_chest3
   - obj_hedge1
@@ -267,6 +268,29 @@ of adding to it.
 is open. The Demoness shares the Necromancer's `1024` filter, so she
 also sees only the flask.
 
+## Hold back a stone golem {#monster-barrier}
+
+Save [barrier.map](/modding/getting-set-up/barrier.map) beside
+[room.wad](/modding/getting-set-up/room.wad). [Compile](#compiling) with
+`barrier` instead of `mymap` and copy `barrier.bsp` to `data1/maps/`.
+
+1. Launch with `-noportals +playerclass 1 +skill 1 +map barrier`.
+   Stand still. The [stone golem](/reference/monster_golem_stone/)
+   comes after you but stays on the far side of the low brick wall.
+2. Relaunch with `+skill 0` instead. The golem's
+   [spawnflags](/reference/#spawn-filters) value `4096` leaves it out
+   on Easy so you can test the same wall without a fight. Walk straight
+   into it. When you stop, keep holding Forward and press Jump. Continue
+   to the far end to collect the Tome of Power.
+3. In TrenchBroom, select the low `worldspawn` brush across the hall
+   from `y = -24` to `24`. Lower only its **top face** from `z = 32`
+   to `16`. Save, rebuild and replace the BSP. Relaunch with `+skill 1`
+   and stand still again. Now the golem crosses and attacks you.
+
+The wall is solid for both of you. It spans the hall so the golem can't
+walk around it, and at 32 units it's too high for it to step up. This
+isn't a monster-only filter: don't rely on it to stop flyers or jumpers.
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -278,6 +302,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | [hinge.map](/modding/getting-set-up/hinge.map) | [Rehang a swinging door](#hinge) with an `origin` brush and `REVERSE`. |
 | [pool.map](/modding/getting-set-up/pool.map) + [pool.wad](/modding/getting-set-up/pool.wad) | [Build a pool](#water) with a wading shelf, deep water and an exit ramp. |
 | [classes.map](/modding/getting-set-up/classes.map) | [Change pickups by class](#classes) with single-player `spawnflags`. |
+| [barrier.map](/modding/getting-set-up/barrier.map) | [Hold back a stone golem](#monster-barrier) with a wall you can jump over, then lower it to let the golem through. |
 | [three.map](/modding/getting-set-up/three.map) | [Set a three-button combination](/reference/trigger_counter/#set-a-three-button-combination). Try a wrong order, then reverse the solution with `mangle`. |
 | [switchpad.map](/modding/getting-set-up/switchpad.map) | [Switch on a balcony teleporter](/reference/trigger_teleport/#switch-on-a-balcony-teleporter) with a wall button, then try an always-on pad. |
 | [mplift.map](/modding/getting-set-up/mplift.map) | [Make a two-button lift](/reference/func_train_mp/#make-a-two-button-lift) with a faster return trip. **Portal of Praevus:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map mplift`. |
