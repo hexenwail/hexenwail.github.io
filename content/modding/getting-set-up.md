@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups and monster barrier) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the wall texture, pool, class pickups, monster barrier and secret counter) on Linux x86-64; Hammer of Thyrion 1.5.9 lmp2pcx; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -38,6 +38,8 @@ entities:
   - fx_colorbeam_end
   - monster_spider_yellow_small
   - trigger_once
+  - trigger_counter
+  - func_door
 tags: ["setup", "trenchbroom"]
 ---
 
@@ -315,6 +317,45 @@ The wall is solid for both of you. It spans the hall so the golem can't
 walk around it, and at 32 units it's too high for it to step up. This
 isn't a monster-only filter: don't rely on it to stop flyers or jumpers.
 
+## Count two secrets to open a vault {#secret-counter}
+
+Hexen II [disables Quake’s `trigger_secret`](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/h2/triggers.hc#L461-L494).
+You can still count discoveries **in the map** and award a Tome of Power
+for finding both. This won’t add a secrets tally to the HUD.
+
+Save [finds.map](/modding/getting-set-up/finds.map) beside
+[room.wad](/modding/getting-set-up/room.wad). [Compile](#compiling) with
+`finds` instead of `mymap`, copy `finds.bsp` to `data1/maps/` and launch
+with `-noportals +map finds`.
+
+1. Face the door and strafe left through the brick wall until you stop.
+   **You found a secret area!** Return to the middle and try the same
+   wall again. No second message, and the door ahead is still shut.
+2. Strafe all the way through the opposite wall. The message appears
+   again. Return to the middle, line up with the book and walk through
+   the open doorway to collect it.
+
+In TrenchBroom, look for the 32-unit cube just above and in front of
+the door. Both hidden areas send it a signal:
+
+- Each side wall is a [func_illusionary](/reference/func_illusionary/).
+  Behind each is a **separate** [trigger_once](/reference/trigger_once/)
+  with `message` = `400`, `soundtype` = `1` and `target` = `finds`.
+  Like the [secret passage](/reference/func_door_secret/#make-a-passage-through-two-walls),
+  each announces its discovery just once.
+- The [trigger_counter](/reference/trigger_counter/) has `targetname` =
+  `finds`, `count` = `2` and `target` = `vault`. It [counts signals, not
+  places](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/h2/triggers.hc#L618-L656).
+  A repeatable trigger would let the player solve the puzzle on one side.
+  Leave **ordered** off so either side can come first.
+- The [func_door](/reference/func_door/) with `targetname` = `vault`
+  rises (`angle` = `-1`) and stays up (`wait` = `-1`).
+
+**Show progress instead.** Change the counter’s `spawnflags` from `1`
+to `0` to clear **nomessage**. Rebuild, replace the BSP and run `map finds`.
+Try the right side first this time. Look for **Only 1 more to go...**
+and **Sequence completed!** instead of the two discovery messages.
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -334,6 +375,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
 | [ambush.map](/modding/spider-ambush/ambush.map) | What wakes the [wall spider](/reference/monster_spider_yellow_small/)? [Find the trigger with MapSearch](#mapsearch). |
 | [twofaces.map](/modding/secret-room/twofaces.map) | [Sliding panel](/reference/func_door_secret/) and [passable wall](/reference/func_illusionary/) |
+| [finds.map](/modding/getting-set-up/finds.map) | [Count two hidden areas](#secret-counter) in either order to unlock a Tome. |
 | [signs.map](/modding/signposting/signs.map), [gated.map](/modding/signposting/gated.map) | [Plaque](/reference/plaque/) readable immediately or after `trigger_activate` |
 | [tasks.map](/modding/signposting/tasks.map) | [Objective](/reference/trigger_objective/) set and cleared by separate triggers. **Portal of Praevus only:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map tasks`. |
 | [lvuptest.map](/modding/co-op-starts/lvuptest.map) | Two [co-op starts](/reference/info_player_coop/) and breakable barrels worth 2,000 base XP each. Start the [server](/play/multiplayer/#dedicated-servers) with `+deathmatch 0 +coop 1 +map lvuptest`. |
