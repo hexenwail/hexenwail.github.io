@@ -307,8 +307,14 @@ class Downloads(unittest.TestCase):
         self.assertEqual([call.args[0].full_url for call in fetch.call_args_list], [self.entry["primary"]])
         self.assertNotIn("user@", str(cl.fails))
 
+    def test_only_verified_copies_can_add_checksum_filenames(self):
+        link = {"url": HOST + "/index.php", "filename": "old.zip"}
+        self.assertIn("file: true", self.check(mirrors=[link])[0])
+        self.assertEqual(self.check(mirrors=[link | {"file": True}]), [])
+
     def test_site_checksums_cover_direct_files_once_and_only_those_files(self):
         digest = self.entry["sha256"].lower()
+        self.entry["mirrors"].append(dict(url=HOST + "/index.php", file=True, filename="old.zip"))
         files = {"entries": [self.entry, self.entry | dict(primary=HOST + "/download.php?id=2",
                                                             filename="second pack.zip")]}
         maps = [("shared.md", self.entry), ("map.md", dict(primary=HOST + "/map.zip", sha256=digest)),
@@ -323,13 +329,16 @@ class Downloads(unittest.TestCase):
                 cl._check_site_sums(public, files, maps)
                 return cl.fails
 
-            names = ["game.zip", "second pack.zip", "map.zip"]
+            names = ["game.zip", "second pack.zip", "old.zip", "map.zip"]
+            self.assertIn("missing checksum for old.zip", check(*names[:2], "map.zip")[0])
             self.assertEqual(check(*names), [])
             self.assertIn("missing checksum for map.zip", check(*names[:-1])[0])
             self.assertIn("unexpected checksum for home", check(*names, "home")[0])
             self.assertIn("duplicate checksum", check(*names, "game.zip")[0])
             maps[1][1]["sha256"] = "f" * 64
             self.assertIn("incorrect SHA-256 for map.zip", check(*names)[0])
+            maps[1][1]["filename"] = "old.zip"
+            self.assertIn("conflicting SHA-256", check(*names)[0])
 
     def test_future_check_cannot_hide_a_stale_record(self):
         cl.check_verified({"servers": [{"name": "test", "verified": "9999-01-01"}]}, 90)

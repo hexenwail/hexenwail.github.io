@@ -14,7 +14,8 @@ with the entry for your exact version and platform.
 On Linux, save [sha256sums.txt](/files/sha256sums.txt) beside your
 downloads and run `sha256sum --ignore-missing -c sha256sums.txt` there.
 The list covers this page and direct downloads from [Maps & Mods](/maps/).
-It lists shared archives once and skips links to web pages.
+Each filename gets one line. If a verified copy uses a different name,
+both appear: `qme31.zip` and `qme31_p2.zip` have the same checksum.
 
 Look for **your filename** followed by `OK`. A renamed file such as
 `siege (1).tgz` won't be checked. If you see `FAILED`, don't run or

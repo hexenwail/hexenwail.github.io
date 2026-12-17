@@ -22,7 +22,7 @@
       <h2 class="sec-head" id="{{ $cat.id }}">{{ $cat.name }}</h2>
       <p class="muted">{{ $cat.blurb }}</p>
       {{ range where $entries "category" $cat.id }}
-        {{ $filename := partial "download-filename.html" . }}
+        {{ $filename := index (partial "download-filenames.html" .) 0 }}
         <div class="file-row" id="{{ .id }}">
           <div class="file-main">
             <h3>{{ .name }} <span class="muted small">{{ .version }}</span>
@@ -42,7 +42,7 @@
                 <li><a href="{{ . | relURL }}">Installation guide</a></li>
               {{ end }}
               {{ range .mirrors }}
-                <li><a href="{{ .url }}"{{ if .file }} download{{ end }}>{{ .label }}</a></li>
+                <li><a class="break" href="{{ .url }}"{{ if .file }} download{{ end }}>{{ .label }}{{ with .filename }} ({{ . }}){{ end }}</a></li>
               {{ end }}
             </ul>
           </div>

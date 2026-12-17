@@ -1,2 +1,0 @@
-{{- /* Attachment endpoints like download.php need an explicit filename. */ -}}
-{{- return (.filename | default (path.Base (urls.Parse .primary).Path)) -}}

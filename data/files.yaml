@@ -425,7 +425,10 @@ entries:
       not a ready-made progs.dat.
     sha256: "15188ecace6f8431af88d096aae2c4ff9e41c0e1b3e107eee0c4f5f9d09d34bb"
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Source/hexen2source-gamecode-1.5.9.tgz"
-    mirrors: *hot_source_links
+    mirrors:
+      - {file: true, label: "Alternate: SourceForge GameData", filename: "gamedata-src-1.29b.tgz", url: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/gamedata-1.29b/gamedata-src-1.29b.tgz"}
+      - {label: "SourceForge: gamecode and checksums", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/gamedata-1.29b/"}
+      - *hot_source
   - id: hot-oslibs
     guide: "download/#source"
     category: sources
@@ -568,7 +571,7 @@ entries:
     primary: "https://www.quaddicted.com/files/tools/qme31_p2.zip"
     mirrors:
       - {file: true, label: "Mirror: Wayback Machine (author’s ZIP)", url: "https://web.archive.org/web/20230818042401id_/https://renep.home.xs4all.nl/quakeme/qme31_p2.zip"}
-      - {file: true, label: "Alternate: Quaddicted (qme31.zip)", url: "https://www.quaddicted.com/files/tools/qme31.zip"}
+      - {file: true, label: "Alternate: Quaddicted", filename: "qme31.zip", url: "https://www.quaddicted.com/files/tools/qme31.zip"}
 
   - id: q1mv
     category: tools

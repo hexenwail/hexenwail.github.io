@@ -373,6 +373,8 @@ def _check_copy_labels(owner, mirrors):
         label = str(link.get("label", "")).strip()
         if re.match(r"^(mirror|alternate)\s*:", label, re.I) and link.get("file") is not True:
             fail(f"{owner}: mirrors[{i}] labelled '{label}' needs file: true for checksum verification")
+        if "filename" in link and link.get("file") is not True:
+            fail(f"{owner}: mirrors[{i}] needs file: true to declare a download filename")
 
 
 def check_downloads(files_yaml) -> int:
@@ -695,7 +697,12 @@ def _check_site_sums(public, files_yaml, records):
         if not _web_url(primary) or not isinstance(digest, str):
             fail("direct download needs a public HTTP(S) URL and SHA-256")
             return
-        name = entry.get("filename") or posixpath.basename(unquote(urlsplit(primary).path))
+        record(entry.get("filename") or posixpath.basename(unquote(urlsplit(primary).path)), digest)
+        for link in entry.get("mirrors", []):
+            if isinstance(link, dict) and link.get("file") is True and "filename" in link:
+                record(link["filename"], digest)
+
+    def record(name, digest):
         if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+ -]*", name):
             fail("expected a plain download filename")
         elif name in expected and expected[name] != digest.lower():
