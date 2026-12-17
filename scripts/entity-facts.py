@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check (or rewrite) the facts in data/entities.yaml against their sources.
+"""Check (or rewrite) the facts in data/entities/*.yaml against their sources.
 
 Three fields of every record are not opinion, and this script derives them:
 
@@ -9,8 +9,8 @@ Three fields of every record are not opinion, and this script derives them:
   spawnflags  name and value by bit across the QUAKED lines ("x" skipped).
               Only flags that vary list their games. Keep the author's prose
               separate for different bits with the same label.
-  ravenMaps   the three Raven maps that use the entity most, counted from the
-              entity lumps of the retail BSPs inside the given .pak files.
+  ravenMaps   every shipped map using the entity, counted from the entity
+              lumps of the retail BSPs inside the given .pak files.
 
 Neither the game code nor the retail data is in this repository (the data is
 not ours to redistribute), so the script takes their paths and is run by hand:
@@ -32,6 +32,7 @@ import re
 import struct
 import sys
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import yaml
 
@@ -63,19 +64,20 @@ def read_counts(paks: list[str]) -> dict[str, dict[str, int]]:
     counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for pak in paks:
         with open(pak, "rb") as f:
-            data = f.read()
-        magic, dirofs, dirlen = struct.unpack_from("<4sii", data, 0)
-        if magic != b"PACK":
-            sys.exit(f"{pak}: not a pak file")
-        for i in range(dirlen // 64):
-            raw, ofs, _ = struct.unpack_from("<56sii", data, dirofs + i * 64)
-            name = raw.split(b"\0")[0].decode("latin1")
-            if not (name.startswith("maps/") and name.endswith(".bsp")):
-                continue
-            eofs, elen = struct.unpack_from("<ii", data, ofs + 4)  # lump 0: entities
-            ents = data[ofs + eofs: ofs + eofs + elen].decode("latin1")
-            for cn in re.findall(r'"classname"\s+"([^"]+)"', ents):
-                counts[cn][name[5:]] += 1
+            magic, dirofs, dirlen = struct.unpack("<4sii", f.read(12))
+            if magic != b"PACK":
+                sys.exit(f"{pak}: not a pak file")
+            f.seek(dirofs)
+            for raw, ofs, _ in struct.iter_unpack("<56sii", f.read(dirlen)):
+                name = raw.split(b"\0")[0].decode("latin1")
+                if not (name.startswith("maps/") and name.endswith(".bsp")):
+                    continue
+                f.seek(ofs + 4)  # BSP lump 0: entities
+                eofs, elen = struct.unpack("<ii", f.read(8))
+                f.seek(ofs + eofs)
+                ents = f.read(elen).decode("latin1")
+                for cn in re.findall(r'"classname"\s+"([^"]+)"', ents):
+                    counts[cn][name[5:]] += 1
     return counts
 
 
@@ -96,9 +98,9 @@ def derive(name: str, q: dict, counts: dict, old_flags: list) -> dict:
         if games != q["games"]:
             flag["games"] = games
         flags.append(flag)
-    top = sorted(counts.get(name, {}).items(), key=lambda kv: (-kv[1], kv[0]))[:3]
+    maps = sorted(counts.get(name, {}).items(), key=lambda kv: (-kv[1], kv[0]))
     return {"games": q["games"], "spawnflags": flags,
-            "ravenMaps": [{"map": m, "count": c} for m, c in top]}
+            "ravenMaps": [{"map": m, "count": c} for m, c in maps]}
 
 
 def compare(rec: dict, want: dict) -> list[str]:
@@ -137,7 +139,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--hc", required=True, help="the game code's hc/ directory")
     ap.add_argument("--pak", action="append", default=[], help="a retail .pak (repeat)")
-    ap.add_argument("--data", default="data/entities.yaml")
+    ap.add_argument("--data", type=Path, default=Path("data/entities"), help="entity YAML directory")
     ap.add_argument("--write", action="store_true", help="rewrite the derived fields")
     args = ap.parse_args(argv)
 
@@ -145,11 +147,18 @@ def main(argv=None) -> int:
     if not quaked:
         sys.exit(f"no QUAKED definitions under {args.hc}/{{h2,portals,hw}}")
     counts = read_counts(args.pak)
-    with open(args.data) as f:
-        records = yaml.safe_load(f)
+    paths = sorted(args.data.glob("*.yaml"))
+    if not paths:
+        sys.exit(f"no entity files under {args.data}")
 
     problems = 0
-    for rec in records:
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        rec = yaml.safe_load(text)
+        if not isinstance(rec, dict) or str(rec.get("name", "")).lower() != path.stem:
+            print(f"{path}: expected one entity with a name matching the filename")
+            problems += 1
+            continue
         name = rec["name"]
         q = quaked.get(name)
         if q is None:
@@ -159,25 +168,23 @@ def main(argv=None) -> int:
         want = derive(name, q, counts, rec.get("spawnflags"))
         if not args.pak:
             want["ravenMaps"] = rec.get("ravenMaps") or []
-        for d in compare(rec, want):
+        diffs = compare(rec, want)
+        for d in diffs:
             print(f"{name}: {d}")
-            problems += 1
-        if args.write:
+        if not args.write:
+            problems += len(diffs)
+        elif diffs:
             rec.update(want)
             if not rec["spawnflags"]:
                 rec.pop("spawnflags")
             if not rec["ravenMaps"]:
                 rec.pop("ravenMaps")
+            header = "".join(line for line in text.splitlines(keepends=True) if line.startswith("#"))
+            body = yaml.dump(rec, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=100)
+            path.write_text(header + body, encoding="utf-8")
+            print(f"wrote {path}")
 
-    if args.write:
-        with open(args.data) as f:
-            header = "".join(l for l in f if l.startswith("#"))
-        with open(args.data, "w") as f:
-            f.write(header + "\n")
-            yaml.dump(records, f, Dumper=Dumper, sort_keys=False, allow_unicode=True, width=100)
-        print(f"wrote {args.data}")
-        return 0
-    print(f"{len(records)} records, {problems} mismatch(es)")
+    print(f"{len(paths)} records, {problems} unresolved problem(s)")
     return 1 if problems else 0
 
 

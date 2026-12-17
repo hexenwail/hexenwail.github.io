@@ -1,0 +1,96 @@
+name: puzzle_static_piece
+category: point
+summary: Reveals a puzzle model when triggered, without giving anyone an inventory item.
+body: |
+  Use this for the **result** of solving a puzzle. The model stays where you place it, so position it on the pedestal yourself. Unlike `puzzle_piece` it neither drops to the floor nor responds to touch.
+
+  In `castle4.bsp` a named display uses the `mage` model. In the example a door with `target` set to `altar` reveals the Bones of Loric and fires `open_stairs`. The display disappears after ten seconds; leave out `lifespan` to keep it.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position of the displayed model.
+- key: angle
+  type: float
+  default: '0'
+  desc: Yaw of the model in degrees.
+- key: puzzle_id
+  type: string
+  default: ''
+  desc: Required. Filename stem of the model under models/puzzle.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name that a switch or door targets to reveal the model.
+- key: lifespan
+  type: float
+  default: '0'
+  desc: Seconds after activation before removal. Zero keeps the model.
+- key: target
+  type: string
+  default: ''
+  desc: Fire matching entities when the model appears.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove matching entities before firing the target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delay the target actions in seconds, not the appearance of the model.
+related:
+- puzzle_piece
+- func_button
+- func_door
+example: |
+  {
+  "classname" "puzzle_static_piece"
+  "puzzle_id" "keep1"
+  "targetname" "altar"
+  "target" "open_stairs"
+  "lifespan" "10"
+  "origin" "128 0 64"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt4.bsp
+  count: 4
+- map: meso8.bsp
+  count: 4
+- map: romeric7.bsp
+  count: 4
+- map: egypt1.bsp
+  count: 3
+- map: egypt5.bsp
+  count: 3
+- map: romeric5.bsp
+  count: 3
+- map: tibet5.bsp
+  count: 3
+- map: meso5.bsp
+  count: 2
+- map: tibet1.bsp
+  count: 2
+- map: tibet9.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tower.bsp
+  count: 1

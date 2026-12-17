@@ -1,0 +1,151 @@
+name: item_armor_helmet
+category: item
+summary: Equips a helmet or restores the current helmet to 20 durability.
+body: |
+  Unlike health or mana, a helmet can be taken even when the player already has a fresh one. The second helmet still fires its targets, but the two do not stack.
+
+  A helmet in `keep3.bsp` has a `target`. Here taking the helmet raises a gate after one second. Draw the `func_door` as the gate brush. For a standalone placement see [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5604-L5608).
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Placement point. Unless FLOATING, the game looks down 256 units from 6 units above it and removes
+    the pickup if it finds no floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial yaw in degrees. Does not restrict the direction of approach.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name another entity can use to remove this pickup with killtarget.
+- key: target
+  type: string
+  default: ''
+  desc: Fire entities with this targetname when the player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Skip the drop to the floor. The pickup stays 6 units above its origin.
+related:
+- item_armor_breastplate
+- item_armor_bracer
+- item_armor_amulet
+- func_door
+example: |
+  {
+  "classname" "item_armor_helmet"
+  "origin" "96 256 48"
+  "target" "armoury_gate"
+  "delay" "1"
+  }
+  {
+  "classname" "func_door"
+  "targetname" "armoury_gate"
+  "angle" "-1"
+  "wait" "-1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: ravdm1.bsp
+  count: 3
+- map: egypt4.bsp
+  count: 2
+- map: keep2.bsp
+  count: 2
+- map: village2.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: castle5.bsp
+  count: 1
+- map: demo1.bsp
+  count: 1
+- map: demo2.bsp
+  count: 1
+- map: egypt1.bsp
+  count: 1
+- map: egypt2.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt5.bsp
+  count: 1
+- map: eidolon.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: meso1.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: ravdm3.bsp
+  count: 1
+- map: ravdm5.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
+- map: village3.bsp
+  count: 1

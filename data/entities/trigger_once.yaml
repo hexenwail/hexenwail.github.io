@@ -1,0 +1,190 @@
+name: trigger_once
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A volume that fires its targets once and then stops responding.
+body: |
+  Like trigger_multiple, but fires once. `killtarget` removes the matching entities when it fires, and `angle` makes it fire only for someone facing that way (use 360 for 0).
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Fired on first touch.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Entities removed when it fires.
+- key: angle
+  type: float
+  default: ''
+  desc: Fire only for someone facing this way; 360 for 0.
+- key: health
+  type: float
+  default: '0'
+  desc: If set, must be killed to fire.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 1 secret, 2 beep beep, 3 large switch.
+- key: puzzle_piece_1
+  type: string
+  default: ''
+  desc: puzzle_id of a piece the player must carry; also puzzle_piece_2 to _4.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: notouch
+  desc: Only fired by other entities.
+- bit: '1'
+  value: '2'
+  name: monstertouch
+  desc: Only monsters set it off.
+- bit: '2'
+  value: '4'
+  name: pushtouch
+  desc: Fired by pushable objects.
+- bit: '3'
+  value: '8'
+  name: deactivated
+  desc: Starts inactive. Use trigger_activate to enable touch.
+- bit: '4'
+  value: '16'
+  name: remove_pp
+  desc: Takes the puzzle pieces when it fires.
+- bit: '5'
+  value: '32'
+  name: no_pp
+  desc: Fires only for a player without the pieces.
+- bit: '6'
+  value: '64'
+  name: lighttoggle
+  desc: Toggles lights with a matching style.
+- bit: '7'
+  value: '128'
+  name: lightstartlow
+  desc: Those lights start at the lower value.
+related:
+- trigger_multiple
+- trigger_relay
+- trigger_activate
+- trigger_counter
+example: |
+  {
+  "classname" "trigger_once"
+  "target" "objective_update_1"
+  }
+ravenMaps:
+- map: demo2.bsp
+  count: 21
+- map: tibet4.bsp
+  count: 21
+- map: tibet7.bsp
+  count: 21
+- map: tibet8.bsp
+  count: 19
+- map: tibet2.bsp
+  count: 18
+- map: egypt5.bsp
+  count: 16
+- map: keep2.bsp
+  count: 16
+- map: meso5.bsp
+  count: 16
+- map: romeric3.bsp
+  count: 15
+- map: castle4.bsp
+  count: 13
+- map: egypt1.bsp
+  count: 13
+- map: keep5.bsp
+  count: 13
+- map: egypt2.bsp
+  count: 12
+- map: egypt4.bsp
+  count: 12
+- map: keep3.bsp
+  count: 12
+- map: tibet5.bsp
+  count: 12
+- map: tibet6.bsp
+  count: 12
+- map: tibet9.bsp
+  count: 12
+- map: tower.bsp
+  count: 12
+- map: village3.bsp
+  count: 12
+- map: cath.bsp
+  count: 11
+- map: demo1.bsp
+  count: 11
+- map: keep4.bsp
+  count: 11
+- map: meso2.bsp
+  count: 11
+- map: village2.bsp
+  count: 11
+- map: tibet1.bsp
+  count: 10
+- map: village1.bsp
+  count: 10
+- map: meso6.bsp
+  count: 9
+- map: romeric1.bsp
+  count: 9
+- map: keep1.bsp
+  count: 8
+- map: meso3.bsp
+  count: 8
+- map: romeric2.bsp
+  count: 8
+- map: tibet3.bsp
+  count: 8
+- map: romeric4.bsp
+  count: 7
+- map: romeric5.bsp
+  count: 7
+- map: meso8.bsp
+  count: 6
+- map: tibet10.bsp
+  count: 6
+- map: castle5.bsp
+  count: 5
+- map: demo3.bsp
+  count: 5
+- map: meso1.bsp
+  count: 5
+- map: romeric7.bsp
+  count: 5
+- map: egypt3.bsp
+  count: 4
+- map: egypt6.bsp
+  count: 4
+- map: egypt7.bsp
+  count: 4
+- map: meso4.bsp
+  count: 4
+- map: village4.bsp
+  count: 4
+- map: rider2c.bsp
+  count: 3
+- map: thomas.bsp
+  count: 3
+- map: village5.bsp
+  count: 3
+- map: eidolon.bsp
+  count: 2
+- map: meso9.bsp
+  count: 2
+- map: romeric6.bsp
+  count: 2
+- map: monsters.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1

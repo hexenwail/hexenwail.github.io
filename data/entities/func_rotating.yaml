@@ -1,0 +1,87 @@
+name: func_rotating
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A brush that spins about an origin brush.
+body: |
+  Spins about the centre of its origin brush, about the vertical axis unless `X_AXIS` or `Y_AXIS` is set. `lifetime` makes it stop after a while and restart after `wait`; `GRADUAL` eases it up and down at `anglespeed`; `BREAK` makes it breakable.
+keys:
+- key: speed
+  type: float
+  default: '100'
+  desc: Degrees per second.
+- key: dmg
+  type: float
+  default: '2'
+  desc: Damage when blocked.
+- key: lifetime
+  type: float
+  default: ''
+  desc: Seconds before it stops; default is to keep turning.
+- key: wait
+  type: float
+  default: '3'
+  desc: Seconds stopped before restarting, with lifetime.
+- key: anglespeed
+  type: float
+  default: '10'
+  desc: 'With GRADUAL, how fast it speeds up and slows down: 1 slow, 100 instant.'
+- key: thingtype
+  type: integer
+  default: '2'
+  desc: Chunk material if breakable (default wood).
+- key: health
+  type: float
+  default: '25'
+  desc: Health if breakable.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_ON
+  desc: Spins from the start.
+- bit: '1'
+  value: '2'
+  name: REVERSE
+  desc: Spins the other way.
+- bit: '2'
+  value: '4'
+  name: X_AXIS
+  desc: Spin about the X axis.
+- bit: '3'
+  value: '8'
+  name: Y_AXIS
+  desc: Spin about the Y axis.
+- bit: '4'
+  value: '16'
+  name: BREAK
+  desc: Can be broken.
+- bit: '5'
+  value: '32'
+  name: GRADUAL
+  desc: Speeds up and slows down gradually.
+- bit: '6'
+  value: '64'
+  name: TOGGLE_REVERSE
+  desc: Reverses direction each time it is triggered.
+- bit: '7'
+  value: '128'
+  name: KEEP_START
+  desc: Returns to its starting position when turned off.
+related:
+- func_door_rotating
+- func_angletrigger
+example: |
+  {
+  "classname" "func_rotating"
+  "speed" "45"
+  "spawnflags" "1"
+  }
+ravenMaps:
+- map: demo3.bsp
+  count: 10
+- map: keep1.bsp
+  count: 3
+- map: village2.bsp
+  count: 2

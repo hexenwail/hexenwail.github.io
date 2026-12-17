@@ -1,0 +1,180 @@
+name: func_door_rotating
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A door that swings about an origin brush instead of sliding.
+body: |
+  Needs an origin brush: the centre of that brush is the hinge. Without one the door turns about the world origin and swings across the map. It turns about the vertical axis unless `X_AXIS` or `Y_AXIS` is set.
+
+  The angle to turn is in `flags`, in degrees. Touching rotating doors link like sliding ones. See [Rotating doors](/modding/rotating-doors/).
+keys:
+- key: flags
+  type: float
+  default: '0'
+  desc: Degrees to turn when opening.
+- key: speed
+  type: float
+  default: '100'
+  desc: Degrees per second.
+- key: wait
+  type: float
+  default: '3'
+  desc: Seconds before returning. -1 never returns.
+- key: dmg
+  type: float
+  default: '2'
+  desc: Damage when blocked.
+- key: health
+  type: float
+  default: '0'
+  desc: If set, the door must be shot open.
+- key: targetname
+  type: string
+  default: ''
+  desc: 'If set, no touch field: a button or trigger opens it.'
+- key: strength
+  type: float
+  default: '0'
+  desc: 1 throws whatever is in the way.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 'Sound set: 0 none, 1 big metal swinging, 2 big stone sliding, 3 big wood swinging, 4 wood swinging,
+    5 big wood sliding, 6 drawbridge, 7 rotating walkway, 8 big metal sliding, 9 pendulum.'
+- key: puzzle_piece_1
+  type: string
+  default: ''
+  desc: puzzle_id of a piece the player must carry; also puzzle_piece_2 to _4.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_OPEN
+  desc: Starts open and works in reverse.
+- bit: '1'
+  value: '2'
+  name: REVERSE
+  desc: Turns the other way.
+- bit: '2'
+  value: '4'
+  name: DOOR_DONT_LINK
+  desc: Do not link with touching doors.
+- bit: '3'
+  value: '8'
+  name: remove_pp
+  desc: Takes the puzzle pieces when it opens.
+- bit: '4'
+  value: '16'
+  name: no_pp
+  desc: Opens only for a player without the pieces.
+- bit: '5'
+  value: '32'
+  name: TOGGLE
+  desc: Waits in both states for a trigger.
+- bit: '6'
+  value: '64'
+  name: X_AXIS
+  desc: Turn about the X axis.
+- bit: '7'
+  value: '128'
+  name: Y_AXIS
+  desc: Turn about the Y axis.
+related:
+- func_door
+- func_rotating
+- func_angletrigger
+example: |
+  {
+  "classname" "func_door_rotating"
+  "flags" "90"
+  "speed" "60"
+  "targetname" "chapel_doors"
+  }
+ravenMaps:
+- map: romeric3.bsp
+  count: 19
+- map: village1.bsp
+  count: 17
+- map: romeric1.bsp
+  count: 14
+- map: village2.bsp
+  count: 12
+- map: demo2.bsp
+  count: 11
+- map: romeric5.bsp
+  count: 11
+- map: romeric7.bsp
+  count: 11
+- map: village3.bsp
+  count: 10
+- map: keep3.bsp
+  count: 9
+- map: meso6.bsp
+  count: 9
+- map: eidolon.bsp
+  count: 8
+- map: tibet10.bsp
+  count: 8
+- map: romeric6.bsp
+  count: 7
+- map: demo1.bsp
+  count: 6
+- map: egypt5.bsp
+  count: 6
+- map: romeric2.bsp
+  count: 6
+- map: tibet2.bsp
+  count: 6
+- map: tower.bsp
+  count: 6
+- map: keep1.bsp
+  count: 5
+- map: castle4.bsp
+  count: 4
+- map: demo3.bsp
+  count: 4
+- map: keep2.bsp
+  count: 4
+- map: keep5.bsp
+  count: 4
+- map: meso5.bsp
+  count: 4
+- map: meso9.bsp
+  count: 4
+- map: tibet5.bsp
+  count: 4
+- map: egypt1.bsp
+  count: 3
+- map: romeric4.bsp
+  count: 3
+- map: tibet3.bsp
+  count: 3
+- map: tibet7.bsp
+  count: 3
+- map: village4.bsp
+  count: 3
+- map: castle5.bsp
+  count: 2
+- map: egypt2.bsp
+  count: 2
+- map: egypt4.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: meso4.bsp
+  count: 2
+- map: tibet1.bsp
+  count: 2
+- map: tibet6.bsp
+  count: 2
+- map: village5.bsp
+  count: 2
+- map: egypt6.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1

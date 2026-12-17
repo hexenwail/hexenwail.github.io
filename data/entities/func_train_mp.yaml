@@ -1,0 +1,92 @@
+name: func_train_mp
+category: brush
+games:
+- Portal of Praevus
+- HexenWorld
+summary: 'Portal of Praevus''s train: a platform that follows path_corners, with turning and stop control.'
+body: |
+  The mission pack's train. It spawns at the first `path_corner` it targets and, if a button or trigger targets it, waits to be activated. Angles are 'pitch yaw roll'; corners can change its speed and turn it, and a rotating train needs an origin brush.
+
+  `wait` -1 stops it for good, -2 blows it up at the end of its path (set `thingtype`), -3 stops it until the next trigger. It is defined in Portal of Praevus's and HexenWorld's game code, not the original game's.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner.
+- key: speed
+  type: float
+  default: '100'
+  desc: Units per second.
+- key: anglespeed
+  type: float
+  default: '100'
+  desc: Turning speed.
+- key: wait
+  type: float
+  default: '0'
+  desc: -1 stop forever, -2 blow up, -3 wait for the next trigger.
+- key: dmg
+  type: float
+  default: '2'
+  desc: Damage when blocked.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 0 none, 1 ratchet metal, 2 pulleys, 3 sliding, 8 rolling boulder, 9 prayer wheel.
+- key: weaponmodel
+  type: string
+  default: ''
+  desc: A model drawn instead of the brushes; use forward slashes.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: invisible
+  desc: Not drawn.
+- bit: '1'
+  value: '2'
+  name: TOGGLE
+  desc: Each trigger starts or stops it.
+- bit: '2'
+  value: '4'
+  name: RETURN
+  desc: Goes back along its path.
+- bit: '3'
+  value: '8'
+  name: TRANSLUCENT
+  desc: Drawn translucent.
+- bit: '4'
+  value: '16'
+  name: SLOPE
+  desc: Tilts to follow the slope between corners.
+- bit: '5'
+  value: '32'
+  name: ANGLEMATCH
+  desc: Takes each corner's angles.
+- bit: '6'
+  value: '64'
+  name: USE_ORIGIN
+  desc: Positions by its origin brush, not its minimum corner.
+- bit: '7'
+  value: '128'
+  name: ANGLEWAIT
+  desc: Finishes turning before moving on.
+related:
+- path_corner
+- func_train
+example: |
+  {
+  "classname" "func_train_mp"
+  "target" "barge_corner_1"
+  "speed" "64"
+  }
+ravenMaps:
+- map: thomas.bsp
+  count: 9
+- map: tibet4.bsp
+  count: 6
+- map: tibet9.bsp
+  count: 5
+- map: tibet10.bsp
+  count: 4
+- map: keep1.bsp
+  count: 2

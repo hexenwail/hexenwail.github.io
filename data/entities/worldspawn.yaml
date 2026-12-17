@@ -1,0 +1,176 @@
+name: worldspawn
+category: brush
+summary: The map itself. Holds the fixed world brushes and the level's settings.
+body: |
+  Edit the first entity rather than adding a second `worldspawn`. Put the walls, floor and ceiling that seal the map here. A door or another moving brush is a separate entity and cannot seal a leak.
+
+  The example shows the properties to put above the brushes in the [starter room](/modding/getting-set-up/mymap.map). Keep its six brushes inside the outer braces. The game runs `worldspawn` in `world.hc` as the level starts; the [HexenC exercise](/modding/hexenc/) changes gravity there.
+keys:
+- key: wad
+  type: string
+  default: ''
+  desc: Texture archive path for the editor and compiler. Not required by the game after compilation.
+- key: message
+  type: integer
+  default: '0'
+  desc: Index of the level name in strings.txt, not the literal title.
+- key: CD
+  type: integer
+  default: '0'
+  desc: CD music track number. Use CD rather than the Quake sounds key.
+- key: MIDI
+  type: string
+  default: ''
+  desc: Music filename without the .mid extension. The engine also accepts lowercase midi.
+- key: worldtype
+  type: integer
+  default: '0'
+  desc: Skin theme for props such as pots. 0 castle, 1 Egyptian, 2 Mesoamerican, 3 Roman.
+- key: target
+  type: string
+  default: ''
+  desc: Portal of Praevus checks for the special value sheep to enable Sheep Hunter rules.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: MissionPack
+  desc: Use the mission-pack behaviour of doors, platforms and triggers. This does not load the expansion
+    by itself.
+  games:
+  - Portal of Praevus
+related:
+- info_player_start
+- light
+- func_door
+example: |
+  {
+  "classname" "worldspawn"
+  "wad" "room.wad"
+  "worldtype" "0"
+  "CD" "2"
+  "MIDI" "casa1"
+  // Keep the room brushes here, inside worldspawn.
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: castle4.bsp
+  count: 1
+- map: castle5.bsp
+  count: 1
+- map: cath.bsp
+  count: 1
+- map: demo1.bsp
+  count: 1
+- map: demo2.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: egypt1.bsp
+  count: 1
+- map: egypt2.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: egypt5.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: eidolon.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: keep4.bsp
+  count: 1
+- map: keep5.bsp
+  count: 1
+- map: meso1.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: meso4.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: meso8.bsp
+  count: 1
+- map: meso9.bsp
+  count: 1
+- map: monsters.bsp
+  count: 1
+- map: ravdm1.bsp
+  count: 1
+- map: ravdm2.bsp
+  count: 1
+- map: ravdm3.bsp
+  count: 1
+- map: ravdm4.bsp
+  count: 1
+- map: ravdm5.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
+- map: romeric5.bsp
+  count: 1
+- map: romeric6.bsp
+  count: 1
+- map: romeric7.bsp
+  count: 1
+- map: thomas.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1
+- map: tibet10.bsp
+  count: 1
+- map: tibet2.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet5.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet7.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: tibet9.bsp
+  count: 1
+- map: tower.bsp
+  count: 1
+- map: village1.bsp
+  count: 1
+- map: village2.bsp
+  count: 1
+- map: village3.bsp
+  count: 1
+- map: village4.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

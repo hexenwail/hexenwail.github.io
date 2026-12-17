@@ -1,0 +1,209 @@
+name: func_door
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A brush that moves along `angle` when touched, shot or triggered, waits, and returns.
+body: |
+  The workhorse brush entity. It moves its own size along `angle` (less `lip`), or `level` units if set, waits `wait` seconds and returns.
+
+  Two doors that touch link and move as one unit; `DOOR_DONT_LINK` stops that. A door with a `targetname` spawns no touch field and opens only when triggered. Hexen II locks doors with puzzle pieces, not Quake's keys: set `puzzle_piece_1` to `puzzle_piece_4` to the `puzzle_id` of the pieces the player must carry (see [Hubs and puzzle pieces](/modding/hubs-and-puzzle-pieces/)).
+keys:
+- key: angle
+  type: float
+  default: '0'
+  desc: Direction of travel. -1 is up, -2 is down.
+- key: level
+  type: float
+  default: ''
+  desc: Distance to move, in units. Default is the door's own size.
+- key: speed
+  type: float
+  default: '100'
+  desc: Units per second.
+- key: wait
+  type: float
+  default: '3'
+  desc: Seconds before returning. -1 never returns.
+- key: lip
+  type: float
+  default: '8'
+  desc: Units left showing at the end of the move.
+- key: dmg
+  type: float
+  default: '2'
+  desc: Damage when blocked. 666 gibs anything it touches.
+- key: health
+  type: float
+  default: '0'
+  desc: If set, the door must be shot open.
+- key: targetname
+  type: string
+  default: ''
+  desc: 'If set, no touch field: a button or trigger opens it.'
+- key: message
+  type: integer
+  default: '0'
+  desc: Line of strings.txt printed when touched, if it is a trigger door not yet fired.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 'Sound set: 0 none, 1 big metal swinging, 2 big stone sliding, 3 big wood swinging, 4 wood swinging,
+    5 big wood sliding, 6 drawbridge, 7 rotating walkway, 8 big metal sliding, 9 pendulum.'
+- key: puzzle_piece_1
+  type: string
+  default: ''
+  desc: puzzle_id of a piece the player must carry; also puzzle_piece_2 to _4.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: START_OPEN
+  desc: Moves to its destination on spawn and works in reverse, to close an area off when triggered.
+- bit: '1'
+  value: '2'
+  name: REVERSE
+  desc: Moves opposite to `angle`.
+- bit: '2'
+  value: '4'
+  name: DOOR_DONT_LINK
+  desc: Do not link with touching doors.
+- bit: '3'
+  value: '8'
+  name: TOGGLE
+  desc: Waits in both the open and closed states for a trigger.
+- bit: '4'
+  value: '16'
+  name: SLIDE
+  desc: Eases into its closing move instead of moving at constant speed.
+- bit: '5'
+  value: '32'
+  name: NORMAL_MOVE
+  desc: Constant-speed move both ways; needed for a `v_angle` turn.
+- bit: '6'
+  value: '64'
+  name: remove_pp
+  desc: Takes the puzzle pieces from the player when it opens.
+- bit: '7'
+  value: '128'
+  name: no_pp
+  desc: 'Inverts the puzzle check: opens only for a player without the pieces.'
+related:
+- func_door_rotating
+- func_door_secret
+- func_button
+- puzzle_piece
+example: |
+  {
+  "classname" "func_door"
+  "angle" "-1"
+  "wait" "4"
+  "targetname" "gate_courtyard"
+  }
+ravenMaps:
+- map: tibet6.bsp
+  count: 34
+- map: egypt5.bsp
+  count: 26
+- map: keep1.bsp
+  count: 23
+- map: keep4.bsp
+  count: 21
+- map: meso2.bsp
+  count: 20
+- map: castle5.bsp
+  count: 18
+- map: tibet3.bsp
+  count: 17
+- map: tower.bsp
+  count: 17
+- map: castle4.bsp
+  count: 16
+- map: egypt2.bsp
+  count: 16
+- map: meso3.bsp
+  count: 16
+- map: tibet4.bsp
+  count: 16
+- map: tibet7.bsp
+  count: 16
+- map: tibet5.bsp
+  count: 15
+- map: demo1.bsp
+  count: 14
+- map: keep5.bsp
+  count: 14
+- map: keep2.bsp
+  count: 13
+- map: meso5.bsp
+  count: 13
+- map: romeric3.bsp
+  count: 13
+- map: egypt4.bsp
+  count: 12
+- map: meso4.bsp
+  count: 12
+- map: cath.bsp
+  count: 11
+- map: tibet8.bsp
+  count: 11
+- map: tibet9.bsp
+  count: 11
+- map: egypt1.bsp
+  count: 10
+- map: romeric2.bsp
+  count: 9
+- map: romeric4.bsp
+  count: 9
+- map: meso1.bsp
+  count: 8
+- map: romeric5.bsp
+  count: 8
+- map: tibet2.bsp
+  count: 8
+- map: village3.bsp
+  count: 8
+- map: demo2.bsp
+  count: 7
+- map: meso8.bsp
+  count: 7
+- map: monsters.bsp
+  count: 7
+- map: tibet10.bsp
+  count: 7
+- map: egypt6.bsp
+  count: 6
+- map: meso6.bsp
+  count: 6
+- map: ravdm1.bsp
+  count: 6
+- map: tibet1.bsp
+  count: 6
+- map: romeric7.bsp
+  count: 5
+- map: village2.bsp
+  count: 5
+- map: egypt7.bsp
+  count: 3
+- map: ravdm3.bsp
+  count: 3
+- map: romeric1.bsp
+  count: 3
+- map: village1.bsp
+  count: 3
+- map: village4.bsp
+  count: 3
+- map: village5.bsp
+  count: 3
+- map: demo3.bsp
+  count: 2
+- map: meso9.bsp
+  count: 2
+- map: rider2c.bsp
+  count: 2
+- map: eidolon.bsp
+  count: 1
+- map: rider1a.bsp
+  count: 1
+- map: thomas.bsp
+  count: 1

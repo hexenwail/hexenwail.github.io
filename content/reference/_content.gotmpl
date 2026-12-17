@@ -1,9 +1,20 @@
 {{/*
-  Content adapter: turns data/entities.yaml into /reference/<name>/ pages at build time.
+  Content adapter: turns data/entities/*.yaml into /reference/<name>/ pages at build time.
   This is the "data, not pages" rule from the epic — the old hexenworld.com shipped ~150
   hand-written HTML files here, and every one of them rotted independently.
 */}}
-{{ range hugo.Data.entities }}
+{{ range $slug, $entity := hugo.Data.entities }}
+  {{ if ne $slug (lower .name) }}
+    {{ errorf "data/entities/%s.yaml: name %q must match the filename" $slug .name }}
+  {{ end }}
+  {{ range $key := slice "category" "summary" "body" "games" "example" }}
+    {{ if not (index $entity $key) }}
+      {{ errorf "data/entities/%s.yaml: missing %s" $slug $key }}
+    {{ end }}
+  {{ end }}
+  {{ range .spawnflags }}
+    {{ if not .desc }}{{ errorf "%s: explain flag %s (%v)" $slug .name .value }}{{ end }}
+  {{ end }}
   {{ $content := dict "mediaType" "text/markdown" "value" .body }}
   {{ $params := dict
       "category"    .category
@@ -15,7 +26,7 @@
       "ravenMaps"   .ravenMaps
   }}
   {{ $.AddPage (dict
-      "path"        (.name | urlize)
+      "path"        $slug
       "title"       .name
       "description" .summary
       "content"     $content

@@ -6,7 +6,7 @@ updated: "2026-12-17"
 verified: "2026-12-17"
 verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1 on Linux (starter map); TrenchBroom 2026.2 manual and Hexen 2 game config (editor steps)"
 authors: ["Editor"]
-entities: ["info_player_start", "light"]
+entities: ["worldspawn", "info_player_start", "light"]
 tags: ["setup", "trenchbroom"]
 ---
 

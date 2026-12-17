@@ -1,0 +1,145 @@
+name: trigger_deactivate
+category: trigger
+summary: Disables matching targets and leaves them disabled on subsequent uses.
+body: |
+  Use this instead of `trigger_activate` when two switches must both turn something off. It sets the inactive state, not a permanent lock: a later `trigger_activate` can turn it back on. It does not remove the target or undo an action already in progress.
+
+  In `egypt2.bsp` one-shot triggers disable other one-shot triggers through `RELAY` brushes. In the [Siege map source](https://raw.githubusercontent.com/hexenwail/hexenwail/edda22e16c8689b610422965a305c2bcacd130d0/gamecode/hc-unused/siege/siege9.map), search for `trigger_deactivate` to see a relay named `t5` being disabled instead.
+
+  Below, crossing a checkpoint cuts off a return teleporter. Draw the two brushes apart so the checkpoint is not inside the teleporter. To delay the cutoff in Hexen II, delay a relay upstream, not this brush.
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Name the incoming entity targets.
+- key: target
+  type: string
+  default: ''
+  desc: Change the active state of entities with this targetname.
+- key: wait
+  type: float
+  default: '0.2'
+  desc: Seconds between uses in repeatable brush mode. Standing inside can set it off again.
+- key: angle
+  type: float
+  default: '0'
+  desc: Restrict touch by facing direction. Use 360 for east; 0 accepts any direction.
+- key: health
+  type: float
+  default: '0'
+  desc: Damage needed to fire the brush by shooting instead of touching.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 'Brush sound: 0 none, 1 secret, 2 beep, 3 switch.'
+- key: puzzle_piece_1
+  type: string
+  default: ''
+  desc: puzzle_id of a piece the player must carry; also puzzle_piece_2 to _4.
+- key: no_puzzle_msg
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to show a player missing a required piece.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player when fired.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove every entity with this targetname before firing targets.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replaces target after the first firing. In Hexen II this requires a nonempty target and no delay.
+- key: delay
+  type: float
+  default: '0'
+  desc: Leave at zero in Hexen II. Delay the input instead to preserve the change of state.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: ONCE
+  desc: Respond only once. Takes precedence over RELAY.
+- bit: '1'
+  value: '2'
+  name: RELAY
+  desc: Only respond to another entity. Skips touch, health, puzzle and wait checks.
+- bit: '2'
+  value: '4'
+  name: no_touch
+  desc: Walking through the brush does not fire it. Trigger it remotely.
+  games:
+  - Portal of Praevus
+- bit: '3'
+  value: '8'
+  name: deactivated
+  desc: Start inactive until a trigger_activate toggles this brush. Ignored in RELAY mode.
+related:
+- trigger_activate
+- trigger_multiple
+- trigger_relay
+- trigger_teleport
+example: |
+  {
+  "classname" "trigger_deactivate"
+  "spawnflags" "1"
+  "target" "return_pad"
+  }
+  {
+  "classname" "trigger_teleport"
+  "targetname" "return_pad"
+  "target" "entrance"
+  }
+  {
+  "classname" "info_teleport_destination"
+  "targetname" "entrance"
+  "origin" "128 64 8"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep3.bsp
+  count: 10
+- map: keep4.bsp
+  count: 10
+- map: egypt2.bsp
+  count: 9
+- map: keep2.bsp
+  count: 7
+- map: tibet7.bsp
+  count: 7
+- map: tibet3.bsp
+  count: 6
+- map: tibet5.bsp
+  count: 6
+- map: village1.bsp
+  count: 6
+- map: tibet1.bsp
+  count: 5
+- map: tibet4.bsp
+  count: 5
+- map: tibet2.bsp
+  count: 4
+- map: village2.bsp
+  count: 3
+- map: egypt4.bsp
+  count: 2
+- map: keep5.bsp
+  count: 2
+- map: tibet9.bsp
+  count: 2
+- map: egypt3.bsp
+  count: 1
+- map: egypt5.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

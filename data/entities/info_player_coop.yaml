@@ -1,0 +1,157 @@
+name: info_player_coop
+category: point
+summary: Gives co-op players separate places to arrive at the same entrance.
+body: |
+  Place a group of starts at each entrance, one per player. Give them all the `targetname` that the incoming `trigger_changelevel` targets. In `demo2.bsp` there are eight starts for arrivals from `demo1` and another eight for `village1`. For an unnamed entrance compare [the co-op starts in Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L4467-L4490).
+
+  Hexen II skips spots with a player within 64 units and can fall back to an `info_player_start` if it runs out. The pair below adds room for two co-op players in the crypt from the [changelevel example](/reference/trigger_changelevel/). The `DEFAULT` flag also makes these spots available when starting the map directly.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Player position. Leave room for the player above the floor and clear of walls.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees on arrival. 0 faces east and 90 north.
+- key: targetname
+  type: string
+  default: ''
+  desc: Entrance name shared by the co-op starts for one route into the map.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: DEFAULT
+  desc: Allow this spot even when the game supplies no entrance name.
+related:
+- trigger_changelevel
+- info_player_start
+- info_player_deathmatch
+example: |
+  {
+  "classname" "info_player_coop"
+  "targetname" "from_courtyard"
+  "origin" "64 64 32"
+  "angle" "180"
+  "spawnflags" "1"
+  }
+  {
+  "classname" "info_player_coop"
+  "targetname" "from_courtyard"
+  "origin" "64 192 32"
+  "angle" "180"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt1.bsp
+  count: 32
+- map: romeric1.bsp
+  count: 32
+- map: village1.bsp
+  count: 32
+- map: meso2.bsp
+  count: 31
+- map: castle4.bsp
+  count: 24
+- map: demo1.bsp
+  count: 24
+- map: meso1.bsp
+  count: 24
+- map: meso5.bsp
+  count: 24
+- map: romeric7.bsp
+  count: 24
+- map: tibet1.bsp
+  count: 24
+- map: tibet5.bsp
+  count: 24
+- map: cath.bsp
+  count: 16
+- map: demo2.bsp
+  count: 16
+- map: egypt2.bsp
+  count: 16
+- map: egypt3.bsp
+  count: 16
+- map: egypt4.bsp
+  count: 16
+- map: keep2.bsp
+  count: 16
+- map: keep3.bsp
+  count: 16
+- map: keep4.bsp
+  count: 16
+- map: meso6.bsp
+  count: 16
+- map: romeric2.bsp
+  count: 16
+- map: romeric3.bsp
+  count: 16
+- map: tibet3.bsp
+  count: 16
+- map: tibet4.bsp
+  count: 16
+- map: tibet6.bsp
+  count: 16
+- map: tibet8.bsp
+  count: 16
+- map: tower.bsp
+  count: 16
+- map: village2.bsp
+  count: 16
+- map: castle5.bsp
+  count: 8
+- map: demo3.bsp
+  count: 8
+- map: egypt5.bsp
+  count: 8
+- map: egypt6.bsp
+  count: 8
+- map: egypt7.bsp
+  count: 8
+- map: eidolon.bsp
+  count: 8
+- map: keep1.bsp
+  count: 8
+- map: keep5.bsp
+  count: 8
+- map: meso3.bsp
+  count: 8
+- map: meso4.bsp
+  count: 8
+- map: meso8.bsp
+  count: 8
+- map: meso9.bsp
+  count: 8
+- map: monsters.bsp
+  count: 8
+- map: rider1a.bsp
+  count: 8
+- map: rider2c.bsp
+  count: 8
+- map: romeric4.bsp
+  count: 8
+- map: romeric5.bsp
+  count: 8
+- map: romeric6.bsp
+  count: 8
+- map: tibet10.bsp
+  count: 8
+- map: tibet2.bsp
+  count: 8
+- map: tibet7.bsp
+  count: 8
+- map: village3.bsp
+  count: 8
+- map: village4.bsp
+  count: 8
+- map: village5.bsp
+  count: 8
+- map: tibet9.bsp
+  count: 7
+- map: thomas.bsp
+  count: 6

@@ -81,10 +81,19 @@
 
         {{ with .Params.ravenMaps }}
           <h2 class="sec-head">Used in shipped maps</h2>
-          <p class="muted small">Counted mechanically from the retail entity lumps.</p>
-          <ul class="bare tight small mono">
-            {{ range . }}<li>{{ .map }} <span class="muted">&times;{{ .count }}</span></li>{{ end }}
-          </ul>
+          <p class="muted small">Placements in the retail BSPs, before difficulty or game mode filters.</p>
+          {{ range $i, $maps := slice (first 3 .) (after 3 .) }}
+            {{ with $maps }}
+              {{ if $i }}<details><summary>More maps ({{ len . }})</summary>{{ end }}
+              <ul class="bare tight small mono">
+                {{ range . }}
+                  {{ $page := site.GetPage (printf "/raven-maps/%s" (path.BaseName .map)) }}
+                  <li><a href="{{ $page.RelPermalink }}">{{ .map }}</a> <span class="muted">&times;{{ .count }}</span></li>
+                {{ end }}
+              </ul>
+              {{ if $i }}</details>{{ end }}
+            {{ end }}
+          {{ end }}
         {{ end }}
       </aside>
     </div>
