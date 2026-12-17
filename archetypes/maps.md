@@ -11,17 +11,14 @@ needsPraevus: false
 modes: ["Single-player"]
 classes: []                      # empty = all four
 tags: []
-screenshots:
-  - {file: "", caption: ""}
+screenshots: []                  # e.g. [{file: "images/entrance.jpg", caption: "The entrance"}]
 download:
   filename: ""
   primary: ""
   size: ""
   sha256: ""
-  mirrors:
-    - {label: "Internet Archive", url: ""}
-sources:
-  - {label: "", url: ""}
-readme: |
-  Paste the author's readme here, verbatim.
+  mirrors: []                    # e.g. [{label: "Internet Archive", url: "…"}]
+sources: []                      # e.g. [{label: "Release thread", url: "…"}]
+# Include the author's verbatim readme only with permission to republish it.
+readme: ""
 ---
