@@ -4,7 +4,7 @@
 Run after `hugo`. Exits non-zero on any failure so CI blocks the deploy.
 
 Checks:
-  1. Internal links, HTML fragments and images resolve in the built site.
+  1. Internal links, search results, fragments and images resolve in the built site.
      A page plus local styles and scripts fits in 200 KB before compression.
   2. Every redirect rule in _redirects points at a /moved/ page that exists.
   3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
@@ -122,6 +122,64 @@ class _Page(HTMLParser):
             self.links.append((a["src"], tag == "script"))
 
 
+def _check_fragment(page, href, resolved, fragment, anchors):
+    if fragment.lower() != "top" and fragment not in anchors[resolved]:
+        fail(f"broken fragment: {page} -> {href} (no #{fragment} in {resolved})")
+
+
+def _check_search_links(public: str, anchors: dict) -> int:
+    index = "search-index.json"
+    try:
+        with open(os.path.join(public, index), encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        fail(f"{index}: invalid JSON: {exc}")
+        return 0
+    docs = data.get("docs") if isinstance(data, dict) else None
+    if not isinstance(docs, list) or not docs:
+        fail(f"{index}: expected a nonempty docs array")
+        return 0
+
+    seen = set()
+    for i, doc in enumerate(docs):
+        source = f"{index} docs[{i}]"
+        href = doc.get("u") if isinstance(doc, dict) else None
+        if not isinstance(href, str) or not href.strip():
+            fail(f"{source}: missing or invalid result URL (u)")
+            continue
+
+        # search.html resolves new URL(doc.u, indexUrl), not against /search/.
+        # The index is at the site root in every build. A leading slash or
+        # traversal above it would lose the portable site's mount point.
+        try:
+            url = urlsplit(href)
+        except ValueError as exc:
+            fail(f"{source}: invalid result URL {href!r}: {exc}")
+            continue
+        path = posixpath.normpath(unquote(url.path))
+        if (url.scheme or url.netloc or not url.path or "\\" in url.path
+                or path.startswith(("/", "../")) or path == ".."):
+            fail(f"{source}: expected a site-local, index-relative URL, got {href!r}")
+            continue
+        resolved = "/" if path == "." else "/" + path
+        if resolved not in anchors or url.path.endswith("/"):
+            resolved = posixpath.join(resolved, "index.html")
+        if resolved not in anchors:
+            fail(f"broken search result: {source} -> {href} (no HTML page at {resolved})")
+            continue
+
+        fragment = unquote(url.fragment)
+        key = (resolved, url.query, fragment)
+        if key in seen:
+            fail(f"{source}: duplicate search result destination: {href}")
+        seen.add(key)
+        if fragment:
+            _check_fragment(source, href, resolved, fragment, anchors)
+        elif "#" in href:
+            fail(f"{source}: empty fragment in {href}")
+    return len(docs)
+
+
 def check_internal_links(public: str, routes: set[str], base_path: str = "") -> int:
     checked = 0
     anchors = {}
@@ -172,8 +230,9 @@ def check_internal_links(public: str, routes: set[str], base_path: str = "") -> 
 
     # A link can point into a page we hadn't visited yet.
     for page, href, resolved, fragment in fragments:
-        if fragment.lower() != "top" and fragment not in anchors[resolved]:
-            fail(f"broken fragment: {page} -> {href} (no #{fragment} in {resolved})")
+        _check_fragment(page, href, resolved, fragment, anchors)
+    if "/search-index.json" in routes:
+        checked += _check_search_links(public, anchors)
     return checked
 
 

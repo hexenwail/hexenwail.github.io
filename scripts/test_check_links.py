@@ -7,6 +7,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
 from io import BytesIO
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -108,6 +109,65 @@ class InternalLinks(unittest.TestCase):
         self.assertEqual(len(fails), 2, fails)
         self.assertTrue(any("/news/big.jpg" in f for f in fails))
         self.assertTrue(any("/news/index.html: 200001 bytes" in f for f in fails))
+
+
+class SearchLinks(unittest.TestCase):
+    def test_results_resolve_from_the_index_in_each_build(self):
+        site = good_site()
+        site["news/index.html"] = '<h2 id="café">News</h2><h3 id="A+B">Details</h3>'
+        site["search-index.json"] = json.dumps({"docs": [
+            {"u": "./"}, {"u": "news/"}, {"u": "news/?year=1#caf%C3%A9"},
+            {"u": "./news#A+B"},
+        ]})
+        for base, index in [("", "/search-index.json"), ("", "../search-index.json"),
+                            ("/sub", "/sub/search-index.json")]:
+            with self.subTest(index=index):
+                site["search/index.html"] = f'<a href="{index}" hidden></a>'
+                site["blog/search/index.html"] = redirect(f"{HOST}{base}/search/")
+                self.assertEqual(run(site, base), [])
+
+    def test_missing_pages_and_wrong_or_empty_fragments(self):
+        site = good_site()
+        site["index.html"] = '<h2 id="home">Home</h2>'
+        site["search-index.json"] = json.dumps({"docs": [
+            {"u": "gone/"}, {"u": "news/#home"}, {"u": "news/#"}, {"u": "search-index.json"},
+        ]})
+        fails = run(site)
+        self.assertEqual(len(fails), 4, fails)
+        self.assertTrue(all("search-index.json" in f for f in fails))
+        for msg in ("gone/", "no #home in /news/index.html", "empty fragment", "no HTML page at /search-index.json"):
+            self.assertTrue(any(msg in f for f in fails), fails)
+
+    def test_duplicate_destination_after_url_resolution(self):
+        site = good_site()
+        site["news/index.html"] = '<h2 id="café">News</h2>'
+        site["search-index.json"] = json.dumps({"docs": [
+            {"u": "news/#café"}, {"u": "./news/index.html#caf%C3%A9"},
+        ]})
+        fails = run(site)
+        self.assertEqual(len(fails), 1, fails)
+        self.assertIn("duplicate search result", fails[0])
+
+    def test_result_must_stay_under_the_index_directory(self):
+        site = good_site()
+        for href in ("https://example.org/news/", "//example.org/news/", "javascript:alert(1)",
+                     "/news/", "../news/", "%2e%2e/news/", r"\\example.org\news", "#top"):
+            with self.subTest(href=href):
+                site["search-index.json"] = json.dumps({"docs": [{"u": href}]})
+                fails = run(site, "/sub")
+                self.assertEqual(len(fails), 1, fails)
+                self.assertIn("index-relative", fails[0])
+
+    def test_malformed_index_or_result(self):
+        site = good_site()
+        for body in ("{", "null", "{}", '{"docs":{}}', '{"docs":[]}', '{"docs":[null]}',
+                     '{"docs":[{}]}', '{"docs":[{"u":5}]}', '{"docs":[{"u":" "}]}',
+                     '{"docs":[{"u":"//[bad"}]}'):
+            with self.subTest(body=body):
+                site["search-index.json"] = body
+                fails = run(site)
+                self.assertEqual(len(fails), 1, fails)
+                self.assertIn("search-index.json", fails[0])
 
 
 class BlogStubs(unittest.TestCase):
