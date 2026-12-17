@@ -49,7 +49,7 @@ Use a folder you can write to: the game saves your settings there. Keep
    separate from any retail game. Open the extracted folder, not the ZIP.
 2. Double-click **`get_demo.cmd`**, not `get_demo.ps1`. If both look like
    `get_demo`, [show file name extensions in File Explorer](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows).
-   The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/scripts/get_demo.ps1)
+   The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/scripts/get_demo.ps1)
    uses Windows PowerShell and `tar.exe` (included since Windows 10 version 1803).
 3. Wait for **Installed the demo data to** followed by the path. The `data1`
    folder already in the ZIP should now contain `pak0.pak` and `progs.dat`.
@@ -67,8 +67,8 @@ as `PROGS.DAT`. Skip `get_demo.cmd` and run `hexenwail.exe`.
 
 ## Linux
 
-Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.3** ZIP and
-AppImage need glibc 2.43 or newer. On older systems use the
+Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.4** ZIP and
+AppImage target glibc 2.41 (Debian 13) or newer. On older systems use the
 [Flatpak or browser version](/play/troubleshooting/#glibc).
 
 Pick one:
@@ -99,11 +99,13 @@ chmod +x Hexenwail.AppImage
 ./Hexenwail.AppImage
 ```
 
-The **dot after the space** installs `data1` beside the AppImage.
-Without it, 0.8.1.3 expects `~/.hexen2` to exist and can stop with
-`no such directory`. Don't create that folder just for the demo:
-it takes precedence over [existing Linux saves](/play/installing-mods/#where-your-saves-go).
-Keep the AppImage and `data1` together. Next time run only the last command.
+The **dot after the space** installs `data1` beside the AppImage. Keep
+them together. Next time run only the last command.
+
+If you leave out the dot, 0.8.1.4 installs the demo in your
+[Linux user data folder](/play/installing-mods/#where-your-saves-go)
+instead. That's normally `~/.local/share/hexen2/`, but an existing
+`~/.hexen2/` takes priority. Use the dot to keep demo data out of that folder.
 
 ### Free demo with the Linux ZIP {#linux-zip-demo}
 
