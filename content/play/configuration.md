@@ -154,3 +154,14 @@ m_filter 0           // turn off mouse smoothing (on by default)
 
 Raw mouse input is on by default (`m_rawinput 1`), so the operating system's pointer
 acceleration does not apply in game.
+
+**Right-click is `MOUSE2`; pressing the wheel is `MOUSE3`.** In
+**Options → Key Setup**, select the action with the arrow keys, press
+**Enter**, then click the button. If the action already has two keys,
+Enter clears them first. **Tab** switches between normal and double-tap
+bindings.
+
+To check the result, open the console in a level and type `bind mouse2`
+or `bind mouse3` without a command. For example, `bind mouse2 +jump`
+assigns right-click to **Jump / Swim Up**. It replaces the button's old
+action, so note that first. [Button still not working?](/play/troubleshooting/#mouse-buttons)
