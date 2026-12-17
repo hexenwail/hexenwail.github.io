@@ -7,6 +7,7 @@ Checks:
   1. Internal links, search results, fragments and images resolve in the built site.
      A page plus local styles and scripts fits in 200 KB before compression.
      Images reserve space before they load; content images use lazy loading.
+     Link previews name the right page and a published image on the same site.
   2. Every legacy bookmark leads to its recorded destination.
   3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
   4. Every outbound link record carries a `verified:` date, and none is older
@@ -112,12 +113,25 @@ class _Page(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.page = page
+        self.in_head = False
+        self.redirect = False
+        self.meta = {}
         self.in_main = False
         self.anchors = set()
         self.links = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "head":
+            self.in_head = True
+        if self.in_head and tag == "meta":
+            if (a.get("http-equiv") or "").lower() == "refresh":
+                self.redirect = True
+            key = a.get("property") or a.get("name")
+            if key:
+                self.meta[key] = (a.get("content") or "").strip()
+        if self.in_head and tag == "link" and a.get("rel") == "canonical":
+            self.meta["canonical"] = a.get("href") or ""
         if tag == "main":
             self.in_main = True
         if tag == "img":
@@ -137,8 +151,38 @@ class _Page(HTMLParser):
             self.links.append((a["src"], tag == "script"))
 
     def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
         if tag == "main":
             self.in_main = False
+
+    def check_preview(self, routes, base_path):
+        if self.redirect or self.page == "/404.html":
+            return
+        for key in ("description", "og:title", "og:description", "og:type", "og:image:alt"):
+            if not self.meta.get(key):
+                fail(f"{self.page}: missing or empty {key}")
+        if self.meta.get("twitter:card") not in ("summary", "summary_large_image"):
+            fail(f"{self.page}: missing or invalid twitter:card")
+
+        canonical = self.meta.get("canonical", "")
+        expected = base_path + self.page.removesuffix("index.html")
+        try:
+            url = urlsplit(canonical)
+            image = urlsplit(self.meta.get("og:image", ""))
+        except ValueError as exc:
+            fail(f"{self.page}: malformed preview URL: {exc}")
+            return
+        if (url.scheme != "https" or not url.hostname or url.query or url.fragment
+                or unquote(url.path) != expected):
+            fail(f"{self.page}: expected an absolute HTTPS canonical URL for {expected}, got {canonical!r}")
+        if self.meta.get("og:url") != canonical:
+            fail(f"{self.page}: og:url must match the canonical URL")
+        path = unquote(image.path)
+        if (image.scheme != "https" or image.netloc != url.netloc or not path.startswith(base_path + "/")
+                or not path.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".gif"))
+                or strip_base(path, base_path) not in routes):
+            fail(f"{self.page}: og:image must point to a published image on this site: {image.geturl()}")
 
 
 def _check_fragment(page, href, resolved, fragment, anchors):
@@ -210,6 +254,7 @@ def check_internal_links(public: str, routes: set[str], base_path: str = "") -> 
             raw = fh.read()
         doc.feed(raw.decode("utf-8"))
         doc.close()
+        doc.check_preview(routes, base_path)
         anchors[page] = doc.anchors
         size = len(raw)
         assets = set()

@@ -13,6 +13,11 @@ enableGitInfo = false
 # Durability: no extension-less rot, no dates in evergreen paths.
 uglyURLs = false
 
+# Use the existing sidebar artwork to build a square link preview.
+[[module.mounts]]
+  source = "static/images/hex2logo.jpg"
+  target = "assets/images/hex2logo.jpg"
+
 [params]
   # The site is indexed (the maintainer lifted the placeholder-era site-wide
   # noindex on 2026-12-12). Setting `noindex = true` here would hide every page
