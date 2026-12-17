@@ -27,11 +27,11 @@ engine on every platform: buy on either store, then copy the files out.
 
 ## The free demo
 
-Raven's November 1997 demo has the first three levels. The Hexenwail ZIPs for
-[Windows](/play/engines/#windows-demo) and [Linux](/play/engines/#linux)
-include a helper that downloads and verifies the demo. The AppImage takes
-`--get-demo`, and the [browser version](https://hexenwail.github.io/hexenwail/)
-fetches it for you on the first visit. The demo cannot run mods.
+Raven's November 1997 demo includes the first three levels. The
+[Windows ZIP](/play/engines/#windows-demo), [Linux ZIP](/play/engines/#linux-zip-demo)
+and [AppImage](/play/engines/#appimage-demo) include installers that download
+and verify the data. The [browser version](https://hexenwail.github.io/hexenwail/)
+fetches it on the first visit. The demo cannot run mods.
 
 ## What you actually need
 

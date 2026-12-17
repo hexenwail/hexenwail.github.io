@@ -1,18 +1,10 @@
 ---
 title: "Troubleshooting"
-description: "The modern equivalent of the old glide2x.dll FAQ entry."
+description: "Fix startup errors, missing game files, sound, display and mouse problems in Hexenwail."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-11"
 ---
-
-In 2000 the front page of hexenworld.com answered one question above all others:
-
-> **Q:** I get a message "A required file glide2x.dll was not found"
-> **A:** This is only required if you have a 3Dfx video card…
-
-Here is the 2026 list. The messages quoted are Hexenwail's; other engines word theirs
-differently.
 
 ## "Unable to find a proper Hexen II installation"
 
@@ -89,8 +81,12 @@ This error occurs before the engine looks for game files. Both the 0.8.1.3
 Linux ZIP and the AppImage use the same executable. Switching between them or
 downloading the demo again won't fix it. Don't replace the system C library.
 
-Use the [browser version](https://hexenwail.github.io/hexenwail/) or the separately
-built [Flatpak](/play/engines/#linux). With Flatpak installed and Flathub configured
+The [0.8.1.4 prerelease](https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.4)
+lowers the ZIP and [AppImage](/play/engines/#appimage-demo) requirement to
+glibc 2.41 (Debian 13).
+
+For a stable build on older systems, use the [browser version](https://hexenwail.github.io/hexenwail/)
+or the [Flatpak](/play/engines/#linux). With Flatpak installed and Flathub configured
 for the runtime, download the [Flatpak bundle](/files/#hexenwail-flatpak) and run
 these commands in your download folder (adjust the version if necessary):
 
