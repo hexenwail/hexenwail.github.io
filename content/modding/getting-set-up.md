@@ -143,6 +143,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 
 | Source | Entities and settings |
 | --- | --- |
+| [hubgate.map](/modding/hubs-and-puzzle-pieces/hubgate.map), [hubbones.map](/modding/hubs-and-puzzle-pieces/hubbones.map) | [Two-map hub](/modding/hubs-and-puzzle-pieces/): carry the Bones of Loric back to a locked door. Compile both and start in `hubgate`. |
 | [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
 | [ambush.map](/modding/spider-ambush/ambush.map) | [Wall spider](/reference/monster_spider_yellow_small/) activated by `trigger_once` |
 | [twofaces.map](/modding/secret-room/twofaces.map) | [Sliding panel](/reference/func_door_secret/) and [passable wall](/reference/func_illusionary/) |
