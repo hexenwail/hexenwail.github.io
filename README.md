@@ -276,6 +276,8 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 - a page without its `/blog/` redirect stub, or a stub that points anywhere but its page
 - anything built under `/hexenwail/`
 - a download without a positive integer byte count, 64-digit SHA-256 or distinct links
+- a direct map file or mirror without an exact size and SHA-256, or a shared
+  download URL with conflicting checksums or byte counts
 - a missing, extra, duplicate or incorrect checksum in `files/sha256sums.txt`
   (one per distinct filename for direct downloads, including maps)
 - a missing, future or stale community verification date (`--max-age`, default 180 days)
@@ -296,7 +298,7 @@ sweep. Update each version, primary URL, size and checksum together, including
 the shared release and checksum links. A GitHub API failure means the release could
 not be verified, not that a package is obsolete.
 It also checks `download.primary` in `content/maps/*.md`. For a direct file,
-record `sha256` and, if known, an exact `size` such as `"359,696 bytes"`.
+record `sha256` and an exact `size` such as `"359,696 bytes"`.
 For a landing page, set `file: false` under `download`. The sweep opens
 the page with GET but does not hash the HTML. Omit `download` when no copy
 is known. A shared archive is fetched once; its checksums and exact byte

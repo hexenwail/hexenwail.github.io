@@ -16,7 +16,7 @@ download:                        # for a lost release, remove this block and fil
   filename: ""
   primary: ""                    # required download URL
   # file: false                  # uncomment if primary opens a page instead of a file
-  size: ""                       # e.g. "359,696 bytes"
+  size: ""                       # required for direct files, e.g. "359,696 bytes"
   sha256: ""                     # required for direct files
   mirrors: []                    # e.g. [{label: "Mirror: Internet Archive", url: "…", file: true}]
 sources: []                      # e.g. [{label: "Release thread", url: "…"}]

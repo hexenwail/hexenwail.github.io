@@ -777,8 +777,8 @@ class MapSweep(unittest.TestCase):
         return [(c.args[0].get_method(), c.args[0].full_url) for c in fetch.call_args_list]
 
     def test_shared_archive_keeps_file_checks_across_catalogues(self):
-        self.page("one", f"download:\n  primary: {self.url}\n  sha256: {self.digest}")
-        self.page("two", f"download:\n  primary: {self.url}#two\n  sha256: {self.digest.upper()}")
+        self.page("one", f"download:\n  primary: {self.url}\n  sha256: {self.digest}\n  size: 7 bytes")
+        self.page("two", f"download:\n  primary: {self.url}#two\n  sha256: {self.digest.upper()}\n  size: 7 bytes")
         files = {"entries": [dict(primary=self.url, sha256=self.digest, bytes=7)]}
         community = {"projects": [{"url": self.url + "#project"}]}
         self.assertEqual(self.sweep(b"archive-extra", files, community), [("GET", self.url)])
@@ -821,10 +821,25 @@ class MapSweep(unittest.TestCase):
                 self.assertIn(error, cl.fails[0])
                 self.assertNotIn("user@", cl.fails[0])
 
-    def test_direct_file_rejects_html_even_without_exact_size(self):
-        self.page("map", f"download:\n  primary: {self.url}\n  size: 1 MB\n  sha256: {self.digest}")
-        self.assertEqual(self.sweep(b"<html>moved</html>"), [("GET", self.url)])
-        self.assertIn("expected SHA-256", cl.fails[0])
+    def test_inexact_map_sizes_cannot_disable_byte_limit(self):
+        for size in ("", "1 MB", "0 bytes", "1,00 bytes", "-4 bytes"):
+            with self.subTest(size=size):
+                cl.fails.clear()
+                self.page("map", f"download:\n  primary: {self.url}\n  size: {size}\n  sha256: {self.digest}")
+                self.assertEqual(self.sweep(), [])
+                self.assertIn("download.size", cl.fails[0])
+
+    def test_offline_map_mirror_cannot_disagree_with_catalogue(self):
+        files = {"entries": [dict(primary=self.url, sha256=self.digest, bytes=7)]}
+        self.page("pack", f"""download:
+  primary: {self.url}/info
+  file: false
+  size: 8 bytes
+  sha256: {self.digest}
+  mirrors:
+    - {{url: {self.url}#mirror, file: true}}""")
+        cl._collect_links(None, files, cl._map_downloads(cl._map_records(self.maps)))
+        self.assertIn("conflicting SHA-256 or byte counts", cl.fails[0])
 
     def test_exact_sizes_must_agree_for_shared_archives(self):
         for name, size in (("a", "1,000"), ("b", "2,000")):

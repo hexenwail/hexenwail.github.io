@@ -39,9 +39,11 @@ hugo new content modding/my-tutorial.md    # a tutorial
 Edit the new file under `content/` before previewing. The
 [contribution guide](content/contribute.md) shows how to fill in the fields.
 Maps need `authors` and a `download.primary` URL (omit the whole `download`
-block for a lost release). Under `download.mirrors`, use `file: true` only
-for copies matching `download.sha256` and the exact byte count. The weekly
-sweep opens other links as pages without comparing their contents.
+block for a lost release). Set `file: false` for a landing page. If the
+primary link or any mirror downloads a file, supply its `download.sha256`
+and exact `download.size`, e.g. `"359,696 bytes"`. Use `file: true` on
+mirrors only for byte-identical copies. `make check` rejects conflicting
+sizes or checksums for one URL, even across the catalogue and map pages.
 In news, leave `release` blank or use the map's
 filename without `.md`. Tutorials need `verified` and `verifiedAgainst`.
 
