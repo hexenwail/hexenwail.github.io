@@ -1,0 +1,2 @@
+{{- /* Archive-only bookmarks land beside their capture link. */ -}}
+{{- return (.to | default (printf "/moved/#%s" (trim .from "/"))) -}}

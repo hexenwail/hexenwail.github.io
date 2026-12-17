@@ -987,8 +987,9 @@ covers both hubs:
 
 For another account of the original campaign, see
 [Eegah's walkthrough](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/30008).
-Looking for an old hexenworld.com bookmark? Try the
-[archived `/walk/` index](https://web.archive.org/web/2001/http://www.hexenworld.com/walk/);
-not all its links may have survived.
+For **Hexen II** shortcuts, see [console cheats](/play/cheats/) and
+[hidden pickups](/play/secrets/).
 
-[Console cheats](/play/cheats/)
+Looking for **Andoria, Katlit’k Canyon or Cloud Fortress**? Those old
+`hexenworld.com/walk/` pages covered **Heretic II**. Open the
+[archived Spirit Shrine chapters](/moved/#walk).

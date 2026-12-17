@@ -6,7 +6,7 @@ Run after `hugo`. Exits non-zero on any failure so CI blocks the deploy.
 Checks:
   1. Internal links, search results, fragments and images resolve in the built site.
      A page plus local styles and scripts fits in 200 KB before compression.
-  2. Every redirect rule in _redirects points at a /moved/ page that exists.
+  2. Every legacy bookmark leads to its recorded destination.
   3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
@@ -253,21 +253,15 @@ def check_redirects(public: str, routes: set[str], base_path: str = "") -> int:
             parts = line.split()
             if len(parts) < 2:
                 continue
-            dest = strip_base(parts[1], base_path)
+            dest = strip_base(urlsplit(parts[1]).path, base_path)
             n += 1
             if dest not in routes:
                 fail(f"_redirects points at a page that does not exist: {line}")
     return n
 
 
-def check_aliases(oldlinks_yaml, routes: set[str]) -> int:
-    """Every legacy path must have a built redirect page at the path itself.
-
-    The _redirects/.htaccess outputs only work on hosts that read them; the
-    aliases are what make an old link resolve anywhere. If an alias silently
-    stops being generated, the rules keep looking correct while every twenty-
-    year-old bookmark quietly 404s — so this asserts the page is really there.
-    """
+def check_aliases(public, oldlinks_yaml, base_path="") -> int:
+    """Both the original bookmarks and the old explanation pages must work."""
     if not oldlinks_yaml:
         return 0
     n = 0
@@ -276,9 +270,21 @@ def check_aliases(oldlinks_yaml, routes: set[str]) -> int:
         if not frm:
             fail("oldlinks: record with no `from:`")
             continue
-        n += 1
-        if frm not in routes:
-            fail(f"legacy path '{frm}' has no redirect page (alias missing)")
+        slug = posixpath.splitext(frm.strip("/"))[0]
+        paths = [frm, f"/moved/{rec['host']}/{slug}/"]
+        paths.extend(frm + chapter["file"] for chapter in rec.get("chapters", []))
+        expected = rec.get("to") or "/moved/#" + frm.strip("/")
+        for path in paths:
+            n += 1
+            alias = Path(public, path.lstrip("/"))
+            if path.endswith("/"):
+                alias /= "index.html"
+            if not alias.is_file():
+                fail(f"legacy path '{path}' has no redirect page (alias missing)")
+                continue
+            target = _redirect_target(alias.read_text(encoding="utf-8"))
+            if not target or strip_base(_url_path(target), base_path) != expected:
+                fail(f"legacy path '{path}' redirects to {target}, expected {expected}")
     return n
 
 
@@ -323,7 +329,7 @@ def check_blog_stubs(public: str, routes: set[str], base_path: str = "") -> int:
                 continue
             if "location.replace(" not in html:
                 fail(f"blog stub {rel}: missing the location.replace script")
-            dest = strip_base(_url_path(target), base_path)
+            dest = strip_base(urlsplit(target).path, base_path)
             dest_file = dest + "index.html" if dest.endswith("/") else dest
             if dest not in routes:
                 fail(f"blog stub {rel} points at a page that does not exist: {target}")
@@ -778,7 +784,7 @@ def main() -> int:
     community_yaml = load_yaml("data/community.yaml") if os.path.exists("data/community.yaml") else None
     oldlinks_yaml = load_yaml("data/oldlinks.yaml") if os.path.exists("data/oldlinks.yaml") else None
 
-    n_alias = check_aliases(oldlinks_yaml, routes)
+    n_alias = check_aliases(args.public, oldlinks_yaml, base_path)
     n_dl = check_downloads(files_yaml)
     n_ver = check_verified(community_yaml, args.max_age)
     n_ext = 0

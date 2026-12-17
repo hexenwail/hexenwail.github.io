@@ -215,13 +215,11 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
 
 3. **`/moved/` — the old-link map.** `data/oldlinks.yaml` records the legacy paths people
    still link to (`hexenworld.com/h2entities/`, `/walk/`, `/siege/`, `hexenworld.org/downloads/`,
-   …). From that one file Hugo generates a landing page per path, the human-readable table
-   at `/moved/`, a **redirect page at each legacy path itself**, and the server rules in
-   `_redirects` and `.htaccess`. They all share `partials/legacy-slug.html`, so a redirect
-   can never point at a page that does not exist — CI asserts exactly that, and separately
-   asserts that every legacy path really got its redirect page. Where we have an equivalent
-   page the visitor is sent there; where we do not, they get the Wayback capture and an
-   explanation rather than a 404.
+   …). The original address, its former `/moved/<host>/…` explanation page
+   and both `/blog/` bookmarks now lead straight to the replacement. For a
+   page with no replacement, omit `to:`. Readers land on that entry in
+   `/moved/`, beside the Wayback link. The directory also lists individual
+   Spirit Shrine chapters, since the original image-map menu needs frames.
 
    The redirect pages are the part that actually moves people, and they are plain HTML.
    `_redirects` and `.htaccess` are an optimisation for hosts that read them — such a host
@@ -229,9 +227,8 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
    links keep working from nginx, a plain file server, a USB stick or a Wayback capture
    alike. The previous two Hexen II hubs died together with their server configuration.
 
-   Deep paths under a legacy prefix (`/walk/secrets.html`) cannot be enumerated and fall
-   through to `layouts/404.html`, which explains the situation and points at `/moved/`
-   instead of showing a bare error.
+   To preserve a known deep bookmark, record the original path and a dated
+   capture. Unknown paths on GitHub Pages fall through to `layouts/404.html`.
 
 4. **Search.** `layouts/home.searchindex.json` emits a static index at build time; the
    search page is ~90 lines of vanilla JS with no dependency and no query leaving the
@@ -274,8 +271,8 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 
 - an internal link that resolves to no built page (in *either* build mode: relative
   hrefs are resolved against the page directory, as a browser would)
-- a `_redirects` rule pointing at a `/moved/` page that does not exist
-- a legacy path from `data/oldlinks.yaml` without its redirect page
+- a `_redirects` rule pointing at a missing page
+- a legacy bookmark without a redirect to its recorded destination
 - a page without its `/blog/` redirect stub, or a stub that points anywhere but its page
 - anything built under `/hexenwail/`
 - a download without a positive integer byte count, 64-digit SHA-256 or distinct links

@@ -34,7 +34,7 @@
       <h2 class="sec-head">Browse everything</h2>
       <nav class="filters" aria-label="Sections">
         {{ range site.Sections.ByTitle }}
-          {{ if ne .Section "moved" }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+          <a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{ end }}
       </nav>
       {{ with site.GetPage "/files" }}
@@ -129,7 +129,7 @@
   var LABELS = {
     reference: 'Reference', modding: 'Modding', maps: 'Maps & Mods',
     play: 'Play', news: 'News', archive: 'Archive', files: 'Files',
-    community: 'Community', page: 'Site'
+    community: 'Community', moved: 'Old links', page: 'Site'
   };
 
   // Hugo typesets apostrophes in prose but not in commands or filenames.

@@ -3,13 +3,13 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 {{ range hugo.Data.oldlinks -}}
-{{- $slug := partial "legacy-slug.html" (dict "host" .host "from" .from) -}}
+{{- $target := partial "legacy-target.html" . -}}
 {{- $bare := .from | strings.TrimPrefix "/" | strings.TrimSuffix "/" -}}
 {{- $rx := replaceRE `\.` `\.` $bare -}}
 {{ if hasSuffix .from "/" -}}
-{{ printf "RewriteRule ^%s(/.*)?$ /moved/%s/ [R=301,L]" $rx $slug }}
+{{ printf "RewriteRule ^%s(/.*)?$ %s [R=301,L,NE]" $rx $target }}
 {{ else -}}
-{{ printf "RewriteRule ^%s$ /moved/%s/ [R=301,L]" $rx $slug }}
+{{ printf "RewriteRule ^%s$ %s [R=301,L,NE]" $rx $target }}
 {{ end -}}
 {{- end -}}
 </IfModule>

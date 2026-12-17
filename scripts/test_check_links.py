@@ -230,6 +230,31 @@ class BlogStubs(unittest.TestCase):
         self.assertEqual(run(site, base_path="/sub"), [])
 
 
+class LegacyBookmarks(unittest.TestCase):
+    def test_replacement_and_archived_chapter_under_a_subdirectory(self):
+        cl.fails.clear()
+        self.addCleanup(cl.fails.clear)
+        records = [{"host": "old.org", "from": "/team.html", "to": "/maps/team/"},
+                   {"host": "old.org", "from": "/walk/", "chapters": [{"file": "cloud.html"}]}]
+        with tempfile.TemporaryDirectory() as d:
+            for path, target in (("team.html", "maps/team/"), ("moved/old.org/team/index.html", "maps/team/"),
+                                 ("walk/index.html", "moved/#walk"), ("walk/cloud.html", "moved/#walk"),
+                                 ("moved/old.org/walk/index.html", "moved/#walk")):
+                file = Path(d, path)
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(redirect(f"{HOST}/sub/{target}"))
+            cl.check_aliases(d, records, "/sub")
+            self.assertEqual(cl.fails, [])
+            Path(d, "team.html").write_text(redirect(f"{HOST}/sub/maps/"))
+            Path(d, "walk/cloud.html").unlink()
+            Path(d, "walk/index.html").write_text(redirect(f"{HOST}/sub/moved/#skins"))
+            cl.check_aliases(d, records, "/sub")
+            self.assertEqual(len(cl.fails), 3)
+            self.assertTrue(any("cloud.html" in msg for msg in cl.fails))
+            self.assertTrue(any("expected /maps/team/" in msg for msg in cl.fails))
+            self.assertTrue(any("expected /moved/#walk" in msg for msg in cl.fails))
+
+
 class Reserved(unittest.TestCase):
     def test_hexenwail_path_is_refused(self):
         site = good_site()
