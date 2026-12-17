@@ -5,7 +5,5 @@ title: "Hexenwail — a modern Hexen II engine"
 description: "Hexenwail is a GL 4.3 modernization of the Hexen II engine, built on SDL3 + OpenGL for 64-bit Linux and Windows."
 ogImage:
   src: "screenshot.jpg"
-  width: 1600
-  height: 900
   alt: "A Hexen II necromancer facing a giant spider in a torchlit stone chamber, rendered by Hexenwail."
 ---

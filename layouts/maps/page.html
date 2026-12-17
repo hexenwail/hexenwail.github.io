@@ -21,13 +21,8 @@
           <h2>Screenshots</h2>
           <div class="shots">
             {{ range . }}
-              {{ $src := .file | relURL }}
-              {{ $image := images.Config (path.Join "static" .file) }}
               <figure>
-                <a href="{{ $src }}">
-                  <img src="{{ $src }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
-                       alt="{{ .alt | default .caption }}" loading="lazy">
-                </a>
+                <a href="{{ .file | relURL }}">{{ partial "screenshot.html" . }}</a>
                 <figcaption>{{ .caption }}</figcaption>
               </figure>
             {{ end }}

@@ -1,0 +1,3 @@
+{{- $src := .src | default .file -}}
+{{- $image := images.Config (path.Join "static" $src) -}}
+<img src="{{ $src | relURL }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt | default .caption }}" loading="lazy">
