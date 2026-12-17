@@ -109,11 +109,19 @@ independent copy of each deployed tree, not just the latest branch.
 After publishing, back up the **successful publish** run, not the most recent
 CI run. Before the 90-day artifact expires, set `RUN_ID` to that run number
 and `MIRROR` to the private `owner/repository` on your authenticated Forgejo.
-Work from the matching source checkout. A draft holds the built tree separately
-from the mirrored refs; **do not publish it or create a tag on the mirror**.
+The publish job downloads the uploaded archive, restores it and compares every
+file with the checked build before deployment. From its summary or log, copy the source
+revision into `REV` and the uncompressed `artifact.tar` SHA-256 into `TAR_SHA`.
+Keep both with the run ID outside Actions. The ZIP digest shown by GitHub is
+**not** this checksum. Work from that revision and use a fresh directory for
+each snapshot. A draft holds the built tree separately from the mirrored refs;
+**do not publish it or create a tag on the mirror**.
 
 ```sh
+set -e
+test "$(git rev-parse HEAD)" = "$REV"
 gh run download "$RUN_ID" -R hexenwail/hexenwail.github.io -n github-pages -D snapshot
+(cd snapshot && printf '%s  artifact.tar\n' "$TAR_SHA" | sha256sum -c -)
 gzip -n snapshot/artifact.tar
 (cd snapshot && sha256sum artifact.tar.gz > SHA256SUMS)
 tea releases create --repo "$MIRROR" --draft --tag "pages-$RUN_ID" \
@@ -126,8 +134,10 @@ For a restore, download the two attachments from the private `pages-<run ID>`
 draft into a new `backup/` directory, not the original `snapshot/`. Check the
 digest against the one retained at upload as well as the downloaded manifest.
 
-```sh
+```bash
+set -eo pipefail
 (cd backup && sha256sum -c SHA256SUMS)
+test "$(gzip -dc backup/artifact.tar.gz | sha256sum)" = "$TAR_SHA  -"
 mkdir restored
 tar -xzf backup/artifact.tar.gz -C restored
 python3 scripts/check-links.py --public restored
