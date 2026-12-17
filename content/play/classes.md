@@ -94,7 +94,7 @@ each colour, up to your limit.
 | Assassin | Katar | Crossbow | Grenades | Scarab Staff |
 | Demoness | BloodFire | Acid Rune | Firestorm | Tempest Staff |
 
-A Tome of Power changes how weapons fire and often raises the mana cost.
+[Using a Tome of Power](/play/configuration/#use-an-artifact) changes how weapons fire and often raises the mana cost.
 With the Tome active, the [Tempest Staff](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/weapons.hc#L492-L503)
 needs only two of each colour to start firing instead of six, but holding
 fire spends mana on each lightning strike.

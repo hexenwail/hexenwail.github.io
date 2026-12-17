@@ -1,10 +1,10 @@
 ---
 title: "First-run configuration"
-description: "Set up music, change resolution with a timed fallback, adjust brightness and frame rate, and configure WASD, mouse look or a controller."
+description: "Set up music, resolution, brightness and frame rate. Configure WASD, mouse look or a controller, and learn to select and use artifacts."
 weight: 30
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo. Controller: 0.8.1.6 on Linux with SDL virtual pads and an unmapped virtual stick, including a restart"
+verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo. Controller: 0.8.1.6 on Linux with SDL virtual pads and an unmapped virtual stick, including a restart. Artifact keys and shortcuts: 0.8.1.6 on Linux with the free demo and retail Hexen II"
 ---
 
 Start with the menus. To try a console command, open a level, press the
@@ -140,6 +140,37 @@ To change a key, open **Options → Key Setup**, select an action, press
 **Enter**, then press the new key. For WASD, assign **Walk Forward** to W,
 **Backpedal** to S and **Step Left** and **Step Right** to A and D.
 Use the mouse to turn.
+
+### Use an artifact
+
+These keys are for carried artifacts, not puzzle pieces. With an empty
+inventory, the brackets won't bring anything up.
+
+1. After picking up an artifact, tap `[` or `]` once to show the row above
+   the status bar. The first tap **shows** the selection without moving it.
+2. Tap `[` to move left or `]` to move right. Look for the marker above the
+   icon. The centre of the status bar shows your choice and how many you have.
+3. Press **Enter** once to use it, even with the row open. To save it for
+   later, wait four seconds or use `invoff` to hide the row immediately.
+   Neither spends the item. **Enter** still works with the row closed.
+
+**Did it work?** Check the count, not just whether the row closed. A purple
+**Quartz Flask** restores up to 25 health. At full health, **Enter** closes
+the row but leaves the flask in your inventory.
+
+**Restore a key.** In the console, `bind [`, `bind ]` and `bind enter`
+show the current actions. The defaults are `invleft`, `invright` and
+`invuse`, respectively. If Enter is unbound, type `bind enter invuse`.
+If it already does something you want to keep, check a spare key with
+`bind v` and use `bind v invuse` only if V is free.
+
+**Use a specific item directly.** Check `bind v` first. If V is free, choose
+**one** shortcut: `bind v "impulse 101"` for a Quartz Flask or
+`bind v "impulse 105"` for a Tome of Power. Close the console and press
+**V** to use it without changing your selection. “You do not possess this
+item” means the shortcut worked but you aren't carrying one. To undo,
+`unbind v` frees the key again. For other items, look for the **Inv:**
+actions in **Options → Key Setup**.
 
 ## Mouse
 
