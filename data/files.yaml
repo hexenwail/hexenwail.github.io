@@ -43,6 +43,10 @@ from_maps:
     category: mods
     guide: throw-the-warhammer-in-blackmarsh
     license: "Include WeaponLeech.txt unchanged; see its Actura, CD and commercial restrictions"
+  - map: extra-abilities
+    category: mods
+    guide: trade-health-for-mana-in-blackmarsh
+    license: "Include xability.txt unchanged; get prior consent for sales, CDs or commercial distribution"
   - map: supernecro
     category: mods
     guide: try-rapid-fire-in-blackmarsh
