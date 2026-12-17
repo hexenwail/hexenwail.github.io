@@ -42,13 +42,14 @@
   </ul>
 
   {{ else if eq .File.ContentBaseName "people" }}
+  {{ $maps := site.GetPage "/maps" }}
   <ul class="listing">
     {{ range $c.people }}
       <li>
         <strong>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</strong>
         — {{ .role }}
-        {{ if not .url }}
-          <a href="{{ "maps/" | relURL }}#by-author-{{ .name | anchorize }}">Browse releases</a>
+        {{ if where $maps.RegularPages "Params.authors" "intersect" (slice .name) }}
+          <a href="{{ $maps.RelPermalink }}#by-author-{{ .name | anchorize }}">Browse releases</a>
         {{ end }}
         <span class="muted small">(verified {{ .verified }})</span>
       </li>
