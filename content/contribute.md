@@ -10,7 +10,8 @@ Send a message on [Discord](/community/) or
 We can do the git part. Include the name you want credited and:
 
 - **Correction:** the page URL, what should change and your source.
-- **Map or mod:** the title, author, release date, engine requirements and a download link.
+- **Map or mod:** the title, author, release date, engine requirements and a download
+  link. For a lost release, send a link to the announcement instead.
 - **News:** what happened, when, and a link to the announcement.
 - **Tutorial:** the steps, the game and tool versions you tested, and when you tested them.
 
@@ -28,13 +29,9 @@ and the error. Remove private paths and account details; don't send game files.
 
 ## If you do use git
 
-```sh
-git clone https://github.com/hexenwail/hexenwail.github.io
-cd hexenwail.github.io
-hugo server        # http://localhost:1313
-```
-
-Start a new page with `hugo new`, which fills in the front matter for you:
+Fork [the site repository](https://github.com/hexenwail/hexenwail.github.io/fork)
+and clone your fork. In the `hexenwail.github.io` directory, choose **one**
+command and replace the example filename with a short, lowercase name:
 
 ```sh
 hugo new content news/my-release.md        # a news post
@@ -42,10 +39,13 @@ hugo new content maps/my-map.md            # a map or mod for the database
 hugo new content modding/my-tutorial.md    # a tutorial
 ```
 
-Before you open the pull request, run `make check`: it builds the site and checks every
-internal link and data file. You do not need an account on our server — a GitHub fork and a
-pull request is the whole path in. [CONTRIBUTING.md](https://github.com/hexenwail/hexenwail.github.io/blob/main/CONTRIBUTING.md)
-has the details.
+Edit the new file under `content/`. Fill in the fields between the `---` lines
+and write the page below them. Run `make serve` and open
+`http://localhost:1313/` to preview. Stop the server with Ctrl+C, then run
+`make check` to build the site and check links and data. Push your changes to
+your fork and open a pull request against `main`.
+[CONTRIBUTING.md](https://github.com/hexenwail/hexenwail.github.io/blob/main/CONTRIBUTING.md)
+lists the tools you need and how we review submissions.
 
 ## Adding a release to the database
 
@@ -59,7 +59,7 @@ description:  "A flooded keep with a hidden exit."
 authors:      ["You"]
 released:     "2026-08-13"
 version:      "1.0"
-releaseType:  "Single map"       # or Hub / Episode / Mod / TC / DM
+releaseType:  "Single map"       # or Hub / Episode / Mod / Total conversion / DM
 engine:       "Any (vanilla-compatible)"
 vanilla:      true
 needsPraevus: false
@@ -81,13 +81,15 @@ download:
     - {label: "Internet Archive", url: "https://..."}
 ```
 
-Include the minimum engine version in `engine` if one is required. Use the
-original release date, not the date of the archive upload. A year alone is
-fine if that is all you can verify. Omit `version` if unknown.
+List at least one name in `authors`, with no blank entries. Include the
+minimum engine version in `engine` if one is required. Replace today's date
+in `released` with the original release date, not the archive upload date.
+A year alone is fine if that is all you can verify. Omit `version` if unknown.
 
-Give the size and SHA-256 of the **file the player downloads**. If it is a
-collection, name the folder to extract in the notes. For a lost release omit
-`download` and cite the surviving announcement in `sources` instead.
+Set `download.primary` to the download URL. Give the size and SHA-256 of the
+**file the player downloads**. If it is a collection, name the folder to extract
+in the notes. For a lost release, remove the whole `download` block rather
+than leaving the URL blank. Cite the surviving announcement in `sources` instead.
 
 Put the example JPEG at `static/images/your-map/entrance.jpg`. Use `alt` to
 describe the scene and `caption` for location or credit. Omit `screenshots`
@@ -96,8 +98,10 @@ followed by indented lines for verbatim text. Otherwise link the author's readme
 
 ## Adding news
 
-Use `content/news/` and include the title, date, authors and tags. If the release has
-a database page, set `release` to its filename without `.md`. For example,
+Use `content/news/` and include the title, date, authors and tags. Write the
+opening paragraph above the summary break and the rest of the post below it.
+Leave `release` blank unless the release has a database page. Then use its
+filename from `content/maps/` without `.md`. For example,
 `release: "privateers-hold"` links to [Privateer's Hold](/maps/privateers-hold/).
 Keep the installation instructions on the database page so they only need updating once.
 
@@ -107,8 +111,11 @@ Use `content/modding/` for workflows that span multiple steps. Put individual
 entity settings and examples in the [entity reference](#adding-an-entity).
 For a guide, include:
 
-- `verified` / `verifiedAgainst` — the date and the engine version you actually tested on.
-- `entities` — the entity names the article uses. This is what generates the
+- `authors` — your byline, for example `["River"]`.
+- `updated` — the date you last edited the guide, in `YYYY-MM-DD` format.
+- `verified` / `verifiedAgainst` — the date you tested the steps (`YYYY-MM-DD`)
+  and the engine and tool versions you tested. Fill in both before previewing.
+- `entities` — the entity names the article uses, for example `["func_door"]`. This generates the
   [cross-index](/reference/#cross-index); you do not edit that table by hand.
 
 ## Adding an entity

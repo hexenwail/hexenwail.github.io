@@ -19,7 +19,9 @@
   {{ $tags := newScratch }}
   {{ range $all }}
     {{ $entry := slice . }}
-    {{ range uniq .Params.authors }}{{ $authors.Add . $entry }}{{ end }}
+    {{ if reflect.IsSlice .Params.authors }}
+      {{ range uniq .Params.authors }}{{ $authors.Add . $entry }}{{ end }}
+    {{ end }}
     {{ $types.Add .Params.releaseType $entry }}
     {{ $engines.Add .Params.engine $entry }}
     {{ $vanilla.Add (cond .Params.vanilla "Vanilla-compatible" "Not vanilla-compatible") $entry }}
@@ -55,7 +57,7 @@
       {{ range $all }}
         <tr>
           <td>
-            <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a> by {{ delimit .Params.authors ", " }}<br>
+            <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a>{{ if reflect.IsSlice .Params.authors }} by {{ delimit .Params.authors ", " }}{{ end }}<br>
             <span class="muted small">{{ .Params.released }} &middot; {{ .Params.releaseType }}</span>
           </td>
           <td>
