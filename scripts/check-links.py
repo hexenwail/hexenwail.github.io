@@ -4,7 +4,8 @@
 Run after `hugo`. Exits non-zero on any failure so CI blocks the deploy.
 
 Checks:
-  1. Internal links resolve to a page that was actually built.
+  1. Internal links, HTML fragments and images resolve in the built site.
+     A page plus local styles and scripts fits in 200 KB before compression.
   2. Every redirect rule in _redirects points at a /moved/ page that exists.
   3. Every download entry in data/files.yaml has a checksum and >= 2 links.
   4. Every outbound link record carries a `verified:` date, and none is older
@@ -26,14 +27,16 @@ Usage:
 
 import argparse
 import datetime as dt
+from html.parser import HTMLParser
 import os
 import posixpath
 import re
 import sys
 import urllib.error
+from urllib.parse import unquote
 import urllib.request
 
-HREF = re.compile(r'href="([^"]+)"')
+PAGE_BUDGET = 200_000
 CANONICAL = re.compile(r'<link rel="canonical" href="([^"]+)"')
 REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)"')
 
@@ -41,10 +44,7 @@ REFRESH = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)"')
 STUB_DIR = "blog"
 # Paths another Pages site owns on this host. A file built here is shadowed.
 RESERVED = ("/hexenwail/",)
-# Inline <script>/<style> bodies contain string literals that look like markup
-# (the search page builds result HTML in JS). Strip them before scanning.
-SCRIPTISH = re.compile(r"(?is)<(script|style)\b.*?</\1>")
-SKIP_SCHEMES = ("http://", "https://", "mailto:", "tel:", "#", "data:")
+SKIP_SCHEMES = ("http://", "https://", "//", "mailto:", "tel:", "data:")
 
 fails: list[str] = []
 warns: list[str] = []
@@ -96,40 +96,79 @@ def strip_base(path: str, base_path: str) -> str:
     return path
 
 
+class _Page(HTMLParser):
+    """Read actual tags, not examples in comments or inline JavaScript."""
+
+    def __init__(self):
+        super().__init__()
+        self.anchors = set()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.anchors.add(a["id"])
+        if tag == "a" and a.get("name"):
+            self.anchors.add(a["name"])
+        if a.get("href"):
+            stylesheet = tag == "link" and "stylesheet" in a.get("rel", "").split()
+            self.links.append((a["href"], stylesheet))
+        if tag in ("script", "img") and a.get("src"):
+            self.links.append((a["src"], tag == "script"))
+
+
 def check_internal_links(public: str, routes: set[str], base_path: str = "") -> int:
     checked = 0
-    for dirpath, _, filenames in os.walk(public):
-        for fn in filenames:
-            if not fn.endswith(".html"):
+    anchors = {}
+    fragments = []
+    asset_sizes = {}
+    for path, page in _html_files(public):
+        doc = _Page()
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        doc.feed(raw.decode("utf-8"))
+        doc.close()
+        anchors[page] = doc.anchors
+        size = len(raw)
+        assets = set()
+        for href, is_asset in doc.links:
+            if href.startswith(SKIP_SCHEMES):
                 continue
-            page = os.path.join(dirpath, fn)
-            rel_page = os.path.relpath(page, public)
-            with open(page, encoding="utf-8") as fh:
-                html = SCRIPTISH.sub(" ", fh.read())
-            # Directory of this page, as a site-absolute path ending in "/".
-            page_dir = "/" + os.path.dirname(rel_page).replace(os.sep, "/")
-            if not page_dir.endswith("/"):
-                page_dir += "/"
+            url, _, fragment = href.partition("#")
+            target = unquote(url.partition("?")[0])
+            if not target and not fragment:
+                continue
+            checked += 1
+            if not target:
+                resolved = page
+            elif target.startswith("/"):
+                resolved = strip_base(target, base_path)
+            else:
+                resolved = posixpath.join(posixpath.dirname(page), target)
+            resolved = posixpath.normpath(resolved)
+            if resolved not in routes and resolved + "/" in routes:
+                resolved += "/"
+            if resolved not in routes:
+                fail(f"broken internal link: {page} -> {href} (resolved {resolved})")
+                continue
+            if resolved.endswith("/"):
+                resolved += "index.html"
+            if is_asset:
+                assets.add(resolved)
+            if fragment and resolved.endswith(".html"):
+                fragments.append((page, href, resolved, unquote(fragment)))
 
-            for href in HREF.findall(html):
-                if href.startswith(SKIP_SCHEMES) or not href:
-                    continue
-                target = href.split("#")[0].split("?")[0]
-                if not target:
-                    continue
-                checked += 1
-                # Relative hrefs (the portable build emits ../../foo/) resolve
-                # against the page's own directory, exactly as a browser would.
-                if target.startswith("/"):
-                    resolved = strip_base(target, base_path)
-                else:
-                    resolved = posixpath.normpath(page_dir + target)
-                    if target.endswith("/") and not resolved.endswith("/"):
-                        resolved += "/"
-                # Match actual output files regardless of extension, then
-                # allow the host's redirect from /page to /page/.
-                if resolved not in routes and resolved + "/" not in routes:
-                    fail(f"broken internal link: {rel_page} -> {href} (resolved {resolved})")
+        for asset in assets:
+            if asset not in asset_sizes:
+                asset_sizes[asset] = os.path.getsize(os.path.join(public, asset.lstrip("/")))
+            size += asset_sizes[asset]
+        if size > PAGE_BUDGET:
+            fail(f"{page}: {size} bytes including CSS and JS (budget {PAGE_BUDGET})")
+
+    # A link can point into a page we hadn't visited yet.
+    for page, href, resolved, fragment in fragments:
+        if fragment.lower() != "top" and fragment not in anchors[resolved]:
+            fail(f"broken fragment: {page} -> {href} (no #{fragment} in {resolved})")
     return checked
 
 

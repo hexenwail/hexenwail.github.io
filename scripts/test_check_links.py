@@ -70,6 +70,38 @@ class InternalLinks(unittest.TestCase):
         self.assertEqual(len(fails), 1, fails)
         self.assertIn("/news/room.wad", fails[0])
 
+    def test_fragments_are_scoped_to_the_destination(self):
+        site = good_site()
+        site["index.html"] = (
+            '<a href="/sub/news?year=1#caf%C3%A9">Article</a>'
+            '<h2 id="here">Home</h2><a href="#here">Here</a>')
+        site["news/index.html"] = (
+            "<h2 id='café'>News</h2><!-- <a href='#gone'> -->"
+            '<script>const snippet = `<a href="#missing">`;</script>')
+        self.assertEqual(run(site, "/sub"), [])
+        site["news/index.html"] += '<a href="#here">Not here</a><a href="../#café">Old</a>'
+        fails = run(site, "/sub")
+        self.assertEqual(len(fails), 2, fails)
+        self.assertTrue(any("no #here in /news/index.html" in f for f in fails))
+        self.assertTrue(any("no #café in /index.html" in f for f in fails))
+
+    def test_budget_counts_bytes_and_local_dependencies_once_not_images(self):
+        site = good_site()
+        page = ('<link rel="stylesheet" href="../main.css?v=2">'
+                '<link href="../main.css" rel="stylesheet">'
+                '<script src="/app.js"></script><img src="big.jpg">é')
+        site["news/index.html"] = page
+        site["news/big.jpg"] = "x" * cl.PAGE_BUDGET
+        site["main.css"] = " " * 100
+        site["app.js"] = " " * (cl.PAGE_BUDGET - len(page.encode()) - 100)
+        self.assertEqual(run(site), [])
+        site["main.css"] += " "
+        del site["news/big.jpg"]
+        fails = run(site)
+        self.assertEqual(len(fails), 2, fails)
+        self.assertTrue(any("/news/big.jpg" in f for f in fails))
+        self.assertTrue(any("/news/index.html: 200001 bytes" in f for f in fails))
+
 
 class BlogStubs(unittest.TestCase):
     def test_good_site_passes(self):
