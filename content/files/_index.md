@@ -7,19 +7,27 @@ description: "Engines, tools, source code, mods, map packs and patches with SHA-
 
 ## Check a download {#checksums}
 
-Check the archive **before unpacking**. In PowerShell, run
-`Get-FileHash .\filename.zip` with your file's name. Compare the SHA-256
-with the entry for your exact version and platform.
+Check the file **before unpacking**. Open a terminal in the download
+folder and substitute the name of your file, keeping the quotes:
 
-On Linux, save [sha256sums.txt](/files/sha256sums.txt) beside your
-downloads and run `sha256sum --ignore-missing -c sha256sums.txt` there.
+- **Windows PowerShell:** `Get-FileHash -LiteralPath 'filename.zip' -Algorithm SHA256`
+- **macOS:** `shasum -a 256 'filename.dmg'`
+- **Linux:** `sha256sum 'filename.tgz'`
+
+Compare all 64 digits with the SHA-256 for your version and platform.
+Uppercase and lowercase letters mean the same thing. If they differ,
+don't open the file.
+
+**Several Linux downloads?** Save [sha256sums.txt](/files/sha256sums.txt)
+beside them and run `sha256sum --ignore-missing -c sha256sums.txt` there.
 The list covers this page and direct downloads from [Maps & Mods](/maps/).
 Each filename gets one line. If a verified copy uses a different name,
 both appear: `qme31.zip` and `qme31_p2.zip` have the same checksum.
 
 Look for **your filename** followed by `OK`. A renamed file such as
-`siege (1).tgz` won't be checked. If you see `FAILED`, don't run or
-extract that download. Check the version and try another copy.
+`siege (1).tgz` won't be checked by that command. Check it separately
+with `sha256sum 'siege (1).tgz'`. If you see `FAILED`, check the version
+and try another copy before running or extracting anything.
 
 If **Download** fails, try a **Mirror** for the same file on an independent
 host. An **Alternate** is another copy from the same provider. Both should
