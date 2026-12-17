@@ -178,7 +178,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.25;
 }
 .prose blockquote.readme {
   font-style: normal; background: var(--bg-2); border-left-color: var(--rule);
-  padding: .9rem 1.1rem; font-size: .95rem;
+  padding: .9rem 1.1rem; font-size: .95rem; white-space: pre-wrap;
 }
 
 /* Section headings outside .prose — plain bold with a rule, like an <hr>. */
@@ -307,11 +307,6 @@ pre code { background: none; padding: 0; }
 
 .shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .shots figure { margin: 0; }
-.shot-placeholder {
-  display: grid; place-items: center; aspect-ratio: 16 / 9;
-  border: 1px dashed var(--rule);
-  color: var(--ink-3); font-family: var(--mono); font-size: .8rem;
-}
 
 /* --- files ----------------------------------------------------------------- */
 

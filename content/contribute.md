@@ -37,17 +37,29 @@ has the details.
 
 ## Adding a release to the database
 
-One file in `content/maps/`. Required front matter:
+One Markdown file in `content/maps/` plus any screenshots. The YAML between
+the `---` lines generates the facts, search results and index groups. Put your
+description and installation notes after the second `---`. For example:
 
 ```yaml
 title:        "Your Map"
+description:  "A flooded keep with a hidden exit."
 authors:      ["You"]
 released:     "2026-08-13"
+version:      "1.0"
 releaseType:  "Single map"       # or Hub / Episode / Mod / TC / DM
 engine:       "Any (vanilla-compatible)"
 vanilla:      true
 needsPraevus: false
 modes:        ["Single-player"]
+classes:      []                 # all four; otherwise list the playable classes
+tags:         ["puzzle", "medieval"]
+sources:
+  - {label: "Release announcement", url: "https://..."}
+screenshots:
+  - file: "images/your-map/entrance.jpg"
+    alt: "A drawbridge crosses the water to a portcullis."
+    caption: "The entrance to the keep, by You."
 download:
   filename: "yourmap-1.0.zip"
   primary:  "https://..."
@@ -56,6 +68,19 @@ download:
   mirrors:
     - {label: "Internet Archive", url: "https://..."}
 ```
+
+Include the minimum engine version in `engine` if one is required. Use the
+original release date, not the date of the archive upload. A year alone is
+fine if that is all you can verify. Omit `version` if unknown.
+
+Give the size and SHA-256 of the **file the player downloads**. If it is a
+collection, name the folder to extract in the notes. For a lost release omit
+`download` and cite the surviving announcement in `sources` instead.
+
+Put the example JPEG at `static/images/your-map/entrance.jpg`. Use `alt` to
+describe the scene and `caption` for location or credit. Omit `screenshots`
+if you do not have an image you may publish. With permission, use `readme: |`
+followed by indented lines for verbatim text. Otherwise link the author's readme.
 
 ## Adding news
 
