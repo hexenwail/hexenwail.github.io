@@ -54,36 +54,62 @@ places:
 
 projects:
   - name: Hexenwail
+    builds:
+      hexenwail: Windows ZIP
+      hexenwail-linux: Linux ZIP
+      hexenwail-appimage: AppImage
+      hexenwail-flatpak: Flatpak
     desc: "GL 4.3 engine fork tracking Ironwail's rendering work."
     commit: "2026-12-17"
     url: "https://github.com/hexenwail/hexenwail"
     verified: "2026-12-17"
   - name: uHexen2
+    builds:
+      uhexen2: Windows
+      uhexen2-linux: Linux
+      uhexen2-macos: Mac OS X
+      uhexen2-hw: HexenWorld for Windows
+      uhexen2-hw-linux: HexenWorld for Linux
+      uhexen2-utils: Windows tools
+      uhexen2-utils-linux: Linux tools
     desc: "Hammer of Thyrion — the conservative reference port."
     commit: "2026-11-19"
     url: "https://github.com/sezero/uhexen2"
     verified: "2026-12-17"
   - name: FTEQW
+    builds:
+      fteqw: Windows
+      fteqw-linux: Linux
     desc: "Multi-game engine for Hexen II maps and mods. Official GitHub mirror."
     commit: "2026-11-02"
     url: "https://github.com/fte-team/fteqw"
     verified: "2026-12-17"
   - name: TrenchBroom
+    builds:
+      trenchbroom: Windows
+      trenchbroom-linux: Linux
     desc: "Level editor with a Hexen II game configuration."
     commit: "2026-12-16"
     url: "https://github.com/TrenchBroom/TrenchBroom"
     verified: "2026-12-17"
   - name: ericw-tools
+    builds:
+      ericw-tools: Windows
+      ericw-tools-linux: Linux
     desc: "Compile the map, calculate visibility and bake lighting with qbsp, vis and light."
     commit: "2026-09-12"
     url: "https://github.com/ericwa/ericw-tools"
     verified: "2026-12-17"
   - name: MapSearch
+    builds:
+      mapsearch: Windows
     desc: "Inky's command-line tool finds entities by classname, property or value across .map files, not compiled BSPs."
     commit: "2026-08-21"
     url: "https://github.com/Inky-Inky/MapSearch"
     verified: "2026-12-17"
   - name: jsHexen2 HexenC Compiler
+    builds:
+      jshexen2-hcc: Windows
     desc: "A fork of Raven's HCC that builds progs.dat for Hexen II mods. The -fte option accepts code written for FTEQCC."
     commit: "2026-12-13"
     url: "https://github.com/KoMiKoZa/jsHexen2-hcc"

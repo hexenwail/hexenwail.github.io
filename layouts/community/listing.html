@@ -36,6 +36,14 @@
     {{ range $c.projects }}
       <li class="directory-entry" id="{{ .name | anchorize }}">
         <strong><a href="{{ .url }}">{{ .name }}</a></strong> — {{ .desc }}
+        {{ with .builds }}
+          <div class="filters">
+            <span class="small">Downloads:</span>
+            {{ range $id, $label := . }}
+              <a class="chip" href="{{ "files/" | relURL }}#{{ $id }}">{{ $label }}</a>
+            {{ end }}
+          </div>
+        {{ end }}
         <p class="muted small">{{ with .commit }}Latest commit {{ . }} · {{ end }}Checked {{ .verified }}</p>
       </li>
     {{ end }}
