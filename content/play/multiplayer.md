@@ -4,7 +4,7 @@ description: "Hexen II's own multiplayer and HexenWorld: how to host, how to joi
 weight: 55
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: local co-op joins with h2ded and hwsv. Mods: collection and standalone checksums, files, guides and bindings, not live matches."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: local co-op joins with h2ded and hwsv; two local HexenWorld clients, arena changes, time and frag limits. Mods: collection and standalone checksums, files, guides and bindings, not live matches."
 ---
 
 Hexen II has two kinds of multiplayer, and they do not mix: a server of one kind cannot take
@@ -214,6 +214,37 @@ On [HexenWorld co-op](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/USAGE.
 exits take everyone to the next map without Hexen II's hub saves. A
 warning about the **255-sound limit** means some sounds won't play,
 not that the server has stopped.
+
+### Host a HexenWorld deathmatch on Linux {#host-deathmatch}
+
+Follow the [HexenWorld co-op setup](#host-coop) through
+`nix build .#hwsv-bundled -o result-hwsv`. Instead of starting `demo1`,
+run this from the same folder:
+
+```sh
+./result-hwsv/bin/hwsv -basedir "$HOME/hexen2" -userdir "$PWD/hw-server" \
+  -ip 127.0.0.1 -port 26951 +deathmatch 1 +coop 0 \
+  +fraglimit 20 +timelimit 10 +map hwdm1
+```
+
+In **Hexenwail**, enter `connect hw://127.0.0.1:26951` in the console.
+This example uses UDP **26951**, not the default 26950. For a
+[LAN game](#lan-coop), change the address on both sides, keeping the port.
+Testing two clients on one PC? If the second says `Address already in use`,
+start that **client** with `-hwport 26902`. Both still join `:26951`.
+
+In the **server terminal**, enter commands one at a time:
+
+- `serverinfo` shows the map, `deathmatch 1`, `coop 0` and both limits.
+  `status` lists players and frags.
+- `map hwdm3` switches arenas immediately. Players reconnect automatically.
+  Look for `HexenWorld signon complete: hwdm3` in the client.
+
+The round ends at 20 frags for one player or 10 minutes from map load,
+whichever comes first. Set either limit to `0` to disable it. If play
+freezes at the limit, **wait five seconds, then press Attack** to advance.
+The [built-in rotation](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/gamecode/hc/hw/dmlevels.hc#L100-L119)
+runs `hwdm1` through `hwdm5`, then `ravdm1` through `ravdm5` and back.
 
 ### Let other players join {#lan-coop}
 
