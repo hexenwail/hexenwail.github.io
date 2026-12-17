@@ -100,9 +100,23 @@ overwrite a file you want to keep.
 
 ## Game data
 
-The all-inclusive, up-to-date data package is `gamedata-all-1.29b.tgz`. The HexenWorld
-pak files and the HexenC source archive are distributed from the same place:
-[Hexen2 GameData](https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/).
+**Already installed Hammer of Thyrion 1.5.9?** Skip the
+[1.29b update](/files/#hot-gamedata). Its five compiled programs match
+the Windows x86-64 base and HexenWorld ZIPs byte for byte. For the
+[HexenC sources](/files/#hot-gamecode), choose the source archive instead.
+
+**Building from source?** Extract `gamedata-all-1.29b.tgz` into an empty
+folder. It starts directly with `data1/`, `portals/`, `hw/`, `siege/` and
+`patchdat/`. Keep these beside one another in your new installation.
+Don't unpack over a working game: the archive includes `data1/autoexec.cfg`
+and `hw/server.cfg`. You'll still need the [retail PAKs](/play/engines/#hammer-of-thyrion)
+and, for HexenWorld, [pak4.pak](/files/#hexenworld-pakfiles).
+
+To see what changed in Barbican, open `data1/maps/demo2.txt`. It explains
+why the Old Tower teleport used to drop you straight onto two pickups.
+The matching `demo2.ent` moves the destination, the Mill Key and the Tome
+of Power without replacing the map. These fixes expect **1.11** maps,
+not the unpatched 1.03 CD.
 
 ## Source repository
 
