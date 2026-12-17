@@ -4,7 +4,7 @@ description: "Set up music, resolution, brightness and frame rate. Configure WAS
 weight: 30
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo. Controller: 0.8.1.6 on Linux with SDL virtual pads and an unmapped virtual stick, including a restart. Artifact keys and shortcuts: 0.8.1.6 on Linux with the free demo and retail Hexen II"
+verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo. Startup settings: 0.8.1.6 Linux ZIP, retail FOV restarts and autoexec.cfg lookup in the demo, retail and Portal of Praevus. Controller: 0.8.1.6 on Linux with SDL virtual pads and an unmapped virtual stick, including a restart. Artifact keys and shortcuts: 0.8.1.6 on Linux with the free demo and retail Hexen II"
 ---
 
 Start with the menus. To try a console command, open a level, press the
@@ -118,6 +118,7 @@ can skip the prompt. `vid_restart` applies pending settings without asking.
   `fov 100` instead of the default 90. The slider covers 60–130°; the
   console allows 10–170°. The game already widens the view on widescreens
   (`fov_adapt 1`). Unlike brightness, `fov` isn't saved automatically.
+  [Keep your FOV after a restart](#startup-settings).
 - **Blurry or slow?** Choose a *Preset* first, since it can change
   **Display → Rendering → Render Scale**. Pick **Native** (`r_scale 1`,
   the default) for a sharp picture. Try **75%** (`r_scale 0.75`) for
@@ -129,6 +130,29 @@ can skip the prompt. `vid_restart` applies pending settings without asking.
   then raise **FPS Limit** from 72 to match your display, for example
   `host_maxfps 144`. The menu offers 24, 30, 60, 72, 90, 120, 144 and
   *Unlimited* (`0`). Unlimited removes this cap, not VSync.
+
+## Keep settings after a restart {#startup-settings}
+
+On the Linux ZIP, `fov 100` lasts until you quit. To run it at every
+launch, put it in `autoexec.cfg`, which runs **after** `config.cfg`.
+
+1. Find `userdir is:` in the [startup log](/play/troubleshooting/#startup-log).
+   Quit the game. For retail Hexen II or the free demo, open
+   `data1/autoexec.cfg` under that folder. For example, if the log says
+   `/home/sam/.local/share/hexen2`, use
+   `/home/sam/.local/share/hexen2/data1/autoexec.cfg`.
+2. If the file exists, back it up and keep its other commands. Otherwise
+   create a plain text file. Add `fov 100` on its own line at the end.
+   Leave `config.cfg` alone.
+3. Restart, open a level and type just `fov` in the console. Look for
+   `"fov" is "100"`. To undo, quit, remove only the line you added and
+   restart. With no other FOV commands, `fov` should report `90` again.
+
+**Still at 90?** Check the log for `execing autoexec.cfg`. If it says
+`couldn't exec autoexec.cfg`, check the folder and exact lowercase name
+(`autoexec.cfg`, not `autoexec.cfg.txt`). For **Portal of Praevus**,
+`portals/autoexec.cfg` takes priority over `data1/autoexec.cfg`. If both
+exist, only the first runs.
 
 ## Keyboard
 
