@@ -7,11 +7,11 @@ Checks:
   1. Internal links, HTML fragments and images resolve in the built site.
      A page plus local styles and scripts fits in 200 KB before compression.
   2. Every redirect rule in _redirects points at a /moved/ page that exists.
-  3. Every download entry in data/files.yaml has a checksum and >= 2 links.
+  3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
      site is designed around; letting it go unmeasured defeats the point.
-  5. --external verifies primary downloads against their SHA-256 and probes
+  5. --external verifies primary and mirror files against size and SHA-256 and probes
      community and fallback links with HEAD. Off by default for offline builds.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
@@ -302,13 +302,18 @@ def check_downloads(files_yaml) -> int:
         sha = e.get("sha256")
         if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", sha):
             fail(f"download '{name}': sha256 must be 64 hex chars")
+        if type(e.get("bytes")) is not int or e["bytes"] <= 0:
+            fail(f"download '{name}': bytes must be a positive integer")
+        for m in e.get("mirrors", []):
+            if not isinstance(m.get("file", False), bool):
+                fail(f"download '{name}': file must be a boolean")
         primary = e.get("primary")
         mirrors = [m.get("url") for m in e.get("mirrors", [])]
         if any(not isinstance(u, str) or not re.fullmatch(r"https?://[^/?#\s]+\S*", u)
                for u in [primary, *mirrors]):
             fail(f"download '{name}': primary and additional links must be HTTP(S) URLs")
-        elif not any(u.partition("#")[0] != primary.partition("#")[0] for u in mirrors):
-            fail(f"download '{name}': needs a distinct link in addition to the primary")
+        elif not mirrors or len({u.partition("#")[0] for u in [primary, *mirrors]}) != 1 + len(mirrors):
+            fail(f"download '{name}': needs distinct primary and additional links")
     return n
 
 
@@ -331,7 +336,9 @@ def check_verified(community_yaml, max_age: int) -> int:
                 fail(f"{key}/{label}: `verified: {v}` is not an ISO date")
                 continue
             age = (today - when).days
-            if age > max_age:
+            if age < 0:
+                fail(f"{key}/{label}: verification date is in the future")
+            elif age > max_age:
                 fail(f"{key}/{label}: last verified {age} days ago (limit {max_age})")
     return n
 
@@ -339,36 +346,46 @@ def check_verified(community_yaml, max_age: int) -> int:
 def check_external(community_yaml, files_yaml) -> int:
     urls = set()
     downloads = {}
-    for key in ("places", "projects", "people"):
+    for key in ("places", "projects", "people", "servers"):
         for rec in (community_yaml or {}).get(key, []):
             if rec.get("url"):
                 urls.add(rec["url"])
-    if files_yaml:
-        for e in files_yaml.get("entries", []):
-            primary = e.get("primary")
-            digest = e.get("sha256")
-            if isinstance(primary, str) and isinstance(digest, str):
-                if primary in downloads and downloads[primary] != digest.lower():
-                    fail(f"conflicting SHA-256 values for {primary}")
-                downloads[primary] = digest.lower()
-                urls.add(primary)
-            for m in e.get("mirrors", []):
-                if m.get("url"):
-                    urls.add(m["url"])
+    for e in (files_yaml or {}).get("entries", []):
+        digest, size = e.get("sha256"), e.get("bytes")
+        for link in [{"url": e.get("primary"), "file": True}, *e.get("mirrors", [])]:
+            url = link.get("url")
+            if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+                continue  # check_downloads already reports invalid entries
+            url = url.partition("#")[0]
+            urls.add(url)
+            if link.get("file") is True and isinstance(digest, str) and type(size) is int and size > 0:
+                expected = (digest.lower(), size)
+                if url in downloads and downloads[url] != expected:
+                    fail(f"conflicting SHA-256 or byte counts for {url}")
+                downloads[url] = expected
     for u in sorted(urls):
         if "EXAMPLE" in u and u not in downloads:
             warn(f"placeholder URL still present: {u}")
             continue
         # A 200 response can be a landing page, or a newer build under the
-        # same filename. Only the primary promises a specific file.
+        # same filename. Landing pages do not promise a particular file.
         method = "GET" if u in downloads else "HEAD"
         req = urllib.request.Request(u, method=method, headers={"User-Agent": "thyrion-linkcheck"})
         try:
             with urllib.request.urlopen(req, timeout=30) as response:
                 if u in downloads:
-                    actual = hashlib.file_digest(response, "sha256").hexdigest()
-                    if actual != downloads[u]:
-                        fail(f"{u}: expected SHA-256 {downloads[u]}, received {actual}")
+                    digest, size = downloads[u]
+                    h = hashlib.sha256()
+                    received = 0
+                    # Stop at the first extra byte, even without Content-Length.
+                    while received <= size and (chunk := response.read(min(131072, size + 1 - received))):
+                        received += len(chunk)
+                        h.update(chunk)
+                    if received != size:
+                        qualifier = "at least " if received > size else ""
+                        fail(f"{u}: expected {size} bytes, received {qualifier}{received}")
+                    elif h.hexdigest() != digest:
+                        fail(f"{u}: expected SHA-256 {digest}, received {h.hexdigest()}")
         except urllib.error.HTTPError as exc:
             exc.close()
             if method == "HEAD" and exc.code in (403, 405):
