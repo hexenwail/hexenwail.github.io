@@ -1,0 +1,6 @@
+{{- /* Catalogue sizes are integers; direct map downloads use e.g. "351,195 bytes". */ -}}
+{{- $bytes := .bytes | default 0 -}}
+{{- if and (not $bytes) (findRE `^[1-9][0-9]*(,[0-9]{3})* bytes$` (.size | default "")) -}}
+  {{- $bytes = int (replace (strings.TrimSuffix " bytes" .size) "," "") -}}
+{{- end -}}
+{{- return $bytes -}}
