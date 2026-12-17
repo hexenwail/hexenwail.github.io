@@ -1,0 +1,82 @@
+{{ define "main" }}
+<div class="wrap">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ $community := site.GetPage "/community" }}
+  <nav class="filters" aria-label="Community directory">
+    {{ range (slice $community) | append $community.RegularPages.ByWeight }}
+      {{ $label := cond .IsSection "Chat and forums" .LinkTitle }}
+      {{ if eq . $ }}<strong aria-current="page">{{ $label }}</strong>
+      {{ else }}<a class="chip" href="{{ .RelPermalink }}">{{ $label }}</a>{{ end }}
+    {{ end }}
+  </nav>
+  <div class="prose">{{ .Content }}</div>
+
+  {{ $c := hugo.Data.community }}
+
+  {{ if .IsSection }}
+  <h2 class="sec-head">Chat and forums</h2>
+  <div class="cards">
+    {{ range $c.places }}
+      <div class="card card-static">
+        <h3>{{ .name }}</h3>
+        <p>{{ .desc }}</p>
+        <p><a href="{{ .url }}">{{ .url }}</a></p>
+        <p class="muted small">Verified {{ .verified }}{{ if .stale }} — <span class="badge badge-warn">may be stale</span>{{ end }}</p>
+      </div>
+    {{ end }}
+  </div>
+
+  {{ else if eq .File.ContentBaseName "projects" }}
+  <ul class="listing">
+    {{ range $c.projects }}
+      <li>
+        <strong><a href="{{ .url }}">{{ .name }}</a></strong> — {{ .desc }}
+        <p class="muted small">{{ with .commit }}Latest commit {{ . }} · {{ end }}Checked {{ .verified }}</p>
+      </li>
+    {{ end }}
+  </ul>
+
+  {{ else if eq .File.ContentBaseName "people" }}
+  <ul class="listing">
+    {{ range $c.people }}
+      <li>
+        <strong>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</strong>
+        — {{ .role }}
+        {{ if not .url }}
+          <a href="{{ "maps/" | relURL }}#by-author-{{ .name | anchorize }}">Browse releases</a>
+        {{ end }}
+        <span class="muted small">(verified {{ .verified }})</span>
+      </li>
+    {{ end }}
+  </ul>
+
+  {{ else if eq .File.ContentBaseName "servers" }}
+  {{ if not $c.servers }}
+    <p>No public server has been verified yet. Ask on the
+      <a href="{{ $community.RelPermalink }}">Hexen II Discord</a> for the next game.</p>
+  {{ else }}
+  <div class="db-table-wrap" role="region" aria-label="Verified servers" tabindex="0">
+    <table class="db-table">
+      <thead><tr><th>Name</th><th>Address</th><th>Game</th><th>Region</th><th>Last seen up</th></tr></thead>
+      <tbody>
+        {{ range $c.servers }}
+          <tr>
+            <td>{{ .name }}</td>
+            <td class="mono small">{{ .address }}</td>
+            <td class="small">{{ .game }}</td>
+            <td class="small">{{ .region }}</td>
+            <td class="small">{{ .verified }}</td>
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  {{ end }}
+  {{ end }}
+</div>
+{{ end }}
