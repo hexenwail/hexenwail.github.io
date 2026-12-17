@@ -96,9 +96,10 @@ release, remove the whole `download` block and cite the surviving
 announcement in `sources`.
 
 Put the example JPEG at `static/images/your-map/entrance.jpg`. Use `alt` to
-describe the scene and `caption` for location or credit. Omit `screenshots`
-if you do not have an image you may publish. With permission, use `readme: |`
-followed by indented lines for verbatim text. Otherwise link the author's readme.
+describe the scene and `caption` for location or credit. The first screenshot
+also appears in link previews. Omit `screenshots` if you do not have an
+image you may publish. With permission, use `readme: |` followed by indented
+lines for verbatim text. Otherwise link the author's readme.
 
 ## Adding news
 
@@ -108,6 +109,10 @@ Leave `release` blank unless the release has a database page. Then use its
 filename from `content/maps/` without `.md`. For example,
 `release: "privateers-hold"` links to [Privateer's Hold](/maps/privateers-hold/).
 Keep the installation instructions on the database page so they only need updating once.
+
+For a lead image that also appears in link previews, uncomment `ogImage`
+in the news template and supply the path relative to `static/` and the
+alt text. The site reads the dimensions from the image.
 
 ## Adding a tutorial
 

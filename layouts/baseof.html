@@ -13,7 +13,16 @@
     {{ end }}
   {{ end }}
   <title>{{ $title }}{{ if not .IsHome }} — {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ $description := .Description }}
+  {{ if and (not $description) (eq .Kind "term") }}
+    {{ $titles := slice }}
+    {{ range first 3 .Pages }}{{ $titles = $titles | append .Title }}{{ end }}
+    {{ $description = printf "%s on %s: %s" .Title site.Title (delimit $titles " · ") }}
+  {{ else if and (not $description) (eq .Kind "taxonomy") }}
+    {{ $description = printf "Browse %s by %s, with page counts." site.Title .Data.Singular }}
+  {{ end }}
+  {{ $description = $description | default site.Params.description }}
+  <meta name="description" content="{{ $description }}">
   {{/* Pages are indexed. `noindex = true` in hugo.toml would hide the whole
        site; a page's own `noindex:` front matter overrides it either way.
        robots.txt is not the mechanism: see layouts/robots.txt. */}}
@@ -25,28 +34,27 @@
   {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
   {{ with .OutputFormats.Get "atom" }}<link rel="alternate" type="application/atom+xml" title="{{ $.Site.Title }}" href="{{ .Permalink }}">{{ end }}
   <meta property="og:title" content="{{ $title }}">
-  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:description" content="{{ $description }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ $url }}">
-  {{/* Link previews (Discord, forums, chat): a site name and an image, which
-       without og:image show as bare text.  The logo is the one image every
-       page has; twitter:card asks for the small layout that suits it.  A page
-       can name a larger picture with `ogImage` (the home page uses the
-       screenshot, as the old hand-written landing page did). */}}
-  <meta property="og:site_name" content="{{ .Site.Title }}">
-  {{ with .Params.ogImage }}
-  <meta property="og:image" content="{{ .src | absURL }}">
-  <meta property="og:image:width" content="{{ .width }}">
-  <meta property="og:image:height" content="{{ .height }}">
-  <meta property="og:image:alt" content="{{ .alt }}">
-  <meta name="twitter:card" content="summary_large_image">
-  {{ else }}
-  <meta property="og:image" content="{{ "images/hex2logo.jpg" | absURL }}">
-  <meta property="og:image:width" content="174">
-  <meta property="og:image:height" content="61">
-  <meta property="og:image:alt" content="Hexen II">
-  <meta name="twitter:card" content="summary">
+  {{/* Prefer an explicit lead image, then the first map screenshot. */}}
+  {{ $preview := .Params.ogImage }}
+  {{ if and (not $preview) .Params.screenshots }}
+    {{ $preview = index .Params.screenshots 0 }}
   {{ end }}
+  {{ $card := "summary_large_image" }}
+  {{ if not $preview }}
+    {{ $preview = dict "src" "images/hex2logo.jpg" "alt" "Hexen II" }}
+    {{ $card = "summary" }}
+  {{ end }}
+  {{ $src := $preview.src | default $preview.file }}
+  {{ $image := images.Config (path.Join "static" $src) }}
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:image" content="{{ $src | absURL }}">
+  <meta property="og:image:width" content="{{ $image.Width }}">
+  <meta property="og:image:height" content="{{ $image.Height }}">
+  <meta property="og:image:alt" content="{{ $preview.alt | default $preview.caption }}">
+  <meta name="twitter:card" content="{{ $card }}">
   {{ if and .IsPage (not .Date.IsZero) }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
 </head>
 <body>

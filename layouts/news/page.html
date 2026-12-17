@@ -14,7 +14,7 @@
 
     <div class="prose">
       {{ with .Params.ogImage }}
-        <img src="{{ .src | relURL }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}" loading="lazy">
+        {{ partial "screenshot.html" . }}
       {{ end }}
       {{ .Content }}
     </div>
