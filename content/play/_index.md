@@ -1,8 +1,14 @@
 ---
 title: "Play"
-description: "Everything between 'I heard Hexen II is good' and 'I am playing it well in 2026'."
+description: "Install Hexen II, choose a class and find your way through both campaigns."
 ---
 
-hexenworld.com covered this with a QuickFAQ, an official FAQ, Tech Help, Configuration, a
-Classes page and Walkthroughs. All of it needs rewriting for modern hardware. None of it
-needs reinventing.
+**First game?** [Get the retail files](/play/get-the-game/), then
+[install an engine](/play/engines/). Once the game starts,
+[set up the controls and sound](/play/configuration/) and
+[choose a class](/play/classes/).
+
+**Already in Blackmarsh?** The [walkthroughs](/play/walkthroughs/) start with
+the Mill Key and the Bones of Loric. For a detour, try the
+[hidden pickups](/play/secrets/). [Console cheats](/play/cheats/) are on a
+separate page.
