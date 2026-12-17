@@ -4,7 +4,7 @@ description: "Fix startup errors, missing game files, sound, display and mouse p
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Window recovery: Hexenwail 0.8.1.3 Linux ZIP with the free demo"
+verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output. Window recovery: 0.8.1.3 Linux ZIP with the free demo"
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -64,9 +64,18 @@ Praevus, restore the complete `portals` folder, not just `pak3.pak`. See the
 
 ## No music
 
-In **Options → Sound**, set *Music Type* to ALL CODECS and raise *Music
-Volume* if it's at zero. The Windows demo can start on CD ONLY even with
-the volume up. See [audio setup](/play/configuration/#audio-read-this-first).
+Check **in a level**: [startup music](/play/music/#startup-music) is optional.
+In **Options → Sound**, raise **Music Volume** and set **MIDI Volume** to
+**Same as Music** (`midi_volume -1`). A separate MIDI setting of 0% stays silent
+even with Music Volume up. Select **ALL CODECS** and try `music casa1.mid` in the
+console to test the original MIDI. If it fails, check the
+[startup messages](/play/music/#no-music-at-all) and [audio setup](/play/configuration/#audio-read-this-first).
+
+**No effects either?** Check **Sound Volume** and remove `-nosound` or `-s` from
+the launch command. If SDL reports an unavailable audio driver, remove any forced
+`SDL_AUDIODRIVER` setting (`dummy` deliberately runs silently). Restart and type
+`soundinfo` to check the active sample rate. See the
+[0.8.1.4 sound notes](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/USAGE.md#game-text-and-sound).
 
 **Old Flatpak?** Bundles before 0.7.8-beta.r24 shipped without a soundfont. Even some
 later builds included one but could not use it. The GitHub bundle does not update itself:
@@ -76,8 +85,10 @@ later builds included one but could not use it. The GitHub bundle does not updat
 
 ## The wrong music plays, or my CD rips are ignored
 
-Usually the rips are in the wrong folder or still named `trackNN`. Portal of Praevus rips go
-in `portals/music`, not `data1/music`. See [Music from your CDs](/play/music/#troubleshooting).
+For **ALL CODECS**, use song names such as `portals/music/tulku1.ogg`. For
+**MUSIC PACK**, keep the numbers: `data1/music/portal/track03.ogg` uses singular
+`portal`. Type `developer 1` before loading a map and look for `BGM: playing`.
+See [music troubleshooting](/play/music/#troubleshooting) for folder priority and file tests.
 
 ## Linux: `GLIBC_2.43` not found {#glibc}
 
