@@ -88,6 +88,7 @@ jobs:
   external-links:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -111,5 +112,5 @@ jobs:
       - name: Build
         run: hugo --gc --cleanDestinationDir
 
-      - name: Sweep outbound links
+      - name: Verify download checksums and sweep outbound links
         run: python3 scripts/check-links.py --public public --max-age 180 --external

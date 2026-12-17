@@ -49,10 +49,12 @@ The home page is the Hexenwail landing page, in `layouts/home.html` (markup) and
 platforms, features) should match the engine repository,
 [hexenwail/hexenwail](https://github.com/hexenwail/hexenwail).
 
-Downloads live in `data/files.yaml` and community links in `data/community.yaml`. Each
-download needs a real SHA-256 of the file it links to; each community link needs a
-`verified:` date, the day someone last opened it, and `make check` fails a record older
-than 180 days.
+Downloads live in `data/files.yaml`. Give each platform its own entry and link
+to its `id` under `/files/`. Use a direct file URL for `primary`: the weekly
+check downloads it and compares the bytes to `sha256`. Include a distinct
+source or fallback link as well. Community links in `data/community.yaml` need
+a `verified:` date, the day someone last opened the link. `make check` fails
+a record older than 180 days.
 
 ## Before you open a pull request
 

@@ -72,9 +72,8 @@ downloading the demo again won't fix it. Don't replace the system C library.
 
 Use the [browser version](https://hexenwail.github.io/hexenwail/) or the separately
 built [Flatpak](/play/engines/#linux). With Flatpak installed and Flathub configured
-for the runtime, download the `.flatpak` from the
-[release page](https://github.com/hexenwail/hexenwail/releases) and run these
-commands in your download folder (adjust the version if necessary):
+for the runtime, download the [Flatpak bundle](/files/#hexenwail-flatpak) and run
+these commands in your download folder (adjust the version if necessary):
 
 ```sh
 flatpak install --user ./hexenwail-0.8.1.3.flatpak

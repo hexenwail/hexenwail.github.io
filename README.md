@@ -211,6 +211,8 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 `scripts/check-feeds.py` checks the RSS, Atom and sitemap files; `scripts/test_*.py` are
 the unit tests for the checkers. CI (`.github/workflows/ci.yaml`) runs all of it on
 every pull request, plus the Nu HTML validator, in four build modes: canonical,
-portable, the published root build, and a subdirectory build. `--external`
-additionally HEADs every outbound URL; that runs on a weekly schedule, not per commit,
-because a third-party host being down should not block a typo fix from merging.
+portable, the published root build, and a subdirectory build. The weekly
+`python3 scripts/check-links.py --external` sweep (Python 3.11 or newer) streams
+each primary download and compares its SHA-256 with the catalogue. It checks
+community and additional links with HEAD. This is separate from pull request
+checks so a third-party outage cannot block a typo fix.

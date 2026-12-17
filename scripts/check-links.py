@@ -11,8 +11,8 @@ Checks:
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
      site is designed around; letting it go unmeasured defeats the point.
-  5. --external additionally HEADs every outbound URL. Off by default so the
-     fast check stays offline and hermetic.
+  5. --external verifies primary downloads against their SHA-256 and probes
+     community and fallback links with HEAD. Off by default for offline builds.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
      on a page that exists. See layouts/_partials/blog-stubs.html.
@@ -27,6 +27,8 @@ Usage:
 
 import argparse
 import datetime as dt
+import hashlib
+from http.client import HTTPException
 from html.parser import HTMLParser
 import os
 import posixpath
@@ -336,33 +338,44 @@ def check_verified(community_yaml, max_age: int) -> int:
 
 def check_external(community_yaml, files_yaml) -> int:
     urls = set()
-    for y, keys in ((community_yaml, ("places", "projects", "people")),):
-        if not y:
-            continue
-        for key in keys:
-            for rec in y.get(key, []):
-                if rec.get("url"):
-                    urls.add(rec["url"])
+    downloads = {}
+    for key in ("places", "projects", "people"):
+        for rec in (community_yaml or {}).get(key, []):
+            if rec.get("url"):
+                urls.add(rec["url"])
     if files_yaml:
         for e in files_yaml.get("entries", []):
-            if e.get("primary"):
-                urls.add(e["primary"])
+            primary = e.get("primary")
+            digest = e.get("sha256")
+            if isinstance(primary, str) and isinstance(digest, str):
+                if primary in downloads and downloads[primary] != digest.lower():
+                    fail(f"conflicting SHA-256 values for {primary}")
+                downloads[primary] = digest.lower()
+                urls.add(primary)
             for m in e.get("mirrors", []):
                 if m.get("url"):
                     urls.add(m["url"])
     for u in sorted(urls):
-        if "EXAMPLE" in u:
+        if "EXAMPLE" in u and u not in downloads:
             warn(f"placeholder URL still present: {u}")
             continue
-        req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "thyrion-linkcheck"})
+        # A 200 response can be a landing page, or a newer build under the
+        # same filename. Only the primary promises a specific file.
+        method = "GET" if u in downloads else "HEAD"
+        req = urllib.request.Request(u, method=method, headers={"User-Agent": "thyrion-linkcheck"})
         try:
-            urllib.request.urlopen(req, timeout=15)
+            with urllib.request.urlopen(req, timeout=30) as response:
+                if u in downloads:
+                    actual = hashlib.file_digest(response, "sha256").hexdigest()
+                    if actual != downloads[u]:
+                        fail(f"{u}: expected SHA-256 {downloads[u]}, received {actual}")
         except urllib.error.HTTPError as exc:
-            if exc.code in (403, 405):  # HEAD refused, not necessarily dead
+            exc.close()
+            if method == "HEAD" and exc.code in (403, 405):
                 warn(f"{u} -> HTTP {exc.code} (HEAD refused)")
             else:
                 fail(f"dead outbound link: {u} -> HTTP {exc.code}")
-        except Exception as exc:  # noqa: BLE001
+        except (OSError, HTTPException) as exc:
             fail(f"dead outbound link: {u} -> {type(exc).__name__}")
     return len(urls)
 
