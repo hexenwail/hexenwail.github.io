@@ -22,10 +22,44 @@ sources:
   - {label: "HexenWorld downloads, October 1999 (Wayback)", url: "https://web.archive.org/web/19991012063211/http://hexenworld.com/"}
 ---
 
-The players enter with all weapons and 200 health. A countdown holds fire until both
-are ready. In the gallery, watch the health counter: it shows your place in line rather
-than hit points.
+## Install and join
 
-The ZIP includes 18 arena maps. The server example in `data1/hexarena.cfg` starts on
-`ksha1`. The year is from HexenWorld’s October 1999 download listing; the game
-identifies itself as beta 2.
+1. Set up [HexenWorld](/play/multiplayer/#hexenworld). Unpack `ha2.zip`
+   in a temporary folder. Create `hexarena/` beside `data1/` and `hw/`.
+2. From the ZIP's `hexarena/`, copy `maps/`, `gfx/`, `models/`, `sound/`
+   and `strings.txt` into that folder. Check for `hexarena/maps/ksha1.bsp`.
+   Skip `config.cfg` to keep your controls. The server uses `hwprogs.dat`
+   and the sample `data1/hexarena.cfg`; don't overwrite your `data1/`.
+3. On a case-sensitive filesystem such as Linux's, lowercase six filenames
+   in your copy to match the [hexenworld.org collection](/play/multiplayer/#hexenworld-mods):
+   `maps/Towers.bsp`, `gfx/SKIN102.LMP`, `sound/ha/CrowdCheer.wav` and
+   the `.MDL` extensions on `forest_light1`, `forest_light2` and `ks_torch2`
+   in `models/`. The map rotation calls for `towers`, not `Towers`.
+4. [Connect to the host](/play/multiplayer/#hexenworld) as a **player**.
+   The mod puts waiting players in the gallery, so don't choose the
+   client's spectator mode.
+
+## Start a round
+
+In the gallery, **Health** shows your place in line. **1** means you're
+next. Green Mana shows the champion's health and Blue Mana the challenger's.
+Open the console with the key below **Esc**:
+
+- `impulse 21` reports your position. `impulse 27` lists wins and losses.
+- `impulse 20` steps out of line. Use it again **within five minutes**
+  to rejoin at the back, or the server disconnects you.
+
+When your turn comes, you're teleported into the arena with all weapons
+and 200 health. Wait for **FIGHT!** before firing or using an artifact.
+If the host enables `tomemode 1`, press the number of the weapon you're
+holding to switch its Tome of Power effect on or off.
+
+## Which release?
+
+The 1999 date comes from HexenWorld's October listing. `ha2.zip` identifies
+itself as **beta 2** in `hexarena/hwprogs.dat`. The collection includes
+`hexarena/hexarena.txt`, missing from `ha2.zip`. Both have the same game
+code and 18 maps, apart from filename case.
+
+Checked 2026-12-17 against the ZIPs, game messages and archived guide,
+not a live match.
