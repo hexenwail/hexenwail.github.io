@@ -3,15 +3,15 @@ title: "{{ replace .Name "-" " " | title }}"
 description: ""
 authors: [""]
 released: "{{ now.Format "2006-01-02" }}"
-version: "1.0"
+version: ""                      # release version, if known
 releaseType: "Single map"        # Single map / Hub / Episode / Mod / Total conversion / DM
-engine: "Any (vanilla-compatible)"
+engine: "Any (vanilla-compatible)" # include the minimum version if required
 vanilla: true
 needsPraevus: false
 modes: ["Single-player"]
 classes: []                      # empty = all four
 tags: []
-screenshots: []                  # e.g. [{file: "images/entrance.jpg", caption: "The entrance"}]
+screenshots: []                  # paths relative to static/, see /contribute/
 download:
   filename: ""
   primary: ""

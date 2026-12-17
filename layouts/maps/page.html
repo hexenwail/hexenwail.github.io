@@ -14,17 +14,20 @@
 
         {{ with .Params.readme }}
           <h2>From the author's readme</h2>
-          <blockquote class="readme">{{ . | markdownify }}</blockquote>
+          <blockquote class="readme">{{ . }}</blockquote>
         {{ end }}
 
         {{ with .Params.screenshots }}
           <h2>Screenshots</h2>
           <div class="shots">
             {{ range . }}
+              {{ $src := .file | relURL }}
+              {{ $image := images.Config (path.Join "static" .file) }}
               <figure>
-                <div class="shot-placeholder" role="img" aria-label="{{ .caption }}">
-                  <span>{{ .file }}</span>
-                </div>
+                <a href="{{ $src }}">
+                  <img src="{{ $src }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
+                       alt="{{ .alt | default .caption }}" loading="lazy">
+                </a>
                 <figcaption>{{ .caption }}</figcaption>
               </figure>
             {{ end }}
