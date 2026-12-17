@@ -280,6 +280,12 @@ pre code { background: none; padding: 0; }
 .listing { list-style: none; margin: 1rem 0 1.8rem; padding: 0; }
 .listing li { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
 
+.guide-index li {
+  display: grid; gap: .2rem 1rem; align-items: baseline;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.guide-index a { display: block; width: fit-content; }
+
 .bare { list-style: none; margin: 0; padding: 0; }
 .tight li { margin: .2rem 0; }
 

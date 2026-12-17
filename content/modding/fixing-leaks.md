@@ -19,7 +19,7 @@ have a playable BSP, but you don't have the portal file `vis` needs.
 Save [leak.map](/modding/fixing-leaks/leak.map) and
 [room.wad](/modding/getting-set-up/room.wad) together in a fresh folder.
 This is the [starter room](/modding/getting-set-up/) with one change:
-the north wall is a `func_wall`. It stops the player, but it doesn't
+the north wall is a [`func_wall`](/reference/func_wall/). It stops the player, but it doesn't
 seal the room. In that folder, run:
 
 ```sh
@@ -34,7 +34,7 @@ Leak file written to leak.pts
 ```
 
 The warning gives you **one end of the path**, not the location of the
-hole. Leave the player start where it is.
+hole. Leave the [player start](/reference/info_player_start/) where it is.
 
 ## Read the pointfile
 
@@ -106,9 +106,9 @@ world brushes instead. Run `qbsp` again before putting the detail back.
 
 Now fit a thin brush across the opening:
 
-- **Window:** Make it a `func_wall` and check `TRANSLUCENT`. You can see the space
+- **Window:** Make it a [`func_wall`](/reference/func_wall/) and check `TRANSLUCENT`. You can see the space
   beyond the pane but cannot walk through it.
-- **Secret passage:** Make it a `func_illusionary`, leave `TRANSLUCENT` off and
+- **Secret passage:** Make it a [`func_illusionary`](/reference/func_illusionary/), leave `TRANSLUCENT` off and
   align the texture with the surrounding wall. You can walk through what looks
   like solid stone.
 

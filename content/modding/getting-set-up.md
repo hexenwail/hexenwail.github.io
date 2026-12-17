@@ -16,21 +16,10 @@ entities:
   - art_tomeofpower
   - art_HealthBoost
   - monster_golem_stone
-  - info_intermission
   - obj_chest2
-  - obj_chest3
-  - obj_hedge1
-  - obj_hedge2
-  - obj_hedge3
-  - obj_playerhead_necromancer
-  - monster_imp_lord
   - obj_ice
   - trap_shooter
-  - trap_spikeshooter_spray
-  - misc_fireball
   - func_rotating_movechain
-  - monster_medusa_red
-  - monster_raven
   - func_door_smashing
   - art_sword_and_crown
   - misc_noisemaker
@@ -97,9 +86,10 @@ locate the file. Choose a path relative to the map so the folder stays portable.
 ## What's in the room?
 
 Six solid brushes enclose a space 256 units across and 192 high. The floor's
-top surface is at `z = 0`. The `info_player_start` at `0 0 32` faces north
-(`angle` is `90`). The `light` at `0 0 128` has brightness `300`. Both points
-are **inside the air space**, not inside a brush.
+top surface is at `z = 0`. The [`info_player_start`](/reference/info_player_start/)
+at `0 0 32` faces north (`angle` is `90`). The [`light`](/reference/light/)
+at `0 0 128` has brightness `300`. Both points are **inside the air space**,
+not inside a brush.
 
 To build the same shell from scratch, set the grid to 16, draw one solid box
 from `-144 -144 -16` to `144 144 208`, select it and choose **Edit → CSG →
@@ -224,10 +214,15 @@ the room, and other models can use different numbers.
 - **No music.** Check the [worldspawn cue](#map-music) first. If other maps
   are silent too, see [audio setup](/play/configuration/).
 - **No spawn function.** A classname can be in the editor but missing from
-  the game code. In base Hexen II this includes `func_door_smashing`,
-  `art_sword_and_crown`, `misc_noisemaker`, `weather_dust`, `fx_colorbeam_start`
-  and `fx_colorbeam_end`. Check the console on map load. Use `edicts` to list
-  live entities; some change names at startup, e.g. `obj_ice` becomes `ice`.
+  the game code. In base Hexen II this includes
+  [`func_door_smashing`](/reference/func_door_smashing/),
+  [`art_sword_and_crown`](/reference/art_sword_and_crown/) and
+  [`misc_noisemaker`](/reference/misc_noisemaker/).
+  [`weather_dust`](/reference/weather_dust/),
+  [`fx_colorbeam_start`](/reference/fx_colorbeam_start/) and
+  [`fx_colorbeam_end`](/reference/fx_colorbeam_end/) need Portal of Praevus.
+  Check the console on map load. Use `edicts` to list live entities;
+  some change names at startup, e.g. [`obj_ice`](/reference/obj_ice/) becomes `ice`.
 
 ## Fix a ladder with clip brushes {#ladders}
 
@@ -519,7 +514,8 @@ Prompt** there and run:
 .\MapSearch1.5.exe * target wake_spider -l
 ```
 
-The first query finds the spider’s `targetname` on line 70: `wake_spider`.
+The first query finds the [spider’s](/reference/monster_spider_yellow_small/)
+`targetname` on line 70: `wake_spider`.
 The second looks for **any** class with that `target`. There’s one match:
 the [`trigger_once`](/reference/trigger_once/) on line 74. If you change
 the spider’s `targetname`, change the trigger’s `target` to match or

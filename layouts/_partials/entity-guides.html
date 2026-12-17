@@ -1,0 +1,21 @@
+{{- /* Front matter selects the entities. Links inside the lesson identify
+       the exercises; a guide without a more precise link still belongs here. */ -}}
+{{- $guides := newScratch -}}
+{{- range where site.RegularPages "Section" "modding" -}}
+  {{- $page := . -}}
+  {{- if not .Params.entities }}{{ continue }}{{ end -}}
+  {{- $steps := newScratch -}}
+  {{- range partialCached "guide-sections.html" . .Path -}}
+    {{- if not .id }}{{ continue }}{{ end -}}
+    {{- $step := dict "Title" .title "RelPermalink" (printf "%s#%s" $page.RelPermalink .id) -}}
+    {{- range findRESubmatch `<a href="([^"#]+)(?:#[^"]*)?"` .body -}}
+      {{- $steps.Add (index . 1) (slice $step) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range uniq .Params.entities -}}
+    {{- $url := printf "reference/%s/" (lower .) | relURL -}}
+    {{- $links := $steps.Get $url | default (slice $page) -}}
+    {{- $guides.Add . (uniq $links) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $guides.Values -}}

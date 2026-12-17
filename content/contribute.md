@@ -204,8 +204,12 @@ For a guide, include:
 - `updated` — the date you last edited the guide, in `YYYY-MM-DD` format.
 - `verified` / `verifiedAgainst` — the date you tested the steps (`YYYY-MM-DD`)
   and the engine and tool versions you tested. Fill in both before previewing.
-- `entities` — the entity names the article uses, for example `["func_door"]`. This generates the
-  [cross-index](/reference/#cross-index); you do not edit that table by hand.
+- `entities` — the exact classnames you explain, for example `["func_door"]`.
+  The [cross-index](/reference/#cross-index) and **Related guides** link
+  back to your article. To send readers straight to an exercise, write
+  `[door](/reference/func_door/)` under its `##` or `###` heading. Link it
+  in two exercises and both appear. You don't need to list every entity
+  in an example map: [editable maps](/reference/#source-maps) are indexed separately.
 
 ## Adding an entity
 
