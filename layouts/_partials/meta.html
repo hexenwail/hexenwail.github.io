@@ -1,17 +1,27 @@
-{{ if eq .Section "modding" }}
-  {{ range $key := slice "updated" "verified" }}
+{{ $map := eq .Section "maps" }}
+{{ $tutorial := eq .Section "modding" }}
+{{ if or $tutorial (and $map (or (isset .Params "verified") (isset .Params "verifiedagainst"))) }}
+  {{ $dates := slice "verified" }}
+  {{ if $tutorial }}{{ $dates = $dates | append "updated" }}{{ end }}
+  {{ range $key := $dates }}
     {{ $date := index $.Params $key }}
     {{ if not $date }}
       {{ errorf "%s: missing %s date" $.File.Path $key }}
     {{ else if ne (time.Format "2006-01-02" $date) (string $date) }}
       {{ errorf "%s: use YYYY-MM-DD for %s" $.File.Path $key }}
+    {{ else if and (eq $key "verified") (gt (string $date) (now.Format "2006-01-02")) }}
+      {{ errorf "%s: verified must not be in the future" $.File.Path }}
     {{ end }}
   {{ end }}
   {{ if not (strings.TrimSpace (.Params.verifiedAgainst | default "")) }}
     {{ errorf "%s: verifiedAgainst must name what was checked" .File.Path }}
   {{ end }}
 {{ end }}
-{{ if or .Params.verified .Params.authors .Params.updated }}
+{{ if $map }}
+  {{ with .Params.verified }}
+    <p class="pagemeta small"><span><strong>Tested <time datetime="{{ . }}">{{ . }}</time>:</strong> {{ $.Params.verifiedAgainst }}</span></p>
+  {{ end }}
+{{ else if or .Params.verified .Params.authors .Params.updated }}
 <p class="pagemeta small">
   {{ with .Params.authors }}<span>by {{ delimit . ", " }}</span>{{ end }}
   {{ with .Params.updated }}<span>updated <time datetime="{{ . }}">{{ . }}</time></span>{{ end }}

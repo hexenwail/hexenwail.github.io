@@ -3,6 +3,9 @@ title: "{{ replace .Name "-" " " | title }}"
 description: ""
 authors: []                      # required, e.g. ["River", "Ash"]
 released: "{{ now.Format "2006-01-02" }}"           # original release date, not upload date
+# Optional playtest: use both fields or neither. Report failures and limits too.
+# verified: "YYYY-MM-DD"
+# verifiedAgainst: "Engine version, OS, level and what worked or failed"
 version: ""                      # release version, if known
 releaseType: "Single map"        # Single map / Hub / Episode / Mod / Total conversion / DM
 engine: "Any (vanilla-compatible)" # include the minimum version if required

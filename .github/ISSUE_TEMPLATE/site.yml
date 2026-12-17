@@ -29,6 +29,7 @@ body:
       label: What should we add or change?
       description: |
         For a release, include the author, date, version, download and required engine.
+        If you played it, add the test date, engine version, OS, level and how far you got.
         For a guide test, include OS and tool versions, whether this was your first attempt,
         the last step that worked and any help needed. Did you enter Blackmarsh or see
         the moved light in your rebuilt room? A failed attempt is just as useful.

@@ -60,5 +60,5 @@ without the match arguments. Don't start a campaign with CronosBot loaded:
 the package's `README.linux` warns that changing levels can crash the game.
 You can remove `hcbots/` and `hcbots-profile/` after quitting.
 
-The date is for Cronos’s 1.04 source release. The Hammer of Thyrion package linked here
-includes compiled game code, not just source.
+Cronos released the 1.04 source on 31 December 1999. The Hammer of Thyrion
+package linked here includes compiled game code, not just source.
