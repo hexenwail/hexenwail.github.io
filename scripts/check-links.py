@@ -14,6 +14,7 @@ Checks:
   5. --external verifies catalogue and map downloads against SHA-256 and known
      byte counts, probes map landing pages, checks Discord invites via the API
      and probes other links with HEAD, falling back to GET when refused.
+     It also compares the Hexenwail packages to the latest public release.
      Off by default.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
@@ -523,6 +524,54 @@ def _open_link(url, method):
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30)
 
 
+def _check_hexenwail_release(files_yaml):
+    # Old release URLs still work and still hash correctly. Check the tag
+    # and platform as well, without following a moving URL for the download.
+    api = "https://api.github.com/repos/hexenwail/hexenwail/releases/latest"
+    try:
+        with _open_link(api, "GET") as response:
+            release = json.loads(response.read(256 * 1024))
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        fail(f"{api}: cannot verify latest release (HTTP {exc.code})")
+        return
+    except (OSError, HTTPException, ValueError) as exc:
+        fail(f"{api}: cannot verify latest release: {type(exc).__name__}")
+        return
+
+    tag = release.get("tag_name") if isinstance(release, dict) else None
+    if not tag or not release.get("html_url") or not isinstance(release.get("assets"), list):
+        fail(f"{api}: missing release tag, page or assets")
+        return
+    assets = {a["name"]: a for a in release["assets"]
+              if isinstance(a, dict) and isinstance(a.get("name"), str)}
+    manifest = assets.get("SHA256SUMS", {}).get("browser_download_url")
+    if not manifest:
+        fail(f"{api}: release {tag} is missing SHA256SUMS")
+        return
+    entries = {e.get("id"): e for e in files_yaml.get("entries", [])}
+    packages = {
+        "hexenwail": "-windows-x86_64.zip",
+        "hexenwail-linux": "-linux-x86_64.zip",
+        "hexenwail-appimage": "-x86_64.AppImage",
+        "hexenwail-flatpak": ".flatpak",
+    }
+    for key, suffix in packages.items():
+        name = f"hexenwail-{tag}{suffix}"
+        asset = assets.get(name)
+        entry = entries.get(key)
+        if not asset:
+            fail(f"{api}: release {tag} is missing {name}")
+        elif (not entry or entry.get("version") != tag or
+              entry.get("primary") != asset.get("browser_download_url")):
+            fail(f"data/files.yaml: {key} must point to the latest release, {name}")
+        elif not {release["html_url"], manifest} <= {m.get("url") for m in entry.get("mirrors", [])}:
+            fail(f"data/files.yaml: {key} needs the release page and SHA256SUMS for {tag}")
+        elif (entry.get("bytes") != asset.get("size") or
+              asset.get("digest") != "sha256:" + str(entry.get("sha256")).lower()):
+            fail(f"data/files.yaml: byte count or SHA-256 differs from GitHub for {name}")
+
+
 def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
     urls = {}
     downloads = {}
@@ -639,7 +688,12 @@ def main() -> int:
     n_alias = check_aliases(oldlinks_yaml, routes)
     n_dl = check_downloads(files_yaml)
     n_ver = check_verified(community_yaml, args.max_age)
-    n_ext = check_external(community_yaml, files_yaml, _map_downloads("content/maps")) if args.external else 0
+    n_ext = 0
+    if args.external:
+        if files_yaml:
+            _check_hexenwail_release(files_yaml)
+            n_ext += 1
+        n_ext += check_external(community_yaml, files_yaml, _map_downloads("content/maps"))
 
     print(f"routes:            {len(routes)}")
     print(f"internal links:    {n_links}")

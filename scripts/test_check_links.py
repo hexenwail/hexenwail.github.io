@@ -282,6 +282,66 @@ class Downloads(unittest.TestCase):
                 self.assertTrue(self.check(mirrors=[{"url": self.entry["primary"] + suffix}]))
 
 
+class ReleaseSweep(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(cl.fails.clear)
+        self.entries = []
+        page = HOST + "/releases/tag/2.0"
+        sums = HOST + "/releases/download/2.0/SHA256SUMS"
+        self.release = {"tag_name": "2.0", "html_url": page, "assets": []}
+        for key, suffix in (("hexenwail", "-windows-x86_64.zip"),
+                            ("hexenwail-linux", "-linux-x86_64.zip"),
+                            ("hexenwail-appimage", "-x86_64.AppImage"),
+                            ("hexenwail-flatpak", ".flatpak")):
+            name = "hexenwail-2.0" + suffix
+            url = HOST + "/releases/download/2.0/" + name
+            digest = hashlib.sha256(name.encode()).hexdigest()
+            self.entries.append(dict(id=key, version="2.0", primary=url, bytes=12, sha256=digest.upper(),
+                                     mirrors=[{"url": page}, {"url": sums}]))
+            self.release["assets"].append(dict(name=name, browser_download_url=url, size=12,
+                                                digest="sha256:" + digest))
+        self.release["assets"].append(dict(name="SHA256SUMS", browser_download_url=sums))
+
+    def check(self, result=None):
+        cl.fails.clear()
+        if result is None:
+            result = BytesIO(json.dumps(self.release).encode())
+        with patch.object(cl.urllib.request, "urlopen", side_effect=[result]):
+            cl._check_hexenwail_release({"entries": self.entries})
+        return cl.fails
+
+    def test_old_tag_or_wrong_platform_despite_working_files(self):
+        self.assertEqual(self.check(), [])
+        windows, linux = self.entries[:2]
+        linux["version"] = "1.9"
+        self.assertIn("hexenwail-linux", self.check()[0])
+        linux.update(windows, id="hexenwail-linux")
+        self.assertIn("hexenwail-2.0-linux-x86_64.zip", self.check()[0])
+
+    def test_old_manifest_is_not_a_valid_reference_for_new_packages(self):
+        self.entries[0]["mirrors"][1]["url"] = HOST + "/releases/download/1.9/SHA256SUMS"
+        self.assertIn("SHA256SUMS for 2.0", self.check()[0])
+        self.release["assets"].pop()
+        self.assertIn("missing SHA256SUMS", self.check()[0])
+
+    def test_missing_package_and_changed_release_bytes(self):
+        self.entries.pop()
+        self.assertIn("flatpak", self.check()[0])
+        self.release["assets"][0]["size"] += 1
+        self.release["assets"][1]["digest"] = "sha256:" + "0" * 64
+        del self.release["assets"][2]
+        failures = self.check()
+        self.assertIn("windows-x86_64.zip", failures[0])
+        self.assertIn("linux-x86_64.zip", failures[1])
+        self.assertIn("missing hexenwail-2.0-x86_64.AppImage", failures[2])
+
+    def test_unverified_release_is_not_a_stale_package(self):
+        for result in (HTTPError(HOST, 403, "", {}, None), BytesIO(b"<html>"), BytesIO(b"{}")):
+            failures = self.check(result)
+            self.assertIn("releases/latest", failures[0])
+            self.assertNotIn("files.yaml", failures[0])
+
+
 class DiscordSweep(unittest.TestCase):
     url = "https://discord.gg/Ab-C9"
     api = "https://discord.com/api/v10/invites/Ab-C9"
