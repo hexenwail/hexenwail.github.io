@@ -1,7 +1,10 @@
 ---
 title: "Arachnophobia"
-description: "Summon spiders that follow you and occasionally grant experience instead of attacking monsters."
+description: "Call a small yellow spider to follow you around Blackmarsh. Sometimes you get two."
 authors: ["Ryan “Reven” Wetherill"]
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.8 on Linux: spiders.zip checksum and Spiders.txt, impulse 120 and Paladin follower movement in retail Blackmarsh"
 released: "1997-09-24"
 version: "1.0"
 releaseType: "Mod"
@@ -23,9 +26,29 @@ sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/monsters/spiders.txt"}
 ---
 
-Use `impulse 120` to call a spider. It lives for about five minutes. Slopes can leave
-new spiders stuck in the scenery, and the author warns that summoning too many can
-crash the game.
+## Summon a spider in Blackmarsh
 
-This is the follower mod, not [Blaine Baker’s larger spiders](/maps/spiders/). In this
-release the author also adjusted the Necromancer and disabled the Cosmos cheat.
+1. Extract `spiders.zip` into a new `arachno/` folder beside `data1/`.
+   Check for `arachno/progs.dat`. Don't overwrite `data1/` or the folder
+   for [Blaine Baker’s Spiders!](/maps/spiders/), which makes spiders bigger.
+2. Start Hexenwail with `-noportals -game arachno +skill 1 +playerclass 1 +map demo1`.
+3. At the start, open the console with the key below **Esc**, enter
+   `impulse 120` **once** and close it. Look down for a small yellow
+   spider. The message is `Summoning a Spider`, even when two appear.
+4. Keep facing the starting direction. Walk forward for about a second
+   and a half, pause for a couple of seconds, then back up toward the
+   start. Stop and watch the ground in front of you.
+
+My Paladin’s spider followed him out and back, catching up within a few
+seconds without costing him any HP. On another run two appeared and
+stacked on top of each other. If they stand still, **walk past them**.
+Backing away immediately left both at the spot where they appeared.
+
+**Stick to flat ground and one summon.** Wetherill warns that spiders
+can get stuck in walls, slopes or each other, and too many can crash the
+game. His readme says they live about five minutes, occasionally give
+1 XP and don't attack ordinary monsters. It also notes Necromancer
+changes and the removal of the Cosmos cheat.
+
+**Back to Hexen II:** quit and restart without `-game arachno`.
+To uninstall, remove only the `arachno/` folder you extracted.
