@@ -42,7 +42,7 @@ attacker to prison. The Dwarf trades speed and reach for armour and demolition s
    **Current Class** and select **Accept Changes**. Try Paladin for a first
    game. The menu only offers Dwarf once Siege is loaded and skips the
    Succubus slot without Portal of Praevus.
-5. Find **DarkRavagerSiege** in the [server list](/community/servers/).
+5. Open the [DarkRavagerSiege listing](/community/servers/#darkravager-siege).
    Open the console with the key below **Esc** and enter the command for
    your client, including the port.
 

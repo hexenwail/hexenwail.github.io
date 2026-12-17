@@ -11,7 +11,7 @@ Start with [HexenWorld](/play/multiplayer/#hexenworld): you need the retail
 packages](/play/multiplayer/#hammer-of-thyrion) include that PAK.
 [Regular Hexen II](/play/multiplayer/#hexen-ii-multiplayer) uses a different protocol.
 
-For a game without a mod, try **DarkRavager DM Server**. For team play,
+For a game without a mod, try [DarkRavager DM Server](#darkravager-dm). For team play,
 install [Siege](/maps/siege/#install-and-join) or
 [Rival Kingdoms](/maps/rival-kingdoms/#install-and-join) first. Both guides
 explain how to choose sides and start the round.

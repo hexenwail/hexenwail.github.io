@@ -49,7 +49,24 @@
   {{- else if eq $section "community" -}}
     {{- $group := cond .IsSection "places" .File.ContentBaseName -}}
     {{- range index hugo.Data.community $group -}}
-      {{- $extra = $extra | append .name .desc .role .address .game .region -}}
+      {{- /* Match the port, map and client of one game, not the whole directory. */ -}}
+      {{- $id := .name | anchorize -}}
+      {{- $desc := .desc | default .role -}}
+      {{- $keywords := slice $group .url -}}
+      {{- if eq $group "servers" -}}
+        {{- $id = .id -}}
+        {{- $desc = printf "%s · %s · %s · last joined %s on %s" .game .address .region .verified .map -}}
+        {{- $keywords = slice $group .client .address .map -}}
+        {{- if eq .game "HexenWorld" -}}
+          {{- $keywords = $keywords | append (printf "connect hw://%s" .address) -}}
+        {{- end -}}
+      {{- else if .stale -}}
+        {{- $desc = printf "May be stale: %s" $desc -}}
+      {{- end -}}
+      {{- $docs = $docs | append (dict
+            "t" .name "u" (printf "%s#%s" $url $id) "s" $section
+            "d" $desc "x" (delimit $keywords " " | lower) "h" "" "b" ""
+          ) -}}
     {{- end -}}
   {{- else if and .IsPage (in (slice "play" "modding") $section) -}}
     {{- /* Split at rendered headings, so custom IDs and Hugo-generated slugs

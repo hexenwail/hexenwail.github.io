@@ -164,6 +164,7 @@ people:
 # https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json
 servers:
   - name: DarkRavager DM Server
+    id: darkravager-dm
     game: HexenWorld
     address: "168.138.68.8:26955"
     region: "Montréal, Canada"
@@ -171,6 +172,7 @@ servers:
     map: hwdm1
     verified: "2026-12-17"
   - name: DarkRavagerSiege
+    id: darkravager-siege
     game: HexenWorld
     address: "168.138.68.8:26950"
     region: "Montréal, Canada"
@@ -179,6 +181,7 @@ servers:
     map: siege
     verified: "2026-12-17"
   - name: DarkRavager Rival Kingdoms v.93b (beta)
+    id: darkravager-rival-kingdoms
     game: HexenWorld
     address: "168.138.68.8:26956"
     region: "Montréal, Canada"

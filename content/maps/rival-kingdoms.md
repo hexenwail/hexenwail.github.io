@@ -39,8 +39,8 @@ and Femme Warrior join the six Siege classes.
    installers described in `rk/rkinstall.txt`. They were for an older release.
 3. Check for `rk/maps/rkmeso.bsp` and `rk/hwprogs.dat`. If you see
    `rk/rk/maps/`, move the inner `rk/` up one level.
-4. Start your HexenWorld client as a player, not a spectator. Find
-   **DarkRavager Rival Kingdoms** in the [server list](/community/servers/).
+4. Start your HexenWorld client as a player, not a spectator. Open the
+   [DarkRavager Rival Kingdoms listing](/community/servers/#darkravager-rival-kingdoms).
    Open the console with the key below **Esc** and enter the command for
    your client, including the port.
 
