@@ -11,8 +11,8 @@ categories:
   - id: sources
     name: Source code
     blurb: >
-      Hammer of Thyrion 1.5.9. Choose the engine for C code or the gamecode
-      for HexenC. Neither archive is a playable distribution.
+      Choose the Hammer of Thyrion engine for C code, gamecode for HexenC
+      or the historical archive to compare different versions of a rule.
   - id: mods
     name: Mods & total conversions
     blurb: >
@@ -458,6 +458,25 @@ entries:
     sha256: "9014a36c2396871ea31ee4874cf83bd24a5f6d1087cb408f9e7e967c54964d49"
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Source/hexen2source-oslibs-source-1.5.9.tgz"
     mirrors: *hot_source_links
+  - id: hcode-archive
+    guide: "modding/hexenc/#hexenworld-effects"
+    category: sources
+    name: HexenC historical archive
+    version: "February 2026 snapshot"
+    author: Raven Software and O. Sezer
+    date: "2026-02-14"
+    bytes: 17077997
+    license: "No blanket redistribution licence in the archive"
+    essential: false
+    desc: >
+      Compare Raven’s releases and reconstructed scripts for Hexen II,
+      Portal of Praevus, HexenWorld and Siege. README.txt identifies which
+      trees are official. Includes version diffs and reference bytecode.
+    sha256: "1cbe449ac63787b38207aeca4a1bb200b598a550061aaf788b0281a9172aadd0"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hcode_archive/hcode_archive.tar.gz"
+    mirrors:
+      - {label: "SourceForge: version notes and checksum", url: "https://sourceforge.net/projects/uhexen2/files/Hexen2%20GameData/hcode_archive/"}
+      - {label: "Read the archive notes", url: "https://downloads.sourceforge.net/project/uhexen2/Hexen2%20GameData/hcode_archive/README-hcode_archive.txt"}
   - id: uhexen2-utils
     category: tools
     name: "Hammer of Thyrion utilities — Windows x86-64 ZIP"

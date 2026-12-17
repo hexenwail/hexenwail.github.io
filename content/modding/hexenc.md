@@ -179,3 +179,27 @@ the bytecode.
   not the source of `progs2.dat`. HexenWorld and Siege use `hcc-hw` instead.
   See the [compiler recipes](https://github.com/hexenwail/hexenwail/blob/487e0b9bab22afee0ad18fc6296d36bf602ab60f/gamecode/COMPILE)
   before switching trees.
+
+## Why a HexenWorld effect changes between versions {#hexenworld-effects}
+
+The reconstructed HexenWorld 0.15 code and Raven’s later source release
+swap the values of two effects. Check both before copying a number from
+an old mod.
+
+Extract the [historical HexenC archive](/files/#hcode-archive) outside
+your game. In `hcode_archive/`, open `hw-v0.15_to_hw-v0.15.1.diff` or
+compare the two `constant.hc` files directly on Linux:
+
+```sh
+grep -E 'EF_BRIGHTFIELD|EF_ONFIRE' hw-0.15/constant.hc hw-src-release/constant.hc
+```
+
+| Effect | 0.15 | Raven |
+|---|---|---|
+| `EF_BRIGHTFIELD` | 1 | 1024 |
+| `EF_ONFIRE` | 1024 | 1 |
+
+If an old mod sets bit `1024` for fire, copying that number into
+[Hammer of Thyrion 1.29b](/files/#hot-gamecode) selects the bright field
+instead. Use `EF_ONFIRE`. In `gamecode-1.29b/hc/hw/constant.hc` it’s `1`,
+matching Raven’s source.
