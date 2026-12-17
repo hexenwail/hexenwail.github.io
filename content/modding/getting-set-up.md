@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 on Linux x86-64; MapSearch 1.5 under Wine 11.0"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 (0.8.1.6 for the pool) on Linux x86-64; MapSearch 1.5 under Wine 11.0"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -206,6 +206,32 @@ that the cube still belongs to the door, not `worldspawn`. If walking up
 does nothing, clear `targetname` and `health`: a named door waits for a
 trigger and one with health needs to be shot.
 
+## Make a pool you can walk out of {#water}
+
+Save [pool.map](/modding/getting-set-up/pool.map) and
+[pool.wad](/modding/getting-set-up/pool.wad) beside
+[room.wad](/modding/getting-set-up/room.wad). You can edit and redistribute
+the original pool map and texture. [Compile](#compiling) with `pool` instead
+of `mymap`, copy `pool.bsp` to `data1/maps/` and run `map pool`.
+
+Walk straight ahead and pause just inside the water. You're wading on a
+shelf. Keep looking level and walk off its edge. Your head goes under.
+Hold forward to swim across and walk up the ramp to the Tome of Power.
+You don't need to jump.
+
+In TrenchBroom, look at the pool from the side. One `worldspawn` brush
+fills the basin from `z = -96` to `0`. Give **all six faces** the `*pool`
+texture, including the hidden ones. The leading `*` marks a liquid:
+look for one `WATER` brush in `qbsp`'s output. Solid brushes seal the room
+and shape the bottom. The ramp rises from the bottom to `z = 16`, above
+the waterline.
+
+**Try removing the shallows.** Hide the water brush. Delete only the
+solid shelf between `y = -288` and `-128`, with its top at `z = -16`.
+Unhide the water, save, rebuild and replace the BSP. Run `map pool` and
+pause just inside the water again. This time you sink under the surface:
+the water is now 96 units deep instead of 16, without moving the waterline.
+
 ## Source maps
 
 Save these files beside [room.wad](/modding/getting-set-up/room.wad).
@@ -215,6 +241,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | --- | --- |
 | [ladders.map](/modding/getting-set-up/ladders.map) | [Repair a missing clip step](#ladders) without changing the visible ladder. |
 | [hinge.map](/modding/getting-set-up/hinge.map) | [Rehang a swinging door](#hinge) with an `origin` brush and `REVERSE`. |
+| [pool.map](/modding/getting-set-up/pool.map) + [pool.wad](/modding/getting-set-up/pool.wad) | [Build a pool](#water) with a wading shelf, deep water and an exit ramp. |
 | [three.map](/modding/getting-set-up/three.map) | [Set a three-button combination](/reference/trigger_counter/#set-a-three-button-combination). Try a wrong order, then reverse the solution with `mangle`. |
 | [switchpad.map](/modding/getting-set-up/switchpad.map) | [Switch on a balcony teleporter](/reference/trigger_teleport/#switch-on-a-balcony-teleporter) with a wall button, then try an always-on pad. |
 | [mplift.map](/modding/getting-set-up/mplift.map) | [Make a two-button lift](/reference/func_train_mp/#make-a-two-button-lift) with a faster return trip. **Portal of Praevus:** copy the BSP to `portals/maps/` and use `-portals +playerclass 1 +map mplift`. |
