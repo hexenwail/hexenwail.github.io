@@ -43,6 +43,11 @@ and packs inside larger collections, browse [Maps & Mods](/maps/).
 
 ## Which mod do I need?
 
-Ask your host which version to use. The [standalone mods](#mods) are smaller
+**Single-player:** plant a [Magic Acorn](#magic-acorn) or throw
+[the Eye of Ra](#eye-of-ra). As a Necromancer, try [SuperNecro](#supernecro)
+for rapid fire or [Lightning Sorcery](#lightning-sorcery) for a new spell.
+Each replaces `progs.dat`. Keep them in separate folders and load one at a time.
+
+**HexenWorld:** ask your host which version to use. The [standalone mods](#mods) are smaller
 than the [hexenworld.org collection](#hexenworld-mods), but some servers
 use extra maps from that ZIP. See [which files to extract](/play/multiplayer/#hexenworld-mods).

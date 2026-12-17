@@ -3,6 +3,7 @@ title: "Rival Kingdoms"
 description: "Two castles, two crowns. Both sides have to defend their throne room while trying to take the other team’s crown."
 authors: ["Kain§ter", "Kor Skarn", "Dark Ravager"]
 released: "1999-03-28"
+version: "0.93 (game code)"
 releaseType: "HexenWorld"
 engine: "HexenWorld"
 vanilla: false

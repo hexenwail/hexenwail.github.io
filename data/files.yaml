@@ -15,7 +15,7 @@ categories:
   - id: mods
     name: Mods & total conversions
     blurb: >
-      Gameplay modifications and the hexenworld.org collection.
+      Single-player weapons and artifacts, HexenWorld team games and the hexenworld.org collection.
   - id: map-packs
     name: Map packs
     blurb: >
@@ -26,15 +26,38 @@ categories:
     blurb: >
       The free Hexen II demo, Hammer of Thyrion updates, HexenWorld data and a MIDI soundfont.
 
-packs:
+from_maps:
+  - map: magic-acorn
+    category: mods
+    guide: plant-a-tree-in-blackmarsh
+    license: &waak_terms "Online sharing with unchanged readme; Activision permission required for sale or licensing"
+  - map: eye-of-ra
+    category: mods
+    guide: throw-the-eye-in-blackmarsh
+    license: *waak_terms
+  - map: supernecro
+    category: mods
+    guide: try-rapid-fire-in-blackmarsh
+    license: "Keep the readme unchanged; see SuperNecro1.txt for Actura, CD and commercial restrictions"
+  - map: lightning-sorcery
+    category: mods
+    guide: cast-lightning-in-blackmarsh
+    license: "No redistribution terms in lightng.txt"
+  - map: rival-kingdoms
+    category: mods
+    guide: install-and-join
+    license: "No redistribution terms in rkinstall.txt"
   - map: fortress-of-four-doors
-    guide: "maps/fortress-of-four-doors/#install-and-play"
+    category: map-packs
+    guide: install-and-play
     license: "Keep the unmodified readme; ask first for compilations or CDs"
   - map: ahumados-skull
-    guide: "maps/ahumados-skull/#install-and-play"
+    category: map-packs
+    guide: install-and-play
     license: "BSP sharing online allowed; no derivative levels; CD terms in readme"
   - map: dm-pak
-    guide: "maps/dm-pak/#install-and-play"
+    category: map-packs
+    guide: install-and-play
     license: "No redistribution terms in h2ndm.txt"
 
 entries:
