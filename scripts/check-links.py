@@ -13,7 +13,8 @@ Checks:
      site is designed around; letting it go unmeasured defeats the point.
   5. --external verifies catalogue and map downloads against SHA-256 and known
      byte counts, probes map landing pages, checks Discord invites via the API
-     and probes other links with HEAD. Off by default.
+     and probes other links with HEAD, falling back to GET when refused.
+     Off by default.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
      on a page that exists. See layouts/_partials/blog-stubs.html.
@@ -508,6 +509,20 @@ def _map_downloads(directory):
                 yield url, digest, size
 
 
+def _open_link(url, method):
+    headers = {"User-Agent": "thyrion-linkcheck"}
+    request = urllib.request.Request(url, method=method, headers=headers)
+    try:
+        return urllib.request.urlopen(request, timeout=30)
+    except urllib.error.HTTPError as exc:
+        if method != "HEAD" or exc.code not in (403, 405, 501):
+            raise
+        exc.close()
+    # Some hosts refuse HEAD for every path, even a missing page. Open the
+    # page as a browser would; the caller only reads bodies for downloads.
+    return urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30)
+
+
 def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
     urls = {}
     downloads = {}
@@ -564,9 +579,8 @@ def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
         # A 200 response can be a landing page, or a newer build under the
         # same filename. Landing pages do not promise a particular file.
         method = urls[u]
-        req = urllib.request.Request(u, method=method, headers={"User-Agent": "thyrion-linkcheck"})
         try:
-            with urllib.request.urlopen(req, timeout=30) as response:
+            with _open_link(u, method) as response:
                 if u in downloads:
                     digest, size = downloads[u]
                     h = hashlib.sha256()
@@ -583,8 +597,8 @@ def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
                         fail(f"{u}: expected SHA-256 {digest}, received {h.hexdigest()}")
         except urllib.error.HTTPError as exc:
             exc.close()
-            if method == "HEAD" and exc.code in (403, 405):
-                warn(f"{u} -> HTTP {exc.code} (HEAD refused)")
+            if method == "HEAD" and exc.code == 403:
+                warn(f"{u} -> HTTP 403 on GET after HEAD refused; verify manually")
             else:
                 fail(f"dead outbound link: {u} -> HTTP {exc.code}")
         except (OSError, HTTPException) as exc:
