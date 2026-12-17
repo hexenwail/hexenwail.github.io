@@ -10,11 +10,13 @@ Checks:
      Link previews name the right page and a published image on the same site.
   2. Every legacy bookmark leads to its recorded destination.
   3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
+     Direct map downloads also require a checksum and exact byte count.
+     Shared download URLs must agree on both.
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
      site is designed around; letting it go unmeasured defeats the point.
-  5. --external verifies catalogue and map downloads against SHA-256 and known
-     byte counts, probes map landing pages, checks Discord invites via the API
+  5. --external verifies catalogue and map downloads against SHA-256 and byte
+     counts, probes map landing pages, checks Discord invites via the API
      and probes the port directory, storefronts and community links with
      HEAD, falling back to GET when refused.
      It also compares the Hexenwail packages to the latest public release.
@@ -616,8 +618,7 @@ def _map_records(directory):
 def _map_downloads(records):
     for path, download in records:
         mirrors = download.get("mirrors", [])
-        # Map sizes are display text. Only exact byte counts bound the read.
-        exact = re.fullmatch(r"([0-9]+(?:,[0-9]{3})*) bytes", str(download.get("size", "")))
+        exact = re.fullmatch(r"([1-9][0-9]*(?:,[0-9]{3})*) bytes", str(download.get("size", "")))
         size = int(exact[1].replace(",", "")) if exact else None
         digest = download.get("sha256")
         # Primaries default to a file; mirrors are references unless explicitly
@@ -639,6 +640,10 @@ def _map_downloads(records):
                 yield url, None, None
             elif not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
                 fail(f"{path}: download.sha256 must be 64 hex chars for a direct file")
+                break  # All copies of this archive share the same metadata.
+            elif size is None:
+                fail(f"{path}: download.size must be an exact byte count, e.g. '359,696 bytes'")
+                break
             else:
                 yield url, digest, size
 
@@ -828,8 +833,8 @@ def _check_server_list(url, response, servers):
             fail(f"{url}: {server.get('name', '<unnamed>')} ({address}) not advertised; recheck the listing and join")
 
 
-def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums=None,
-                   directory_links=()) -> int:
+def _collect_links(community_yaml, files_yaml, map_downloads, directory_links=()):
+    """Resolve shared URLs and validate their file metadata even in offline CI."""
     urls = {}
     downloads = {}
     listings = {}
@@ -846,11 +851,9 @@ def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums
         digest = digest.lower()
         if url in downloads:
             old_digest, old_size = downloads[url]
-            if digest != old_digest or (size is not None and old_size is not None and size != old_size):
+            if digest != old_digest or size != old_size:
                 fail(f"conflicting SHA-256 or byte counts for {url}")
                 return
-            if size is None:
-                return  # Keep the known byte count.
         downloads[url] = digest, size
 
     for url in directory_links:
@@ -880,9 +883,16 @@ def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums
     # like a browser, but read the body only for an actual file.
     for url, digest, size in map_downloads:
         add(url, digest, size, get=True)
+    return urls, downloads, listings
+
+
+def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums=None,
+                   directory_links=()) -> int:
+    urls, downloads, listings = _collect_links(community_yaml, files_yaml, map_downloads, directory_links)
     if release_sums:
         manifest, expected = release_sums
-        add(manifest, get=True)
+        manifest = manifest.partition("#")[0]
+        urls[manifest] = "GET"
     for u in sorted(urls):
         if "EXAMPLE" in u and u not in downloads:
             warn(f"placeholder URL still present: {u}")
@@ -916,11 +926,11 @@ def check_external(community_yaml, files_yaml, map_downloads=(), *, release_sums
                     h = hashlib.sha256()
                     received = 0
                     # Stop at the first extra byte, even without Content-Length.
-                    limit = size + 1 if size is not None else sys.maxsize
+                    limit = size + 1
                     while received < limit and (chunk := response.read(min(131072, limit - received))):
                         received += len(chunk)
                         h.update(chunk)
-                    if size is not None and received != size:
+                    if received != size:
                         qualifier = "at least " if received > size else ""
                         fail(f"{u}: expected {size} bytes, received {qualifier}{received}")
                     elif h.hexdigest() != digest:
@@ -968,9 +978,7 @@ def main() -> int:
 
     n_alias = check_aliases(args.public, oldlinks_yaml, base_path)
     n_dl = check_downloads(files_yaml)
-    records = _map_records("content/maps")
-    if args.external:
-        records = list(records)  # Also needed by the network sweep.
+    records = list(_map_records("content/maps"))
     if files_yaml:
         _check_site_sums(args.public, files_yaml, records)
     n_ver = check_verified(community_yaml, args.max_age)
@@ -980,6 +988,8 @@ def main() -> int:
         n_ext = int(bool(files_yaml))  # latest-release API
         n_ext += check_external(community_yaml, files_yaml, _map_downloads(records),
                                 release_sums=release_sums, directory_links=_directory_links(args.public))
+    else:
+        _collect_links(None, files_yaml, _map_downloads(records))
 
     print(f"routes:            {len(routes)}")
     print(f"internal links:    {n_links}")
