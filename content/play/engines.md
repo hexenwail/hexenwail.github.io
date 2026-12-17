@@ -49,7 +49,7 @@ Use a folder you can write to: the game saves your settings there. Keep
    separate from any retail game. Open the extracted folder, not the ZIP.
 2. Double-click **`get_demo.cmd`**, not `get_demo.ps1`. If both look like
    `get_demo`, [show file name extensions in File Explorer](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows).
-   The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/scripts/get_demo.ps1)
+   The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/scripts/get_demo.ps1)
    uses Windows PowerShell and `tar.exe` (included since Windows 10 version 1803).
 3. Wait for **Installed the demo data to** followed by the path. The `data1`
    folder already in the ZIP should now contain `pak0.pak` and `progs.dat`.
@@ -61,13 +61,13 @@ Use a folder you can write to: the game saves your settings there. Keep
 
 Extract the ZIP into your Hexen II folder, the one that holds `data1`.
 Leave Raven's `glh2.exe` in place. If you prefer a separate folder, copy
-the [whole retail `data1` folder](/play/get-the-game/) into it, even if
-the ZIP's README mentions only the paks. You also need loose files such
-as `PROGS.DAT`. Skip `get_demo.cmd` and run `hexenwail.exe`.
+the [whole retail `data1` folder](/play/get-the-game/) into it. Keep loose
+files such as `PROGS.DAT` alongside the paks. Skip `get_demo.cmd` and run
+`hexenwail.exe`.
 
 ## Linux
 
-Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.4** ZIP and
+Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.6** ZIP and
 AppImage target glibc 2.41 (Debian 13) or newer. On older systems use the
 [Flatpak or browser version](/play/troubleshooting/#glibc).
 
@@ -76,10 +76,12 @@ Pick one:
 - [**AppImage**](/files/#hexenwail-appimage): for retail play, put the file
   beside your complete `data1` folder and make it executable with `chmod +x`.
   For the demo, [use a new folder](#appimage-demo).
-- [**Flatpak**](/files/#hexenwail-flatpak): download the `.flatpak` and run
-  `flatpak install` followed by the filename. Put `data1/` and `portals/` under
-  `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/`. Hexenwail is not on Flathub:
-  install the next bundle the same way, including `--user` if you used it originally.
+- [**Flatpak**](/files/#hexenwail-flatpak): download the `.flatpak` and follow
+  the [install and launch commands](/play/troubleshooting/#glibc). For retail
+  play, put `data1/` and, if you own the expansion, `portals/` under
+  `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/`. Hexenwail is not on
+  Flathub: install each new bundle the same way, keeping `--user` if you used
+  it originally.
 - [**ZIP**](/files/#hexenwail-linux): `hexenwail-<version>-linux-x86_64.zip`, extracted into your Hexen II folder. The
   engine is `linux-x86_64/bin/hexenwail`; start it from the Hexen II folder,
   `./linux-x86_64/bin/hexenwail`, because it reads game data from the folder it is started
@@ -102,7 +104,7 @@ chmod +x Hexenwail.AppImage
 The **dot after the space** installs `data1` beside the AppImage. Keep
 them together. Next time run only the last command.
 
-If you leave out the dot, 0.8.1.4 installs the demo in your
+If you leave out the dot, the AppImage installs the demo in your
 [Linux user data folder](/play/installing-mods/#where-your-saves-go)
 instead. That's normally `~/.local/share/hexen2/`, but an existing
 `~/.hexen2/` takes priority. Use the dot to keep demo data out of that folder.

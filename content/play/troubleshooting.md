@@ -33,7 +33,7 @@ can read the result even if the double-clicked window closed.
 - **Download failed:** if your browser can reach SourceForge, you can
   [download and verify the demo by hand](/play/get-the-game/#install-the-demo-by-hand).
 - **`checksum mismatch`**: the download didn't match the expected demo.
-  Don't use that file. The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/scripts/get_demo.ps1)
+  Don't use that file. The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/scripts/get_demo.ps1)
   checks the download before extracting it.
 
 If the helper reported success, check that `data1\pak0.pak` and
@@ -97,7 +97,7 @@ Linux ZIP and the AppImage use the same executable. Switching between them or
 downloading the demo again won't fix it. Don't replace the system C library.
 
 Run `getconf GNU_LIBC_VERSION`. If it says **2.41 or later**, get the
-[0.8.1.4 Linux ZIP](/files/#hexenwail-linux) or
+[0.8.1.6 Linux ZIP](/files/#hexenwail-linux) or
 [AppImage](/files/#hexenwail-appimage). These builds target glibc 2.41
 (Debian 13), so you can keep your existing game data.
 
@@ -107,13 +107,14 @@ for the runtime, download the [Flatpak bundle](/files/#hexenwail-flatpak) and ru
 these commands in your download folder (adjust the version if necessary):
 
 ```sh
-flatpak install --user ./hexenwail-0.8.1.4.flatpak
+flatpak install --user ./hexenwail-0.8.1.6.flatpak
 flatpak run io.github.hexenwail.hexenwail
 ```
 
-With no game data installed, the launcher offers to download the demo.
-Already have the game? Put your complete `data1` folder under
-`~/.var/app/io.github.hexenwail.hexenwail/.hexen2/` first.
+For the demo, choose **Download demo** when prompted. If the launcher
+doesn't offer it, [install the demo by hand](/play/get-the-game/#install-the-demo-by-hand).
+For a manual install or the full game, put the complete `data1` folder
+under `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/` before launching.
 
 ## Linux: `libOpenGL.so.0` not found
 
