@@ -51,9 +51,24 @@ def run(files: dict[str, str], base_path: str = "") -> list[str]:
             with open(p, "w", encoding="utf-8") as f:
                 f.write(body)
         routes = cl.build_route_set(d)
+        cl.check_internal_links(d, routes, base_path)
         cl.check_blog_stubs(d, routes, base_path)
         cl.check_reserved(routes)
     return list(cl.fails)
+
+
+class InternalLinks(unittest.TestCase):
+    def test_project_files_and_directory_redirect(self):
+        site = good_site()
+        site["news/index.html"] = (
+            '<a href="room.wad">Textures</a><a href="/sub/room.map">Map</a>'
+            '<a href="/sub/news">News</a>')
+        site["news/room.wad"] = site["room.map"] = "data"
+        self.assertEqual(run(site, "/sub"), [])
+        del site["news/room.wad"]
+        fails = run(site, "/sub")
+        self.assertEqual(len(fails), 1, fails)
+        self.assertIn("/news/room.wad", fails[0])
 
 
 class BlogStubs(unittest.TestCase):

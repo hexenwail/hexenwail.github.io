@@ -45,7 +45,6 @@ RESERVED = ("/hexenwail/",)
 # (the search page builds result HTML in JS). Strip them before scanning.
 SCRIPTISH = re.compile(r"(?is)<(script|style)\b.*?</\1>")
 SKIP_SCHEMES = ("http://", "https://", "mailto:", "tel:", "#", "data:")
-ASSET_SUFFIXES = (".css", ".js", ".xml", ".json", ".png", ".jpg", ".svg", ".ico", ".txt")
 
 fails: list[str] = []
 warns: list[str] = []
@@ -127,9 +126,9 @@ def check_internal_links(public: str, routes: set[str], base_path: str = "") -> 
                     resolved = posixpath.normpath(page_dir + target)
                     if target.endswith("/") and not resolved.endswith("/"):
                         resolved += "/"
-                if not resolved.endswith(ASSET_SUFFIXES) and not resolved.endswith("/"):
-                    resolved += "/"
-                if resolved not in routes:
+                # Match actual output files regardless of extension, then
+                # allow the host's redirect from /page to /page/.
+                if resolved not in routes and resolved + "/" not in routes:
                     fail(f"broken internal link: {rel_page} -> {href} (resolved {resolved})")
     return checked
 
