@@ -20,8 +20,8 @@ within a click of the news. A sidebar showed the names and times of the latest
 By 2000 the site hosted around fifty community sub-sites. Mods: Siege, DungeonBreak,
 HexArena, RavenHurst, Rival Kingdoms, HexenWorld CTF, Ghost, Cronos Bots, The Down, The
 Glyphs. Mapping: Mapper's Shrine, The Citadel, The Workshop, HexDev. Reference: a
-~150-page entity encyclopedia at `/h2entities/`. Lore and fiction: Tales of Parthoris,
-Serpent's Tale, Mythos. Plus walkthroughs, skins, a QuickPoll, a featured screenshot, IRC
+~150-page entity encyclopedia at `/h2entities/`. [Lore and fiction](/archive/fiction/):
+Tales of Parthoris, The Serpent’s Tale, Hexen Mythos. Plus walkthroughs, skins, a QuickPoll, a featured screenshot, IRC
 and a guestbook.
 
 ## Summer 2000: the front door changes {#2001-absorption}

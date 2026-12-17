@@ -21,8 +21,6 @@ uglyURLs = false
   # Sidebar brand line under the site title.
   subtitle = "A modern Hexen II engine"
   tagline = "The Serpent Riders are dead. The community is not."
-  # Rendered in the footer so link-rot sweeps have a visible deadline.
-  linksVerified = "2026-08-13"
   discord = "https://discord.gg/nC848XavDQ"
   repo = "https://github.com/hexenwail/hexenwail.github.io"
 

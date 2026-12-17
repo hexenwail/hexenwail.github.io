@@ -6,13 +6,25 @@ description: "Add a map, a news post, a tutorial, or a correction — with or wi
 ## If you do not use git
 
 Send a message on [Discord](/community/) or
-[open a website issue](https://github.com/hexenwail/hexenwail.github.io/issues/new).
+[use the website submission form](https://github.com/hexenwail/hexenwail.github.io/issues/new?template=site.yml).
 We can do the git part. Include the name you want credited and:
 
 - **Correction:** the page URL, what should change and your source.
 - **Map or mod:** the title, author, release date, engine requirements and a download link.
 - **News:** what happened, when, and a link to the announcement.
 - **Tutorial:** the steps, the game and tool versions you tested, and when you tested them.
+
+## Try a guide for the first time {#reader-test}
+
+No writing experience needed. If you've never mapped for Hexen II, try
+[building your first room](/modding/getting-set-up/) and moving the light.
+If you're installing on a clean PC, try the [Windows](/play/engines/#windows-demo)
+or [Linux](/play/engines/#linux) demo instructions through entering Blackmarsh.
+
+[Tell us how far you got](https://github.com/hexenwail/hexenwail.github.io/issues/new?template=site.yml).
+Include your operating system, tool versions, the last step that worked and
+any help you needed beyond the page. If you got stuck, quote the instruction
+and the error. Remove private paths and account details; don't send game files.
 
 ## If you do use git
 
@@ -126,3 +138,7 @@ The website has no blanket licence for its code or prose. The engine's GPL does 
 cover everything on this site. Submit your own work or include the source and
 permission to publish it. If permission is unclear, send a link instead of a copy.
 Third-party maps, mods and tools keep their own terms.
+
+Tell us which parts are yours and what we may do with them. For example:
+“Credit River. You may edit, publish and archive my tutorial with attribution.
+Please link to the original screenshots instead of copying them.”
