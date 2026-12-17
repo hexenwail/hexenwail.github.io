@@ -1,6 +1,6 @@
 ---
 title: "The classes"
-description: "Choose a Hexen II class by how you like to fight. Compare opening tactics, level-up abilities, weapons and starting stats."
+description: "Choose a Hexen II class by how you like to fight. Compare opening tactics, level-up abilities, weapons, armor and starting stats."
 weight: 40
 updated: "2026-12-17"
 verified: "2026-12-17"
@@ -98,6 +98,26 @@ each colour, up to your limit.
 With the Tome active, the [Tempest Staff](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/weapons.hc#L492-L503)
 needs only two of each colour to start firing instead of six, but holding
 fire spends mana on each lightning strike.
+
+## Which armor to pick up {#armor}
+
+Hold **Tab** for the full inventory. The [number beside each piece](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/engine/hexen2/sbar.c#L579-L603)
+is durability, not a percentage. **Take any piece you're missing.** You can
+wear all four at once. If your helmet still shows **+20**, leave a second
+helmet for the return trip. In both [Hexen II](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/items.hc#L759-L789)
+and [Portal](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/items.hc#L811-L841),
+walking over it uses it up and sets that piece back to 20, not 40.
+
+Don't judge protection by the [status bar total](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/engine/hexen2/sbar.c#L681-L702).
+A [fresh breastplate](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/engine/hexen2/sbar.c#L161-L168)
+alone shows **6** for a Paladin and **12** for a Necromancer, but it adds
+**25%** damage absorption for the Paladin and just **5%** for the Necromancer.
+An amulet does the reverse. The [Crusader](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/damage.hc#L16-L40)
+gets 25% from a helmet; the [Assassin and Demoness](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/damage.hc#L286-L316)
+get 25% from a breastplate. In Hexenwail's [bundled gamecode](/play/troubleshooting/#gamecode),
+the [pieces add up](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/damage.hc#L434-L456)
+to 55% for a full set. With any armor on, you also get
+[0.1 percentage point per level](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/portals/damage.hc#L709-L731).
 
 ## Starting stats
 
