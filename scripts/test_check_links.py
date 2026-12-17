@@ -22,7 +22,22 @@ cl = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cl)
 
 HOST = "https://hexenwail.github.io"
-PAGE = "<!DOCTYPE html><html><head><title>P</title></head><body>page</body></html>"
+PAGE = "<p>page</p>"
+
+
+def document(name, body, base=""):
+    url = HOST + base + "/" + name.removesuffix("index.html")
+    return f"""<!DOCTYPE html><html><head><title>News</title>
+        <link rel="canonical" href="{url}">
+        <meta name="description" content="New releases">
+        <meta property="og:title" content="News">
+        <meta property="og:description" content="New releases">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{url}">
+        <meta property="og:image" content="{HOST}{base}/card.jpg">
+        <meta property="og:image:alt" content="Hexen II">
+        <meta name="twitter:card" content="summary">
+        </head><body>{body}</body></html>"""
 
 
 def redirect(target: str, script: bool = True) -> str:
@@ -37,6 +52,7 @@ def redirect(target: str, script: bool = True) -> str:
 def good_site() -> dict[str, str]:
     """A home page, a section page, a legacy alias page and their stubs."""
     return {
+        "card.jpg": "image",
         "index.html": PAGE,
         "news/index.html": PAGE,
         "moved/walk/index.html": PAGE,
@@ -54,6 +70,8 @@ def run(files: dict[str, str], base_path: str = "") -> list[str]:
     cl.warns.clear()
     with tempfile.TemporaryDirectory() as d:
         for name, body in files.items():
+            if name.endswith(".html") and not body.startswith("<!DOCTYPE"):
+                body = document(name, body, base_path)
             p = os.path.join(d, name)
             os.makedirs(os.path.dirname(p), exist_ok=True)
             with open(p, "w", encoding="utf-8") as f:
@@ -117,7 +135,8 @@ class InternalLinks(unittest.TestCase):
         site["news/index.html"] = page
         site["news/big.jpg"] = "x" * cl.PAGE_BUDGET
         site["main.css"] = " " * 100
-        site["app.js"] = " " * (cl.PAGE_BUDGET - len(page.encode()) - 100)
+        size = len(document("news/index.html", page).encode())
+        site["app.js"] = " " * (cl.PAGE_BUDGET - size - 100)
         self.assertEqual(run(site), [])
         site["main.css"] += " "
         del site["news/big.jpg"]
@@ -125,6 +144,38 @@ class InternalLinks(unittest.TestCase):
         self.assertEqual(len(fails), 2, fails)
         self.assertTrue(any("/news/big.jpg" in f for f in fails))
         self.assertTrue(any("/news/index.html: 200001 bytes" in f for f in fails))
+
+
+class LinkPreviews(unittest.TestCase):
+    def test_cards_must_resolve_under_the_public_base(self):
+        site = good_site()
+        name = "news/index.html"
+        page = document(name, PAGE, "/sub")
+        site[name] = page
+        self.assertEqual(run(site, "/sub"), [])
+        for url in ("/sub/card.jpg", HOST + "/card.jpg", HOST + "/sub/gone.jpg",
+                    HOST + "/sub/news/index.html", "https://elsewhere.test/sub/card.jpg", "https://[bad"):
+            with self.subTest(url=url):
+                site[name] = page.replace(HOST + "/sub/card.jpg", url)
+                self.assertTrue(any("/news/index.html:" in msg for msg in run(site, "/sub")))
+
+    def test_canonical_and_social_url_identify_this_page(self):
+        site = good_site()
+        name = "news/index.html"
+        page = document(name, PAGE)
+        site[name] = page.replace(HOST + "/news/", HOST + "/")
+        self.assertIn("canonical URL", run(site)[0])
+        site[name] = page.replace('content="' + HOST + '/news/"', 'content="' + HOST + '/"')
+        self.assertIn("og:url", run(site)[0])
+
+    def test_body_examples_cannot_supply_missing_metadata(self):
+        site = good_site()
+        name = "news/index.html"
+        for key in ("og:title", "og:type", "og:description", "description", "og:image:alt", "twitter:card"):
+            with self.subTest(key=key):
+                page = document(name, PAGE).replace(f'"{key}"', '"unused"')
+                site[name] = page.replace(PAGE, f'<meta property="{key}" content="example">')
+                self.assertIn(key, run(site)[0])
 
 
 class SearchLinks(unittest.TestCase):
@@ -238,6 +289,7 @@ class BlogStubs(unittest.TestCase):
 
     def test_subdirectory_build(self):
         site = {
+            "card.jpg": "image",
             "index.html": PAGE,
             "news/index.html": PAGE,
             "blog/index.html": redirect("https://example.org/sub/"),

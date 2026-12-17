@@ -117,6 +117,9 @@ keep the old anchor with `{#old-heading}` or update its links. A page has a 200 
 budget before compression, including its local stylesheets and scripts but not images.
 Give images a positive `width` and `height` and use `loading="lazy"` in
 the main content. The screenshot template supplies all three.
+Check the page description and the first screenshot's alt text: these appear
+when someone shares the link. `make check` also checks that the preview points
+to the right page and an image in the published site.
 
 ## Style
 
