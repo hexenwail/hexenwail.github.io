@@ -4,7 +4,7 @@ description: "Set up music, change resolution with a timed fallback, adjust brig
 weight: 30
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Video settings: Hexenwail 0.8.1.3 Linux ZIP with the free demo"
+verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP, FluidSynth and SDL disk output for volume, mute and sample rate. Video: 0.8.1.3 Linux ZIP with the free demo"
 ---
 
 Start with the menus. To try a console command, open a level, press the
@@ -15,34 +15,39 @@ engines share most of them, not all.
 
 ## Audio: read this first
 
-Hexen II's music is MIDI. A modern computer has no hardware synthesizer, so an engine needs
-a software one plus a *soundfont* (the instrument samples) to play it. Without one the game
-runs in silence, and many new players conclude it is broken. It is not.
+In **Options → Sound**, choose **ALL CODECS** for song-named rips with the original
+MIDI as a fallback, **MIDI ONLY** for the original music or **MUSIC PACK** for
+[numbered packs](/play/music/#music-pack). Raise **Music Volume** and set
+**MIDI Volume** to **Same as Music**. For ALL CODECS with both at full volume:
 
-**In Hexenwail there is no synthesizer or soundfont to set up.** Every release brings its
-own:
+```
+bgmtype midi
+bgm_extmusic 1
+bgmvolume 1
+midi_volume -1
+```
+
+To balance MIDI against rips, give **MIDI Volume** its own percentage, for example
+`midi_volume 60`. It affects only MIDI, even if Music Volume is zero. Step left past
+0% to link it again. **Sound Volume** (`volume`) controls effects. `mute` toggles
+all three together. Saved zero levels stay silent at startup.
+
+**Sample Rate** (`snd_mixspeed`, default 44100 Hz) takes effect after restarting
+the game. Type `soundinfo` to check the active rate. For one launch, `-mixspeed`
+overrides `-sndspeed`, which overrides the saved rate.
+See [Game text and sound](https://github.com/hexenwail/hexenwail/blob/0.8.1.4/USAGE.md#game-text-and-sound).
+
+**MIDI needs no extra setup in the downloads.**
 
 | Release | How the music plays |
 |---|---|
 | Windows ZIP | Windows' own MIDI synth; no soundfont needed |
 | Linux ZIP, AppImage | FluidSynth with a bundled soundfont (TimGM6mb) |
 | Flatpak | FluidSynth with a bundled soundfont |
-| Browser | a bundled soundfont |
-
-In **Options → Sound**, set *Music Type* to **ALL CODECS** and check that
-*Music Volume* is above zero. For just the original MIDI, pick **MIDI ONLY**.
-The free demo has its own `data1/default.cfg` and can start on **CD ONLY**
-even with the volume up. In the full game, Raven's original settings put
-the volume at zero for Hexen II and at 1 for Portal of Praevus.
-
-```
-bgmtype midi
-bgm_extmusic 1
-bgmvolume 1
-```
+| Browser | built-in TiMidity player |
 
 On Linux, to use a better soundfont than the small bundled one, put any General MIDI `.sf2`
-(or compressed `.sf3`) file next to the executable as `soundfont.sf2`, or name it directly.
+(or compressed `.sf3`) file next to the executable as `soundfont.sf2` or `soundfont.sf3`, or name it directly.
 (Windows plays MIDI through its own synth, which takes no soundfont.)
 
 ```
@@ -54,11 +59,10 @@ this order: `snd_soundfont`, `soundfont.sf2`/`.sf3` beside the executable, the s
 Hexen II folder and its `data1`, then the usual system locations.
 
 **CD audio.** Only the Linux and BSD builds can play the audio tracks straight off a CD
-(Music Type CD ONLY); the Windows and browser builds cannot. Every build plays rips of them. Name each
-rip after the song it is (`casa1.ogg`, `tulku1.ogg`, …), not its track number, and put the
-Hexen II ones in `data1/music/` and the Portal of Praevus ones in `portals/music/`. The
-[Music page](/play/music/) has the rename tables, the formats, and what to do when the wrong
-music plays.
+(Music Type CD ONLY). On Windows or in the browser, use rips instead. Put song-named
+rips in `data1/music/` for Hexen II and `portals/music/` for Portal of Praevus.
+See [Music from your CDs](/play/music/) for formats and track names, or add an
+[optional startup song](/play/music/#startup-music).
 
 ## Video
 
