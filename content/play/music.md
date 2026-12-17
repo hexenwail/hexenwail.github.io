@@ -224,8 +224,11 @@ subfolder for each campaign.
 Keep the numbers, including the leading zero. Both sets can live under `data1`.
 For example, two different songs are track 03:
 
-- Hexen II (`casa2`): `data1/music/hexen2/track03.ogg`
-- Portal of Praevus (`tulku1`): `data1/music/portal/track03.ogg`
+Hexen II (`casa2`):  
+`data1/music/hexen2/track03.ogg`
+
+Portal of Praevus (`tulku1`):  
+`data1/music/portal/track03.ogg`
 
 Choose **MUSIC PACK**. The **map's folder** decides which set plays, even in demos
 and on remote servers. Maps from `portals` use `music/portal/` (singular).
