@@ -1,10 +1,10 @@
 ---
 title: "Troubleshooting"
-description: "Fix startup errors, missing game files, sound, display and mouse problems in Hexenwail."
+description: "Recover missing saves and fix startup errors, missing game files, sound, display and mouse problems in Hexenwail."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II: save, load and restore into a fresh user directory. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -61,6 +61,27 @@ Restore the missing files from your retail installation, including `PROGS2.DAT`,
 `Hexen.rc` and `Strings.txt`. Keep existing saves and settings. For Portal of
 Praevus, restore the complete `portals` folder, not just `pak3.pak`. See the
 [folder layout](/play/engines/#where-the-files-go).
+
+## Save, load or recover a missing game on desktop {#desktop-saves}
+
+In a single-player level, press **F2**, choose **Unused Slot** with the
+arrow keys and press **Enter**. To load, press **F3**, select the map and
+date, then press **Enter**. These are the default keys. If you used
+`save castle` in the console, type `load castle` there instead. Named
+saves don't appear in the numbered slots.
+
+**Empty list?** Check that you're using the same account, game or mod
+and any `-userdir` you used before. Look for `userdir is:` in the
+[startup log](#startup-log). Under that folder, the first slot is
+`data1/s0/` for Hexen II or `portals/s0/` for Portal of Praevus.
+For a mod, check its [own save folder](/play/installing-mods/#where-your-saves-go).
+
+**Back up and restore:** Quit the game. Copy the **whole slot folder**
+to a safe place, including `info.dat` and every `.gip` file. To restore,
+copy it back under the matching game folder with the game closed. If
+`s0` already exists, move it somewhere safe first. Check for
+`s0/info.dat`, not `s0/s0/info.dat`. Restart, load with **F3** and check
+your progress before discarding any copies.
 
 ## No music
 
