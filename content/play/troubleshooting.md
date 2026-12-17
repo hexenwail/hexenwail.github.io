@@ -4,7 +4,7 @@ description: "Recover missing saves and fix startup errors, missing game files, 
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II and the free demo: F6 and F9; retail: quicksave overwrite, restart and missing-save recovery, save, load and restore into a fresh user directory, Bundled vs Pak on demo1, level change and save reload; jsHexen2 on demo1 with and without -portals. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II and the free demo: F6 and F9, recording Blackmarsh and replaying after restart; retail: missing replay, quicksave overwrite, restart and missing-save recovery, save, load and restore into a fresh user directory, Bundled vs Pak on demo1, level change and save reload; jsHexen2 on demo1 with and without -portals. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -311,3 +311,32 @@ replaces it. If the game is still running, `condump` saves the current
 console text separately. **Reports are public.** Remove private paths,
 addresses, passwords, private launch arguments and typed text from the
 copy you share. Don't attach the game data.
+
+### Record a single-player demo for a bug report {#record-demo}
+
+A `.dem` replays your route in Hexenwail. It's not a video: for a graphics
+problem, include a screenshot of what you saw too. **F12** takes one
+with the default controls.
+
+1. **[Save your game](#desktop-saves) first.** Recording starts a new
+   game. Playback ends the current one even if the file is missing.
+   Pick an unused name: recording again under the same name
+   [overwrites the file without asking](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/engine/hexen2/cl_demo.c#L840-L855).
+2. In a level, open the console with `~` and enter `record marsh01 demo1`.
+   This starts Blackmarsh in either the full game or Raven's free demo.
+   Leave out the map name and you'll get `already connected to server`,
+   even in single player.
+3. Reproduce the problem, or just walk to the statue and turn for a test.
+   Enter `stop` in the console and check for `Completed demo`. Find the
+   full path after `recording to` in the [log](#startup-log). For the base
+   game it's `data1/marsh01.dem` under your user directory.
+4. Check the replay with `playdemo marsh01` in the console, or launch
+   Hexenwail with `+playdemo marsh01` after quitting. Press **Space** to
+   pause or resume. To end playback early, enter `stopdemo` in the console.
+
+**`couldn't open marsh01.dem`?** Check the name and user directory.
+Messages about `marsh01start.cfg` and `marsh01end.cfg` are harmless:
+those files are optional.
+
+Share the `.dem`, not the game files. Say when to look and give the
+map, game or mod and Hexenwail version so the viewer can match your setup.
