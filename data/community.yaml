@@ -6,6 +6,16 @@ places:
     url: "https://discord.gg/nC848XavDQ"
     verified: "2026-12-17"
     stale: false
+  - name: HeXen II Steam discussions
+    desc: >
+      Players compare fixes for missing music, mouse controls and other setup problems.
+    url: "https://steamcommunity.com/app/9060/discussions/"
+    verified: "2026-12-17"
+  - name: Hammer of Thyrion forums
+    desc: >
+      The uHexen2 project's Open Discussion and Help boards cover both Hexen II and HexenWorld.
+    url: "https://sourceforge.net/p/uhexen2/discussion/"
+    verified: "2026-12-17"
   - name: func_msgboard
     desc: >
       The Quake mapping board. Hexen II releases get posted here and get real feedback.
@@ -18,17 +28,29 @@ places:
     url: "https://discuss.quaddicted.com/"
     verified: "2026-12-17"
     stale: false
+  - name: TrenchBroom Discord
+    desc: >
+      Ask about the editor, from setting up Hexen II to building your first map.
+    url: "https://discord.gg/XaAuJVz"
+    verified: "2026-12-17"
   - name: FTE Discord
     desc: >
-      Ask about running Hexen II or connecting to HexenWorld with FTEQW.
+      Discuss running Hexen II maps and mods in FTEQW.
     url: "https://discord.gg/p2ag7x6Ca6"
+    verified: "2026-12-17"
+  - name: Frag-Net IRC and Matrix
+    desc: >
+      Frag-Net lists #hexen2 on irc.frag-net.com. Its chat guide includes the TLS port
+      and a link to the network's Matrix space.
+    url: "https://www.frag-net.com/chat.html"
     verified: "2026-12-17"
   - name: "r/HeXen"
     desc: >
-      Reddit community for the Hexen games.
+      Reddit discussions about Hexen and Heretic. Reddit asked for a human check
+      when we tried to verify the link again.
     url: "https://www.reddit.com/r/HeXen/"
     verified: "2026-12-12"
-    stale: false
+    stale: true
 
 projects:
   - name: Hexenwail
@@ -42,7 +64,7 @@ projects:
     url: "https://github.com/sezero/uhexen2"
     verified: "2026-12-17"
   - name: FTEQW
-    desc: "Multi-game engine with HexenWorld and CSQC support. Official GitHub mirror."
+    desc: "Multi-game engine for Hexen II maps and mods. Official GitHub mirror."
     commit: "2026-11-02"
     url: "https://github.com/fte-team/fteqw"
     verified: "2026-12-17"
@@ -56,6 +78,20 @@ projects:
     commit: "2026-09-12"
     url: "https://github.com/ericwa/ericw-tools"
     verified: "2026-12-17"
+  - name: gsmaster
+    desc: "GameSpy master server software that supports both Hexen II and HexenWorld."
+    commit: "2026-05-14"
+    url: "https://github.com/maraakate/gsmaster"
+    verified: "2026-12-17"
+  - name: Maraakate's GameSpy server lists
+    desc: "Look for hexen2.txt and hexenworld.txt. These are advertised addresses, not confirmed joins."
+    url: "https://maraakate.org/gamespy/"
+    serverlist: true
+    verified: "2026-12-17"
+  - name: Shadows of Chaos standalone
+    desc: "WhirledTsar's fork adds alternate weapon attacks, stat upgrades and new options for mappers."
+    url: "https://www.moddb.com/mods/shadows-of-chaos-whirled"
+    verified: "2026-12-17"
   - name: "Wheel Of Karma"
     desc: "Inky's episodic project plus the Karmaverse extended-universe proposal."
     url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/Wheel-Of-Karma.html"
@@ -66,8 +102,12 @@ people:
     role: "mapper; Wheel Of Karma; author of the tips & tricks corner and MapSearch"
     url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/"
     verified: "2026-12-17"
+  - name: Rino
+    role: "mapper; three mission packs, The Baron Gastone House and other Hexen II maps"
+    url: "https://sites.google.com/site/missionpackbyrino/home"
+    verified: "2026-12-17"
   - name: WhirledTsar
-    role: "mapper; Tales of the Arabian Deadly Nights"
+    role: "mapper and modder; Tales of the Arabian Deadly Nights and Shadows of Chaos standalone"
     verified: "2026-12-17"
   - name: IronFox
     role: "mapper; Privateer's Hold"
@@ -88,10 +128,39 @@ people:
     url: "https://github.com/ericwa"
     verified: "2026-12-17"
   - name: Spike
-    role: "engine developer; FTEQW, HexenWorld netcode"
+    role: "engine developer; FTEQW"
     url: "https://fte.triptohell.info/"
     verified: "2026-12-17"
+  - name: Frank Sapone
+    role: "developer of gsmaster (maraakate)"
+    url: "https://github.com/maraakate"
+    verified: "2026-12-17"
 
-# Add a public server only after joining. Record name, address (host:port),
-# game, region and verified (the date of the successful connection).
-servers: []
+# Require a public listing and an active in-game map, not just a status reply.
+# Source: https://maraakate.org/gamespy/hexenworld.txt
+# Region: 168.138.64.0/19 is ca-montreal-1 in Oracle's public IP ranges:
+# https://docs.oracle.com/en-us/iaas/tools/public_ip_ranges.json
+servers:
+  - name: DarkRavager DM Server
+    game: HexenWorld
+    address: "168.138.68.8:26955"
+    region: "Montréal, Canada"
+    client: "Hammer of Thyrion 1.5.9"
+    map: hwdm1
+    verified: "2026-12-17"
+  - name: DarkRavagerSiege
+    game: HexenWorld
+    address: "168.138.68.8:26950"
+    region: "Montréal, Canada"
+    mod: "/maps/siege"
+    client: "Hammer of Thyrion 1.5.9"
+    map: siege
+    verified: "2026-12-17"
+  - name: DarkRavager Rival Kingdoms v.93b (beta)
+    game: HexenWorld
+    address: "168.138.68.8:26956"
+    region: "Montréal, Canada"
+    mod: "/maps/rival-kingdoms"
+    client: "Hammer of Thyrion 1.5.9"
+    map: rkmeso
+    verified: "2026-12-17"

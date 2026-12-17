@@ -26,7 +26,7 @@
         <h3>{{ .name }}</h3>
         <p>{{ .desc }}</p>
         <p><a href="{{ .url }}">{{ .url }}</a></p>
-        <p class="muted small">Verified {{ .verified }}{{ if .stale }} — <span class="badge badge-warn">may be stale</span>{{ end }}</p>
+        <p class="muted small">Last verified {{ .verified }}{{ if .stale }} — <span class="badge badge-warn">may be stale</span>{{ end }}</p>
       </div>
     {{ end }}
   </div>
@@ -60,22 +60,23 @@
     <p>No public server has been verified yet. Ask on the
       <a href="{{ $community.RelPermalink }}">Hexen II Discord</a> for the next game.</p>
   {{ else }}
-  <div class="db-table-wrap" role="region" aria-label="Verified servers" tabindex="0">
-    <table class="db-table">
-      <thead><tr><th>Name</th><th>Address</th><th>Game</th><th>Region</th><th>Last seen up</th></tr></thead>
-      <tbody>
-        {{ range $c.servers }}
-          <tr>
-            <td>{{ .name }}</td>
-            <td class="mono small">{{ .address }}</td>
-            <td class="small">{{ .game }}</td>
-            <td class="small">{{ .region }}</td>
-            <td class="small">{{ .verified }}</td>
-          </tr>
+  <ul class="listing">
+    {{ range $c.servers }}
+      <li>
+        <strong>{{ .name }}</strong> — {{ .game }}, {{ .region }}
+        {{ with .mod }}
+          {{ $mod := site.GetPage . }}
+          · Requires <a href="{{ $mod.RelPermalink }}">{{ $mod.Title }}</a>
         {{ end }}
-      </tbody>
-    </table>
-  </div>
+        <p><code>connect {{ if eq .game "HexenWorld" }}hw://{{ end }}{{ .address }}</code></p>
+        <p class="muted small">Last joined {{ .verified }} on <code>{{ .map }}</code> with {{ .client }}</p>
+      </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+  {{ range where $c.projects "serverlist" true }}
+    <p>For other advertised addresses, see <a href="{{ .url }}">{{ .name }}</a>
+      (checked {{ .verified }}). A listing alone does not confirm a server is playable.</p>
   {{ end }}
   {{ end }}
 </div>

@@ -2,7 +2,7 @@
 title: "Installing mods and map packs"
 description: "Where files go, what -game does, and why a mod that 'does nothing' is in the wrong folder."
 weight: 50
-updated: "2026-12-11"
+updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
@@ -60,7 +60,9 @@ with its title: type `menu_maps` in the console, or, in builds from December 202
 
 ## Where your saves go
 
-Saves, `config.cfg` and screenshots go to your user directory, not into the game folder:
+Saves, `config.cfg` and screenshots go to your user directory. On
+[Windows](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/engine/hexen2/sys_win.c)
+that's usually the game folder itself:
 
 | System | User directory |
 |---|---|

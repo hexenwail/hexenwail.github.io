@@ -3,40 +3,51 @@ title: "Pick an engine"
 description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is for, and how to install it."
 weight: 20
 updated: "2026-12-17"
-verified: "2026-12-11"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.3 demo: Win64 under Wine 11, installer script in PowerShell 7 on Linux (not native Windows)"
 ---
 
-The 1997 executable does not work well on modern systems. Every engine below is a descendant
-of the source code Raven released under the GPL in 2000, and all of them read the same game
-data.
+The 1997 executable does not work well on modern systems. These engines read
+the original game data, but they don't all speak the same multiplayer protocol.
 
 | Engine | Best for | State |
 |---|---|---|
 | [**Hexenwail**](https://github.com/hexenwail/hexenwail) | modern PCs and the Steam Deck: OpenGL 4.3, gamepads, high resolutions | active |
 | [**uHexen2 / Hammer of Thyrion**](https://sourceforge.net/projects/uhexen2/) | the reference engine: most faithful to the original, runs almost anywhere | last release 1.5.9, 2018 |
 | [**Shanjaq's uHexen2 fork**](https://github.com/shanjaq/uhexen2) | the classic community mods built and tested against it | final build `uhexen2-r6303` |
-| [**FTEQW**](https://www.fteqw.org/) | a multi-game engine that also plays Hexen II and HexenWorld | active |
+| [**FTEQW**](https://www.fteqw.org/) | a multi-game engine for Hexen II and Portal of Praevus; [not network-compatible with other Hexen II engines](https://fte.triptohell.info/readme#hexen2) | active |
 | [Hexenwail in the browser](https://hexenwail.github.io/hexenwail/) | trying it without installing anything | active |
 
 The rest of this page installs Hexenwail. The other engines carry their own instructions.
 
 ## Windows
 
-1. Download the [Windows x86-64 ZIP](/files/#hexenwail).
-2. Extract it into your Hexen II folder, the one that holds `data1`. It does not replace
-   anything: Raven's `glh2.exe` stays where it is. Keep the bundled DLLs and the `gamecode`
-   folder beside `hexenwail.exe`.
-3. Run `hexenwail.exe`.
+Download the [Windows x86-64 ZIP](/files/#hexenwail). You need a graphics
+driver with OpenGL 4.3. Right-click the ZIP and choose **Extract All**.
+Use a folder you can write to: the game saves your settings there. Keep
+`hexenwail.exe`, the DLLs and the `gamecode` folder together.
 
-Installing in a separate folder? Even if the ZIP's README mentions only the paks,
-copy the [whole retail `data1` folder](/play/get-the-game/). The game also needs
-loose files such as `PROGS.DAT`.
+### Free demo on Windows {#windows-demo}
 
-**Free demo:** extract the Windows ZIP into a new folder, separate from any
-retail game. Double-click `get_demo.cmd` there. Wait for the installation
-message, then run `hexenwail.exe` and [start a new game](#first-game).
-If it finishes but the game still can't find the files, check for a
-[second data1 folder](/play/troubleshooting/#nested-demo).
+1. Extract the [Windows ZIP](/files/#hexenwail) into a **new folder**,
+   separate from any retail game. Open the extracted folder, not the ZIP.
+2. Double-click **`get_demo.cmd`**, not `get_demo.ps1`. If both look like
+   `get_demo`, [show file name extensions in File Explorer](https://support.microsoft.com/en-us/windows/experience/fileexplorer/file-explorer-in-windows).
+   The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/scripts/get_demo.ps1)
+   uses Windows PowerShell and `tar.exe` (included since Windows 10 version 1803).
+3. Wait for **Installed the demo data to** followed by the path. The `data1`
+   folder already in the ZIP should now contain `pak0.pak` and `progs.dat`.
+   [No files or a second data1 folder?](/play/troubleshooting/#windows-demo)
+4. Double-click **`hexenwail.exe`** in the extracted folder and
+   [start a new game](#first-game). Next time, skip the helper.
+
+### Full game on Windows
+
+Extract the ZIP into your Hexen II folder, the one that holds `data1`.
+Leave Raven's `glh2.exe` in place. If you prefer a separate folder, copy
+the [whole retail `data1` folder](/play/get-the-game/) into it, even if
+the ZIP's README mentions only the paks. You also need loose files such
+as `PROGS.DAT`. Skip `get_demo.cmd` and run `hexenwail.exe`.
 
 ## Linux
 
@@ -105,15 +116,19 @@ Hexen II/                ← start the engine from here
 1. Choose **Single Player → New Game**. Use the arrow keys and Enter.
 2. Pick a [class](/play/classes/) and a difficulty. For a first run, try
    **Paladin → Apprentice**. The difficulty names depend on your class.
-3. You should arrive in **Blackmarsh** (`demo1`). The demo and the full game
-   start here. [The walkthrough](/play/walkthroughs/) has hints for the first puzzle.
+3. You should arrive in **Blackmarsh** (`demo1`), facing a winged statue.
+   The demo and the full game start here. In the demo, press **Up Arrow**
+   to walk forward, not W. See [controls and sound](/play/configuration/)
+   or [the walkthrough](/play/walkthroughs/) for the first puzzle.
 
 Seeing **New Mission** instead? Portal of Praevus is active. Choose **Old Mission**
 for Blackmarsh or **New Mission** for the expansion.
 
 If starting a game gives a [missing progs.dat error](/play/troubleshooting/#missing-gamecode),
-check the loose files before reinstalling. You don't need the console to start:
-`map demo1` starts a fresh game and discards unsaved progress.
+check the loose files before reinstalling. To check your location without
+restarting, open the console with `~` during play, type `status` and press
+Enter. Look for `map: demo1`. Don't type `map demo1`: that starts a fresh
+game and discards unsaved progress.
 
 For save and settings locations, see [Installing mods](/play/installing-mods/#where-your-saves-go). Music ripped from the game
 CDs goes in `data1/music/` and `portals/music/`: see [Music from your CDs](/play/music/).

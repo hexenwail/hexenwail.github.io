@@ -6,8 +6,8 @@ updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
-You need the retail data files. No source port ships them, and neither do we. The good
-news: the game is cheap, and there is a free demo.
+You can start with the [free demo](#the-free-demo). For the full game you need
+the retail data files. No source port ships them, and neither do we.
 
 ## Storefronts
 
@@ -27,9 +27,10 @@ engine on every platform: buy on either store, then copy the files out.
 
 ## The free demo
 
-Raven's November 1997 demo has the first three levels and is free. Hexenwail's Windows and
-Linux zips ship a helper that downloads and verifies it (`get_demo.cmd`, `get_demo.sh`), the
-AppImage takes `--get-demo`, and the [browser version](https://hexenwail.github.io/hexenwail/)
+Raven's November 1997 demo has the first three levels. The Hexenwail ZIPs for
+[Windows](/play/engines/#windows-demo) and [Linux](/play/engines/#linux)
+include a helper that downloads and verifies the demo. The AppImage takes
+`--get-demo`, and the [browser version](https://hexenwail.github.io/hexenwail/)
 fetches it for you on the first visit. The demo cannot run mods.
 
 ## What you actually need

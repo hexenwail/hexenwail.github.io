@@ -9,9 +9,9 @@ verifiedAgainst: "Hexenwail 0.8.1 source (bgmusic.c, cl_parse.c, menu.c, cmd.c, 
 
 Hexen II and Portal of Praevus carry their music twice: as MIDI files inside the game's pak
 files, and as audio tracks on the game CDs. They are the same songs. Hexenwail plays the MIDI
-with no setup (see [audio setup](/play/configuration/#audio-read-this-first); a new Hexen II
-install starts with *Music Volume* at zero), and plays your CD rips instead whenever it
-finds them, under the right names, in the right folder.
+with no setup (see [audio setup](/play/configuration/#audio-read-this-first)),
+and plays your CD rips instead whenever it finds them, under the right names,
+in the right folder.
 
 Everything below was checked against Hexenwail's source and the retail maps. The engine's
 own copy of this page is
@@ -230,9 +230,9 @@ again in the menu once; it is kept from then on.
 {{< /note >}}
 
 **A loose `default.cfg` replaces Raven's.** Hexen II reads a game folder's loose files before
-its pak files, so a `default.cfg` sitting directly in `data1` or `portals` (some repacks
-ship one) is the one that runs, and its Music Type is kept, CD ONLY included. Set *Music
-Type* once in the menu, or delete that file or fix its `bgmtype` line.
+its pak files, so a `default.cfg` sitting directly in `data1` or `portals` (as
+in the free demo and some repacks) is the one that runs, and its Music Type
+is kept, CD ONLY included. Set *Music Type* once in the menu.
 
 **Options → Reset to Defaults** runs `default.cfg` again. After Raven's own file that sets
 *Music Type* to ALL CODECS, and it also puts *Music Volume* back to Raven's value: 0 for
@@ -316,8 +316,8 @@ file's actual extension. If it plays, check the settings and folder priority abo
 
 ### No music at all
 
-- **Music Volume is 0.** Raven's Hexen II `default.cfg` sets `bgmvolume 0`, so a new Hexen
-  II install starts muted. Raise *Music Volume* in **Options → Sound**.
+- **Music Volume is 0.** Raise *Music Volume* in **Options → Sound**. Check
+  this after resetting to defaults in the full game, too.
 - *Music Type* is None.
 - `BGM: MIDI driver: none (midi-named music will not play)` at startup: no MIDI synth, so
   only rips can play.
