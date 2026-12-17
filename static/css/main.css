@@ -329,6 +329,9 @@ pre code { background: none; padding: 0; }
 .file-row h3 { margin: 0 0 .2rem; font-size: 1.1rem; }
 .file-main p { margin: .2rem 0; }
 .file-links { text-align: right; }
+.download-check summary { cursor: pointer; color: var(--link); text-decoration: underline; }
+.download-check input { display: block; max-width: 100%; margin-block: .4rem; }
+.download-check output { font-weight: bold; }
 
 /* --- footer ---------------------------------------------------------------- */
 

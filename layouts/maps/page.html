@@ -68,9 +68,14 @@
             <a class="btn btn-small" href="{{ $download.primary }}">{{ $download.filename | default "Download" }}</a>
             {{ with $download.size }}<span class="muted small">{{ . }}</span>{{ end }}
           </p>
-          {{ with $download.sha256 }}<p class="muted small mono break">sha256:{{ . }}</p>{{ else }}<p class="muted small">No checksum recorded yet.</p>{{ end }}
+          {{ if $download.sha256 }}
+            {{ partial "download-check.html" $download }}
+            <script src="{{ "download-check.js" | relURL }}" defer></script>
+          {{ else }}
+            <p class="muted small">No checksum recorded yet.</p>
+          {{ end }}
           {{ if ne $download.file false }}
-            <p class="small"><a href="{{ "files/" | relURL }}#checksums">Check this download</a></p>
+            <p class="small"><a href="{{ "files/" | relURL }}#checksums">Check from a terminal</a></p>
           {{ end }}
           {{ with $download.mirrors }}
           <ul class="bare tight small">
