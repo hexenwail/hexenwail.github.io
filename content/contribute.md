@@ -79,7 +79,7 @@ download:
   size:     "12,582,912 bytes"
   sha256:   "..."
   mirrors:
-    - {label: "Internet Archive", url: "https://..."}
+    - {label: "Mirror: Internet Archive", url: "https://...", file: true}
 ```
 
 List at least one name in `authors`, with no blank entries. Include the
@@ -87,10 +87,9 @@ minimum engine version in `engine` if one is required. Replace today's date
 in `released` with the original release date, not the archive upload date.
 A year alone is fine if that is all you can verify. Omit `version` if unknown.
 
-Set `download.primary` to the download URL. For a direct link, give the
-SHA-256 of the **file the player downloads** and its exact size in bytes.
-For a link to a download page, add `file: false` under `download` so the
-weekly check tests the page without comparing its HTML to the archive.
+Set `download.primary` to the download URL. If it opens a web page instead
+of downloading a file, put `file: false` under `download`. For a direct
+file, [measure the archive](#archive) before submitting it.
 
 For a collection, name the folder to extract in the notes. For a lost
 release, remove the whole `download` block and cite the surviving
@@ -101,6 +100,36 @@ describe the scene and `caption` for location or credit. The first screenshot
 also appears in link previews. Omit `screenshots` if you do not have an
 image you may publish. With permission, use `readme: |` followed by indented
 lines for verbatim text. Otherwise link the author's readme.
+
+### Get the byte count and SHA-256 {#archive}
+
+Use the **unopened download**, not the BSP inside it. Try these commands
+in the folder containing [Ahumado’s Skull](/maps/ahumados-skull/), then
+substitute your own filename.
+
+**PowerShell**
+
+```powershell
+(Get-Item -LiteralPath 'ahumado.zip').Length
+(Get-FileHash -LiteralPath 'ahumado.zip' -Algorithm SHA256).Hash
+```
+
+**Linux**
+
+```sh
+wc -c < 'ahumado.zip'
+sha256sum 'ahumado.zip'
+```
+
+The first line gives `1868919`, so write `size: "1,868,919 bytes"`.
+Copy just the 64 hex digits from the second line into `sha256`. Uppercase
+and lowercase both work. [Compare with the submitted example](https://github.com/hexenwail/hexenwail.github.io/blob/main/content/maps/ahumados-skull.md).
+
+Download each proposed mirror into a separate folder and repeat the check.
+Set `file: true` on a mirror only if **both** values match. A ZIP repacked
+with the same maps can have a different checksum. Link that version under
+`sources` instead. For a mirror’s landing page, omit `file` so the weekly
+check opens the page without hashing its HTML.
 
 ## Adding news
 
