@@ -1,10 +1,10 @@
 ---
-title: "Blackmarsh and Mazaera secrets"
-description: "Open Blackmarsh's rider mural, raid the castle treasury and find the Mystic Urn and Boots of Speed hidden in Mazaera's Tomb of the High Priest."
+title: "Blackmarsh, Mazaera and Thysis secrets"
+description: "Open Blackmarsh's rider mural, raid the castle treasury, explore Mazaera's sarcophagi and find two artifacts beside the Canopic Jar in Thysis."
 weight: 80
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Castle and Mazaera: Hexenwail 0.8.1.6 on Linux, retail single-player using setpos for alignment. Castle: Paladin on skill 1. Tomb: Crusader on 0, Paladin and Assassin on 1, Necromancer on 2, with notarget to avoid combat."
+verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Castle, Mazaera and Thysis: Hexenwail 0.8.1.6 on Linux, retail single-player using setpos for alignment. Castle and Thysis: Paladin on skill 1. Tomb: Crusader on 0, Paladin and Assassin on 1, Necromancer on 2. Used notarget in the Tomb and Thysis to avoid combat."
 ---
 
 **Why does the counter say 0/0?** Hexen II left Quake’s
@@ -12,9 +12,9 @@ verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup c
 You can uncover a passage without changing that number. Look for the
 pickup message or the moving wall instead.
 
-The first three maps are in the demo. [Inside the castle](#castle-pickups)
-and in [Mazaera](#mazaera) you'll need the full game. For the route between
-the opening maps, use the
+The first three maps are in the demo. You'll need the full game for
+[the castle](#castle-pickups), [Mazaera](#mazaera) and [Thysis](#thysis).
+For the route between the opening maps, use the
 [castle walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle).
 Type `skill` in the console to check your difficulty without changing it.
 
@@ -129,3 +129,14 @@ reward. You don't need to hit it.
    At the foot of the stairs, turn **right**, away from Air. Walk between
    the two propped-up lids. The sarcophagus straight ahead opens between
    two flames. Walk up to the middle of its front edge for the boots.
+
+## Thysis: the two vases beside the jar {#thysis}
+
+In the Palace of the Pharaoh (`egypt4`), stay on the balcony after taking
+the [Qebhsenuef Canopic Jar](/play/walkthroughs/#scarab-and-first-jar).
+The jar is separate from the two breakable vases.
+
+From the jar, walk along the ledge with the wall on your left. Smash the
+**orange vase with two handles** for a **Glyph of the Ancients**. Keep
+going to the **pale vase with blue stripes** for a **Force Cube**. You
+can punch through both as you walk over the drops.
