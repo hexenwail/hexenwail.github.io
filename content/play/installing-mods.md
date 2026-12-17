@@ -37,8 +37,11 @@ Look at the first level of the archive:
 - [Ahumado’s Skull](/maps/ahumados-skull/) has **no enclosing folder**.
   Create `ahumado/` beside `data1` and extract the ZIP into it. Leave its
   `pak0.pak` intact.
+- [Rino’s two mission packs](/maps/mission-pack-by-rino/#install-and-play)
+  come in one collection. Keep `mpbyrino/` and `mpbyrino2/` separate:
+  each has a different `pak0.pak`.
 
-With all three examples installed, the important paths are:
+For Privateer’s Hold, Fortress and Ahumado, the important paths are:
 
 ```
 Hexen II/
