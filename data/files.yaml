@@ -6,8 +6,7 @@ categories:
   - id: tools
     name: Mapping & modding tools
     blurb: >
-      Editors, compilers, model and archive utilities. Inky's toolbox, restated
-      with checksums and source links.
+      Editors, compilers, model and archive utilities, and HexenWorld server tools.
   - id: sources
     name: Source code
     blurb: >
@@ -515,6 +514,43 @@ entries:
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/hexen2-utils-1.5.9-linux-x86_64.tgz"
     mirrors:
       - *hot_linux
+      - *hot_source
+  - id: hw-utils-linux
+    guide: "download/#hexenworld-utilities"
+    category: tools
+    name: HexenWorld server utilities — Linux x86-64 TGZ
+    version: "1.5.9"
+    author: "O. Sezer et al."
+    date: "2018-06-06"
+    bytes: 37692
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      Run a master list with hwmaster, check it with hwmquery or administer
+      a server with hwrcon and hwterm. No game client or game server included.
+    sha256: "072d12f2a8511b62de021ba9e5c565c222942de0343b7adb7193a1abbb0aaea5"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Linux-x86_64/hexenworld-utils-1.5.9-linux-x86_64.tgz"
+    mirrors:
+      - *hot_linux
+      - *hot_source
+  - id: hw-utils-win64
+    guide: "download/#hexenworld-utilities"
+    category: tools
+    name: HexenWorld server utilities — Windows x86-64 ZIP
+    version: "1.5.8"
+    author: "O. Sezer et al."
+    date: "2018-05-31"
+    bytes: 55482
+    license: GPL-2.0-or-later
+    essential: false
+    desc: >
+      Look in hexen2-1.5.9/hw_utils for hwmaster.exe, hwmquery.exe,
+      hwrcon.exe and hwterm.exe. SourceForge lists this ZIP with 1.5.9
+      but names the file 1.5.8.
+    sha256: "0806e003407ce398925c4de847440d315d0bf6602a9452f70ed761b80a5a5801"
+    primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexenworld-utils-1.5.8-win64.zip"
+    mirrors:
+      - *hot_win
       - *hot_source
   - id: mapsearch
     category: tools

@@ -72,8 +72,10 @@ projects:
       uhexen2-hw: HexenWorld for Windows x86-64
       uhexen2-hw-win32: HexenWorld for Windows 32-bit
       uhexen2-hw-linux: HexenWorld for Linux
-      uhexen2-utils: Windows tools
-      uhexen2-utils-linux: Linux tools
+      uhexen2-utils: Windows map tools
+      uhexen2-utils-linux: Linux map tools
+      hw-utils-win64: Windows server tools
+      hw-utils-linux: Linux server tools
     desc: "Hammer of Thyrion — the conservative reference port."
     commit: "2026-11-19"
     url: "https://github.com/sezero/uhexen2"
