@@ -51,6 +51,38 @@
     {{- range index hugo.Data.community $group -}}
       {{- $extra = $extra | append .name .desc .role .address .game .region -}}
     {{- end -}}
+  {{- else if and .IsPage (eq $section "play") -}}
+    {{- /* Split at rendered headings, so custom IDs and Hugo-generated slugs
+           both point to the real target. Keep the introduction at the page
+           URL. Never match two terms solely in different parts of a guide. */ -}}
+    {{- $guide := . -}}
+    {{- $parent := "" -}}
+    {{- $html := replaceRE `(?s)<h[23] id="([^"]+)"[^>]*>.*?</h[23]>` "\x1e$1\x1f" .Content -}}
+    {{- range $i, $part := split $html "\x1e" -}}
+      {{- $target := $url -}}
+      {{- $title := $guide.Title -}}
+      {{- $desc := $guide.Description -}}
+      {{- $id := "" -}}
+      {{- if $i -}}
+        {{- $fields := split $part "\x1f" -}}
+        {{- $id = index $fields 0 -}}
+        {{- $part = index $fields 1 -}}
+        {{- $heading := index $guide.Fragments.HeadingsMap $id -}}
+        {{- $target = printf "%s#%s" $url $id -}}
+        {{- $title = $heading.Title | plainify | htmlUnescape -}}
+        {{- $desc = $guide.Title -}}
+        {{- if eq $heading.Level 2 -}}
+          {{- $parent = $title -}}
+        {{- else if $parent -}}
+          {{- $desc = printf "%s › %s" $desc $parent -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $docs = $docs | append (dict
+            "t" $title "u" $target "s" $section "d" $desc
+            "h" (lower $id) "x" "" "b" ($part | plainify | htmlUnescape | lower)
+          ) -}}
+    {{- end -}}
+    {{- continue -}}
   {{- end -}}
   {{- $headings := slice -}}
   {{- /* HeadingsMap includes nested headings, even when the first is an h2. */ -}}
