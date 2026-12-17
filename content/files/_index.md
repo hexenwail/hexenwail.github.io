@@ -55,6 +55,10 @@ For a different weapon, choose your class:
 - **Necromancer:** try [SuperNecro](#supernecro) for rapid fire or
   [Lightning Sorcery](#lightning-sorcery) for a new spell.
 
+**Which spider mod?** [Spiders!](#spiders) (`bigspdrs.zip`) makes the small
+spiders bigger. [Arachnophobia](#arachnophobia) (`spiders.zip`) lets you
+summon a follower.
+
 Each supplies its own `progs.dat`. Keep them in separate folders and load
 one at a time. [Still firing ordinary bolts?](/play/installing-mods/#weapon-mods)
 
