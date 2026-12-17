@@ -4,7 +4,7 @@ description: "Hexen II's own multiplayer and HexenWorld: how to host, how to joi
 weight: 55
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Local join: Hexenwail 0.8.1.3 Linux ZIP and hwsv 0.8.1.3. Mods: collection and standalone checksums, files, guides and bindings, not live matches"
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: local co-op joins with h2ded and hwsv. Mods: collection and standalone checksums, files, guides and bindings, not live matches."
 ---
 
 Hexen II has two kinds of multiplayer, and they do not mix: a server of one kind cannot take
@@ -160,14 +160,70 @@ binding when done. Re-enter the aliases after restarting the client.
 
 ## Dedicated servers
 
-For a server that runs without anyone playing on it, Hexenwail provides `h2ded` (Hexen II)
-and `hwsv` (HexenWorld). Both need the retail `data1`; `hwsv` also needs `hw/pak4.pak` and
-HexenWorld's game code, `hw/hwprogs.dat`, which is not inside `pak4.pak`.
-Build the server with its game code included and it needs nothing more. They
-are built from the [source repository](https://github.com/hexenwail/hexenwail) with Nix
-(`nix build .#h2ded-bundled`, `nix build .#hwsv-bundled`; `.#h2ded-win64` builds `h2ded`
-for Windows), and are not in the release downloads. Players joining a server
-don't need to install `hwprogs.dat` separately.
+The host runs a separate program without joining as a player. Use
+`h2ded` for Hexen II or `hwsv` for HexenWorld. The desktop ZIPs don't
+include either server.
+
+### Host a co-op game on Linux {#host-coop}
+
+Start with the [retail game folder](/play/engines/#where-the-files-go).
+For HexenWorld, add [hw/pak4.pak](#hexenworld) on the host **and** the
+players' machines. It doesn't contain `hwprogs.dat`. The bundled server
+below supplies that game code if it's missing. Players don't need it.
+
+Use a terminal with Nix and flakes enabled. In the
+[0.8.1.6 source folder](https://github.com/hexenwail/hexenwail/tree/0.8.1.6),
+run **one** of the following pairs of commands. Replace `"$HOME/hexen2"`
+with the folder **containing** `data1`. Keep `+map` last so the co-op
+settings apply to the first level.
+
+**Hexen II** (four slots):
+
+```sh
+nix build .#h2ded-bundled -o result-h2ded
+./result-h2ded/bin/h2ded -basedir "$HOME/hexen2" -userdir "$PWD/h2-server" \
+  -noportals -dedicated 4 -ip 127.0.0.1 +deathmatch 0 +coop 1 +map demo1
+```
+
+**HexenWorld**:
+
+```sh
+nix build .#hwsv-bundled -o result-hwsv
+./result-hwsv/bin/hwsv -basedir "$HOME/hexen2" -userdir "$PWD/hw-server" \
+  -ip 127.0.0.1 +deathmatch 0 +coop 1 +map demo1
+```
+
+The two `-userdir` paths keep the servers' settings and logs separate
+from the player's. Leave the terminal open. Start Hexenwail on the same
+machine, open the console and enter the matching command:
+
+| Server | Client console |
+| --- | --- |
+| `h2ded` | `connect h2://127.0.0.1:26900` |
+| `hwsv` | `connect hw://127.0.0.1:26950` |
+
+In the **server terminal**, enter `status` to see who joined. In the
+HexenWorld client, `status` gives `Bad user command` instead. If the
+server says `Terminal input not available`, start it in an interactive
+terminal without piping input to it.
+
+Enter `disconnect` in the game to leave without stopping the server.
+Enter `quit` in the server terminal to stop hosting.
+
+On [HexenWorld co-op](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/USAGE.md#multiplayer),
+exits take everyone to the next map without Hexen II's hub saves. A
+warning about the **255-sound limit** means some sounds won't play,
+not that the server has stopped.
+
+### Let other players join {#lan-coop}
+
+`127.0.0.1` only works on the host itself. To play on your LAN, restart
+the server with the host's LAN address after `-ip` instead. Give players
+that same address to replace `127.0.0.1` in the client command. Allow the
+matching **UDP** port through the host's firewall for your private network.
+You don't need router port forwarding for players on the same LAN.
+
+For a Windows Hexen II server, the source also provides `nix build .#h2ded-win64`.
 
 ## Finding a game
 
