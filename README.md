@@ -227,8 +227,10 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
    search page is ~90 lines of vanilla JS with no dependency and no query leaving the
    browser. Entity *key names and spawnflag names* are indexed explicitly, because those
    live in template-rendered tables rather than page text — searching `START_OPEN` or
-   `mdl_debris` is the realistic case. With JS off, the page still lists every entity,
-   tutorial, release, guide and tag.
+   `mdl_debris` is the realistic case. Community results point to individual entries.
+   Keep a server's `id` stable when its name, version or address changes: mod guides
+   link directly to it. With JS off, the page still lists every entity, tutorial,
+   release, guide and tag.
 
 5. **`/blog/`, the site's previous address.** Until it was merged into this repository
    the community site was the `hexenwail/blog` repository, served as a project site at

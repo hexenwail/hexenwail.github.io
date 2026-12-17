@@ -22,7 +22,7 @@
   <h2 class="sec-head">Chat and forums</h2>
   <div class="cards">
     {{ range $c.places }}
-      <div class="card card-static">
+      <div class="card card-static directory-entry" id="{{ .name | anchorize }}">
         <h3>{{ .name }}</h3>
         <p>{{ .desc }}</p>
         <p><a href="{{ .url }}">{{ .url }}</a></p>
@@ -34,7 +34,7 @@
   {{ else if eq .File.ContentBaseName "projects" }}
   <ul class="listing">
     {{ range $c.projects }}
-      <li>
+      <li class="directory-entry" id="{{ .name | anchorize }}">
         <strong><a href="{{ .url }}">{{ .name }}</a></strong> — {{ .desc }}
         <p class="muted small">{{ with .commit }}Latest commit {{ . }} · {{ end }}Checked {{ .verified }}</p>
       </li>
@@ -45,7 +45,7 @@
   {{ $maps := site.GetPage "/maps" }}
   <ul class="listing">
     {{ range $c.people }}
-      <li>
+      <li class="directory-entry" id="{{ .name | anchorize }}">
         <strong>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</strong>
         — {{ .role }}
         {{ if where $maps.RegularPages "Params.authors" "intersect" (slice .name) }}
@@ -63,7 +63,7 @@
   {{ else }}
   <ul class="listing">
     {{ range $c.servers }}
-      <li>
+      <li class="directory-entry" id="{{ .id }}">
         <strong>{{ .name }}</strong> — {{ .game }}, {{ .region }}
         {{ with .mod }}
           {{ $mod := site.GetPage . }}
