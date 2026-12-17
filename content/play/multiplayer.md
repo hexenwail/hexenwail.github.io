@@ -16,7 +16,8 @@ players of the other.
 | Default port | 26900 (UDP) | 26950 (UDP) |
 | Join from the console | `connect host` | `connect hw://host:26950` |
 
-The menus and commands below are Hexenwail's.
+The table and menus refer to Hexenwail. Using the client listed in the
+[server directory](/community/servers/)? See [Hammer of Thyrion](#hammer-of-thyrion).
 
 ## Hexen II multiplayer
 
@@ -49,12 +50,33 @@ is built into Hexenwail. You don't need a second executable. Don't use FTEQW
 to join these servers: [FTE's own guide](https://fte.triptohell.info/readme#hexen2)
 says its Hexen II multiplayer is incompatible with other engines.
 
+### Joining with Hammer of Thyrion {#hammer-of-thyrion}
+
+The [public server directory](/community/servers/) records successful joins
+with **Hammer of Thyrion 1.5.9**. Unlike Hexenwail, it uses a separate client.
+These HexenWorld packages already include `hw/pak4.pak`.
+
+| Platform | Downloads | Client (OpenGL or software) |
+|---|---|---|
+| Linux x86-64 | [Base TGZ](/files/#uhexen2-linux) **and** [HexenWorld TGZ](/files/#uhexen2-hw-linux) | `./glhwcl` or `./hwcl` |
+| Windows x86-64 | [Base ZIP](/files/#uhexen2) **and** [HexenWorld ZIP](/files/#uhexen2-hw) | `glhwcl.exe` or `hwcl.exe` |
+| Mac OS X | [One ZIP](/files/#uhexen2-macos) (untested on current macOS) | `HexenWorld Client gl.app` or `HexenWorld Client.app` |
+
+1. [Install the base game](/play/engines/#hammer-of-thyrion). On Linux
+   and Windows, extract the add-on into the same parent folder as the base
+   archive so `hexen2-1.5.9` contains **both** `data1` and `hw`.
+2. Pick a [public server](/community/servers/) and install any mod listed
+   for it. For a first game without a mod, try DarkRavager DM.
+3. Start the client above, not `hwsv`. Open the console with `~` and use
+   the directory's **Hammer of Thyrion** command. Unlike Hexenwail, this
+   client takes the address and port **without** the `hw://` prefix.
+
 ## Dedicated servers
 
 For a server that runs without anyone playing on it, Hexenwail provides `h2ded` (Hexen II)
 and `hwsv` (HexenWorld). Both need the retail `data1`; `hwsv` also needs `hw/pak4.pak` and
-HexenWorld's game code, `hw/hwprogs.dat`, which is not inside `pak4.pak` and not in the
-download above. Build the server with its game code included and it needs nothing more. They
+HexenWorld's game code, `hw/hwprogs.dat`, which is not inside `pak4.pak`.
+Build the server with its game code included and it needs nothing more. They
 are built from the [source repository](https://github.com/hexenwail/hexenwail) with Nix
 (`nix build .#h2ded-bundled`, `nix build .#hwsv-bundled`; `.#h2ded-win64` builds `h2ded`
 for Windows), and are not in the release downloads. Joining a HexenWorld server needs only

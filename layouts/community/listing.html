@@ -68,7 +68,12 @@
           {{ $mod := site.GetPage . }}
           · Requires <a href="{{ $mod.RelPermalink }}">{{ $mod.Title }}</a>
         {{ end }}
-        <p><code>connect {{ if eq .game "HexenWorld" }}hw://{{ end }}{{ .address }}</code></p>
+        {{ if eq .game "HexenWorld" }}
+          <p>Hexenwail:<br><code>connect hw://{{ .address }}</code><br>
+             Hammer of Thyrion:<br><code>connect {{ .address }}</code></p>
+        {{ else }}
+          <p><code>connect {{ .address }}</code></p>
+        {{ end }}
         <p class="muted small">Last joined {{ .verified }} on <code>{{ .map }}</code> with {{ .client }}</p>
       </li>
     {{ end }}

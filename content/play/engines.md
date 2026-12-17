@@ -13,12 +13,28 @@ the original game data, but they don't all speak the same multiplayer protocol.
 | Engine | Best for | State |
 |---|---|---|
 | [**Hexenwail**](https://github.com/hexenwail/hexenwail) | modern PCs and the Steam Deck: OpenGL 4.3, gamepads, high resolutions | active |
-| [**uHexen2 / Hammer of Thyrion**](https://sourceforge.net/projects/uhexen2/) | the reference engine: most faithful to the original, runs almost anywhere | last release 1.5.9, 2018 |
+| [**uHexen2 / Hammer of Thyrion**](#hammer-of-thyrion) | the reference engine; separate HexenWorld client used for the [public server checks](/community/servers/) | last release 1.5.9, 2018 |
 | [**Shanjaq's uHexen2 fork**](https://github.com/shanjaq/uhexen2) | the classic community mods built and tested against it | final build `uhexen2-r6303` |
 | [**FTEQW**](https://www.fteqw.org/) | a multi-game engine for Hexen II and Portal of Praevus; [not network-compatible with other Hexen II engines](https://fte.triptohell.info/readme#hexen2) | active |
 | [Hexenwail in the browser](https://hexenwail.github.io/hexenwail/) | trying it without installing anything | active |
 
-The rest of this page installs Hexenwail. The other engines carry their own instructions.
+## Hammer of Thyrion {#hammer-of-thyrion}
+
+For **uHexen2 1.5.9**, extract the [Windows x86-64 ZIP](/files/#uhexen2)
+or [Linux x86-64 TGZ](/files/#uhexen2-linux) into a new folder. Inside
+`hexen2-1.5.9`, put your [retail](/play/get-the-game/) `pak0.pak` and
+`pak1.pak` in `data1`. Keep the loose files supplied by the port. For an
+unpatched CD copy, run the included `h2patch` to update the paks to 1.11.
+
+- **Windows:** launch `glh2.exe` (OpenGL) or `h2.exe` (software).
+- **Linux:** check `README.deps` for the SDL 1.2, Ogg/Vorbis and libmad
+  libraries. From `hexen2-1.5.9`, run `./glhexen2` or `./hexen2`.
+- **Mac:** see the [Mac OS X bundle](#macos) below.
+
+For **HexenWorld**, [get the matching client](/play/multiplayer/#hammer-of-thyrion).
+The Windows and Linux base packages alone can't join those servers.
+
+The Windows and Linux instructions below are for **Hexenwail**.
 
 ## Windows
 
@@ -107,10 +123,15 @@ After launch, [start a new game](#first-game).
 
 ## macOS
 
-Hexenwail has no macOS build. The options are the browser version, which needs nothing
-installed, or uHexen2, whose last release (1.5.9, 2018) includes a macOS build,
-`Hexen_II-osx-1.5.9.zip`. That build predates current macOS; whether it still runs there is
-untested here.
+Hexenwail has no macOS build. Try the [browser version](https://hexenwail.github.io/hexenwail/)
+or the [uHexen2 1.5.9 Mac OS X ZIP](/files/#uhexen2-macos). The 2018 apps
+contain Intel and PowerPC code, not native Apple silicon code. We haven't
+tested them on current macOS.
+
+The ZIP's `README.txt` says to move the whole `Hexen II` folder to
+`/Applications`, put your retail `pak0.pak` and `pak1.pak` in its `data1`
+folder and open `Hexen II gl.app` or `Hexen II.app`. The HexenWorld client
+is in the same ZIP.
 
 ## Where the files go
 
