@@ -275,6 +275,8 @@ every pull request, plus the Nu HTML validator, in four build modes: canonical,
 portable, the published root build, and a subdirectory build. The weekly
 `python3 scripts/check-links.py --external --max-age 90` sweep (Python 3.11
 or newer) flags records due for quarterly review. It streams each primary and
-each `file: true` copy, checking byte count and SHA-256. It checks community
-and other links with HEAD. This is separate from pull request
-checks so a third-party outage cannot block a typo fix.
+each `file: true` copy, checking byte count and SHA-256. It checks Discord
+invites through Discord's public API, since even expired invites can load a
+landing page. Rate limits fail the sweep as unverified, not expired. Other
+links are checked with HEAD. This is separate from pull request checks so a
+third-party outage cannot block a typo fix.
