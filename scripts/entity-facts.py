@@ -6,9 +6,9 @@ Three fields of every record are not opinion, and this script derives them:
   games       which game code defines the entity: Hexen II (hc/h2), Portal of
               Praevus (hc/portals), HexenWorld (hc/hw), from the /*QUAKED*/
               definitions the level editors read.
-  spawnflags  name and value of every flag in that QUAKED line, in bit order
-              ("x" placeholders skipped).  Descriptions are prose and are kept
-              when a flag's name still matches.
+  spawnflags  name and value by bit across the QUAKED lines ("x" skipped).
+              Only flags that vary list their games. Keep the author's prose
+              separate for different bits with the same label.
   ravenMaps   the three Raven maps that use the entity most, counted from the
               entity lumps of the retail BSPs inside the given .pak files.
 
@@ -31,7 +31,7 @@ import os
 import re
 import struct
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import yaml
 
@@ -40,7 +40,7 @@ QUAKED = re.compile(r"/\*QUAKED\s+(\S+)\s+\([^)]*\)\s*(?:\?|\([^)]*\)\s*\([^)]*\
 
 
 def read_quaked(hc_root: str) -> dict[str, dict]:
-    """{entity: {"games": [...], "flags": [names by bit]}} over all three game codes."""
+    """Collect the games that declare each (bit, name) pair, in game order."""
     out: dict[str, dict] = {}
     for sub, game in GAMES:
         for path in sorted(glob.glob(os.path.join(hc_root, sub, "*.hc"))):
@@ -48,9 +48,13 @@ def read_quaked(hc_root: str) -> dict[str, dict]:
                 text = f.read()
             for m in QUAKED.finditer(text):
                 name, flagline = m.group(1), m.group(2)
-                rec = out.setdefault(name, {"games": [], "flags": flagline.split()})
-                if game not in rec["games"]:
-                    rec["games"].append(game)
+                rec = out.setdefault(name, {"games": [], "flags": defaultdict(list)})
+                if game in rec["games"]:
+                    continue
+                rec["games"].append(game)
+                for bit, label in enumerate(flagline.split()):
+                    if label.lower() != "x":
+                        rec["flags"][bit, label].append(game)
     return out
 
 
@@ -76,13 +80,22 @@ def read_counts(paks: list[str]) -> dict[str, dict[str, int]]:
 
 
 def derive(name: str, q: dict, counts: dict, old_flags: list) -> dict:
-    descs = {str(f.get("name")): f.get("desc", "") for f in old_flags or []}
+    # A single label can mean two bits (trigger_teleport's "inactive"),
+    # and different games can name the same bit differently.
+    descs = defaultdict(dict)
+    for f in old_flags or []:
+        descs[f["name"]][str(f.get("bit"))] = f.get("desc", "")
+    occurrences = Counter(label for bit, label in q["flags"])
     flags = []
-    for bit, fname in enumerate(q["flags"]):
-        if fname.lower() == "x":
-            continue
-        flags.append({"bit": str(bit), "value": str(1 << bit), "name": fname,
-                      "desc": descs.get(fname, "")})
+    for (bit, label), games in sorted(q["flags"].items()):
+        by_bit = descs[label]
+        desc = by_bit.get(str(bit), "")
+        if occurrences[label] == 1 and len(by_bit) == 1 and str(bit) not in by_bit:
+            desc = next(iter(by_bit.values()))
+        flag = {"bit": str(bit), "value": str(1 << bit), "name": label, "desc": desc}
+        if games != q["games"]:
+            flag["games"] = games
+        flags.append(flag)
     top = sorted(counts.get(name, {}).items(), key=lambda kv: (-kv[1], kv[0]))[:3]
     return {"games": q["games"], "spawnflags": flags,
             "ravenMaps": [{"map": m, "count": c} for m, c in top]}
@@ -92,8 +105,13 @@ def compare(rec: dict, want: dict) -> list[str]:
     diffs = []
     if rec.get("games") != want["games"]:
         diffs.append(f"games {rec.get('games')} -> {want['games']}")
-    have = [(str(f.get("value")), str(f.get("name"))) for f in rec.get("spawnflags") or []]
-    need = [(f["value"], f["name"]) for f in want["spawnflags"]]
+
+    def signature(flags):
+        return [(str(f.get("bit")), str(f.get("value")), f.get("name"), f.get("games"))
+                for f in flags or []]
+
+    have = signature(rec.get("spawnflags"))
+    need = signature(want["spawnflags"])
     if have != need:
         diffs.append(f"spawnflags {have} -> {need}")
     have_m = [(r.get("map"), r.get("count")) for r in rec.get("ravenMaps") or []]

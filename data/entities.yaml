@@ -542,6 +542,12 @@
     value: '4'
     name: FIRE_MULTIPLE
     desc: Can be shot again and again (give it high health).
+  - bit: '3'
+    value: '8'
+    name: TOGGLE
+    desc: Wait at each end until activated again, instead of returning on a timer.
+    games:
+    - Portal of Praevus
   related:
   - func_pressure
   - func_angletrigger
@@ -1065,7 +1071,7 @@
 
     In `demo1.bsp` a button arms a dormant `trigger_once`. Here the button stays down after one press. Only then can walking through the second volume raise the gate. Draw the button, both triggers and the door as separate brushes. For another example search for `opendraw` in the [Siege map source](https://raw.githubusercontent.com/hexenwail/hexenwail/edda22e16c8689b610422965a305c2bcacd130d0/gamecode/hc-unused/siege/siege9.map).
 
-    Portal of Praevus adds `no_touch` (4). For a remote switch in the base game use `RELAY` instead.
+    For a remote switch in the base game use `RELAY` rather than the expansion's `no_touch`.
   keys: &id006
   - *id003
   - key: target
@@ -1109,6 +1115,12 @@
     value: '2'
     name: RELAY
     desc: Only respond to another entity. Skips touch, health, puzzle and wait checks.
+  - bit: '2'
+    value: '4'
+    name: no_touch
+    desc: Walking through the brush does not fire it. Trigger it remotely.
+    games:
+    - Portal of Praevus
   - bit: '3'
     value: '8'
     name: deactivated
@@ -1161,7 +1173,7 @@
 
     In `egypt2.bsp` one-shot triggers disable other one-shot triggers through `RELAY` brushes. In the [Siege map source](https://raw.githubusercontent.com/hexenwail/hexenwail/edda22e16c8689b610422965a305c2bcacd130d0/gamecode/hc-unused/siege/siege9.map), search for `trigger_deactivate` to see a relay named `t5` being disabled instead.
 
-    Below, crossing a checkpoint cuts off a return teleporter. Draw the two brushes apart so the checkpoint is not inside the teleporter. To delay the cutoff in Hexen II, delay a relay upstream, not this brush. Portal of Praevus also offers `no_touch` (4).
+    Below, crossing a checkpoint cuts off a return teleporter. Draw the two brushes apart so the checkpoint is not inside the teleporter. To delay the cutoff in Hexen II, delay a relay upstream, not this brush.
   keys: *id006
   spawnflags:
   - bit: '0'
@@ -1172,6 +1184,12 @@
     value: '2'
     name: RELAY
     desc: Only respond to another entity. Skips touch, health, puzzle and wait checks.
+  - bit: '2'
+    value: '4'
+    name: no_touch
+    desc: Walking through the brush does not fire it. Trigger it remotely.
+    games:
+    - Portal of Praevus
   - bit: '3'
     value: '8'
     name: deactivated
@@ -1316,7 +1334,7 @@
 
     The example sends only players to a balcony, facing north. Compare the `tp_3` brush and marker in [Worldmix by HaTe and Pa3PyX](https://github.com/hexenwail/hexenwail/blob/c864a34254126323299591b58577873ffeae6912/utils/mapsrc/worldmix.map#L5398-L5417). Keep the landing clear: arriving players can telefrag an occupant.
 
-    Portal of Praevus and HexenWorld label 4 and 8 `inactive` and add `CHAOS` (16) to send the player to a spawn point instead.
+    The two `inactive` entries below are not a typo. Both start the pad disabled. Use value 4 for a map that must also work with the base game's `ACTIVATE` label.
   keys:
   - key: target
     type: string
@@ -1345,6 +1363,29 @@
     value: '4'
     name: ACTIVATE
     desc: Start inactive. Toggle the pad with trigger_activate.
+    games:
+    - Hexen II
+  - bit: '2'
+    value: '4'
+    name: inactive
+    desc: Start inactive. Same bit as ACTIVATE in the base game.
+    games:
+    - Portal of Praevus
+    - HexenWorld
+  - bit: '3'
+    value: '8'
+    name: inactive
+    desc: Also starts inactive, through the shared trigger setup. Either bit alone works.
+    games:
+    - Portal of Praevus
+    - HexenWorld
+  - bit: '4'
+    value: '16'
+    name: CHAOS
+    desc: Send a player to a spawn point instead of a named exit, like a Chaos Device.
+    games:
+    - Portal of Praevus
+    - HexenWorld
   related:
   - info_teleport_destination
   - trigger_activate
@@ -1406,6 +1447,13 @@
     value: '1'
     name: NO_THROW
     desc: Do not turn the traveller or replace the incoming velocity with a forward push.
+  - bit: '1'
+    value: '2'
+    name: kill_velocity
+    desc: Stop the player on arrival instead of carrying speed through the exit.
+    games:
+    - Portal of Praevus
+    - HexenWorld
   related:
   - trigger_teleport
   - info_player_start

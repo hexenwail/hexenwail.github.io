@@ -45,7 +45,7 @@
                     <td class="mono small">{{ .bit }}</td>
                     <td class="mono small">{{ .value }}</td>
                     <td class="mono">{{ .name }}</td>
-                    <td>{{ .desc }}</td>
+                    <td>{{ with .games }}<strong>{{ delimit . ", " }}:</strong> {{ end }}{{ .desc }}</td>
                   </tr>
                 {{ end }}
               </tbody>
