@@ -60,5 +60,5 @@ for Windows), and are not in the release downloads. Joining a HexenWorld server 
 
 ## Finding a game
 
-There is no internet server browser yet. Games are arranged in the community: see
-[Community](/community/).
+Check the [public server directory](/community/servers/) or arrange a game on the
+[Hexen II Discord](/community/). There is no internet server browser in the client.

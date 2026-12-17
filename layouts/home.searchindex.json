@@ -35,9 +35,10 @@
     {{- range hugo.Data.files.entries -}}
       {{- $extra = $extra | append .name .version .author .desc .license .sha256 -}}
     {{- end -}}
-  {{- else if and .IsSection (eq $section "community") -}}
-    {{- range hugo.Data.community -}}
-      {{- range . }}{{ $extra = $extra | append .name .desc .role .address .game .region }}{{ end -}}
+  {{- else if eq $section "community" -}}
+    {{- $group := cond .IsSection "places" .File.ContentBaseName -}}
+    {{- range index hugo.Data.community $group -}}
+      {{- $extra = $extra | append .name .desc .role .address .game .region -}}
     {{- end -}}
   {{- end -}}
   {{- $headings := slice -}}
