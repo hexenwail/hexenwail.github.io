@@ -36,6 +36,15 @@
 
         {{ with .Params.spawnflags }}
           <h2 id="spawnflags">Spawnflags</h2>
+          <p class="small">Add each value once, even if its name differs between games.
+            <a href="{{ "reference/" | relURL }}#spawn-filters">Class, skill and game mode filters</a> use the same number.</p>
+          <div id="flag-picker" hidden>
+            <label for="flag-value">Decimal <code>spawnflags</code></label>
+            <input id="flag-value" type="text" inputmode="numeric" size="9" value="0"
+                   autocomplete="off" aria-describedby="flag-help">
+            <p class="small muted" id="flag-help">Enter a value or select rows below. Bits outside this table are kept.</p>
+            <output id="flag-result" for="flag-value"></output>
+          </div>
           <div class="db-table-wrap" role="region" aria-labelledby="spawnflags" tabindex="0">
             <table class="db-table">
               <thead><tr><th>Bit</th><th>Value</th><th>Name</th><th>Effect</th></tr></thead>
@@ -44,13 +53,16 @@
                   <tr>
                     <td class="mono small">{{ .bit }}</td>
                     <td class="mono small">{{ .value }}</td>
-                    <td class="mono">{{ .name }}</td>
+                    <td class="mono"><label><input type="checkbox" hidden class="flag-bit"
+                      value="{{ .value }}"
+                      aria-label="{{ .name }} ({{ .value }}){{ with .games }} — {{ delimit . ", " }}{{ end }}"> {{ .name }}</label></td>
                     <td>{{ with .games }}<strong>{{ delimit . ", " }}:</strong> {{ end }}{{ .desc }}</td>
                   </tr>
                 {{ end }}
               </tbody>
             </table>
           </div>
+          <script src="{{ "spawnflags.js" | relURL }}" defer></script>
         {{ end }}
 
         {{ with .Params.example }}

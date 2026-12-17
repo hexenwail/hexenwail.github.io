@@ -267,6 +267,15 @@ pre code { background: none; padding: 0; }
   border: 1px solid var(--rule); vertical-align: top;
 }
 .db-table thead th, .prose thead th { background: var(--bg-2); font-weight: 700; }
+#flag-value {
+  padding: .3rem .5rem; color: var(--ink); background: var(--bg-side);
+  border: 1px solid var(--ink-3); font: inherit;
+}
+#flag-picker p { margin: .4rem 0; }
+#flag-result { font-family: var(--mono); }
+#flag-value[aria-invalid="true"] { border-color: var(--warn); }
+.db-table label:has(.flag-bit:not([hidden])) { cursor: pointer; white-space: nowrap; }
+.db-table tr:has(.flag-bit:not([hidden]):checked) { background: var(--bg-2); }
 
 .listing { list-style: none; margin: 1rem 0 1.8rem; padding: 0; }
 .listing li { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
