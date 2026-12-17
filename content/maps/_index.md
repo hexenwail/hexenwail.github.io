@@ -1,11 +1,10 @@
 ---
 title: "Maps & Mods"
-description: "Every Hexen II release we can find, with engine requirements, class support, and checksummed downloads."
+description: "Browse Hexen II maps and mods by author, game, class or release date."
 ---
 
-Quake has Quaddicted. Hexen II has had nothing — releases scattered across a dead
-WordPress, Discord scrollback, ModDB and archive.org, with no canonical index. This is
-the index. One data file per release; the pages below are generated from them.
+Check the **engine** and **Portal of Praevus** requirements before you
+[install a map or mod](/play/installing-mods/). To [verify a download](/files/#checksums),
+use the checksum for the whole archive, even if you only need one map inside it.
 
-Corrections are welcome and expected — if your release is here and something is wrong,
-[send a fix](/contribute/).
+[Submit a release or correct an entry](/contribute/).

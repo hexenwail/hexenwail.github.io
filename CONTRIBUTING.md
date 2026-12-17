@@ -63,6 +63,11 @@ to its `id` under `/files/`. Use a direct file URL for `primary`, an integer
 `bytes` and a hex `sha256`. Include a distinct source or fallback. Mark an
 additional link `file: true` only for a byte-identical download. The weekly
 check fetches those files too. Leave that field out for a landing page.
+The [checksum list](https://hexenwail.github.io/files/sha256sums.txt) uses
+the final part of the URL unless you set `filename:`. For an attachment or
+a URL ending in `/download`, give the actual filename, not a path. Direct
+map downloads are included too. Two entries with the same filename must
+refer to identical bytes.
 
 For `data/community.yaml`, record `verified:` on the day you checked the
 destination, not the day you edited the file. Review at least quarterly:

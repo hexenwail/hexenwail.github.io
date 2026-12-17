@@ -47,7 +47,7 @@
   {{- else if and .IsSection (eq $section "files") -}}
     {{- /* Match every term against one package, not the combined catalogue. */ -}}
     {{- range hugo.Data.files.entries -}}
-      {{- $filename := .filename | default (path.Base (urls.Parse .primary).Path) -}}
+      {{- $filename := partial "download-filename.html" . -}}
       {{- $docs = $docs | append (dict
             "t" (printf "%s %s" .name .version)
             "u" (printf "%s#%s" $url .id)

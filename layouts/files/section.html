@@ -1,4 +1,6 @@
 {{ define "main" }}
+{{ $sums := resources.FromString "files/sha256sums.txt" (partial "download-sums.html" .) }}
+{{ $sums.Publish }}
 <div class="wrap">
   {{ partial "breadcrumb.html" . }}
   <header class="doc-head">
@@ -6,13 +8,13 @@
     {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
   </header>
 
-  <div class="prose">{{ .Content }}</div>
-
   <nav class="filters" aria-label="Download categories">
     {{ range hugo.Data.files.categories }}
       <a class="chip" href="#{{ .id }}">{{ .name }}</a>
     {{ end }}
   </nav>
+  <div class="prose">{{ .Content }}</div>
+
   {{ $entries := hugo.Data.files.entries }}
   {{ range hugo.Data.files.categories }}
     {{ $cat := . }}
@@ -20,7 +22,7 @@
       <h2 class="sec-head" id="{{ $cat.id }}">{{ $cat.name }}</h2>
       <p class="muted">{{ $cat.blurb }}</p>
       {{ range where $entries "category" $cat.id }}
-        {{ $filename := .filename | default (path.Base (urls.Parse .primary).Path) }}
+        {{ $filename := partial "download-filename.html" . }}
         <div class="file-row" id="{{ .id }}">
           <div class="file-main">
             <h3>{{ .name }} <span class="muted small">{{ .version }}</span>
@@ -36,6 +38,9 @@
           <div class="file-links">
             <a class="btn btn-small" href="{{ .primary }}" aria-label="Download {{ $filename }}">Download</a>
             <ul class="bare tight small">
+              {{ with .guide }}
+                <li><a href="{{ . | relURL }}">Installation guide</a></li>
+              {{ end }}
               {{ range .mirrors }}
                 <li><a href="{{ .url }}"{{ if .file }} download{{ end }}>{{ .label }}</a></li>
               {{ end }}
