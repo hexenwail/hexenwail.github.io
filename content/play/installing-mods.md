@@ -4,7 +4,7 @@ description: "Install a map or mod without replacing game files, find your saves
 weight: 50
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Map packs: Hexenwail 0.8.1.3 Linux ZIP with retail Hexen II. Weapon mods: 0.8.1.8 on Linux, retail Blackmarsh with and without a nested mod folder. Import: 0.8.1.4 Linux ZIP with Portal of Praevus and a generated two-map version 5 save, not an original jsHexen2 session."
+verifiedAgainst: "Hexenwail on Linux. Single maps: 0.8.1.8, Levels menu and separate user directory with retail Hexen II and Portal of Praevus. Map packs: 0.8.1.3 Linux ZIP with retail Hexen II. Weapon mods: 0.8.1.8, retail Blackmarsh with and without a nested mod folder. Import: 0.8.1.4 Linux ZIP with Portal of Praevus and a generated two-map version 5 save, not an original jsHexen2 session."
 ---
 
 Start with a working [retail installation](/play/engines/#where-the-files-go).
@@ -17,7 +17,7 @@ in `data1`.**
 [Privateer's Hold](/maps/privateers-hold/) contains two files with the same
 name but different extensions. Copy `PrivateersHold.bsp` to `data1/maps/`
 (create `maps` if needed). The `.map` is the editor source. Start Hexen II,
-open the console with the key below Esc and type:
+save any game in progress, open the console with the key below Esc and type:
 
 ```
 map PrivateersHold
@@ -25,7 +25,29 @@ map PrivateersHold
 
 Leave off `.bsp`. If another map includes a matching `.lit` file, keep it
 beside the BSP. Maps made for a specific mod go in **that mod's** `maps/`
-folder instead. To browse the active game's maps, use `menu_maps`.
+folder instead.
+
+### Find an installed map {#find-map}
+
+On Linux, if you can't write to the game installation, use the
+[directory shown by `userdir is:`](#where-your-saves-go). Create
+`data1/maps/` or `portals/maps/` **under that directory**. You don't
+need a second copy of the retail PAKs.
+
+1. For [The Temple of Chaos](/maps/temple-of-chaos/#install-and-play),
+   put `temchaos.bsp` in `data1/maps/`. Enter `maplist temch` in the
+   console. Look for `temchaos`, **not** the title on the download page.
+2. Enter `menu_maps` to open **Levels**. Type `temch` to narrow the list.
+   Press **Enter** on `temchaos`, then choose a difficulty to start.
+3. **No maps found?** Enter `path`. Is the folder containing `maps/`
+   listed? [Buried Spire](/maps/buried-spire/#install-and-play) goes in
+   `portals/maps/`. With `-noportals`, `maplist buried` won't see it.
+   Restart with `-portals` and try again.
+
+On Linux with Hexenwail 0.8.1.8, an uppercase `.BSP` can load by name
+but be missing from the list. For [Ominous Inaugural](/maps/ominous-inaugural/#install-and-play),
+rename `MARTIMH1.BSP` to `martimh1.bsp` and use the deathmatch instructions
+instead of starting a solo game.
 
 ## A pack or mod
 
