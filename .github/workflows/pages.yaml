@@ -75,6 +75,29 @@ jobs:
           path: public
           retention-days: 90
 
+      # Restore the uploaded tree, not the local tar left by the upload action.
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: snapshot
+
+      - name: Restore and compare the Pages snapshot
+        shell: bash
+        run: |
+          mkdir restored
+          tar -xf snapshot/artifact.tar -C restored
+          diff -qr public restored
+          python3 scripts/check-feeds.py --public restored
+          {
+            echo '### Restored Pages snapshot'
+            echo "Run $GITHUB_RUN_ID · source \`$GITHUB_SHA\` · identical to the checked build"
+            echo
+            echo 'SHA-256 of the uncompressed archive:'
+            echo '```'
+            (cd snapshot && sha256sum artifact.tar)
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
