@@ -63,6 +63,9 @@ to its `id` under `/files/`. Use a direct file URL for `primary`, an integer
 `bytes` and a hex `sha256`. Include a distinct source or fallback. Mark an
 additional link `file: true` only for a byte-identical download. The weekly
 check fetches those files too. Leave that field out for a landing page.
+In both the catalogue and map pages, labels starting with `Mirror:` or
+`Alternate:` promise a matching file. `make check` rejects either label
+without `file: true`. Use a descriptive label like `Release notes` for a page.
 The [checksum list](https://hexenwail.github.io/files/sha256sums.txt) uses
 the final part of the URL unless you set `filename:`. For an attachment or
 a URL ending in `/download`, give the actual filename, not a path. Direct
