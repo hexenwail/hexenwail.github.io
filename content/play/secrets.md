@@ -1,10 +1,10 @@
 ---
-title: "Blackmarsh, Mazaera and Thysis secrets"
-description: "Open Blackmarsh's rider mural, raid the castle treasury, explore Mazaera's sarcophagi and find two artifacts beside the Canopic Jar in Thysis."
+title: "Blackmarsh, Mazaera, Thysis and Septimus secrets"
+description: "Open Blackmarsh's rider mural, raid the castle treasury, check Mazaera's sarcophagi and Thysis's vases, and find the Force Cube behind Athena in Septimus."
 weight: 80
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Castle, Mazaera and Thysis: Hexenwail 0.8.1.6 on Linux, retail single-player using setpos for alignment. Castle and Thysis: Paladin on skill 1. Tomb: Crusader on 0, Paladin and Assassin on 1, Necromancer on 2. Used notarget in the Tomb and Thysis to avoid combat."
+verifiedAgainst: "Opening maps: Hexenwail 0.8.1.3, retail single-player pickup checks using setpos on Linux, and matching November 1997 demo map entities. Castle, Mazaera and Thysis: Hexenwail 0.8.1.6 on Linux, retail single-player using setpos for alignment. Castle and Thysis: Paladin on skill 1. Tomb: Crusader on 0, Paladin and Assassin on 1, Necromancer on 2. Used notarget in the Tomb and Thysis to avoid combat. Septimus: Hexenwail 0.8.1.8 on Linux, retail single-player, Paladin on skill 1. Checked the cracked step, Force Cube and button using setpos, god and notarget. Checked the imps without notarget."
 ---
 
 **Why does the counter say 0/0?** Hexen II left Quake’s
@@ -13,7 +13,8 @@ You can uncover a passage without changing that number. Look for the
 pickup message or the moving wall instead.
 
 The first three maps are in the demo. You'll need the full game for
-[the castle](#castle-pickups), [Mazaera](#mazaera) and [Thysis](#thysis).
+[the castle](#castle-pickups), [Mazaera](#mazaera), [Thysis](#thysis) and
+[Septimus](#septimus).
 For the route between the opening maps, use the
 [castle walkthrough](/play/walkthroughs/#blackmarsh-getting-into-the-castle).
 Type `skill` in the console to check your difficulty without changing it.
@@ -140,3 +141,17 @@ From the jar, walk along the ledge with the wall on your left. Smash the
 **orange vase with two handles** for a **Glyph of the Ancients**. Keep
 going to the **pale vase with blue stripes** for a **Force Cube**. You
 can punch through both as you walk over the drops.
+
+## Septimus: behind Athena {#septimus}
+
+In the Gardens of Athena (`romeric2`), take the
+[Gold Bar](/play/walkthroughs/#gold-bar) first. Attacking here wakes the imps.
+
+1. Turn away from Athena and walk past the body to the stairs under the
+   portrait. Look down at the **left half of the first step**. Crouch at
+   the top and punch the cracked stone to uncover a floor button.
+2. Step on the button, then jump out toward Athena. The wall behind her
+   slowly sinks. Jump onto the altar and hug the **right wall** to get
+   past her sword.
+3. Turn left behind the statue for a **Force Cube**. Walk into the button
+   on the back wall for **A reward awaits in the Temple of Mars**.
