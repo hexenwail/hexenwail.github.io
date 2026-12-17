@@ -315,7 +315,6 @@ entries:
     essential: true
     desc: >
       Extract the ZIP and select Hexen 2 in the editor's game preferences.
-      macOS builds are on the release page.
     sha256: "dd2c5491851275a805110ce465eee3deb45be98e80b00e7b21bb6d250de57fe6"
     primary: "https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.2/TrenchBroom-Win64-AMD64-v2026.2-Release.zip"
     mirrors:
@@ -340,6 +339,42 @@ entries:
     mirrors:
       - {file: true, label: "Mirror: Internet Archive (Linux)", url: "https://archive.org/download/trench-broom-2026.2/TrenchBroom-Linux-x86_64-v2026.2-Release.zip"}
       - {label: "GitHub release page", url: "https://github.com/TrenchBroom/TrenchBroom/releases/tag/v2026.2"}
+  - id: trenchbroom-mac-arm64
+    guide: "modding/getting-set-up/#what-you-need"
+    category: tools
+    name: TrenchBroom — macOS Apple silicon
+    version: "2026.2"
+    author: kduske et al.
+    date: "2026-08-21"
+    bytes: 49310673
+    license: GPL-3.0
+    essential: false
+    desc: >
+      Native arm64 editor for macOS 13 or later. TrenchBroom.app includes
+      the Hexen 2 game configuration, palette and Hexen2.fgd.
+    sha256: "4a5cf1404cee5eeaf658d6ba47aebc00e4ef4df8e12dc32ed7777507c74bdb5f"
+    primary: "https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.2/TrenchBroom-macOS-arm64-v2026.2-Release.zip"
+    mirrors:
+      - {file: true, label: "Mirror: Internet Archive (arm64)", url: "https://archive.org/download/trench-broom-2026.2/TrenchBroom-macOS-arm64-v2026.2-Release.zip"}
+      - &tb_mac_release {label: "System requirements and release notes", url: "https://github.com/TrenchBroom/TrenchBroom/releases/tag/v2026.2"}
+  - id: trenchbroom-mac-intel
+    guide: "modding/getting-set-up/#what-you-need"
+    category: tools
+    name: TrenchBroom — macOS Intel
+    version: "2026.2"
+    author: kduske et al.
+    date: "2026-08-21"
+    bytes: 50541366
+    license: GPL-3.0
+    essential: false
+    desc: >
+      Native x86-64 editor for macOS 13 or later. TrenchBroom.app includes
+      the Hexen 2 game configuration, palette and Hexen2.fgd.
+    sha256: "a5b22f9c19d20a75acbb16c244b1b57411b3d96c4ae860ee8ed5f1c776109d9e"
+    primary: "https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.2/TrenchBroom-macOS-x86_64-v2026.2-Release.zip"
+    mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Intel)", url: "https://archive.org/download/trench-broom-2026.2/TrenchBroom-macOS-x86_64-v2026.2-Release.zip"}
+      - *tb_mac_release
   - id: ericw-tools
     category: tools
     name: ericw-tools — Windows x86-64
@@ -351,7 +386,7 @@ entries:
     essential: true
     desc: >
       Map compilers for BSP geometry, visibility and lighting. Keep the DLLs
-      beside the executables. macOS builds are on the release page.
+      beside the executables.
     sha256: "4e5ea11be2194a1c4acac6d6da9d5b5b9f65324fda2d67efa0731d1fd8e0745f"
     primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-win64.zip"
     mirrors: &ericw_sources
@@ -370,6 +405,22 @@ entries:
       the bundled Embree and TBB shared libraries beside the executables.
     sha256: "166109ab47657d291142992070bcb661e3029708916e152c690473dfb0f74f15"
     primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-Linux.zip"
+    mirrors: *ericw_sources
+  - id: ericw-tools-mac
+    guide: "modding/getting-set-up/#compiling"
+    category: tools
+    name: ericw-tools — macOS Intel
+    version: "2.0.0-alpha11"
+    author: Eric Wasylishen et al.
+    date: "2026-06-05"
+    bytes: 49309994
+    license: GPL-3.0-or-later (Embree build)
+    essential: false
+    desc: >
+      The Darwin ZIP contains Intel-only qbsp, vis and light, even if you
+      use the Apple silicon editor. Keep the .dylib files beside the tools.
+    sha256: "bc5b66fb00234e3697373f38d65130fd0d14fc9eaa549277f6c93eabd4504531"
+    primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-Darwin.zip"
     mirrors: *ericw_sources
   - id: jshexen2-hcc
     category: tools

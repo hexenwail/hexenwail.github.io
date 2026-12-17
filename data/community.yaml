@@ -99,14 +99,17 @@ projects:
     builds:
       trenchbroom: Windows
       trenchbroom-linux: Linux
+      trenchbroom-mac-arm64: Mac (Apple silicon)
+      trenchbroom-mac-intel: Mac (Intel)
     desc: "Level editor with a Hexen II game configuration."
-    commit: "2026-12-16"
+    commit: "2026-12-17"
     url: "https://github.com/TrenchBroom/TrenchBroom"
     verified: "2026-12-17"
   - name: ericw-tools
     builds:
       ericw-tools: Windows
       ericw-tools-linux: Linux
+      ericw-tools-mac: Mac (Intel)
     desc: "Compile the map, calculate visibility and bake lighting with qbsp, vis and light."
     commit: "2026-09-12"
     url: "https://github.com/ericwa/ericw-tools"
