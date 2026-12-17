@@ -2,9 +2,21 @@ name: trigger_counter
 category: trigger
 summary: Waits for several inputs before firing a target, optionally in a particular order.
 body: |
-  The counter counts events, not distinct senders. It takes input by name, not by touch. In the example, make two separate button brushes that stay down so one button cannot solve the puzzle by itself. Give the counter its own brush and the door a fourth.
+  The counter counts events, not distinct senders. It takes input by name, not by touch. In the two-button example below, make separate button brushes that stay down so one button cannot solve the puzzle by itself. Give the counter its own brush and the door a fourth.
 
   For an **ordered** puzzle, set `count` to **one less** than the number of inputs. Give the counter and its buttons the same `netname`, and each button an `aflag` starting at 1. A wrong press marks the attempt as failed, but the buttons reset only after the full sequence. In `egypt5.bsp` three buttons feed a counter with `count` 2. See [Inky's illustrated example](http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/mapping-tricks-chaining2.html#triggercounter).
+
+  ## Set a three-button combination
+
+  Save [three.map](/modding/getting-set-up/three.map) beside [room.wad](/modding/getting-set-up/room.wad).
+  [Compile it](/modding/getting-set-up/#compiling) with `three` instead of `mymap`.
+  Copy `three.bsp` to `data1/maps/` and run `map three` in base Hexen II.
+
+  1. Walk into the three bright buttons **from left to right**. Back away after each press. Only the third gives the verdict: **Nothing seemed to happen**. The door stays shut. Wait for all three buttons to slide back out.
+  2. Without reloading, press them **from shortest to tallest** (right, left, middle). **Sequence completed!** The door on the right lifts. Walk through and collect the Tome of Power.
+  3. In TrenchBroom, select the `trigger_counter` brush above the middle button. Leave `spawnflags` at `2` (ordered) and `count` at `2` (three presses). Add `mangle` with the value `3 2 1` to read the buttons' `aflag` values in reverse. Rebuild, replace the BSP and reload. Now only **tallest to shortest** works.
+
+  Checked 2026-12-17 with ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.6 on Linux.
 keys:
 - key: targetname
   type: string

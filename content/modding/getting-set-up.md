@@ -215,6 +215,7 @@ Replace `mymap` with the filename stem in the [compile commands](#compiling).
 | --- | --- |
 | [ladders.map](/modding/getting-set-up/ladders.map) | [Repair a missing clip step](#ladders) without changing the visible ladder. |
 | [hinge.map](/modding/getting-set-up/hinge.map) | [Rehang a swinging door](#hinge) with an `origin` brush and `REVERSE`. |
+| [three.map](/modding/getting-set-up/three.map) | [Set a three-button combination](/reference/trigger_counter/#set-a-three-button-combination). Try a wrong order, then reverse the solution with `mangle`. |
 | [hubgate.map](/modding/hubs-and-puzzle-pieces/hubgate.map), [hubbones.map](/modding/hubs-and-puzzle-pieces/hubbones.map) | [Two-map hub](/modding/hubs-and-puzzle-pieces/): carry the Bones of Loric back to a locked door. Compile both and start in `hubgate`. |
 | [focus.map](/modding/camera/focus.map) | [Camera](/reference/camera_remote/) aimed at `target_null`, spotlight at `info_null` |
 | [ambush.map](/modding/spider-ambush/ambush.map) | What wakes the [wall spider](/reference/monster_spider_yellow_small/)? [Find the trigger with MapSearch](#mapsearch). |
