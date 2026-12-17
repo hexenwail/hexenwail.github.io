@@ -3,7 +3,8 @@ title: "Troubleshooting"
 description: "Fix startup errors, missing game files, sound, display and mouse problems in Hexenwail."
 weight: 60
 updated: "2026-12-17"
-verified: "2026-12-11"
+verified: "2026-12-17"
+verifiedAgainst: "Window recovery: Hexenwail 0.8.1.3 Linux ZIP with the free demo"
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -115,14 +116,41 @@ which needs only WebGL2, or an engine with an older renderer such as uHexen2.
 
 ## Black screen, or the wrong monitor mode
 
-A fullscreen mode the display does not accept. Start in a window and pick a mode from
-**Options → Display** once the game is running:
+If you just tested a [new window size](/play/configuration/#try-a-size-with-a-five-second-countdown)
+with `vid_test`, leave the keyboard alone. The confirmation prompt times
+out five seconds **after** the video restart, then restores the previous
+size. **APPLY CHANGES** in the menu has no such timer.
 
-```sh
-hexenwail -window
+If the screen stays black, close the game and restart it in a small window.
+Use the command for your **0.8.1.3 ZIP**:
+
+**Windows:** Open the folder containing `hexenwail.exe` in File Explorer.
+Type `cmd` in the address bar, press **Enter**, then run:
+
+```bat
+hexenwail.exe -window -width 800 -height 600
 ```
 
-or, in the console, `vid_fullscreen 0`.
+**Linux:** Open a terminal in the unpack folder containing `linux-x86_64`
+and your `data1` folder. Run:
+
+```sh
+./linux-x86_64/bin/hexenwail -window -width 800 -height 600
+```
+
+These options override the saved startup mode and size. `-window` alone
+keeps the saved size. Remove `-fullscreen`, `-f` and `-borderless` from
+any shortcut you use for recovery: they take precedence over `-window`
+regardless of order.
+
+**Wrong monitor?** Move the window to the screen you want using your
+desktop's window controls. There's no monitor selector in **Options →
+Display**. Try switching directly from *Windowed* to *Borderless* there
+to fill that screen without changing its resolution.
+
+Once you have a working picture, [choose a mode and apply it](/play/configuration/#video),
+quit normally and launch again without the recovery options. If the game
+reports an OpenGL error instead, changing the window size won't fix the driver.
 
 ## The mouse feels wrong
 

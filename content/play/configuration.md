@@ -1,13 +1,14 @@
 ---
 title: "First-run configuration"
-description: "Resolution, FOV, mouse, and the audio setup that everyone gets stuck on."
+description: "Set up music, change resolution with a timed fallback, adjust brightness and frame rate, and switch to WASD and mouse look."
 weight: 30
 updated: "2026-12-17"
-verified: "2026-12-11"
+verified: "2026-12-17"
+verifiedAgainst: "Video settings: Hexenwail 0.8.1.3 Linux ZIP with the free demo"
 ---
 
-Everything here is in the menus. The console commands are given too, for a config file or
-for when a menu is not where you expect it. Open the console with the `~` key.
+Start with the menus. To try a console command, open a level, press the
+key below **Esc**, type the command and press **Enter**.
 
 The cvar names and defaults below are Hexenwail's, checked against its source. Other
 engines share most of them, not all.
@@ -61,33 +62,69 @@ music plays.
 
 ## Video
 
-**Options → Display** has a *Preset* row: pick one and every picture setting follows it.
-*Clean* is a sharp native-resolution look; the others go from lo-fi to everything on. The
-same menu sets *Window Mode*, *Resolution*, *VSync* and the *FPS Limit*, and **Display →
-Rendering** has *Render Scale*.
+For a full-screen picture at your desktop resolution, leave **Window Mode**
+on **Borderless**. That's the default in the Windows and Linux downloads of
+Hexenwail 0.8.1.3. If you can't see the menu, [start in a small window](/play/troubleshooting/#black-screen-or-the-wrong-monitor-mode).
+
+### Change the window or resolution
+
+1. Open **Options → Display**. Use **Up/Down** to select *Window Mode*
+   and **Left/Right** to change it.
+2. Choose **Windowed** for a movable window, **Borderless** to fill the
+   desktop, or **Fullscreen** for an exclusive display mode.
+3. For **Windowed** or **Fullscreen**, choose a size under *Resolution*.
+   If the monitor doesn't offer that exclusive mode, the game can fall
+   back to borderless. In **Borderless**, changing *Resolution* won't
+   shrink the desktop picture. To reduce the work for your graphics card,
+   lower *Render Scale* instead.
+4. If **APPLY CHANGES** appears at the bottom, select it and press **Enter**.
+   A new resolution or a switch into or out of exclusive fullscreen needs
+   this step. Switching directly between *Windowed* and *Borderless* normally
+   takes effect immediately.
+
+**There's no countdown after APPLY CHANGES.** To discard a pending selection,
+press **Esc** to leave Display before applying it. This doesn't undo changes
+you can already see.
+
+### Try a size with a five-second countdown
+
+From a working **Windowed** mode, try a different window size in the console,
+one line at a time:
 
 ```
-vid_width 2560
-vid_height 1440
-vid_fullscreen 1
-vid_vsync 1          // 0 off, 1 on, -1 adaptive
-host_maxfps 144      // default 72
-r_scale 1            // render scale; below 1 renders at lower resolution
+vid_width 1280
+vid_height 720
+vid_test
 ```
 
-**Field of view** is under **Options → Game**. The default is 90; the allowed range is 10 to
-170.
+At **Keep this video mode?**, press **Y** to keep the size or **N** to
+restore the old one. If you can't see the prompt, don't press anything.
+The five seconds start **after** the video restart, which can itself take
+a few seconds. Use this for a **size change only**: changing just the fullscreen setting
+can skip the prompt. `vid_restart` applies pending settings without asking.
 
-```
-fov 100
-```
+### Tune the picture and frame rate
 
-**Brightness** is the first row after *Preset* in **Options → Display**.
-
-```
-gamma 1              // lower is brighter
-contrast 1
-```
+- **Too dark?** In **Options → Display → Brightness**, press **Right**.
+  The number goes *down* as the picture gets brighter. The slider runs
+  from 1 to 0.3. The demo starts at `gamma 0.75`; try `gamma 0.7` for
+  one step brighter. **Contrast** is separate
+  (`contrast 1` by default, up to 2 on the slider).
+- **View too narrow?** Under **Options → Game → Field of View**, try
+  `fov 100` instead of the default 90. The slider covers 60–130°; the
+  console allows 10–170°. The game already widens the view on widescreens
+  (`fov_adapt 1`). Unlike brightness, `fov` isn't saved automatically.
+- **Blurry or slow?** Choose a *Preset* first, since it can change
+  **Display → Rendering → Render Scale**. Pick **Native** (`r_scale 1`,
+  the default) for a sharp picture. Try **75%** (`r_scale 0.75`) for
+  better performance without shrinking the menus. The lowest setting is 25%.
+- **Horizontal tearing?** In **Display**, switch **VSync** from *Off*
+  (default, `vid_vsync 0`) to *On* (`1`). *Adaptive* (`-1`) falls back
+  to *On* if the OpenGL driver doesn't support it.
+- **Stuck at 72 FPS?** Turn on **Display → Show FPS** (`showfps 1`),
+  then raise **FPS Limit** from 72 to match your display, for example
+  `host_maxfps 144`. The menu offers 24, 30, 60, 72, 90, 120, 144 and
+  *Unlimited* (`0`). Unlimited removes this cap, not VSync.
 
 ## Keyboard
 
