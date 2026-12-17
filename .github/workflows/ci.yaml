@@ -45,6 +45,7 @@ jobs:
       - name: Link and consistency check
         run: |
           python3 scripts/test_check_links.py
+          python3 scripts/test_entity_facts.py
           python3 scripts/check-links.py --public public --max-age 180
 
       # RSS, Atom and sitemap: well-formed, required elements, date formats,

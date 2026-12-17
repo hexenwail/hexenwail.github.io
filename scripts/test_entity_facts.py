@@ -83,6 +83,30 @@ class EntityFacts(unittest.TestCase):
         self.assertEqual([(r["map"], r["count"]) for r in want["ravenMaps"]],
                          [("b.bsp", 5), ("a.bsp", 3), ("c.bsp", 1)])
 
+    def test_variant_bits_keep_their_games_and_distinct_descriptions(self):
+        # Shared bit, renamed bit, and the same editor label on two bits.
+        for sub in ("portals", "hw"):
+            with open(os.path.join(self.tmp.name, "hc", sub, "a.hc"), "w") as f:
+                f.write(DOOR.replace("x DONT_LINK", "x inactive inactive"))
+        rec = {"name": "func_door", "spawnflags": [
+            {"bit": "2", "name": "inactive", "desc": "switch"},
+            {"bit": "3", "name": "inactive", "desc": "generic"}]}
+        self.assertEqual(self.run_tool([rec], "--write")[0], 0)
+        with open(self.data) as f:
+            written = yaml.safe_load(f)[0]
+        variants = ["Portal of Praevus", "HexenWorld"]
+        flags = written["spawnflags"]
+        self.assertEqual([(f["value"], f["name"], f.get("games"), f["desc"]) for f in flags], [
+            ("1", "START_OPEN", None, ""),
+            ("4", "DONT_LINK", ["Hexen II"], ""),
+            ("4", "inactive", variants, "switch"),
+            ("8", "inactive", variants, "generic")])
+        self.assertEqual(self.run_tool([written])[0], 0)
+        del flags[2]["games"]
+        rc, out = self.run_tool([written])
+        self.assertEqual(rc, 1)
+        self.assertIn("spawnflags", out)
+
     def test_wrong_flag_value_is_reported(self):
         rec = {"name": "func_door", "games": ["Hexen II", "Portal of Praevus"],
                "spawnflags": [{"value": "1", "name": "START_OPEN"}, {"value": "32", "name": "DONT_LINK"}],
