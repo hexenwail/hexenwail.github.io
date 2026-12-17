@@ -27,7 +27,7 @@ packs:
     guide: "maps/fortress-of-four-doors/#install-and-play"
     license: "Keep the unmodified readme; ask first for compilations or CDs"
   - map: ahumados-skull
-    guide: "play/installing-mods/#a-pack-or-mod"
+    guide: "maps/ahumados-skull/#install-and-play"
     license: "BSP sharing online allowed; no derivative levels; CD terms in readme"
   - map: dm-pak
     guide: "maps/dm-pak/#install-and-play"
