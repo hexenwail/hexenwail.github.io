@@ -4,7 +4,7 @@ description: "Install a map or mod without replacing game files, find your saves
 weight: 50
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Mods: Hexenwail 0.8.1.3 Linux ZIP with retail Hexen II. Import: 0.8.1.4 Linux ZIP with Portal of Praevus and a generated two-map version 5 save, not an original jsHexen2 session."
+verifiedAgainst: "Map packs: Hexenwail 0.8.1.3 Linux ZIP with retail Hexen II. Weapon mods: 0.8.1.8 on Linux, retail Blackmarsh with and without a nested mod folder. Import: 0.8.1.4 Linux ZIP with Portal of Praevus and a generated two-map version 5 save, not an original jsHexen2 session."
 ---
 
 Start with a working [retail installation](/play/engines/#where-the-files-go).
@@ -100,6 +100,26 @@ underneath the mod if installed.
 
 The free demo refuses `-game` with “You must have the full version of
 Hexen II to play modified games”. Moving the folder won't fix that.
+
+### The mod is active but the weapon hasn't changed {#weapon-mods}
+
+`game` tells you the selected **folder**, not which `progs.dat` the
+engine loaded. For example, [Deadly Sheep](/maps/deadly-sheep/#fire-sheep-at-the-angel-in-blackmarsh)
+can report `Current game directory: spike` while the Assassin still fires
+ordinary bolts.
+
+Start Blackmarsh with `-noportals -game spike +map demo1`. Check the last
+[`Gamecode:` line in the log](/play/troubleshooting/#gamecode):
+
+- `data1/PROGS.DAT` and `Raven 1.11` mean the original game is running.
+  Quit and check for `spike/spike/PROGS.DAT`. Move the contents of the
+  inner folder up one level, **not** into `data1`.
+- `spike/PROGS.DAT` and `Third-party` mean the mod loaded. The uppercase
+  filename from the ZIP works on Linux too. Now check the class and weapon.
+
+For [Super Gauntlets](/maps/super-gauntlets/#punch-a-tree-in-blackmarsh),
+look for `superg/PROGS.DAT` instead. Select the Paladin and land a punch
+with blue mana in reserve. A swing at empty air won't spend any.
 
 ## Where your saves go
 

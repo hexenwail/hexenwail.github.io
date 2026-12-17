@@ -43,6 +43,14 @@ from_maps:
     category: mods
     guide: cast-lightning-in-blackmarsh
     license: "No redistribution terms in lightng.txt"
+  - map: super-gauntlets
+    category: mods
+    guide: punch-a-tree-in-blackmarsh
+    license: "Include README.TXT unchanged; get prior approval for CD or DVD collections"
+  - map: deadly-sheep
+    category: mods
+    guide: fire-sheep-at-the-angel-in-blackmarsh
+    license: "Electronic sharing with all files and unchanged SPIKE.TXT; no reuse in other mods"
   - map: rival-kingdoms
     category: mods
     guide: install-and-join
