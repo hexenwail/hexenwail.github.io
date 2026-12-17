@@ -4,7 +4,7 @@ description: "Fix startup errors, missing game files, sound, display and mouse p
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -217,18 +217,33 @@ checking them for private information. Don't upload the whole trace.
 
 ## A crash, or something that looks wrong
 
-Report it on the [engine's bug tracker](https://github.com/hexenwail/hexenwail/issues)
-or the [Discord](/community/), with:
+**Copy the [startup log](#startup-log) before restarting.** Check whether
+it still happens on the [latest release](https://github.com/hexenwail/hexenwail/releases/latest), then
+[search existing reports](https://github.com/hexenwail/hexenwail/issues?q=is%3Aissue)
+for the error or map name. Add details to a matching report rather than
+opening a second one.
 
-- the engine and its version: type `version` in the console;
-- the map: its name is shown when it loads;
-- what you did just before it happened.
+For a new report, choose the form that fits:
+
+- [Crash, freeze or failure to start](https://github.com/hexenwail/hexenwail/issues/new?template=02_crash_report.yml):
+  include the last lines of the log and the last version that worked, if known.
+- [Mod or map compatibility](https://github.com/hexenwail/hexenwail/issues/new?template=03_mod_compatibility.yml):
+  give the mod version, how you launched it, where to stand and what to
+  trigger. Say which other engine runs it correctly.
+- [Bug report](https://github.com/hexenwail/hexenwail/issues/new?template=01_bug_report.yml)
+  for graphics, sound, controls or gameplay: describe what you expected,
+  what happened and how often.
+
+Include the Hexenwail version (type `version` in the console or look for
+`Hexenwail` just below `Command line:` in `qconsole.log`), operating system and steps to reproduce.
+Not sure it's a bug? Ask in the [Hexen II Discord](/community/#hexen-ii-discord).
 
 ### Where is the startup log? {#startup-log}
 
-Hexenwail 0.8.1.4 writes `qconsole.log` automatically in the
-[parent directory for saves](/play/installing-mods/#where-your-saves-go),
-not inside a save slot. **Copy it before launching again**: the next run
+Look for `qconsole.log` in the [parent directory for saves](/play/installing-mods/#where-your-saves-go),
+not inside a save slot. On Linux, if you started with `-userdir`, look in
+that directory instead. **Copy it before launching again**: the next run
 replaces it. If the game is still running, `condump` saves the current
-console text separately. Share only the relevant lines. Remove private
-paths, addresses, command-line arguments and typed text first.
+console text separately. **Reports are public.** Remove private paths,
+addresses, passwords, private launch arguments and typed text from the
+copy you share. Don't attach the game data.
