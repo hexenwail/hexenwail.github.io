@@ -90,6 +90,12 @@ minimum engine version in `engine` if one is required. Replace today's date
 in `released` with the original release date, not the archive upload date.
 A year alone is fine if that is all you can verify. Omit `version` if unknown.
 
+List each supported [play mode](/maps/#by-mode) in `modes`, for example
+`["Single-player", "Co-op"]`. Leave `classes: []` for the four original
+classes. Otherwise list every [class](/maps/#by-class) the release supports,
+including any extra ones. For a change to just the Assassin’s crossbow,
+use `classes: ["Assassin"]`.
+
 Set `download.primary` to the download URL. If it opens a web page instead
 of downloading a file, put `file: false` under `download`. For a direct
 file, [measure the archive](#archive) before submitting it.

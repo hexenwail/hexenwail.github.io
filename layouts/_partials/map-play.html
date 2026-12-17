@@ -1,0 +1,13 @@
+{{- /* An empty class list means the four base classes, never expansion or mod classes. */ -}}
+{{- $classes := .Params.classes -}}
+{{- $modes := .Params.modes -}}
+{{- if and (isset .Params "classes") (not (reflect.IsSlice $classes)) -}}
+  {{- errorf "%s: classes must be a list, e.g. [\"Assassin\"] or []" .File.Path -}}
+{{- end -}}
+{{- if or (not $modes) (not (reflect.IsSlice $modes)) -}}
+  {{- errorf "%s: modes must list at least one play mode" .File.Path -}}
+{{- end -}}
+{{- if not $classes -}}
+  {{- $classes = slice "Paladin" "Crusader" "Necromancer" "Assassin" -}}
+{{- end -}}
+{{- return (dict "classes" (uniq $classes) "modes" (uniq $modes)) -}}

@@ -325,7 +325,7 @@ pre code { background: none; padding: 0; }
   display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr) auto;
   padding: .9rem 0; border-bottom: 1px solid var(--rule); align-items: start;
 }
-.file-row:target, .directory-entry:target { background: var(--bg-2); box-shadow: -.25rem 0 var(--gold); }
+.file-row:target, .directory-entry:target, .listing li:target { background: var(--bg-2); box-shadow: -.25rem 0 var(--gold); }
 .file-row h3 { margin: 0 0 .2rem; font-size: 1.1rem; }
 .file-main p { margin: .2rem 0; }
 .file-links { text-align: right; }

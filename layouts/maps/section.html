@@ -13,6 +13,8 @@
   {{ $all := sort .RegularPages "Params.released" "desc" }}
   {{ $authors := newScratch }}
   {{ $types := newScratch }}
+  {{ $classes := newScratch }}
+  {{ $modes := newScratch }}
   {{ $engines := newScratch }}
   {{ $vanilla := newScratch }}
   {{ $praevus := newScratch }}
@@ -23,6 +25,9 @@
       {{ range uniq .Params.authors }}{{ $authors.Add . $entry }}{{ end }}
     {{ end }}
     {{ $types.Add .Params.releaseType $entry }}
+    {{ $play := partialCached "map-play.html" . .Path }}
+    {{ range $play.classes }}{{ $classes.Add . $entry }}{{ end }}
+    {{ range $play.modes }}{{ $modes.Add . $entry }}{{ end }}
     {{ $engines.Add .Params.engine $entry }}
     {{ $vanilla.Add (cond .Params.vanilla "Vanilla-compatible" "Not vanilla-compatible") $entry }}
     {{ $praevus.Add (cond .Params.needsPraevus "Required" "Not required") $entry }}
@@ -32,6 +37,8 @@
   {{ $views := slice
     (dict "id" "by-author" "title" "By author" "groups" $authors.Values)
     (dict "id" "by-type" "title" "By release type" "groups" $types.Values)
+    (dict "id" "by-class" "title" "By class" "groups" $classes.Values "jump" true)
+    (dict "id" "by-mode" "title" "By play mode" "groups" $modes.Values "jump" true)
     (dict "id" "by-engine" "title" "By engine requirement" "groups" $engines.Values)
     (dict "id" "by-vanilla" "title" "Vanilla compatibility" "groups" $vanilla.Values)
     (dict "id" "by-praevus" "title" "Portal of Praevus" "groups" $praevus.Values)
@@ -63,7 +70,7 @@
           <td>
             {{ .Params.engine }}<br>
             Portal of Praevus {{ if not .Params.needsPraevus }}not {{ end }}required<br>
-            <span class="muted small">Classes: {{ if .Params.classes }}{{ delimit .Params.classes ", " }}{{ else }}all{{ end }}</span>
+            <span class="muted small">Classes: {{ if .Params.classes }}{{ delimit (partialCached "map-play.html" . .Path).classes ", " }}{{ else }}all four original classes{{ end }}</span>
           </td>
         </tr>
       {{ end }}
@@ -74,6 +81,13 @@
   {{ range $view := $views }}
     {{ with .groups }}
       <h2 class="sec-head" id="{{ $view.id }}">{{ $view.title }}</h2>
+      {{ if $view.jump }}
+        <nav class="filters" aria-labelledby="{{ $view.id }}">
+          {{ range $label, $_ := . }}
+            <a class="chip" href="#{{ $view.id }}-{{ $label | anchorize }}">{{ $label }}</a>
+          {{ end }}
+        </nav>
+      {{ end }}
       <ul class="listing">
         {{ range $label, $releases := . }}
           <li id="{{ $view.id }}-{{ $label | anchorize }}">

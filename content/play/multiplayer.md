@@ -19,6 +19,8 @@ players of the other.
 
 The table and menus refer to Hexenwail. Using the client listed in the
 [server directory](/community/servers/)? See [Hammer of Thyrion](#hammer-of-thyrion).
+Choosing what to play? [Browse releases by mode](/maps/#by-mode), from
+[co-op](/maps/#by-mode-co-op) to [capture the flag](/maps/#by-mode-capture-the-flag).
 
 ## Hexen II multiplayer
 

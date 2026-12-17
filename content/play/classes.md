@@ -14,6 +14,7 @@ a cheap ranged attack as soon as you find your second weapon. Pick the
 *Portal of Praevus*, the **Demoness** can shoot from the start.
 
 These are the campaign rules in Hexenwail 0.8.1.3, not HexenWorld.
+For community releases, [find maps and mods by class](/maps/#by-class).
 
 ## Paladin
 
