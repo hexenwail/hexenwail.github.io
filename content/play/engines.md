@@ -14,14 +14,14 @@ the original game data, but they don't all speak the same multiplayer protocol.
 |---|---|---|
 | [**Hexenwail**](https://github.com/hexenwail/hexenwail) | modern PCs and the Steam Deck: OpenGL 4.3, gamepads, high resolutions | active |
 | [**uHexen2 / Hammer of Thyrion**](#hammer-of-thyrion) | the reference engine; separate HexenWorld client used for the [public server checks](/community/servers/) | last release 1.5.9, 2018 |
-| [**Shanjaq's uHexen2 fork**](https://github.com/shanjaq/uhexen2) | the classic community mods built and tested against it | final build `uhexen2-r6303` |
+| [**Shanjaq's uHexen2 fork**](#shanjaq) | mods that specifically call for this fork | archived Windows development build |
 | [**FTEQW**](#fteqw) | a multi-game engine for Hexen II and Portal of Praevus; [not network-compatible with other Hexen II engines](https://fte.triptohell.info/readme#hexen2) | active |
 | [Hexenwail in the browser](https://hexenwail.github.io/hexenwail/) | trying it without installing anything | active |
 
 ## Hammer of Thyrion {#hammer-of-thyrion}
 
-For **uHexen2 1.5.9**, extract the [Windows x86-64 ZIP](/files/#uhexen2)
-or [Linux x86-64 TGZ](/files/#uhexen2-linux) into a new folder. Inside
+For **uHexen2 1.5.9**, extract the [Windows x86-64 ZIP](/files/#uhexen2),
+[32-bit Windows ZIP](/files/#uhexen2-win32) or [Linux x86-64 TGZ](/files/#uhexen2-linux) into a new folder. Inside
 `hexen2-1.5.9`, put your [retail](/play/get-the-game/) `pak0.pak` and
 `pak1.pak` in `data1`. Keep the loose files supplied by the port. For an
 unpatched CD copy, run the included `h2patch` to update the paks to 1.11.
@@ -33,6 +33,20 @@ unpatched CD copy, run the included `h2patch` to update the paks to 1.11.
 
 For **HexenWorld**, [get the matching client](/play/multiplayer/#hammer-of-thyrion).
 The Windows and Linux base packages alone can't join those servers.
+
+### Shanjaq’s fork {#shanjaq}
+
+If a mod calls for **Shanjaq r6303**, the [archived Windows RAR](/files/#shanjaq)
+is a community upload. Its checksum identifies that copy, not who built it.
+The [source repository](https://github.com/shanjaq/uhexen2) has no release
+tag tying it to this archive.
+
+The `ShanjaqDevR6303` folder contains 64-bit `glh2.exe`, `h2.exe` and
+`h2ded.exe`, but no `data1` folder or HexenWorld client. `README-win.txt`
+describes the stock 1.5.9 packages. Keep the fork separate from a working
+installation. We checked the archive contents, not a Windows play session.
+For [joining HexenWorld](/play/multiplayer/#hammer-of-thyrion), use the
+matched Hammer of Thyrion packages instead.
 
 ## FTEQW
 

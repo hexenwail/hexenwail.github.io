@@ -65,16 +65,25 @@ projects:
     verified: "2026-12-17"
   - name: uHexen2
     builds:
-      uhexen2: Windows
+      uhexen2: Windows x86-64
+      uhexen2-win32: Windows 32-bit
       uhexen2-linux: Linux
       uhexen2-macos: Mac OS X
-      uhexen2-hw: HexenWorld for Windows
+      uhexen2-hw: HexenWorld for Windows x86-64
+      uhexen2-hw-win32: HexenWorld for Windows 32-bit
       uhexen2-hw-linux: HexenWorld for Linux
       uhexen2-utils: Windows tools
       uhexen2-utils-linux: Linux tools
     desc: "Hammer of Thyrion — the conservative reference port."
     commit: "2026-11-19"
     url: "https://github.com/sezero/uhexen2"
+    verified: "2026-12-17"
+  - name: Shanjaq’s uHexen2 fork
+    builds:
+      shanjaq: Archived Windows build
+    desc: "For mods that call for Shanjaq’s version. The archived r6303 binaries are a community upload, not a tagged GitHub release."
+    commit: "2021-12-06"
+    url: "https://github.com/shanjaq/uhexen2"
     verified: "2026-12-17"
   - name: FTEQW
     builds:
