@@ -4,7 +4,7 @@ description: "Recover missing saves and fix startup errors, missing game files, 
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II: save, load and restore into a fresh user directory. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II: save, load and restore into a fresh user directory, Bundled vs Pak on demo1, level change and save reload; jsHexen2 on demo1 with and without -portals. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -61,6 +61,33 @@ Restore the missing files from your retail installation, including `PROGS2.DAT`,
 `Hexen.rc` and `Strings.txt`. Keep existing saves and settings. For Portal of
 Praevus, restore the complete `portals` folder, not just `pak3.pak`. See the
 [folder layout](/play/engines/#where-the-files-go).
+
+### Why is the game running different gamecode? {#gamecode}
+
+In a single-player level, open **Options → Game**. **Gamecode from** is
+where you want the next new game to look. **Gamecode loaded** at the bottom
+shows what's running now. In [qconsole.log](#startup-log), find the last
+`Gamecode:` line. The path after `from` identifies the file; the name after
+`--` matches **Gamecode loaded**. The line needn't repeat on every map.
+
+**Compare with Raven's original Hexen II** (retail, no mod or expansion):
+
+1. [Save in an unused slot](#desktop-saves) and note the current settings.
+   Don't overwrite your campaign during the test.
+2. On **Gamecode from**, use the arrow keys to select **Pak** instead
+   of **Bundled**. On the tested install, **Pak** meant `sv_gamecode 0`
+   and the log pointed to `data1/PROGS.DAT`, not a pak.
+3. Return to play, open the console with `~` and enter `map demo1`.
+   This starts a **new game** in Blackmarsh. Check for **Raven 1.11**.
+   [Changing levels or reloading a save](https://github.com/hexenwail/hexenwail/blob/0.8.1.6/engine/hexen2/host_cmd.c#L366-L372)
+   in the running game didn't switch the code.
+4. Select **Bundled** again and repeat `map demo1`. Check for
+   `hexenwail-2026-12-17` (0.8.1.6 Linux ZIP) before reloading a bundled save.
+
+**Selected jsHexen2 but still see Hexenwail?** In `data1`, the log said
+`running the bundled Updated copy`. With Portal of Praevus installed,
+launching with `-portals` and the same selection gave `jsHexen2+ 1.0.0`
+even on `demo1`.
 
 ## Save, load or recover a missing game on desktop {#desktop-saves}
 
