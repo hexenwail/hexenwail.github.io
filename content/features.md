@@ -5,7 +5,7 @@ description: "What Hammer of Thyrion supports: games, platforms, video, sound, c
 # data/oldlinks.yaml, and its generated redirect page silently overwrites any
 # real page built at the same URL.
 url: "/engine-features/"
-updated: "2026-08-18"
+updated: "2026-12-17"
 ---
 
 ## Games
@@ -74,8 +74,9 @@ not need a writable install directory and several accounts can share one copy.
 
 ## Tools
 
-The HexenC compiler and the mapping utilities are maintained alongside the engine, as
-are the HexenWorld server tools: `hwmaster`, `hwmquery`, `hwrcon` and `hwterm`.
+Use the [Hexen II utilities](/download/#hexen-ii-utilities) to build maps
+and compile HexenC. The [HexenWorld utilities](/download/#hexenworld-utilities)
+manage server listings and remote consoles.
 
 ## And the rest
 

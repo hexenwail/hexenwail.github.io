@@ -96,6 +96,31 @@ The first command shows the name stored in the PAK. The second writes just
 `maplist.txt` in the current directory. Work in a folder where you won't
 overwrite a file you want to keep.
 
+## HexenWorld utilities
+
+To **join** or **host a match**, get the [client or game server](/play/multiplayer/#hexenworld)
+instead. These tools manage a directory of servers (`hwmaster`, `hwmquery`)
+or a server’s remote console (`hwrcon`, `hwterm`).
+
+Extract the [Linux TGZ](/files/#hw-utils-linux) or [Windows ZIP](/files/#hw-utils-win64).
+The Windows filename says **1.5.8**, but both unpack to `hexen2-1.5.9/hw_utils/`.
+Each program has a matching `.txt` manual there.
+
+### Is the master offline or just empty?
+
+On an **offline Linux machine**, open two terminals in `hw_utils/`.
+No game files are needed. The master listens on all interfaces, so
+disconnect from the network for this test.
+
+1. In the first terminal run `./hwmaster -port 26910`. Wait for
+   `HW master 1.2.7 initialized`.
+2. In the second run `./hwmquery 127.0.0.1:26910`. A reply ending in
+   `NONE` means the master answered but has no registered servers.
+3. Type `quit` in the first terminal. Repeat the query. Now you should
+   see `timeout waiting for reply`. On a network, check the address and
+   UDP port before assuming the master is down. Both tools default to
+   **26900** if you omit the port.
+
 ## Game data
 
 The all-inclusive, up-to-date data package is `gamedata-all-1.29b.tgz`. The HexenWorld
