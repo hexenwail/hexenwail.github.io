@@ -1,0 +1,192 @@
+name: obj_book_closed
+category: point
+summary: A closed book that can lie flat or stand on a shelf.
+body: |
+  The normal 16 × 16 × 10 box stays fixed even if you tilt the model. For a flat stack on a table at Z = 40, use the example’s two origins about one cover thickness apart. The collision boxes overlap, so treat the stack as one decoration rather than two separate shooting targets.
+
+  A button aimed at `clear_shelf` breaks both books. For upright books see `village1`, where one named `t98` has pitch and roll both set to 90. There is no opening animation: use `obj_book_open` to show the pages.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base of the collision box.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees around the vertical axis.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees, instead of angle. The box stays axis-aligned.
+- key: angles_x
+  type: float
+  default: '0'
+  desc: Pitch, for tilting the book on a sloping support.
+- key: angles_y
+  type: float
+  default: '0'
+  desc: Yaw component, equivalent to angle.
+- key: angles_z
+  type: float
+  default: '0'
+  desc: Roll. Use 90 to stand the book on its side.
+- key: health
+  type: float
+  default: '20'
+  desc: Hit points before breaking. Zero selects the default.
+- key: mass
+  type: float
+  default: '0'
+  desc: Base mass. Changing it does not make this fixed object pushable.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model and box multiplier, 0.01 to 2.5. An unspecified mass scales with the box.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Use fixed model brightness instead of local lighting when nonzero.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name from a switch or trigger to break the object immediately.
+- key: inactive
+  type: integer
+  default: '0'
+  desc: Set to 1 to ignore use until enabled by trigger_activate. Does not prevent damage.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire when the object breaks.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+related:
+- obj_book_open
+- plaque
+- func_button
+example: |
+  {
+  "classname" "obj_book_closed"
+  "origin" "96 64 40"
+  "angle" "90"
+  "targetname" "clear_shelf"
+  }
+  {
+  "classname" "obj_book_closed"
+  "origin" "96 64 45"
+  "angle" "75"
+  "targetname" "clear_shelf"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village1.bsp
+  count: 8
+- map: tower.bsp
+  count: 6
+- map: keep2.bsp
+  count: 3
+- map: village2.bsp
+  count: 2
+- map: demo2.bsp
+  count: 1

@@ -112,5 +112,5 @@ jobs:
       - name: Build
         run: hugo --gc --cleanDestinationDir
 
-      - name: Verify download checksums and sweep outbound links
-        run: python3 scripts/check-links.py --public public --max-age 180 --external
+      - name: Verify downloads and flag community entries due for quarterly review
+        run: python3 scripts/check-links.py --public public --max-age 90 --external

@@ -1,0 +1,73 @@
+name: weather_lightning_end
+category: point
+summary: Marks the destination of one or more lightning strikes.
+body: |
+  Use one named point, not several points sharing a name. The source takes the first match it finds. Several sources can aim at the same point: seven strikes in `meso8.bsp` target a single name.
+
+  The example brings two automatic bolts down onto one conductor every cycle. Keep the approach clear. The marker does not block movement or absorb damage, and the damage trace extends 15 units beyond it. Adjust the burst interval and duration on the starts, not here.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Destination of the visible stream. Leave the point in open air.
+- key: targetname
+  type: string
+  default: ''
+  desc: Required. Set the target of each weather_lightning_start to this name.
+related:
+- weather_lightning_start
+- weather_sunbeam_end
+- light_thunderstorm
+example: |
+  {
+  "classname" "weather_lightning_end"
+  "origin" "0 96 16"
+  "targetname" "conductor"
+  }
+  {
+  "classname" "weather_lightning_start"
+  "origin" "-96 96 160"
+  "target" "conductor"
+  "wait" "4"
+  "lifespan" "0.4"
+  }
+  {
+  "classname" "weather_lightning_start"
+  "origin" "96 96 160"
+  "target" "conductor"
+  "wait" "4"
+  "lifespan" "0.4"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric5.bsp
+  count: 7
+- map: tower.bsp
+  count: 6
+- map: meso5.bsp
+  count: 4
+- map: tibet10.bsp
+  count: 4
+- map: egypt5.bsp
+  count: 3
+- map: romeric3.bsp
+  count: 3
+- map: thomas.bsp
+  count: 3
+- map: meso8.bsp
+  count: 2
+- map: egypt3.bsp
+  count: 1
+- map: egypt4.bsp
+  count: 1
+- map: eidolon.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: rider2c.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1

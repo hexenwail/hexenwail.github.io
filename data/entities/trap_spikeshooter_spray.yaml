@@ -1,0 +1,38 @@
+name: trap_spikeshooter_spray
+category: point
+summary: An automatic launcher that varies the horizontal heading of each spike.
+body: |
+  Despite the editor description, this launcher fires on a timer too. It emits **one** spike per shot, not a simultaneous fan. The spread code subtracts the point's world position from its direction vector, adds up to 60 degrees of yaw, then clears the vertical velocity. Moving the launcher can change its aim even when you keep the same angle.
+
+  Start just west of the world origin as below and leave space to the east and northeast. Check the actual cone after moving the room. Use `trap_shooter` for a predictable line.
+keys:
+- key: angle
+  type: angle
+  default: '0'
+  desc: Initial yaw before the position-dependent spread calculation.
+- key: wait
+  type: seconds
+  default: '1'
+  desc: Interval between automatic shots.
+- key: nextthink
+  type: seconds
+  default: '0'
+  desc: Extra offset added to the first interval, not a replacement for it.
+- key: targetname
+  type: string
+  default: ''
+  desc: A trigger can fire an extra shot between scheduled ones.
+related:
+- trap_shooter
+- trap_spikeshooter
+example: |
+  {
+  "classname" "trap_spikeshooter_spray"
+  "origin" "-112 0 32"
+  "angle" "0"
+  "wait" "2"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

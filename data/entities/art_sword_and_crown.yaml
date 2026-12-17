@@ -1,0 +1,64 @@
+name: art_sword_and_crown
+category: item
+summary: An unfinished Sword and Crown objective, not a working stock Hexen II pickup.
+body: |
+  Do not place this in a stock map. Hexen II has an editor entry but no active spawn function. HexenWorld disables even the editor declaration. Portal of Praevus has a spawn function that requires `models/xcalibur.mdl`, which is absent from the retail `pak0.pak`, `pak1.pak` and `pak3.pak` checked here. Use `obj_sword` for a breakable sword display instead.
+
+  The example is for a Portal of Praevus mod that supplies the missing model. Place it above an accessible pedestal with room for the player to touch the glowing sword. Here `FLOATING` holds it at z = 80. Connect `crown_taken` to the action you want on pickup.
+
+  Team 2 gets a victory announcement, but that check does not restrict pickup or target firing to that team. Collection does not equip a weapon or end the level. In deathmatch the objective returns after 60 seconds.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: The floor search starts six units above this point. Without FLOATING, keep a floor within 256
+    units below the start or the pickup is removed.
+- key: angle
+  type: float
+  default: '0'
+  desc: Starting yaw in degrees. Players can collect it from any side.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a killtarget can use to remove the pickup.
+- key: target
+  type: string
+  default: ''
+  desc: Fire matching entities when a player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait after collection before displaying the message, removing entities and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player on collection.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Name to use on the next collection. In Hexen II the first target must be set and delay must be
+    zero.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: In the Portal of Praevus implementation, hold the pickup six units above the origin rather than
+    dropping it onto a surface.
+related:
+- obj_sword
+- puzzle_piece
+- trigger_once
+example: |
+  {
+  "classname" "art_sword_and_crown"
+  "origin" "0 192 74"
+  "spawnflags" "1"
+  "target" "crown_taken"
+  }
+games:
+- Hexen II
+- Portal of Praevus

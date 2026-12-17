@@ -1,0 +1,90 @@
+name: monster_imp_fire
+category: monster
+summary: A flying fireball thrower that can start disguised as stone.
+body: |
+  Leave a 32 × 32 × 36 body clear, with extra headroom for takeoff and a long diagonal for swoops. The fire imp can regain health in lava. A live imp is removed in deathmatch; a decorative gargoyle is not.
+
+  For the example, aim a player trigger at `gate_imp`. The statue starts with 100 extra health and reverts to its live health on waking. Omit `targetname` to allow proximity, being watched or taking damage to wake it instead.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the imp. For a gargoyle, place this on the ledge; the game raises the stone origin by
+    14 units.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '75'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '400'
+  desc: Base experience set at spawn in Hexen II.
+- key: targetname
+  type: string
+  default: ''
+  desc: For a live gargoyle, fire this name from a player trigger to break the stone shell. A name suspends
+    the initial search.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on death. With the unlisted pickup bit (32), also the destination for a carried enemy.
+- key: wait
+  type: float
+  default: '0'
+  desc: Use -1 with gargoyle for a breakable statue that never wakes. Other values are not delays.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: STAND
+  desc: Suppresses the swoop check, not all flight. The imp can still reposition and shoot.
+- bit: '1'
+  value: '2'
+  name: HOVER
+  desc: Start in the air rather than waiting to take off. Leave clearance below the imp.
+- bit: '4'
+  value: '16'
+  name: gargoyle
+  desc: Starts as a pushable stone figure. With wait -1 it stays stone; otherwise it can awaken.
+- bit: '6'
+  value: '64'
+  name: FROZEN
+  desc: Listed in the expansion, but imp startup bypasses the ground monster freeze routine.
+  games:
+  - Portal of Praevus
+related:
+- monster_imp_ice
+- monster_imp_lord
+- trigger_once
+example: |
+  {
+  "classname" "monster_imp_fire"
+  "origin" "128 256 8"
+  "angle" "270"
+  "spawnflags" "16"
+  "targetname" "gate_imp"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village2.bsp
+  count: 9
+- map: village3.bsp
+  count: 8
+- map: village1.bsp
+  count: 6
+- map: egypt4.bsp
+  count: 4
+- map: village4.bsp
+  count: 3
+- map: village5.bsp
+  count: 3
+- map: romeric4.bsp
+  count: 2
+- map: egypt6.bsp
+  count: 1

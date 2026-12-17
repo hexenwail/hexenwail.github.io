@@ -50,11 +50,26 @@ platforms, features) should match the engine repository,
 [hexenwail/hexenwail](https://github.com/hexenwail/hexenwail).
 
 Downloads live in `data/files.yaml`. Give each platform its own entry and link
-to its `id` under `/files/`. Use a direct file URL for `primary`: the weekly
-check downloads it and compares the bytes to `sha256`. Include a distinct
-source or fallback link as well. Community links in `data/community.yaml` need
-a `verified:` date, the day someone last opened the link. `make check` fails
-a record older than 180 days.
+to its `id` under `/files/`. Use a direct file URL for `primary`, an integer
+`bytes` and a hex `sha256`. Include a distinct source or fallback. Mark an
+additional link `file: true` only for a byte-identical download. The weekly
+check fetches those files too. Leave that field out for a landing page.
+
+For `data/community.yaml`, record `verified:` on the day you checked the
+destination, not the day you edited the file. Review at least quarterly:
+open invites, check project activity and confirm server joins. A HEAD response
+alone doesn't establish any of these. The weekly sweep flags dates older than
+90 days; `make check` blocks dates older than 180 days or in the future.
+
+## Credit and permission
+
+Include a credit line and the permission or licence for each new text or image
+in the PR or [submission form](https://github.com/hexenwail/hexenwail.github.io/issues/new?template=site.yml).
+For example: “Credit River. I wrote the guide and permit Hexenwail to edit,
+publish and archive it with attribution. The linked map isn't included.”
+Reviewers: keep that record with the contribution, carry the credit and
+applicable terms onto the page, and link rather than reproduce anything not
+covered. There is no project-wide licence grant for existing site content.
 
 ## Before you open a pull request
 
@@ -74,6 +89,7 @@ budget before compression, including its local stylesheets and scripts but not i
 ## Style
 
 - Plain sentences. This is documentation, not marketing.
+- Use the title for the page heading, `##` for sections and `###` for subsections.
 - Date anything that can go stale (`updated:`, `verified:`), and for tutorials say which
   engine and tool versions you tested on (`verifiedAgainst:`).
 - Screenshots: 1600×900 or wider, JPEG, under 400 KB.

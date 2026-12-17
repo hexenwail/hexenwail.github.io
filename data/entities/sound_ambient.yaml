@@ -1,0 +1,50 @@
+name: sound_ambient
+category: point
+summary: Places environmental sound without a trigger.
+body: |
+  Put the point near the sound source in open space. The example puts an echoing drip above a drain. Move the point, not a trigger, to move the sound. Types 2, 3 and 5 play at startup and repeat at random intervals of 5–30 seconds. Types 6–8 use 15–60 seconds for the first repeat, then 5–30 seconds. Types 1, 4, 9 and 10 use static ambience.
+
+  For a reliable timed sound, avoid types 11–15. The game picks their first sample and schedules a time without assigning the repeat function. Do not rely on the extra metal, pounding, moaning or creaking variations. Use `sound_maker` if a switch must cue the sound.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the sound in the room.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 'Set a nonzero value: 1 windmill, 2 echoing drip, 3 drip without echo, 4 wind, 5 night insects,
+    6 birds, 7 raven, 8 falling rocks, 9 lava, 10 water, 11 metal, 12 pounding, 13 moans, 14 creaks, 15
+    chain rattle. Portal of Praevus adds 16 for gurgling water.'
+related:
+- sound_maker
+- weather_rain
+example: |
+  {
+  "classname" "sound_ambient"
+  "origin" "64 80 72"
+  "soundtype" "2"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo3.bsp
+  count: 11
+- map: demo1.bsp
+  count: 6
+- map: meso1.bsp
+  count: 2
+- map: tower.bsp
+  count: 2
+- map: castle4.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: meso2.bsp
+  count: 1
+- map: meso3.bsp
+  count: 1
+- map: village2.bsp
+  count: 1

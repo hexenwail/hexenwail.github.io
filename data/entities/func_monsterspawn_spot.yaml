@@ -1,0 +1,125 @@
+name: func_monsterspawn_spot
+category: point
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: One numbered location in a monster spawner’s sequence, with its own monster choices and quota.
+body: |
+  Place a `func_monsterspawner` controller and give it and all the spots the same `spawnername`. Number the spots consecutively from **1** using `aflag`. Each needs at least one monster type. A point with no type or zero `aflag` removes itself, and a group missing its first usable number can hang the search. Keep all the points present on every difficulty where the controller runs.
+
+  Here a single entrance triggers the controller. First an archer appears on the left, then another on the right two seconds later. Both inherit the controller’s facing. Each spot allows one spawn and the controller allows two, so no third search is needed. The controller is not itself numbered. `tibet4.bsp` uses three one-archer spots with this kind of numbering.
+
+  To delay the encounter, name **the controller**, not the spots. A named spot starts disabled but the base game only installs the enabling function on unnamed spots. The spot’s own `wait` governs reuse of that location; it does not space the first visits to different spots.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Monster origin. Start about 24 units above a clear floor and leave enough space for the largest
+    permitted monster.
+- key: spawnername
+  type: string
+  default: ''
+  desc: Required group name. Match the controller exactly.
+- key: aflag
+  type: integer
+  default: '0'
+  desc: Required one-based position in the group. Do not duplicate numbers or leave gaps.
+- key: cnt
+  type: integer
+  default: '17'
+  desc: Maximum monsters created here. The spot is removed at this total.
+- key: wait
+  type: float
+  default: '0'
+  desc: Seconds this point stays unavailable after success. Set a positive value if it will be reused.
+- key: targetname
+  type: string
+  default: ''
+  desc: Leave empty. A name disables the spot without installing a normal use handler.
+- key: angle
+  type: float
+  default: '0'
+  desc: Not copied to the monster. Put the common facing on the controller.
+- key: target
+  type: string
+  default: ''
+  desc: 'Portal of Praevus: passed to the last monster at this location when its quota is reached. Not
+    a per-spawn output in base Hexen II.'
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: IMP
+  desc: Allow either a fire imp or an ice imp, chosen at random.
+- bit: '1'
+  value: '2'
+  name: ARCHER
+  desc: Allow the standard Archer Knight, not the lord.
+- bit: '2'
+  value: '4'
+  name: WIZARD
+  desc: Allow a skull wizard.
+- bit: '3'
+  value: '8'
+  name: SCORPION
+  desc: Allow a black or yellow scorpion, chosen at random.
+- bit: '4'
+  value: '16'
+  name: SPIDER
+  desc: Allow a red or yellow spider, large or small.
+- bit: '5'
+  value: '32'
+  name: ONDEATH
+  desc: Do not replace the last monster from this location while it is still alive. This does not wait
+    for monsters at other locations.
+- bit: '6'
+  value: '64'
+  name: QUIET
+  desc: Skip the arrival teleport fog effect. Does not silence the monster itself.
+related:
+- func_monsterspawner
+- trigger_once
+- monster_archer
+- monster_scorpion_black
+- monster_spider_red_large
+example: |
+  {
+  "classname" "trigger_once"
+  "target" "flank"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_monsterspawner"
+  "origin" "0 64 24"
+  "targetname" "flank"
+  "spawnername" "gallery"
+  "angle" "270"
+  "cnt" "2"
+  "wait" "2"
+  }
+  {
+  "classname" "func_monsterspawn_spot"
+  "origin" "-96 112 24"
+  "spawnername" "gallery"
+  "aflag" "1"
+  "cnt" "1"
+  "spawnflags" "2"
+  }
+  {
+  "classname" "func_monsterspawn_spot"
+  "origin" "96 112 24"
+  "spawnername" "gallery"
+  "aflag" "2"
+  "cnt" "1"
+  "spawnflags" "2"
+  }
+ravenMaps:
+- map: tibet4.bsp
+  count: 3

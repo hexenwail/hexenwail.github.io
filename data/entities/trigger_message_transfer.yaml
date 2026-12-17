@@ -1,0 +1,79 @@
+name: trigger_message_transfer
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Shows a numbered message and changes what the sender will fire next time.
+body: |
+  Make the message nodes small separate brushes away from the player. They respond to a named input, not touch. Each prints its `message` outside deathmatch and writes its `target` into the sender’s `nexttarget`. The new name takes effect after the current firing; **nothing fires down the chain immediately**.
+
+  Press the example button twice, allowing it to return between presses. The first press shows line 45, the second 46, then the sequence repeats. `egypt2.bsp` uses those entries in a longer cycle. Use a repeatable, player-operated sender and leave its `delay` at zero: in Hexen II a delayed output would change a temporary sender that is about to disappear. A final node can instead point at a door for the next press.
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Name an incoming button or trigger targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: Supply a valid strings.txt line number, not free text. The lookup also runs in deathmatch.
+- key: target
+  type: string
+  default: ''
+  desc: Name to put on the sender for its next activation. An empty name does not advance it.
+related:
+- func_button
+- trigger_multiple
+- trigger_relay
+- plaque
+example: |
+  {
+  "classname" "func_button"
+  "target" "hint_a"
+  "angle" "90"
+  "wait" "1"
+  {
+  ( -12 32 24 ) ( -12 44 24 ) ( -12 32 48 ) wall 0 0 0 1 1 0
+  ( 12 32 24 ) ( 12 32 48 ) ( 12 44 24 ) wall 0 0 0 1 1 0
+  ( -12 32 24 ) ( -12 32 48 ) ( 12 32 24 ) wall 0 0 0 1 1 0
+  ( -12 44 24 ) ( 12 44 24 ) ( -12 44 48 ) wall 0 0 0 1 1 0
+  ( -12 32 24 ) ( 12 32 24 ) ( -12 44 24 ) wall 0 0 0 1 1 0
+  ( -12 32 48 ) ( -12 44 48 ) ( 12 32 48 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "trigger_message_transfer"
+  "targetname" "hint_a"
+  "message" "45"
+  "target" "hint_b"
+  {
+  ( -80 48 8 ) ( -80 56 8 ) ( -80 48 16 ) wall 0 0 0 1 1 0
+  ( -72 48 8 ) ( -72 48 16 ) ( -72 56 8 ) wall 0 0 0 1 1 0
+  ( -80 48 8 ) ( -80 48 16 ) ( -72 48 8 ) wall 0 0 0 1 1 0
+  ( -80 56 8 ) ( -72 56 8 ) ( -80 56 16 ) wall 0 0 0 1 1 0
+  ( -80 48 8 ) ( -72 48 8 ) ( -80 56 8 ) wall 0 0 0 1 1 0
+  ( -80 48 16 ) ( -80 56 16 ) ( -72 48 16 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "trigger_message_transfer"
+  "targetname" "hint_b"
+  "message" "46"
+  "target" "hint_a"
+  {
+  ( -64 48 8 ) ( -64 56 8 ) ( -64 48 16 ) wall 0 0 0 1 1 0
+  ( -56 48 8 ) ( -56 48 16 ) ( -56 56 8 ) wall 0 0 0 1 1 0
+  ( -64 48 8 ) ( -64 48 16 ) ( -56 48 8 ) wall 0 0 0 1 1 0
+  ( -64 56 8 ) ( -56 56 8 ) ( -64 56 16 ) wall 0 0 0 1 1 0
+  ( -64 48 8 ) ( -56 48 8 ) ( -64 56 8 ) wall 0 0 0 1 1 0
+  ( -64 48 16 ) ( -64 56 16 ) ( -56 48 16 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: egypt2.bsp
+  count: 12
+- map: egypt3.bsp
+  count: 12
+- map: egypt6.bsp
+  count: 12

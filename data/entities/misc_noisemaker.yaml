@@ -1,0 +1,21 @@
+name: misc_noisemaker
+category: point
+summary: An editor entry for a sound stress test, not a working sound source.
+body: |
+  The declaration survives in `misc.hc`, but the whole spawn function is inside a comment. Do not place `misc_noisemaker` in a stock map. It has no usable sound or timing keys.
+
+  For a working test, use the replacement below. Connect a switch with `target` set to `test_bell` and press it to hear a single bell. For background sound without a switch, use `sound_ambient`.
+related:
+- sound_maker
+- sound_ambient
+example: |
+  {
+  "classname" "sound_maker"
+  "origin" "64 0 80"
+  "targetname" "test_bell"
+  "soundtype" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

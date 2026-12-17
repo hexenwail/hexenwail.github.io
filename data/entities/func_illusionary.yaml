@@ -7,6 +7,10 @@ games:
 summary: A brush that looks solid but can be walked through.
 body: |
   Use an opaque brush to disguise a passage or set `TRANSLUCENT` for a curtain you can walk through. For a pane that blocks the player, use `func_wall` instead. Neither brush seals the map (see [Fixing a leak](/modding/fixing-leaks/)).
+
+  Fill an **opening** with this brush, not the space in front of a solid wall. The [game draws the brush without collision](https://github.com/hexenwail/hexenwail/blob/2dbe8ccfba5e2de42854647cd456c5b756392950/gamecode/hc/h2/misc.hc#L701-L721). There is no opening animation or touch action. To announce a discovery, put a separate [trigger_once](/reference/trigger_once/) just beyond it.
+
+  The example disguises a passage with an opaque panel of vertical bricks from [room.wad](/modding/getting-set-up/room.wad). The 90 is a texture rotation, not an entity angle.
 keys:
 - key: abslight
   type: float
@@ -23,10 +27,19 @@ spawnflags:
   desc: Use fixed brightness even when abslight is zero. This does not light the room.
 related:
 - func_wall
+- func_door_secret
+- trigger_once
 example: |
   {
   "classname" "func_illusionary"
-  "spawnflags" "1"
+  {
+  ( -48 144 0 ) ( -48 160 0 ) ( -48 144 112 ) wall 0 0 90 1 1 0
+  ( 48 144 0 ) ( 48 144 112 ) ( 48 160 0 ) wall 0 0 90 1 1 0
+  ( -48 144 0 ) ( -48 144 112 ) ( 48 144 0 ) wall 0 0 90 1 1 0
+  ( -48 160 0 ) ( 48 160 0 ) ( -48 160 112 ) wall 0 0 90 1 1 0
+  ( -48 144 0 ) ( 48 144 0 ) ( -48 160 0 ) wall 0 0 90 1 1 0
+  ( -48 144 112 ) ( -48 160 112 ) ( 48 144 112 ) wall 0 0 90 1 1 0
+  }
   }
 ravenMaps:
 - map: keep5.bsp

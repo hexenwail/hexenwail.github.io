@@ -21,10 +21,29 @@ The engine did not find the game data. It wants a `data1` folder containing `pak
 
 - **You own the game** (Steam, GOG or the CD): copy that installation's `data1` folder to
   the place the message names. See [Get the game](/play/get-the-game/).
-- **You do not**: Raven's free three-level 1997 demo works. Hexenwail's downloads carry a
-  helper that fetches and verifies it: `get_demo.cmd` beside `hexenwail.exe` on Windows
-  (double-click it); on Linux, from your Hexen II folder, `./linux-x86_64/get_demo.sh`
-  (the AppImage: `--get-demo`).
+- **You do not**: install Raven's free three-level demo on
+  [Windows](/play/engines/#windows-demo) or [Linux](/play/engines/#linux).
+
+### Windows: the demo helper didn't install the game {#windows-demo}
+
+Open the extracted folder containing `hexenwail.exe`. Type `cmd` in File
+Explorer's address bar and press Enter. Run `get_demo.cmd` there so you
+can read the result even if the double-clicked window closed.
+
+- **`pak0.pak already exists`**: the helper won't replace existing data.
+  If the demo is already installed, just run `hexenwail.exe`. Otherwise
+  extract the ZIP to a new folder. Don't delete your retail files or saves.
+- **`tar.exe not found`** or PowerShell unavailable: the helper needs both.
+  You can [play in the browser](https://hexenwail.github.io/hexenwail/)
+  without installing them.
+- **`checksum mismatch`**: the download didn't match the expected demo.
+  Don't use that file. The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/scripts/get_demo.ps1)
+  checks the download before extracting it.
+
+If the helper reported success, check that `data1\pak0.pak` and
+`data1\progs.dat` are in the folder you're starting the game from. For a
+shortcut, set **Start in** to the folder containing `hexenwail.exe` and
+`data1`, not to `data1` itself.
 
 ### The demo installed in `data1/data1` {#nested-demo}
 
@@ -49,9 +68,9 @@ Praevus, restore the complete `portals` folder, not just `pak3.pak`. See the
 
 ## No music
 
-A new Hexen II install starts with *Music Volume* at zero: Raven's `default.cfg` sets it
-that way. Raise it in **Options → Sound**, and check that *Music Type* is ALL CODECS.
-See [audio setup](/play/configuration/#audio-read-this-first).
+In **Options → Sound**, set *Music Type* to ALL CODECS and raise *Music
+Volume* if it's at zero. The Windows demo can start on CD ONLY even with
+the volume up. See [audio setup](/play/configuration/#audio-read-this-first).
 
 **Old Flatpak?** Bundles before 0.7.8-beta.r24 shipped without a soundfont. Even some
 later builds included one but could not use it. The GitHub bundle does not update itself:
@@ -86,10 +105,11 @@ Already have the game? Put your complete `data1` folder under
 
 ## It will not start: "Couldn't create gl context" or "Required GL 4.3 shader functions not found"
 
-Hexenwail needs OpenGL 4.3. Any graphics hardware from the last decade has it, but some
-virtual machines, remote desktops and very old laptops do not. Update the graphics driver
-first. If the hardware really cannot do it, play [in the browser](/play/engines/), which
-needs only WebGL2, or use an engine with an older OpenGL renderer, such as uHexen2.
+Hexenwail needs OpenGL 4.3. A missing or incompatible driver can also give
+**No matching GL pixel format available**. Update the graphics driver first.
+Some virtual machines, remote desktops and older laptops lack the required
+OpenGL support. Try the [browser version](https://hexenwail.github.io/hexenwail/),
+which needs only WebGL2, or an engine with an older renderer such as uHexen2.
 
 ## Black screen, or the wrong monitor mode
 

@@ -1,0 +1,63 @@
+name: obj_seaweed
+category: point
+summary: A swaying plant that swimmers can pass straight through.
+body: |
+  Set the base on the submerged floor. The model rises about 72 units, more than twice the 32-unit editor height. It sways on its own and is not a water brush. You supply the water, and neither a current nor a trigger is needed.
+
+  The example assumes a pool floor at Z = −128 and a surface at Z = 0. Use different angles for the fronds, as in `demo1`. The plant has no solid collision and starts with zero health, so do not use it as a breakable gate.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the plant.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees around the vertical axis.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees, instead of angle. The box stays axis-aligned.
+- key: health
+  type: float
+  default: '0'
+  desc: Starts at zero, not 10. Positive health does not give the plant a solid hitbox.
+- key: mass
+  type: float
+  default: '0'
+  desc: Base mass. Setting it does not make the plant solid.
+- key: scale
+  type: float
+  default: '1'
+  desc: Plant size multiplier, 0.01 to 2.5. Leave headroom for the fronds to sway.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Use fixed model brightness instead of local lighting when nonzero.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget to remove this prop without breaking it. A normal use signal does nothing.
+related:
+- obj_plant_generic
+- obj_bush1
+- obj_fountain
+example: |
+  {
+  "classname" "obj_seaweed"
+  "origin" "96 -16 -128"
+  "angle" "225"
+  "scale" "1.3"
+  }
+  {
+  "classname" "obj_seaweed"
+  "origin" "112 8 -128"
+  "angle" "90"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo1.bsp
+  count: 22

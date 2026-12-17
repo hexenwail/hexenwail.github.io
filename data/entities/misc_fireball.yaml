@@ -1,0 +1,25 @@
+name: misc_fireball
+category: point
+summary: Throw damaging lava balls upward at irregular intervals.
+body: |
+  Place the emitter just above an open lava pool, clear of its edges. A ball rises under its initial velocity, drifts sideways and falls under gravity. A touch deals 20 damage and removes it; an untouched ball expires after five seconds.
+
+  The first launch comes within five seconds and later launches are three to eight seconds apart. The example uses a lower speed for a low ceiling. There is no switch input or aiming target.
+keys:
+- key: speed
+  type: units/s
+  default: '1000'
+  desc: Base upward speed. Each launch adds up to 200 at random.
+related:
+- trap_fireball
+- trap_shooter
+example: |
+  {
+  "classname" "misc_fireball"
+  "origin" "64 64 8"
+  "speed" "250"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

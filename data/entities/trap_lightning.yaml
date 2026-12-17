@@ -1,0 +1,66 @@
+name: trap_lightning
+category: point
+summary: Strike a fixed endpoint on use, or track a player within range.
+body: |
+  Connect a button to `zap` to draw a damaging bolt across the room. For a fixed strike, `target` must match the endpoint's `targetname`. The use routine looks it up each time. Neither the range limit nor the repeat timer applies to this mode.
+
+  For tracking, set `TRACK`, omit the endpoint and call the trap with a living player in clear view. The code looks up the first player, not necessarily the activator. The initial strike must succeed to install the tracking callback. The sound is always `raven/lightng1.wav`; the editor's numbered `noise` choices do not select another sound.
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Name called by the activating switch.
+- key: target
+  type: string
+  default: ''
+  desc: Fixed endpoint name unless tracking.
+- key: dmg
+  type: number
+  default: '10'
+  desc: Damage passed to the lightning attack.
+- key: aflag
+  type: units
+  default: '500'
+  desc: Tracking needs an unobstructed player strictly inside this distance.
+- key: wait
+  type: seconds
+  default: '1'
+  desc: Tracking interval. Exactly 1 randomizes it to 1–3 seconds; −1 disables repeats.
+- key: noise
+  type: string
+  default: raven/lightng1.wav
+  desc: Overwritten during initialization.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: TRACK
+  desc: Aim at a player instead of a named endpoint.
+- bit: '1'
+  value: '2'
+  name: ONCE
+  desc: Do not schedule another tracking shot. The trap can still be used again.
+related:
+- weather_lightning_end
+- weather_lightning_start
+- trap_fireball
+example: |
+  {
+  "classname" "trap_lightning"
+  "origin" "-112 64 40"
+  "targetname" "zap"
+  "target" "conductor"
+  }
+  {
+  "classname" "weather_lightning_end"
+  "origin" "112 64 40"
+  "targetname" "conductor"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt5.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2

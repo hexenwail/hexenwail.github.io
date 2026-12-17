@@ -1,0 +1,88 @@
+name: rider_trigger_once
+category: trigger
+summary: One chance to fire a target when War passes through.
+body: |
+  The first qualifying attempt spends the trigger even if the chance roll fails. In `romeric6.bsp` the odds are one in two and a breakable brush and a relay share the output name. The example uses a sure thing: War rings a bell on his first pass.
+
+  Draw the trigger across a straight section of `rider_war`’s circuit. The example crosses the south side of the `rider_path` example. It needs War, his path and a separate start signal. Players and the other Horsemen do not count. A remote use also checks that War is the activator.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Fire every matching targetname on a successful roll.
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional remote input. A normal player activation fails the rider check.
+- key: rt_chance
+  type: float
+  default: '0'
+  desc: Probability per attempt, from 0 to 1. Set 1 for a guaranteed event; do not leave this blank.
+- key: wait
+  type: float
+  default: '-1'
+  desc: Forced to -1. Use rider_trigger_multiple to retry.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before a successful attempt fires its targets.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+- key: angle
+  type: float
+  default: '0'
+  desc: Optional facing filter on touch. Zero accepts any heading; 360 tests for east.
+- key: health
+  type: float
+  default: '0'
+  desc: Nonzero makes a solid shootable box instead. Killing it uses the ordinary trigger logic, bypassing
+    the rider and chance checks.
+- key: noise
+  type: string
+  default: ''
+  desc: Optional sound on success. Use only a sound already precached in the map.
+- key: experience_value
+  type: float
+  default: '0'
+  desc: Used by the ordinary shootable-trigger route only, not for War crossing the brush.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt for a player activator. The normal rider check makes War the activator, so
+    players see no message.
+related:
+- rider_war
+- rider_path
+- sound_maker
+- rider_trigger_multiple
+example: |
+  {
+  "classname" "rider_trigger_once"
+  "target" "pass_bell"
+  "rt_chance" "1"
+  {
+  ( -64 -704 0 ) ( -64 -320 0 ) ( -64 -704 144 ) wall 0 0 0 1 1 0
+  ( 64 -704 0 ) ( 64 -704 144 ) ( 64 -320 0 ) wall 0 0 0 1 1 0
+  ( -64 -704 0 ) ( -64 -704 144 ) ( 64 -704 0 ) wall 0 0 0 1 1 0
+  ( -64 -320 0 ) ( 64 -320 0 ) ( -64 -320 144 ) wall 0 0 0 1 1 0
+  ( -64 -704 0 ) ( 64 -704 0 ) ( -64 -320 0 ) wall 0 0 0 1 1 0
+  ( -64 -704 144 ) ( -64 -320 144 ) ( 64 -704 144 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "sound_maker"
+  "origin" "0 -448 112"
+  "targetname" "pass_bell"
+  "soundtype" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric6.bsp
+  count: 1

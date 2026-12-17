@@ -1,0 +1,94 @@
+name: func_plat
+category: brush
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: A vertical lift built at the top of its travel and normally waiting at the bottom.
+body: |
+  Draw the platform at the **upper** landing. An unnamed lift moves down at startup. A named lift stays up until its first input sends it down; the button is a release, not a call button for every trip. A living player or a pushable object with positive health in the central field sends it up. An obstruction takes one point of damage and the lift reverses.
+
+  Here the deck is at Z 128 in the editor and drops to Z 16 when the player crosses the approach. Leave the shaft clear between those heights. The trigger is inset 25 units on each horizontal edge; on an axis 50 units or narrower it shrinks to a one-unit strip at the centre. The normal return timer starts at three seconds. Continued contact at the top keeps moving the departure to one second after contact.
+keys:
+- key: targetname
+  type: string
+  default: ''
+  desc: Hold the lift up until fired once. Omit to start down.
+- key: height
+  type: float
+  default: '0'
+  desc: Travel downward in units. Zero uses the brush height minus 8, so set this for a thin deck.
+- key: speed
+  type: float
+  default: '150'
+  desc: Vertical speed in map units per second.
+- key: soundtype
+  type: integer
+  default: '2'
+  desc: 'Movement and stop sounds: 1 pulley, 2 chain. Zero selects the chain.'
+- key: t_length
+  type: float
+  default: '80'
+  desc: Legacy value initialized at spawn. Does not control travel or the touch area.
+- key: t_width
+  type: float
+  default: '10'
+  desc: Legacy value initialized at spawn. Does not change the brush width.
+- key: wait
+  type: float
+  default: '0'
+  desc: Ignored by this lift. Use func_newplat for an adjustable pause.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: PLAT_LOW_TRIGGER
+  desc: Limit the central field to the first 8 units above the lower deck. Without it the field extends
+    to 8 units above the upper deck.
+related:
+- func_newplat
+- trigger_once
+- func_button
+- func_crusher
+example: |
+  {
+  "classname" "trigger_once"
+  "target" "release_lift"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_plat"
+  "targetname" "release_lift"
+  "height" "112"
+  "speed" "120"
+  "soundtype" "1"
+  {
+  ( -64 0 112 ) ( -64 112 112 ) ( -64 0 128 ) wall 0 0 0 1 1 0
+  ( 64 0 112 ) ( 64 0 128 ) ( 64 112 112 ) wall 0 0 0 1 1 0
+  ( -64 0 112 ) ( -64 0 128 ) ( 64 0 112 ) wall 0 0 0 1 1 0
+  ( -64 112 112 ) ( 64 112 112 ) ( -64 112 128 ) wall 0 0 0 1 1 0
+  ( -64 0 112 ) ( 64 0 112 ) ( -64 112 112 ) wall 0 0 0 1 1 0
+  ( -64 0 128 ) ( -64 112 128 ) ( 64 0 128 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: ravdm5.bsp
+  count: 3
+- map: egypt1.bsp
+  count: 1
+- map: egypt7.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: romeric2.bsp
+  count: 1
+- map: tibet6.bsp
+  count: 1
+- map: village4.bsp
+  count: 1

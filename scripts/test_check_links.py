@@ -185,7 +185,7 @@ class Downloads(unittest.TestCase):
     def setUp(self):
         cl.fails.clear()
         self.addCleanup(cl.fails.clear)
-        self.entry = dict(name="Engine", sha256="aB12" * 16, primary=HOST + "/game.zip",
+        self.entry = dict(name="Engine", bytes=7, sha256="aB12" * 16, primary=HOST + "/game.zip",
                           mirrors=[{"url": HOST + "/releases/"}])
 
     def check(self, **changes):
@@ -195,6 +195,16 @@ class Downloads(unittest.TestCase):
 
     def test_release_page_on_same_host_is_distinct(self):
         self.assertEqual(self.check(), [])
+
+    def test_download_requires_numeric_size_and_boolean_file_marker(self):
+        for invalid in (None, 0, -1, "7", True):
+            with self.subTest(invalid=invalid):
+                self.assertIn("bytes", self.check(bytes=invalid)[0])
+        self.assertIn("boolean", self.check(mirrors=[{"url": HOST + "/copy", "file": "true"}])[0])
+
+    def test_future_check_cannot_hide_a_stale_record(self):
+        cl.check_verified({"servers": [{"name": "test", "verified": "9999-01-01"}]}, 90)
+        self.assertIn("future", cl.fails[0])
 
     def test_non_hex_digest(self):
         self.assertIn("sha256", self.check(sha256="z" * 64)[0])
@@ -240,7 +250,7 @@ class DownloadSweep(unittest.TestCase):
         self.addCleanup(cl.fails.clear)
         self.addCleanup(cl.warns.clear)
         self.entry = dict(primary=self.root + "/file", mirrors=[{"url": self.root + "/source"}],
-                          sha256=hashlib.sha256(b"archive").hexdigest().upper())
+                          bytes=7, sha256=hashlib.sha256(b"archive").hexdigest().upper())
 
     def test_primary_matches_and_fallback_refuses_head(self):
         cl.check_external(None, {"entries": [self.entry]})
@@ -248,8 +258,25 @@ class DownloadSweep(unittest.TestCase):
         self.assertIn("HEAD refused", cl.warns[0])
 
     def test_html_success_is_not_the_archive(self):
-        cl.check_external(None, {"entries": [self.entry | {"primary": self.root + "/page"}]})
+        cl.check_external(None, {"entries": [self.entry | {"primary": self.root + "/page",
+                                                          "bytes": len(b"<html>moved</html>")}]})
         self.assertIn("expected SHA-256", cl.fails[0])
+
+    def test_file_mirror_must_match_the_primary(self):
+        for path, error in (("/copy", None), ("/page", "expected 7 bytes"), ("/blocked", "HTTP 403")):
+            with self.subTest(path=path):
+                cl.fails.clear()
+                copy = {"url": self.root + path, "file": True}
+                cl.check_external(None, {"entries": [self.entry | {"mirrors": [copy]}]})
+                self.assertEqual(cl.warns, [])
+                if error:
+                    self.assertIn(error, cl.fails[0])
+                else:
+                    self.assertEqual(cl.fails, [])
+
+    def test_truncated_file_is_rejected_even_if_digest_matches(self):
+        cl.check_external(None, {"entries": [self.entry | {"bytes": 8}]})
+        self.assertIn("expected 8 bytes, received 7", cl.fails[0])
 
     def test_refused_download_is_a_failure(self):
         cl.check_external(None, {"entries": [self.entry | {"primary": self.root + "/blocked"}]})

@@ -1,0 +1,75 @@
+name: monster_fallen_angel_lord
+category: monster
+summary: A translucent fallen angel with twice the normal health.
+body: |
+  Hang the lord above a broad landing, facing the approach. Allow 14 units on each side and plenty of open air beyond the 64-unit-tall body for banking and dodging. It scans for a target without a patrol route.
+
+  Like the ordinary angel it fires paired spells and wing blades. Its second skin increases the chance of checking for incoming missiles to block. Below 50 health, a pain reaction can strip away the translucent effect. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Flight origin. Leave at least 41 units below and 23 above it.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '500'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '400'
+  desc: Fixed base reward in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on death. This is not a patrol route.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+- bit: '1'
+  value: '2'
+  name: STUCK
+  desc: Does not anchor a flying angel. Its own flight routine chooses positions.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: Unused in flight. The angel sidesteps and changes altitude instead.
+- bit: '3'
+  value: '8'
+  name: PLAY_DEAD
+  desc: No feigned-death or get-up animation. Leave clear.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Does not stop the initial search for an enemy.
+related:
+- monster_fallen_angel
+- monster_imp_ice
+example: |
+  {
+  "classname" "monster_fallen_angel_lord"
+  "origin" "-1154 1038 305"
+  "angle" "270"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: cath.bsp
+  count: 3
+- map: keep5.bsp
+  count: 2

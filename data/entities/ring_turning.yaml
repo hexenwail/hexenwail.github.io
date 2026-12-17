@@ -1,0 +1,76 @@
+name: Ring_Turning
+category: item
+summary: Redirects nearby missiles for about a minute, occasionally sending one straight back.
+body: |
+  The Ring of Turning works as soon as the player touches it. The low-charge warning calls it the Ring of Reflection. In Hexen II it checks for flying missiles within 100 units, skipping the wearer’s own shots. It gives the wearer ownership, then sends the projectile in a random direction at 1,000 units per second nine times out of ten. The other time it reverses the incoming velocity. Portal of Praevus and HexenWorld also turn bouncing projectiles.
+
+  Place the ring just before an exposed crossing with archers, not at the start of a long approach. The timer runs even when nothing is firing, and the ring does not stop melee attacks. Another pickup resets the charge. In deathmatch the ring returns after 60 seconds.
+
+  The example floats at z = 48 in the entrance to the crossing.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: The floor search starts six units above this point. Without FLOATING, keep a floor within 256
+    units below the start or the pickup is removed.
+- key: angle
+  type: float
+  default: '0'
+  desc: Starting yaw in degrees. Players can collect it from any side.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name a killtarget can use to remove the pickup.
+- key: target
+  type: string
+  default: ''
+  desc: Fire matching entities when a player takes the pickup.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait after collection before displaying the message, removing entities and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line number in strings.txt to show the player on collection.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Name to use on the next collection. In Hexen II the first target must be set and delay must be
+    zero.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: FLOATING
+  desc: Keep the pickup suspended six units above its map origin instead of placing it on the floor.
+related:
+- monster_archer
+- art_blastradius
+- Ring_Regeneration
+example: |
+  {
+  "classname" "Ring_Turning"
+  "origin" "-192 0 42"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: keep3.bsp
+  count: 1
+- map: meso6.bsp
+  count: 1
+- map: romeric1.bsp
+  count: 1
+- map: romeric3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1
+- map: tibet8.bsp
+  count: 1

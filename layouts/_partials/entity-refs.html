@@ -4,9 +4,12 @@
   <p>
     {{ range . }}
       {{ $p := site.GetPage (printf "/reference/%s" (. | urlize)) }}
-      {{ if $p }}<a class="mono tag" href="{{ $p.RelPermalink }}">{{ . }}</a>{{ else }}<span class="mono tag tag-dead">{{ . }}</span>{{ end }}
+      {{ if or (not $p) (ne $p.Title .) }}
+        {{ errorf "%s: unknown or incorrectly capitalized entity %q" $.File.Path . }}
+      {{ else }}
+        <a class="mono tag" href="{{ $p.RelPermalink }}">{{ . }}</a>
+      {{ end }}
     {{ end }}
   </p>
-  <p class="muted small">Greyed-out names have no reference page yet — that is the to-do list, generated rather than remembered.</p>
 </aside>
 {{ end }}

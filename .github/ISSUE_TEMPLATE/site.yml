@@ -1,0 +1,42 @@
+name: Website contribution or reader test
+description: Send a correction, release, tutorial or guide test. No git required.
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you sending?
+      options:
+        - Correction or broken link
+        - Map or mod
+        - News
+        - Tutorial
+        - First game on Windows or Linux
+        - First map in TrenchBroom
+        - Community listing or server
+        - Credit or removal request
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page or original source
+      description: Link the guide, release, announcement or page that needs changing.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should we add or change?
+      description: |
+        For a release, include the author, date, version, download and required engine.
+        For a guide test, include OS and tool versions, whether this was your first attempt,
+        the last step that worked and any help needed. Did you enter Blackmarsh or see
+        the moved light in your rebuilt room? A failed attempt is just as useful.
+        This report is public. Omit private contact details, keys, game files and private paths.
+    validations:
+      required: true
+  - type: textarea
+    id: credit
+    attributes:
+      label: Credit and permission
+      description: How should we credit you? For original material, specify what may be published and under which terms. A link alone is fine.

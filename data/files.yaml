@@ -24,7 +24,7 @@ entries:
     version: "0.8.1.3"
     author: bobberb
     date: "2026-12-17"
-    size: "10.4 MB"
+    bytes: 10374475
     license: GPL-2.0-or-later
     essential: true
     desc: >
@@ -41,7 +41,7 @@ entries:
     version: "0.8.1.3"
     author: bobberb
     date: "2026-12-17"
-    size: "21.3 MB"
+    bytes: 21326690
     license: GPL-2.0-or-later
     essential: false
     desc: >
@@ -57,7 +57,7 @@ entries:
     version: "0.8.1.3"
     author: bobberb
     date: "2026-12-17"
-    size: "12.7 MB"
+    bytes: 12737016
     license: GPL-2.0-or-later
     essential: false
     desc: >
@@ -72,7 +72,7 @@ entries:
     version: "0.8.1.3"
     author: bobberb
     date: "2026-12-17"
-    size: "7.1 MB"
+    bytes: 7052808
     license: GPL-2.0-or-later
     essential: false
     desc: >
@@ -87,17 +87,17 @@ entries:
     version: "1.5.9"
     author: "O. Sezer et al."
     date: "2018-06-06"
-    size: "5.1 MB"
+    bytes: 5127174
     license: GPL-2.0
     essential: true
     desc: >
-      The long-running reference port: conservative, extremely portable, the base every
-      other fork descends from. 1.5.9 is its last release. Checksum is for the Windows
-      64-bit zip; builds for Win32, Linux, macOS and the Amiga family are in the same
-      release folder.
+      The portable Hexen II engine that Hexenwail builds on. The download and
+      checksum are for the Windows 64-bit ZIP. The release folder also has
+      builds for Win32, Linux, macOS and the Amiga family.
     sha256: "938d5e4bc394bd91aafa2e81cea78630bcefd0f00211d59238cf06cbc6c62c2a"
     primary: "https://downloads.sourceforge.net/project/uhexen2/Hammer%20of%20Thyrion/1.5.9/Win64/hexen2-1.5.9-win64.zip"
     mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Win64)", url: "https://archive.org/download/hexen2-1.5.9-win32/hexen2-1.5.9-win64.zip"}
       - {label: "SourceForge release folder", url: "https://sourceforge.net/projects/uhexen2/files/Hammer%20of%20Thyrion/1.5.9/"}
   - id: fteqw
     category: engines
@@ -105,7 +105,7 @@ entries:
     version: "2025-09-27 (c781d13)"
     author: Spike et al.
     date: "2025-09-27"
-    size: "5.6 MB"
+    bytes: 5619890
     license: GPL-2.0
     essential: false
     desc: >
@@ -115,6 +115,7 @@ entries:
     sha256: "7da75f5f6a64ee8f988507bccb0081d58e119947b3132d583273840c19cc3fa9"
     primary: "https://github.com/fte-team/fteqw/releases/download/2025-09-27/fteqw-win64-c781d13.zip"
     mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Win64)", url: "https://archive.org/download/fteqw-2025-09-27/fteqw-win64-c781d13.zip"}
       - {label: "GitHub release page", url: "https://github.com/fte-team/fteqw/releases/tag/2025-09-27"}
       - {label: "Project site (nightlies)", url: "https://fte.triptohell.info/"}
 
@@ -124,16 +125,18 @@ entries:
     version: "2026.2"
     author: kduske et al.
     date: "2026-08-21"
-    size: "54.8 MB"
+    bytes: 54803517
     license: GPL-3.0
     essential: true
     desc: >
-      The map editor. Full 3D, forgiving, actively developed, and what almost everyone in
-      the community now uses. Needs a Hexen II game config — see the setup tutorial.
-      Checksum is for the Windows 64-bit zip; Linux and macOS builds are on the release page.
+      A 3D map editor. Choose a Hexen II game configuration before you start.
+      The download and checksum are for the Windows 64-bit ZIP; Linux and
+      macOS builds are on the release page.
     sha256: "dd2c5491851275a805110ce465eee3deb45be98e80b00e7b21bb6d250de57fe6"
     primary: "https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.2/TrenchBroom-Win64-AMD64-v2026.2-Release.zip"
     mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Win64)", url: "https://archive.org/download/trench-broom-2026.2/TrenchBroom-Win64-AMD64-v2026.2-Release.zip"}
+      - {file: true, label: "Mirror: SourceForge (Win64)", url: "https://downloads.sourceforge.net/project/trenchbroom.mirror/v2026.2/TrenchBroom-Win64-AMD64-v2026.2-Release.zip"}
       - {label: "GitHub release page", url: "https://github.com/TrenchBroom/TrenchBroom/releases/tag/v2026.2"}
       - {label: "Project site", url: "https://trenchbroom.github.io/"}
   - id: ericw-tools
@@ -142,7 +145,7 @@ entries:
     version: "2.0.0-alpha11"
     author: Eric Wasylishen et al.
     date: "2026-06-05"
-    size: "27.5 MB"
+    bytes: 27503991
     license: GPL-2.0
     essential: true
     desc: >
@@ -159,7 +162,7 @@ entries:
     version: "1.5"
     author: Inky
     date: "2026-08-20"
-    size: "30.2 MB"
+    bytes: 30206038
     license: "Inky requests credit and a link to the project"
     essential: false
     desc: >
@@ -177,7 +180,7 @@ entries:
     version: "6.6.0 Beta 8 (nightly, 13 Jun 2026)"
     author: The QuArK community
     date: "2026-06-13"
-    size: "16.7 MB"
+    bytes: 16737461
     license: GPL-2.0
     essential: false
     desc: >
@@ -195,7 +198,7 @@ entries:
     version: "0.12"
     author: "Pa3PyX, based on Janis Jagars' BSP2MAP"
     date: "2002-02-23"
-    size: "22.7 kB"
+    bytes: 22704
     license: "Permissive terms in BSP2MAP.TXT"
     essential: false
     desc: >
@@ -205,6 +208,7 @@ entries:
     sha256: "3e7f19d1ab3cb96ed80ff36b5b126ab15542758b6e111a6536780a83f8b2457b"
     primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/bsp2mph2.zip"
     mirrors:
+      - {file: true, label: "Mirror: Wayback Machine (Inky’s ZIP)", url: "https://web.archive.org/web/20260223231431id_/http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/bsp2mph2.zip"}
       - {label: "Inky's toolbox (download page)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/toolbox.html#Bsp2mph2"}
 
   - id: qme
@@ -213,7 +217,7 @@ entries:
     version: "3.1 preview 2 Lite"
     author: Rene Post
     date: "1998-03-18"
-    size: "1.6 MB"
+    bytes: 1579268
     license: "Lite for personal use and evaluation; full version sold separately"
     essential: false
     desc: >
@@ -224,7 +228,8 @@ entries:
     sha256: "a0b258e26f295d3a97755fb1bf7d858e72c3fc33c1d3ef2cfd1c6f3de424aabc"
     primary: "https://www.quaddicted.com/files/tools/qme31_p2.zip"
     mirrors:
-      - {label: "Same zip on Quaddicted under qme31.zip", url: "https://www.quaddicted.com/files/tools/qme31.zip"}
+      - {file: true, label: "Mirror: Wayback Machine (author’s ZIP)", url: "https://web.archive.org/web/20230818042401id_/https://renep.home.xs4all.nl/quakeme/qme31_p2.zip"}
+      - {file: true, label: "Alternate: Quaddicted (qme31.zip)", url: "https://www.quaddicted.com/files/tools/qme31.zip"}
 
   - id: q1mv
     category: tools
@@ -232,7 +237,7 @@ entries:
     version: "0.50 alpha"
     author: "Unkle Mike, based on Mete Ciragan's MD2V"
     date: "2018-11-01"
-    size: "50.9 kB"
+    bytes: 50877
     license: "Copyright Unkle Mike; no license included in the zip"
     essential: false
     desc: >
@@ -241,6 +246,7 @@ entries:
     sha256: "30b605a2b377c77cba1561ad6e0f54942b51b357d4a94ef6cc6677ac5be59457"
     primary: "https://quake.zone/files/download.php?id=5"
     mirrors:
+      - {file: true, label: "Mirror: Slipseer", url: "https://www.slipseer.com/index.php?resources/quake-1-model-viewer.509/download"}
       - {label: "Quake Modding (download page)", url: "https://quake.zone/files/?id=5"}
 
   - id: lmp2pcx
@@ -249,8 +255,8 @@ entries:
     version: "2.0"
     author: Kevin Waugh
     date: "1997-06-23"
-    size: "18.1 kB"
-    license: "Free use of generated material; see README.TXT"
+    bytes: 18085
+    license: "Free use of generated material; no redistribution terms for the tool in README.TXT"
     essential: false
     desc: >
       Convert Quake LMP graphics to PCX and back from the command line. Inky uses
@@ -258,6 +264,9 @@ entries:
     sha256: "c5539108679ca47bc53e710440dab32b51298c969fd5b4f1375858829ce1f49c"
     primary: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/downloads/lmp2pcx2.zip"
     mirrors:
+      - {file: true, label: "Mirror: Gamers.org", url: "https://www.gamers.org/pub/idgames2/utils/graphics_edit/misc/lmp2pcx2.zip"}
+      - {file: true, label: "Mirror: Freie Universität Berlin", url: "https://ftp.fu-berlin.de/pc/games/idgames2/utils/graphics_edit/misc/lmp2pcx2.zip"}
+      - {label: "Kevin Waugh’s readme", url: "https://www.gamers.org/pub/idgames2/utils/graphics_edit/misc/lmp2pcx2.txt"}
       - {label: "Inky's toolbox (download page)", url: "http://earthday.free.fr/Inkys-Hexen-II-Mapping-Corner/toolbox.html#Lmp2Pcx"}
 
   - id: siege
@@ -266,7 +275,7 @@ entries:
     version: "Hammer of Thyrion package"
     author: Raven Software
     date: "2005-02-15"
-    size: "8.6 MB"
+    bytes: 8616438
     license: "Raven Software; no redistribution terms in the guide"
     essential: false
     desc: >
@@ -284,7 +293,7 @@ entries:
     version: "as archived from hexenworld.org"
     author: "Raven Software and community authors"
     date: "2025-06-15"
-    size: "136.2 MB"
+    bytes: 136241968
     license: "Terms vary by mod"
     essential: false
     desc: >
@@ -302,14 +311,15 @@ entries:
     version: "1.3"
     author: Tim Brechbill
     date: "2015-06-17"
-    size: "5.6 MB"
+    bytes: 5560953
     license: GPL-2.0
     essential: true
     desc: >
-      Hexen II's music is MIDI, and modern systems ship no synth, so an engine needs a
-      soundfont or the game plays in silence. TimGM6mb is small and complete; it is the one
-      Hexenwail bundles. Checksum is for Debian's source tarball, which holds TimGM6mb.sf2.
+      Use this General MIDI soundfont to play Hexen II’s MIDI music with a
+      software synthesizer. Hexenwail already bundles it. The download is
+      Debian’s source tarball, which contains TimGM6mb.sf2.
     sha256: "af8f3a00e416dfb262bcaa904a1c84df04a51b72bbc1313aed012bc754bdf99b"
     primary: "https://deb.debian.org/debian/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3.orig.tar.gz"
     mirrors:
-      - {label: "Debian snapshot (fixed copy)", url: "https://snapshot.debian.org/archive/debian/20240101T000000Z/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3.orig.tar.gz"}
+      - {file: true, label: "Mirror: Ubuntu archive", url: "https://archive.ubuntu.com/ubuntu/pool/universe/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3.orig.tar.gz"}
+      - {file: true, label: "Alternate: Debian snapshot", url: "https://snapshot.debian.org/archive/debian/20240101T000000Z/pool/main/t/timgm6mb-soundfont/timgm6mb-soundfont_1.3.orig.tar.gz"}

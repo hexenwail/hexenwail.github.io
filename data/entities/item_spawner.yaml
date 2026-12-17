@@ -1,0 +1,150 @@
+name: item_spawner
+category: item
+summary: An invisible, one-use supply cache that releases its contents when targeted.
+body: |
+  Put the point in open space above the reward site, give it a `targetname` and aim a switch or trigger at it. Touching the point does nothing. Set at least one contents key. The drop begins 40 units above the origin and travels upwards, so allow headroom. It does not appear at the switch or at the player.
+
+  In Hexen II a single artifact comes out as a loose pickup. A larger load can come out as a backpack, which disappears after two minutes if left alone. The spawner clears its supplies after releasing them. Firing it again does not replenish the stock. For separate rewards, put several spawners at different positions with the same name.
+
+  `meso4.bsp` uses separate named spawners for a Mystic Urn and Boots of Speed. The example below releases a Quartz Flask and a Tome of Power together when a button targets `open_cache`. The same contents keys also work on breakable chests and pots.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Launch point before the 40-unit vertical offset. Do not bury it in a wall or ceiling.
+- key: targetname
+  type: string
+  default: ''
+  desc: Set the releasing trigger’s target to this name.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Amount of blue mana to release.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Amount of green mana to release.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Use 1 by itself for one instant health pickup worth up to 10 points. This is a switch, not a healing
+    amount.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Number of Torches to release, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Number of Quartz Flasks to release, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Number of Mystic Urns to release, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Number of Kraters of Might to release, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Number of Chaos Devices to release, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Number of Tomes of Power to release, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Number of Stones of Summoning to release, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Number of Invisibility Spheres to release, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Number of Glyphs of the Ancients to release, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Number of pairs of Boots of Speed to release, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Number of Discs of Repulsion to release, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Number of Seals of the Ovinomancer to release, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Flight inventory items, up to three in Hexen II. Use Ring_Flight instead for immediate flight
+    outside deathmatch.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Number of Force Cubes to release, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Number of Icons of the Defender to release, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to include an amulet.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to include a pair of bracers.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to include one breastplate.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to include one helmet.
+related:
+- trigger_once
+- func_button
+- obj_chest1
+- obj_pot2
+- art_HealthBoost
+- art_tomeofpower
+example: |
+  {
+  "classname" "item_spawner"
+  "origin" "96 64 8"
+  "targetname" "open_cache"
+  "cnt_h_boost" "1"
+  "cnt_tome" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric5.bsp
+  count: 8
+- map: keep4.bsp
+  count: 4
+- map: tibet8.bsp
+  count: 4
+- map: romeric1.bsp
+  count: 3
+- map: romeric2.bsp
+  count: 3
+- map: keep5.bsp
+  count: 2
+- map: meso4.bsp
+  count: 2
+- map: romeric3.bsp
+  count: 2
+- map: romeric4.bsp
+  count: 2
+- map: meso6.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1

@@ -90,6 +90,63 @@ unchanged from a subdirectory — copyparty, a USB stick, a Wayback capture. Bot
 checked in CI, because "servable from a plain file host" is a claim that rots silently
 unless something tests it.
 
+## Continuity and restore
+
+GitHub administers the `github.io` domain, DNS and automatic HTTPS. There is no
+separate registrar bill or DNS password. On 2026-12-17 the organisation had two
+owners and the site had two repository admins. On handoff, check **People →
+Owners**, **Settings → Collaborators and teams** and **Pages**. Keep two people
+able to administer and publish before removing anyone's access. Use individual
+accounts and recovery codes, not a shared token.
+
+A private Forgejo pull mirror of `hexenwail/hexenwail.github.io` syncs every
+eight hours. Ask the mirror operator for read access; this is a recovery copy,
+not a second publishing target. On a new host, clone the mirror with
+`git clone "$MIRROR_URL" site`, compare its `main` with the intended revision
+and run `make check` inside `site`. A mirror follows deletions too. Keep an
+independent copy of each deployed tree, not just the latest branch.
+
+After publishing, back up the **successful publish** run, not the most recent
+CI run. Before the 90-day artifact expires, set `RUN_ID` to that run number
+and `MIRROR` to the private `owner/repository` on your authenticated Forgejo.
+Work from the matching source checkout. A draft holds the built tree separately
+from the mirrored refs; **do not publish it or create a tag on the mirror**.
+
+```sh
+gh run download "$RUN_ID" -R hexenwail/hexenwail.github.io -n github-pages -D snapshot
+gzip -n snapshot/artifact.tar
+(cd snapshot && sha256sum artifact.tar.gz > SHA256SUMS)
+tea releases create --repo "$MIRROR" --draft --tag "pages-$RUN_ID" \
+  --target "$(git rev-parse HEAD)" --title "Pages snapshot $RUN_ID" \
+  --note "https://github.com/hexenwail/hexenwail.github.io/actions/runs/$RUN_ID" \
+  -a snapshot/artifact.tar.gz -a snapshot/SHA256SUMS
+```
+
+For a restore, download the two attachments from the private `pages-<run ID>`
+draft into a new `backup/` directory, not the original `snapshot/`. Check the
+digest against the one retained at upload as well as the downloaded manifest.
+
+```sh
+(cd backup && sha256sum -c SHA256SUMS)
+mkdir restored
+tar -xzf backup/artifact.tar.gz -C restored
+python3 scripts/check-links.py --public restored
+python3 scripts/check-feeds.py --public restored
+python3 -m http.server --bind 127.0.0.1 --directory restored 8000
+```
+
+Check `/`, `/files/`, `/reference/` and a legacy path at `http://127.0.0.1:8000/`.
+If the old host is gone, serve `restored/` at the root of a static server.
+`/hexenwail/` is a different project.
+
+Every quarter review owner and mirror access, repeat the restore and check the
+[Wayback calendar](https://web.archive.org/web/*/https://hexenwail.github.io/).
+Open the capture and follow a guide, not just the calendar marker. Use
+[Save Page Now](https://web.archive.org/save/) while signed in and record the
+resulting URL. A [captured home page](https://web.archive.org/web/20261213194342/https://hexenwail.github.io/)
+does **not** preserve the whole tree. Uploading a complete snapshot to an
+Internet Archive item requires an authorised account and redistribution rights.
+
 ## Why it is built this way
 
 Two Hexen II community hubs have died: Raven's official hexenworld.com (redirecting to
@@ -102,7 +159,7 @@ Mapping Corner. That is an architecture argument, and this repo takes it:
 - **Content in git** as Markdown and YAML. Fork the repo, keep the site.
 - **No JavaScript required** for any content page.
 - **Nothing that rots quietly.** Community directory records carry a `verified:` date;
-  downloads have a SHA-256 and at least two distinct links, not necessarily two mirrors.
+  downloads have a byte count, SHA-256 and distinct links, not necessarily two mirrors.
 
 ## Layout
 
@@ -135,6 +192,8 @@ static/screenshot.jpg         landing-page screenshot, kept at its old URL
 1. **`/reference/`** — `content/reference/_content.gotmpl` generates each page from
    `data/entities/<classname>.yaml`. Run `scripts/entity-facts.py` as described in
    its header to check the games, flags and placement counts against local sources.
+   `--vanilla` also detects missing base-game declarations. Hugo requires a
+   shipped example or a tutorial for each record and checks exact classname case.
    `/raven-maps/` lists the same placements by map without shipping game data.
 
 2. **The entity → tutorial cross-index** — Inky's best idea, automated. Tutorials declare
@@ -205,14 +264,15 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
 - a legacy path from `data/oldlinks.yaml` without its redirect page
 - a page without its `/blog/` redirect stub, or a stub that points anywhere but its page
 - anything built under `/hexenwail/`
-- a download without a 64-char SHA-256, or with fewer than two links
-- an outbound link record missing a `verified:` date, or older than `--max-age` (180d)
+- a download without a positive integer byte count, 64-digit SHA-256 or distinct links
+- a missing, future or stale community verification date (`--max-age`, default 180 days)
 
 `scripts/check-feeds.py` checks the RSS, Atom and sitemap files; `scripts/test_*.py` are
 the unit tests for the checkers. CI (`.github/workflows/ci.yaml`) runs all of it on
 every pull request, plus the Nu HTML validator, in four build modes: canonical,
 portable, the published root build, and a subdirectory build. The weekly
-`python3 scripts/check-links.py --external` sweep (Python 3.11 or newer) streams
-each primary download and compares its SHA-256 with the catalogue. It checks
-community and additional links with HEAD. This is separate from pull request
+`python3 scripts/check-links.py --external --max-age 90` sweep (Python 3.11
+or newer) flags records due for quarterly review. It streams each primary and
+each `file: true` copy, checking byte count and SHA-256. It checks community
+and other links with HEAD. This is separate from pull request
 checks so a third-party outage cannot block a typo fix.

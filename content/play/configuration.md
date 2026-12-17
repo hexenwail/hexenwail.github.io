@@ -2,7 +2,7 @@
 title: "First-run configuration"
 description: "Resolution, FOV, mouse, and the audio setup that everyone gets stuck on."
 weight: 30
-updated: "2026-12-13"
+updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
@@ -28,10 +28,11 @@ own:
 | Flatpak | FluidSynth with a bundled soundfont |
 | Browser | a bundled soundfont |
 
-**A new Hexen II install starts with the music muted.** Raven's Hexen II `default.cfg`
-sets the music volume to 0, and Hexenwail keeps that default, so raise *Music Volume* in
-**Options → Sound** the first time you play. (Portal of Praevus' own `default.cfg` sets it to
-1.) *Music Type* should be ALL CODECS, or MIDI ONLY.
+In **Options → Sound**, set *Music Type* to **ALL CODECS** and check that
+*Music Volume* is above zero. For just the original MIDI, pick **MIDI ONLY**.
+The free demo has its own `data1/default.cfg` and can start on **CD ONLY**
+even with the volume up. In the full game, Raven's original settings put
+the volume at zero for Hexen II and at 1 for Portal of Praevus.
 
 ```
 bgmtype midi
@@ -87,6 +88,17 @@ fov 100
 gamma 1              // lower is brighter
 contrast 1
 ```
+
+## Keyboard
+
+The free demo starts with arrow keys, not WASD. **Up** and **Down** move
+forward and back, **Left** and **Right** turn, **Ctrl** or the left mouse
+button attacks, **/** jumps and **Space** crouches.
+
+To change a key, open **Options → Key Setup**, select an action, press
+**Enter**, then press the new key. For WASD, assign **Walk Forward** to W,
+**Backpedal** to S and **Step Left** and **Step Right** to A and D.
+Use the mouse to turn.
 
 ## Mouse
 

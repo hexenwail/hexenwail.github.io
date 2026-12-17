@@ -1,0 +1,72 @@
+name: trigger_attack
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Fires once when a player touches the volume during or just after an attack.
+body: |
+  Put the volume where the **attacker** stands, not on the target. An attack recorded within the last 0.3 seconds qualifies, even if it started just outside. The shot need not hit anything. Crossing without attacking leaves the trigger ready; after a qualifying touch it sends its outputs and removes itself for everyone.
+
+  Here a single shot from the firing line opens a practice gate. This trigger does not explicitly set the touching player as the activator, so use an output that needs no particular player. To detect a hit on the gate instead, use a shootable button or a door with `health`.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Fire every local entity with this targetname.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before the message, removals and target firing.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove all local entities with this targetname before firing the target.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt if a player activator is available. Do not rely on it reaching the shooter.
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional name for killtarget. A remote input cannot simulate the attack.
+- key: failchance
+  type: float
+  default: '0'
+  desc: 'Portal of Praevus: percentage chance of skipping an attempt.'
+related:
+- trigger_once
+- trigger_control
+- func_button
+- func_door
+example: |
+  {
+  "classname" "trigger_attack"
+  "target" "gate"
+  {
+  ( -80 -96 0 ) ( -80 0 0 ) ( -80 -96 72 ) wall 0 0 0 1 1 0
+  ( 80 -96 0 ) ( 80 -96 72 ) ( 80 0 0 ) wall 0 0 0 1 1 0
+  ( -80 -96 0 ) ( -80 -96 72 ) ( 80 -96 0 ) wall 0 0 0 1 1 0
+  ( -80 0 0 ) ( 80 0 0 ) ( -80 0 72 ) wall 0 0 0 1 1 0
+  ( -80 -96 0 ) ( 80 -96 0 ) ( -80 0 0 ) wall 0 0 0 1 1 0
+  ( -80 -96 72 ) ( -80 0 72 ) ( 80 -96 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_door"
+  "targetname" "gate"
+  "angle" "-1"
+  "spawnflags" "32"
+  "wait" "-1"
+  {
+  ( -64 96 0 ) ( -64 112 0 ) ( -64 96 96 ) wall 0 0 0 1 1 0
+  ( 64 96 0 ) ( 64 96 96 ) ( 64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 96 0 ) ( -64 96 96 ) ( 64 96 0 ) wall 0 0 0 1 1 0
+  ( -64 112 0 ) ( 64 112 0 ) ( -64 112 96 ) wall 0 0 0 1 1 0
+  ( -64 96 0 ) ( 64 96 0 ) ( -64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 96 96 ) ( -64 112 96 ) ( 64 96 96 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: romeric2.bsp
+  count: 1

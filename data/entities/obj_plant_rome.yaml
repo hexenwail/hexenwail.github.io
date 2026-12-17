@@ -1,0 +1,174 @@
+name: obj_plant_rome
+category: point
+summary: A tall, breakable Roman plant with a clay base.
+body: |
+  Allow a 48 × 48 × 90 solid box and about 76 units across for the leaves. Give the plant a flat landing a few units below its origin; unlike `obj_plant_generic`, it will settle on the floor. It takes only 10 damage to break and does not have a push action.
+
+  The example uses the low fixed brightness and 270-degree facing seen in `romeric2`. Put one on each side of an arch rather than in the doorway. With the centres 160 units apart, the collision boxes leave 112 units clear.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base of the collision box.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees around the vertical axis.
+- key: angles
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll in degrees, instead of angle. The box stays axis-aligned.
+- key: health
+  type: float
+  default: '10'
+  desc: Hit points before breaking. Zero selects the default.
+- key: mass
+  type: float
+  default: '50'
+  desc: Starting mass. This object can fall but has no push action.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model and box multiplier, 0.01 to 2.5. An unspecified mass scales with the box.
+- key: abslight
+  type: float
+  default: '0'
+  desc: Use fixed model brightness instead of local lighting when nonzero.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget to remove this prop without breaking it. A normal use signal does nothing.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on destruction. In Hexen II a damage kill can fire it twice; use a one-shot receiver.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before sending the message, removing killtargets and firing targets.
+- key: message
+  type: integer
+  default: '0'
+  desc: A valid strings.txt line to show a player activator. Leave at zero for no message.
+- key: experience_value
+  type: float
+  default: '0'
+  desc: Base experience for a player who kills the object with damage, before player modifiers.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Blue mana to release when broken.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Green mana to release when broken.
+- key: spawn_health
+  type: integer
+  default: '0'
+  desc: Set to 1 for an instant health pickup. Use as the only drop.
+- key: cnt_torch
+  type: integer
+  default: '0'
+  desc: Torches to release when broken, up to three in Hexen II.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Quartz Flasks to release when broken, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Mystic Urns to release when broken, up to three in Hexen II.
+- key: cnt_mana_boost
+  type: integer
+  default: '0'
+  desc: Kraters of Might to release when broken, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Chaos Devices to release when broken, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Tomes of Power to release when broken, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Stones of Summoning to release when broken, up to three in Hexen II.
+- key: cnt_invisibility
+  type: integer
+  default: '0'
+  desc: Invisibility Spheres to release when broken, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Glyphs of the Ancients to release when broken, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Pairs of Boots of Speed to release when broken, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Discs of Repulsion to release when broken, up to three in Hexen II.
+- key: cnt_polymorph
+  type: integer
+  default: '0'
+  desc: Seals of the Ovinomancer to release when broken, up to three in Hexen II.
+- key: cnt_flight
+  type: integer
+  default: '0'
+  desc: Rings of Flight to release when broken, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Force Cubes to release when broken, up to three in Hexen II.
+- key: cnt_invincibility
+  type: integer
+  default: '0'
+  desc: Icons of the Defender to release when broken, up to three in Hexen II.
+- key: armor_amulet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the amulet when broken in Hexen II.
+- key: armor_bracer
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the bracer when broken in Hexen II.
+- key: armor_breastplate
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the breastplate when broken in Hexen II.
+- key: armor_helmet
+  type: integer
+  default: '0'
+  desc: Set to exactly 20 to release the helmet when broken in Hexen II.
+related:
+- obj_plant_generic
+- obj_plant_meso
+- obj_statue_athena
+example: |
+  {
+  "classname" "obj_plant_rome"
+  "origin" "-80 96 4"
+  "angle" "270"
+  "abslight" "0.1"
+  }
+  {
+  "classname" "obj_plant_rome"
+  "origin" "80 96 4"
+  "angle" "270"
+  "abslight" "0.1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric2.bsp
+  count: 4
+- map: romeric1.bsp
+  count: 2

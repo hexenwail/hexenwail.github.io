@@ -1,0 +1,108 @@
+name: player_sheep
+category: point
+summary: A pushable, grazing sheep, not a player start.
+body: |
+  Place it in a pen with a clear 32 × 32 × 32 space at normal scale. It grazes, looks around and can trot off. The example uses `stationary` to keep it by the fence, but it can still be pushed. To have it wander toward a `path_corner`, clear that flag and set `target` to the corner’s name.
+
+  On a raised prop use `NODROP` and position the feet exactly. The sheep shares the player transformation model, but placing this entity does not change the player’s class.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Feet of the sheep. Normally drops to the ground at startup.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '25'
+  desc: Base health of a placed sheep. A nonzero value overrides the default.
+- key: target
+  type: string
+  default: ''
+  desc: Optional first path_corner to approach during movement. Also fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: In Portal of Praevus a player trigger can thaw a sheep placed with start_frozen.
+- key: mass
+  type: float
+  default: '3'
+  desc: Default resistance to pushing before scaling.
+- key: scale
+  type: float
+  default: '1'
+  desc: Model and body scale. With no custom mass, scaling also changes the mass.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: stationary
+  desc: Suppress ordinary wandering and random turns, but not pushing.
+- bit: '1'
+  value: '2'
+  name: STUCK
+  desc: No separate movement lock. Use stationary for grazing in place.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: No effect on the grazing and trotting routines.
+- bit: '3'
+  value: '8'
+  name: PLAY_DEAD
+  desc: No feigned-death behavior for a placed sheep.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Does not suspend the idle animations.
+- bit: '5'
+  value: '32'
+  name: NODROP
+  desc: Skip the initial floor drop. This does not disable gravity.
+- bit: '6'
+  value: '64'
+  name: start_frozen
+  desc: Start encased in ice. Use a player trigger aimed at the sheep to thaw it.
+  games:
+  - Portal of Praevus
+- bit: '7'
+  value: '128'
+  name: respawn
+  desc: Listed but the sheep-specific flag check is commented out. It does not request a replacement.
+  games:
+  - Portal of Praevus
+related:
+- path_corner
+- monster_rat
+- info_player_start
+example: |
+  {
+  "classname" "player_sheep"
+  "origin" "96 128 8"
+  "angle" "270"
+  "spawnflags" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: village3.bsp
+  count: 4
+- map: monsters.bsp
+  count: 3
+- map: village1.bsp
+  count: 2
+- map: demo1.bsp
+  count: 1
+- map: demo2.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: village5.bsp
+  count: 1

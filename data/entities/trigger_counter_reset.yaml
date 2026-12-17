@@ -1,0 +1,192 @@
+name: trigger_counter_reset
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Cancels a partial counter attempt without adding another input.
+body: |
+  Crossing the example brush on the way out of the room cancels progress. Press the button twice without leaving to open the gate. The button returns between presses; the counter is off to one side and receives both the ordinary button inputs and the reset directly. `egypt2.bsp` routes its reset to the same counter as the combination assignments.
+
+  A reset restores the original count, restarts an ordered sequence at its first entry and clears the wrong-order mark. It does **not** release latched buttons, erase an assigned combination or revive a counter disabled after success. Use returning buttons for an interruptible puzzle and give the counter a positive `wait` if it must solve again. A relay between reset and counter, or `delay` on the reset in Hexen II, sends a regular input instead. Other targets fire normally.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Targetname of the trigger_counter to reset.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name an incoming button or trigger targets.
+- key: angle
+  type: float
+  default: '0'
+  desc: Restrict touch by facing. Zero allows any direction; 360 requires facing east or within 90 degrees
+    of it.
+- key: wait
+  type: float
+  default: '0.2'
+  desc: Seconds before another activation. Use -1 for one shot.
+- key: health
+  type: float
+  default: '0'
+  desc: Positive values make a solid, shootable box instead of a touch volume. Incompatible with notouch.
+- key: delay
+  type: float
+  default: '0'
+  desc: Leave at zero in Hexen II. A delayed output comes from a different class and counts as a regular
+    counter input.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove all local entities with this targetname before firing the target.
+- key: nexttarget
+  type: string
+  default: ''
+  desc: Replace a nonempty target after sending the first output. In Hexen II this requires zero delay.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: 0 silent, 1 secret, 2 communication beep, 3 switch.
+- key: noise
+  type: string
+  default: ''
+  desc: Optional precached activation sound when soundtype does not supply one.
+- key: experience_value
+  type: float
+  default: '0'
+  desc: Experience award requested for the activator on firing.
+- key: puzzle_piece_1
+  type: string
+  default: ''
+  desc: Puzzle ID of required piece 1. Use the puzzle_id on the pickup.
+- key: puzzle_piece_2
+  type: string
+  default: ''
+  desc: Puzzle ID of required piece 2. Use the puzzle_id on the pickup.
+- key: puzzle_piece_3
+  type: string
+  default: ''
+  desc: Puzzle ID of required piece 3. Use the puzzle_id on the pickup.
+- key: puzzle_piece_4
+  type: string
+  default: ''
+  desc: Puzzle ID of required piece 4. Use the puzzle_id on the pickup.
+- key: no_puzzle_msg
+  type: integer
+  default: '0'
+  desc: Line of strings.txt for a failed inventory check outside deathmatch.
+- key: netname
+  type: string
+  default: ''
+  desc: Group name shared with a trigger_check that watches this entity.
+- key: failchance
+  type: float
+  default: '0'
+  desc: 'Portal of Praevus: percentage chance of skipping an attempt.'
+- key: impulse
+  type: integer
+  default: '0'
+  desc: 'Portal of Praevus: if nonzero, require this impulse on the touching entity.'
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: notouch
+  desc: Accept an input by name instead of a touch. Leave health unset.
+- bit: '1'
+  value: '2'
+  name: monstertouch
+  desc: Check for a monster on touch instead of a player. Takes precedence over pushtouch.
+- bit: '2'
+  value: '4'
+  name: pushtouch
+  desc: React to pushable objects instead of players.
+- bit: '3'
+  value: '8'
+  name: deactivated
+  desc: Start inactive. Use trigger_activate to enable touch.
+- bit: '4'
+  value: '16'
+  name: remove_pp
+  desc: On a successful inventory check, remove the listed pieces from all players.
+- bit: '5'
+  value: '32'
+  name: no_pp
+  desc: 'Invert the puzzle test: at least one required piece must be missing.'
+- bit: '6'
+  value: '64'
+  name: lighttoggle
+  desc: Editor label only here. To toggle a light, give it the same targetname as the counter and let
+    the compiler assign a switchable style.
+- bit: '7'
+  value: '128'
+  name: lightstartlow
+  desc: No initial brightness is set here. Set START_LOW on the light itself.
+related:
+- trigger_counter
+- trigger_combination_assign
+- func_button
+- trigger_multiple
+example: |
+  {
+  "classname" "trigger_counter_reset"
+  "target" "pair"
+  {
+  ( -80 -64 0 ) ( -80 -48 0 ) ( -80 -64 72 ) wall 0 0 0 1 1 0
+  ( 80 -64 0 ) ( 80 -64 72 ) ( 80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( -80 -64 72 ) ( 80 -64 0 ) wall 0 0 0 1 1 0
+  ( -80 -48 0 ) ( 80 -48 0 ) ( -80 -48 72 ) wall 0 0 0 1 1 0
+  ( -80 -64 0 ) ( 80 -64 0 ) ( -80 -48 0 ) wall 0 0 0 1 1 0
+  ( -80 -64 72 ) ( -80 -48 72 ) ( 80 -64 72 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_button"
+  "target" "pair"
+  "angle" "90"
+  "wait" "1"
+  {
+  ( -12 32 24 ) ( -12 44 24 ) ( -12 32 48 ) wall 0 0 0 1 1 0
+  ( 12 32 24 ) ( 12 32 48 ) ( 12 44 24 ) wall 0 0 0 1 1 0
+  ( -12 32 24 ) ( -12 32 48 ) ( 12 32 24 ) wall 0 0 0 1 1 0
+  ( -12 44 24 ) ( 12 44 24 ) ( -12 44 48 ) wall 0 0 0 1 1 0
+  ( -12 32 24 ) ( 12 32 24 ) ( -12 44 24 ) wall 0 0 0 1 1 0
+  ( -12 32 48 ) ( -12 44 48 ) ( 12 32 48 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "trigger_counter"
+  "targetname" "pair"
+  "count" "2"
+  "target" "gate"
+  {
+  ( -96 64 8 ) ( -96 72 8 ) ( -96 64 16 ) wall 0 0 0 1 1 0
+  ( -88 64 8 ) ( -88 64 16 ) ( -88 72 8 ) wall 0 0 0 1 1 0
+  ( -96 64 8 ) ( -96 64 16 ) ( -88 64 8 ) wall 0 0 0 1 1 0
+  ( -96 72 8 ) ( -88 72 8 ) ( -96 72 16 ) wall 0 0 0 1 1 0
+  ( -96 64 8 ) ( -88 64 8 ) ( -96 72 8 ) wall 0 0 0 1 1 0
+  ( -96 64 16 ) ( -96 72 16 ) ( -88 64 16 ) wall 0 0 0 1 1 0
+  }
+  }
+  {
+  "classname" "func_door"
+  "targetname" "gate"
+  "angle" "-1"
+  "spawnflags" "32"
+  "wait" "-1"
+  {
+  ( -64 96 0 ) ( -64 112 0 ) ( -64 96 96 ) wall 0 0 0 1 1 0
+  ( 64 96 0 ) ( 64 96 96 ) ( 64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 96 0 ) ( -64 96 96 ) ( 64 96 0 ) wall 0 0 0 1 1 0
+  ( -64 112 0 ) ( 64 112 0 ) ( -64 112 96 ) wall 0 0 0 1 1 0
+  ( -64 96 0 ) ( 64 96 0 ) ( -64 112 0 ) wall 0 0 0 1 1 0
+  ( -64 96 96 ) ( -64 112 96 ) ( 64 96 96 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: egypt2.bsp
+  count: 1

@@ -1,0 +1,62 @@
+name: trigger_control
+category: trigger
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+summary: Lets one player aim and fire a mounted ballista or operate a catapult while inside a brush.
+body: |
+  Give the weapon a unique `targetname`. The brush looks it up about a second after startup, so keep the player start outside. The first player to enter gets a crosshair in place of the handheld weapon. Aim and use the normal attack button. Stepping out releases the controls and restores the player’s weapon.
+
+  In the example, stand to the southeast of the north-facing ballista so the machine itself does not obstruct the aiming trace. Leave its automatic tracking flag off. Aim at a surface or enemy more than 128 units from the firing point; closer hits do not produce a shot. A catapult instead carries the brush with it and can turn toward the player’s facing in small increments. A control linked to a destructible machine retires on contact after that machine dies.
+keys:
+- key: target
+  type: string
+  default: ''
+  desc: Required targetname of one obj_ballista or obj_catapult2. Only the first match is selected.
+- key: targetname
+  type: string
+  default: ''
+  desc: Optional handle for killtarget. This brush responds to standing inside it, not to a remote use.
+- key: netname
+  type: string
+  default: ''
+  desc: Group name shared with a trigger_check that watches this entity.
+related:
+- obj_ballista
+- obj_catapult2
+- trigger_attack
+example: |
+  {
+  "classname" "obj_ballista"
+  "origin" "0 32 8"
+  "angle" "90"
+  "targetname" "north_bow"
+  }
+  {
+  "classname" "trigger_control"
+  "target" "north_bow"
+  {
+  ( 64 -80 0 ) ( 64 -24 0 ) ( 64 -80 64 ) wall 0 0 0 1 1 0
+  ( 112 -80 0 ) ( 112 -80 64 ) ( 112 -24 0 ) wall 0 0 0 1 1 0
+  ( 64 -80 0 ) ( 64 -80 64 ) ( 112 -80 0 ) wall 0 0 0 1 1 0
+  ( 64 -24 0 ) ( 112 -24 0 ) ( 64 -24 64 ) wall 0 0 0 1 1 0
+  ( 64 -80 0 ) ( 112 -80 0 ) ( 64 -24 0 ) wall 0 0 0 1 1 0
+  ( 64 -80 64 ) ( 64 -24 64 ) ( 112 -80 64 ) wall 0 0 0 1 1 0
+  }
+  }
+ravenMaps:
+- map: demo2.bsp
+  count: 2
+- map: demo3.bsp
+  count: 1
+- map: eidolon.bsp
+  count: 1
+- map: keep2.bsp
+  count: 1
+- map: keep3.bsp
+  count: 1
+- map: village1.bsp
+  count: 1
+- map: village4.bsp
+  count: 1

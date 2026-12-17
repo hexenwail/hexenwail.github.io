@@ -37,5 +37,11 @@ sent. Neither entry is a grant of permission.
 | Mapping tips &amp; tricks | Inky | Link only; request unconfirmed |
 | Brian Raffel interview | Inky | Link only; request unconfirmed |
 | Kevin Schilder and Degorram interviews | Inky | Link only; no permission recorded |
+| Wheel Of Karma, Karmaverse and Quake design notes | Inky | Link only; no mirror planned |
+
+The [features](/archive/features/) and [fiction](/archive/fiction/) collections
+also link out. No third-party mirror is planned. In particular, the
+[Hexen Mythos welcome](https://web.archive.org/web/20010727032544/http://www.hexenworld.com:80/mythos/main2.html)
+requires prior written consent from each work’s author for redistribution.
 
 To correct a credit, document a grant or ask for removal, [contact the site](/contribute/).

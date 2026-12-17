@@ -1,0 +1,80 @@
+name: obj_pew
+category: point
+summary: A long wooden church seat that can be smashed but not pushed by walking into it.
+body: |
+  Use pews for rows that should stay aligned until damaged. At 0 or 180 degrees each is 32 units across X, 80 along Y and 50 high. Other angles swap the horizontal dimensions. The box is rectangular even at a diagonal.
+
+  `cath.bsp` has ten pews. The example makes one row facing 90 degrees, with a 64-unit centre aisle and a fixed light level like the cathedral seating.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base. Start just above a solid floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Yaw in degrees. Use 90 or 270 to run the row along X.
+- key: health
+  type: float
+  default: '50'
+  desc: Damage needed to break it. Zero selects the default.
+- key: mass
+  type: float
+  default: '8'
+  desc: Weight used for impacts, not a switch for walk-pushing.
+- key: scale
+  type: float
+  default: '1'
+  desc: Multiplies the model dimensions and its box. The default mass scales with it unless you set mass
+    explicitly.
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed light level on the model.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget removal. Targeting it directly does not break it or release its contents.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire on destruction. In Hexen II a killing blow can fire it twice, once on death and once
+    as the object breaks.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before firing targets, displaying a message or removing named entities.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+related:
+- obj_bench
+- obj_chair
+- obj_bell
+example: |
+  {
+  "classname" "obj_pew"
+  "origin" "-72 128 4"
+  "angle" "90"
+  "abslight" "0.3"
+  }
+  {
+  "classname" "obj_pew"
+  "origin" "72 128 4"
+  "angle" "90"
+  "abslight" "0.3"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: cath.bsp
+  count: 10
+- map: demo3.bsp
+  count: 2

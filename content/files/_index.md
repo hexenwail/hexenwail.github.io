@@ -7,6 +7,9 @@ Compare the **SHA-256** below with the file you downloaded. On Windows, run
 `Get-FileHash .\filename.zip` in PowerShell. On Linux, use `sha256sum filename.zip`.
 Check the exact version and platform: a different build has a different checksum.
 
-Each entry links to the download and at least one other source of information,
-such as the author's page or an archive. These aren't always independent mirrors.
-Large files stay with their hosts, outside the site repository.
+If **Download** fails, try a **Mirror** for the same file on an independent
+host. An **Alternate** is another copy from the same provider. Both should
+match the byte count and checksum shown here. Release pages, project sites
+and checksum lists are references, not mirrors.
+
+For individual maps and map packs, browse [Maps & Mods](/maps/).

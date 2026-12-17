@@ -1,0 +1,83 @@
+name: monster_werepanther
+category: monster
+summary: The dark, stronger variant of the werejaguar.
+body: |
+  The panther uses the same jumps, rolls and projectile blocks as the jaguar. Its second skin also increases damage on several close attacks. Start it in a 32 × 32 × 56 space with room to jump and a clear strip of floor to either side.
+
+  For the example, fire `t94` from a player trigger while the panther is still out of sight. Leave about 128 units between it and the intended end of a sideways roll. A blocked route can lead to a duck or block instead. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '400'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '300'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: A player trigger can alert the cat from behind cover. This does not turn off sight detection.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+- bit: '1'
+  value: '2'
+  name: STUCK
+  desc: Does not stop the cat from running, rolling or jumping.
+- bit: '2'
+  value: '4'
+  name: JUMP
+  desc: Enabled at spawn even if unchecked. The cat can jump during pursuit.
+- bit: '3'
+  value: '8'
+  name: PLAY_DEAD
+  desc: The lying-down and get-up routines are disconnected. Leave this clear.
+  games:
+  - Hexen II
+  - HexenWorld
+- bit: '4'
+  value: '16'
+  name: DORMANT
+  desc: Does not suspend this monster at spawn.
+related:
+- monster_werejaguar
+- trigger_once
+example: |
+  {
+  "classname" "monster_werepanther"
+  "origin" "336 2120 184"
+  "angle" "180"
+  "targetname" "t94"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: monsters.bsp
+  count: 5
+- map: meso6.bsp
+  count: 4
+- map: meso2.bsp
+  count: 2
+- map: meso8.bsp
+  count: 2
+- map: meso4.bsp
+  count: 1
+- map: meso5.bsp
+  count: 1

@@ -1,0 +1,138 @@
+name: obj_chest1
+category: point
+summary: A movable wooden chest with a choice of plain or Roman decoration.
+body: |
+  The lid does not open. Have the player break the chest to get the reward. Leave a 32 × 32 footprint and enough room overhead for the pickup to spring out. If the chest can be pushed off a ledge, the treasure can go with it.
+
+  In `demo2.bsp` one chest holds a Chaos Device and another holds Boots of Speed. The example puts a Chaos Device in a Roman chest. Other rewards use the same keys as `item_spawner`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Centre of the base. Start just above a solid floor.
+- key: angle
+  type: float
+  default: '0'
+  desc: Facing in degrees around the vertical axis.
+- key: skin
+  type: integer
+  default: '0'
+  desc: 0 for the standard finish, 1 for Roman decoration.
+- key: health
+  type: float
+  default: '25'
+  desc: Damage needed to break it. Zero selects the default.
+- key: mass
+  type: float
+  default: '10'
+  desc: Weight for pushing and impacts. A mass of 1000 or more prevents walk-pushing.
+- key: scale
+  type: float
+  default: '1'
+  desc: Multiplies the model dimensions and its box. The default mass scales with it unless you set mass
+    explicitly.
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed light level on the model.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name for a killtarget removal. Targeting it directly does not break it or release its contents.
+- key: target
+  type: string
+  default: ''
+  desc: Name to fire on destruction. In Hexen II a killing blow can fire it twice, once on death and once
+    as the object breaks.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds to wait before firing targets, displaying a message or removing named entities.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove entities with this targetname before firing target.
+- key: message
+  type: integer
+  default: '0'
+  desc: Line in strings.txt to display if the activator is a player.
+- key: bluemana
+  type: integer
+  default: '0'
+  desc: Amount of blue mana to release.
+- key: greenmana
+  type: integer
+  default: '0'
+  desc: Amount of green mana to release.
+- key: cnt_h_boost
+  type: integer
+  default: '0'
+  desc: Number of Quartz Flasks to release, up to three in Hexen II.
+- key: cnt_teleport
+  type: integer
+  default: '0'
+  desc: Number of Chaos Devices to release, up to three in Hexen II.
+- key: cnt_haste
+  type: integer
+  default: '0'
+  desc: Number of pairs of Boots of Speed to release, up to three in Hexen II.
+- key: cnt_blast
+  type: integer
+  default: '0'
+  desc: Number of Discs of Repulsion to release, up to three in Hexen II.
+- key: cnt_glyph
+  type: integer
+  default: '0'
+  desc: Number of Glyphs of the Ancients to release, up to three in Hexen II.
+- key: cnt_cubeofforce
+  type: integer
+  default: '0'
+  desc: Number of Force Cubes to release, up to three in Hexen II.
+- key: cnt_summon
+  type: integer
+  default: '0'
+  desc: Number of Stones of Summoning to release, up to three in Hexen II.
+- key: cnt_tome
+  type: integer
+  default: '0'
+  desc: Number of Tomes of Power to release, up to three in Hexen II.
+- key: cnt_sh_boost
+  type: integer
+  default: '0'
+  desc: Number of Mystic Urns to release, up to three in Hexen II.
+related:
+- obj_chest2
+- obj_chest3
+- art_teleport
+- item_spawner
+example: |
+  {
+  "classname" "obj_chest1"
+  "origin" "96 80 4"
+  "angle" "180"
+  "skin" "1"
+  "cnt_teleport" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo2.bsp
+  count: 3
+- map: tower.bsp
+  count: 3
+- map: village1.bsp
+  count: 3
+- map: village4.bsp
+  count: 2
+- map: cath.bsp
+  count: 1
+- map: egypt6.bsp
+  count: 1
+- map: keep1.bsp
+  count: 1
+- map: village2.bsp
+  count: 1
+- map: village3.bsp
+  count: 1

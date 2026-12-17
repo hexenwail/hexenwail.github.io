@@ -1,0 +1,97 @@
+name: rider_death
+category: monster
+summary: A flying Horseman who fires homing missiles and ends the hub when killed.
+body: |
+  Vary the route’s height over a wide room. Death only steers vertically within 400 horizontal units of a point, then chooses another when closer than 100. Two points directly above one another won’t force a climb. Keep beams and low ceilings out of his flight path.
+
+  Use one network of `rider_path` points. Start at `path_id` 1, give every point a way out and close the loop. A missing start, dead end or broken link can remove the rider. The example assumes an open arena with a floor at Z 0 and room to turn beyond the four points.
+
+  Winning starts a hub intermission and clears puzzle inventory and cross-level triggers. The example uses a named start in the retail destination. Keep that name off local switches: the death sequence can fire it here too.
+
+  For a custom Hexen II map, select `progs2.dat` in your mod’s [maplist.txt](/modding/hexenc/). The regular `progs.dat` and the stock HexenWorld build omit this class despite the editor declarations. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Flight origin. Allow 55 units on either side, 24 below and 100 above.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. Zero faces east.
+- key: targetname
+  type: string
+  default: ''
+  desc: Firing this reschedules the next action. It does not make Death wait at spawn.
+- key: map
+  type: string
+  default: ''
+  desc: Destination after the intermission, without maps/ or .bsp.
+- key: target
+  type: string
+  default: ''
+  desc: Targetname of the info_player_start in the destination map. Also used locally on death.
+- key: delay
+  type: float
+  default: '3'
+  desc: Delay in seconds for local death targets, not the map change. Fixed at spawn.
+- key: killtarget
+  type: string
+  default: ''
+  desc: Remove local entities with this targetname before firing the target.
+- key: health
+  type: float
+  default: '3500'
+  desc: Fixed at spawn. Co-op adds 1,000 per counted player, up to four players.
+- key: experience_value
+  type: float
+  default: '1000'
+  desc: Base reward assigned at spawn. The death sequence awards experience to each player.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: TRIGGER_WAIT
+  desc: Not a reliable hold. Death schedules his own start after one second even with this bit set.
+related:
+- rider_path
+- info_player_start
+- rider_famine
+- rider_pestilence
+example: |
+  {
+  "classname" "rider_death"
+  "origin" "0 -512 144"
+  "angle" "0"
+  "map" "egypt1"
+  "target" "riderdeath"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 -512 192"
+  "path_id" "1"
+  "next_path_1" "2"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "512 512 288"
+  "path_id" "2"
+  "next_path_1" "3"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 512 224"
+  "path_id" "3"
+  "next_path_1" "4"
+  }
+  {
+  "classname" "rider_path"
+  "origin" "-512 -512 144"
+  "path_id" "4"
+  "next_path_1" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: meso9.bsp
+  count: 1

@@ -1,0 +1,53 @@
+name: weather_sunbeam_end
+category: point
+summary: A non-solid aiming point for a sunstaff beam.
+body: |
+  Put this point at the receiving end of a clear line, just in front of a wall or pedestal. Name it once and point each emitter’s `target` at that name. Multiple endpoints with the same name will not split the ray; only the first is used.
+
+  The example makes two automatic rays meet at a single focus. The floor between the points is hazardous while they are lit. For a switched version set `wait` to −1 on both starts, give them a shared `targetname` and fire that name from a trigger.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Destination of the visible stream. Leave the point in open air.
+- key: targetname
+  type: string
+  default: ''
+  desc: Required. Set the target of each weather_sunbeam_start to this name.
+related:
+- weather_sunbeam_start
+- weather_lightning_end
+- trigger_once
+example: |
+  {
+  "classname" "weather_sunbeam_end"
+  "origin" "0 96 40"
+  "targetname" "sun_focus"
+  }
+  {
+  "classname" "weather_sunbeam_start"
+  "origin" "-96 -96 40"
+  "target" "sun_focus"
+  "wait" "6"
+  "lifespan" "1"
+  }
+  {
+  "classname" "weather_sunbeam_start"
+  "origin" "96 -96 40"
+  "target" "sun_focus"
+  "wait" "6"
+  "lifespan" "1"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt5.bsp
+  count: 3
+- map: egypt2.bsp
+  count: 1
+- map: egypt3.bsp
+  count: 1
+- map: tibet1.bsp
+  count: 1

@@ -1,0 +1,59 @@
+name: sound_maker
+category: point
+summary: Plays a bell, organ or tomb sound when fired.
+body: |
+  Put the point at the apparent source of the sound, not at the switch. Give the point a `targetname`, then set the switch’s `target` to that name. The sound plays once per use with normal distance falloff. Use `sound_ambient` instead for sounds that start on their own.
+
+  The example rings a bell half a second after the player crosses the brush. For a delayed echo place a second point farther away with the same name and a longer delay. `demo1.bsp` uses two tomb sounds on one signal, each delayed two seconds.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Position listeners hear the sound coming from.
+- key: targetname
+  type: string
+  default: ''
+  desc: Name fired by a trigger, button or other event.
+- key: soundtype
+  type: integer
+  default: '0'
+  desc: Choose 1 for a bell, 2 for an organ or 3 for a tomb. Zero selects no sample.
+- key: delay
+  type: float
+  default: '0'
+  desc: Seconds before playback. Another use during the delay restarts the timer.
+related:
+- sound_ambient
+- trigger_once
+- func_button
+example: |
+  {
+  "classname" "sound_maker"
+  "origin" "0 96 104"
+  "targetname" "hall_bell"
+  "soundtype" "1"
+  "delay" "0.5"
+  }
+  {
+  "classname" "trigger_once"
+  "target" "hall_bell"
+  {
+  ( -112 48 0 ) ( -112 64 0 ) ( -112 48 96 ) wall 0 0 0 1 1 0
+  ( 112 48 0 ) ( 112 48 96 ) ( 112 64 0 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( -112 48 96 ) ( 112 48 0 ) wall 0 0 0 1 1 0
+  ( -112 64 0 ) ( 112 64 0 ) ( -112 64 96 ) wall 0 0 0 1 1 0
+  ( -112 48 0 ) ( 112 48 0 ) ( -112 64 0 ) wall 0 0 0 1 1 0
+  ( -112 48 96 ) ( -112 64 96 ) ( 112 48 96 ) wall 0 0 0 1 1 0
+  }
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: cath.bsp
+  count: 3
+- map: demo1.bsp
+  count: 2
+- map: demo3.bsp
+  count: 1

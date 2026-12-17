@@ -1,0 +1,68 @@
+name: monster_skull_wizard_lord
+category: monster
+summary: A large skull wizard that can summon spiders during a fight.
+body: |
+  Use a hall with room for the wizard to blink away and for small spiders to appear alongside it. The model is drawn at 1.2 times normal scale but still starts with a 48 × 48 × 64 box. Leave extra headroom for the model.
+
+  At close range the lord can summon instead of pushing. It can also blink defensively at full health. Its normal death animation attempts to release two or three small yellow spiders. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '650'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '325'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+- key: scale
+  type: float
+  default: '1.2'
+  desc: Initial model scale, assigned at spawn. The death animation resets it to 1.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+related:
+- monster_skull_wizard
+- monster_spider_yellow_small
+example: |
+  {
+  "classname" "monster_skull_wizard_lord"
+  "origin" "1440 -72 -256"
+  "angle" "135"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: romeric5.bsp
+  count: 4
+- map: tower.bsp
+  count: 3
+- map: keep4.bsp
+  count: 2
+- map: keep2.bsp
+  count: 1
+- map: tibet3.bsp
+  count: 1
+- map: tibet4.bsp
+  count: 1

@@ -20,14 +20,18 @@
             <h3>{{ .name }} <span class="muted small">{{ .version }}</span>
               {{ if .essential }}<span class="badge badge-ok">essential</span>{{ end }}
             </h3>
-            <p class="muted small">{{ .author }} &middot; {{ .date }} &middot; {{ .size }} &middot; {{ .license }}</p>
+            <p class="muted small">{{ .author }} &middot; {{ .date }} &middot;
+              {{ if ge .bytes 1000000 }}{{ printf "%.1f MB" (div .bytes 1000000.0) }}{{ else }}{{ printf "%.1f kB" (div .bytes 1000.0) }}{{ end }}
+              ({{ lang.FormatNumber 0 .bytes }} bytes) &middot; {{ .license }}</p>
             <p>{{ .desc }}</p>
             <p class="mono small muted break">sha256:{{ .sha256 }}</p>
           </div>
           <div class="file-links">
             <a class="btn btn-small" href="{{ .primary }}">Download</a>
             <ul class="bare tight small">
-              {{ range .mirrors }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+              {{ range .mirrors }}
+                <li><a href="{{ .url }}"{{ if .file }} download{{ end }}>{{ .label }}</a></li>
+              {{ end }}
             </ul>
           </div>
         </div>

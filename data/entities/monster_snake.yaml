@@ -1,0 +1,51 @@
+name: monster_snake
+category: monster
+summary: A stationary stone serpent that wakes when fired by a trigger.
+body: |
+  Place the base directly on a pedestal or floor. The snake never drops or walks. Allow 160 × 160 × 200, with a clear line from the head 195 units above the base. Its paired homing shots can knock a player into the air. The projectile-deflection routine is disabled.
+
+  Set a repeatable trigger’s `target` to `t54` for the example. Waking enables damage. After 30 seconds without attacking the snake can settle back into invulnerable stone and accept another activation. Give an exit or relay the `targetname` of `t55` to activate it on the snake’s death. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Fixed base of the snake; place it at the final height.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '1200'
+  desc: Set by the Hexen II spawn function, replacing a map value.
+- key: targetname
+  type: string
+  default: ''
+  desc: Required to wake the snake. Use is disabled while it is active.
+- key: target
+  type: string
+  default: ''
+  desc: Name fired on death. This is not a patrol route.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: No effect. The snake always starts asleep and needs activation.
+related:
+- trigger_multiple
+- monster_medusa_green
+example: |
+  {
+  "classname" "monster_snake"
+  "origin" "-1948 -1492 -464"
+  "angle" "90"
+  "targetname" "t54"
+  "target" "t55"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: egypt5.bsp
+  count: 1

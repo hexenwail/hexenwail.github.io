@@ -1,0 +1,44 @@
+name: monster_raven
+category: monster
+summary: A scavenging bird that hops, pecks and spreads its wings.
+body: |
+  Set it on a broad floor or ledge, not in midair. It starts as a walking monster and drops to the floor. Its actual body is 14 × 14 × 20, but leave open space above and ahead for wing and glide movements.
+
+  At rest it [looks for an `obj_corpse1`](https://github.com/hexenwail/hexenwail/blob/58701de507c1a676b31c73c455e17fe06e81ff1f/gamecode/hc/h2/raven.hc#L353-L389) if it lacks a goal. Place a corpse on the same open floor for a scavenging scene, or supply a first `path_corner` to start it hopping. Its droppings animation does not launch a projectile.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '10'
+  desc: Set by the Hexen II spawn function, replacing a map value.
+- key: target
+  type: string
+  default: ''
+  desc: A path_corner starts the bird hopping toward that waypoint. Also fired on death.
+related:
+- obj_corpse1
+- path_corner
+- monster_rat
+example: |
+  {
+  "classname" "monster_raven"
+  "origin" "0 0 8"
+  "angle" "0"
+  }
+  {
+  "classname" "obj_corpse1"
+  "origin" "128 0 0"
+  "angle" "180"
+  "skin" "3"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld

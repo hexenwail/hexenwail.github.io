@@ -2,7 +2,7 @@
 title: "Multiplayer"
 description: "Hexen II's own multiplayer and HexenWorld: how to host, how to join, and what each needs."
 weight: 55
-updated: "2026-12-11"
+updated: "2026-12-17"
 verified: "2026-12-11"
 ---
 
@@ -44,8 +44,10 @@ have used and asks for a new address, or in the console:
 connect hw://192.0.2.10:26950
 ```
 
-Hexenwail's HexenWorld client is newer than the rest of the engine and still being worked
-on. [FTEQW](https://www.fteqw.org/) also plays HexenWorld.
+The [HexenWorld client](https://github.com/hexenwail/hexenwail/blob/master/engine/hexenworld/README.md)
+is built into Hexenwail. You don't need a second executable. Don't use FTEQW
+to join these servers: [FTE's own guide](https://fte.triptohell.info/readme#hexen2)
+says its Hexen II multiplayer is incompatible with other engines.
 
 ## Dedicated servers
 

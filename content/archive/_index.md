@@ -1,6 +1,6 @@
 ---
 title: "Archive"
-description: "Interviews, .plan updates, and the history of a community that has already lost two homes."
+description: "Interviews, Raven’s .plan updates, player essays, fan fiction, map design notes and the history of HexenWorld."
 ---
 
 Material worth rescuing, all of it currently one hosting lapse away from gone. Read the

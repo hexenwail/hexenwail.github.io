@@ -1,0 +1,72 @@
+name: obj_bell
+category: point
+summary: A hanging metal bell that swings when hit and can knock players away.
+body: |
+  Hang it by the origin, with 100 units free on each side and at least 205 below. The solid box also reaches eight units above the pivot. The big swing checks for hits 180 units below the origin, sweeping 150 units first in one direction and then the other. It throws movable victims up and away rather than dealing direct damage.
+
+  A hit on an idle bell starts a small swing if it has lost less than 20 health since the last response. A larger loss produces two audible strikes and the knockback. A lethal blow destroys it instead. Give it a `targetname` to start the big swing from a switch without damaging it.
+
+  The example keeps the pivot 232 units above the floor and uses a large health reserve like the bell in `demo3.bsp`. Set a button’s `target` to `toll`.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Hanging point near the top of the model.
+- key: angle
+  type: float
+  default: '0'
+  desc: Visual yaw in degrees. Set v_angle as well to turn the knockback path.
+- key: v_angle
+  type: vector
+  default: 0 0 0
+  desc: Pitch, yaw and roll used for the first sweep. The second adds 180 degrees to the yaw.
+- key: health
+  type: float
+  default: '250'
+  desc: Damage needed to destroy the bell. Zero restores the default.
+- key: mass
+  type: float
+  default: '1000'
+  desc: Base weight. The bell hangs in place rather than dropping to the floor.
+- key: scale
+  type: float
+  default: '1'
+  desc: Scales the bell and its box but not the distance or height of the knockback checks.
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed light level on the model.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name to ring the bell with a full swing.
+- key: target
+  type: string
+  default: ''
+  desc: Fire these entities when the bell breaks, not each time it rings.
+- key: delay
+  type: float
+  default: '0'
+  desc: Delay in seconds for the destruction targets, not the ringing.
+related:
+- obj_pew
+- func_button
+- trigger_once
+example: |
+  {
+  "classname" "obj_bell"
+  "origin" "0 160 232"
+  "angle" "90"
+  "v_angle" "0 90 0"
+  "targetname" "toll"
+  "health" "9999"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: cath.bsp
+  count: 1
+- map: demo3.bsp
+  count: 1

@@ -1,0 +1,68 @@
+name: monster_skull_wizard
+category: monster
+summary: A spellcaster that blinks away and pushes nearby attackers back.
+body: |
+  Leave 48 × 48 × 64 for the wizard and open floor around it. It needs a clear shot from hand height. At close range it can push the player away and follow with another shot. Avoid ledges unless the fall is part of the fight.
+
+  The normal death animation attempts to release one or two small yellow spiders. Leave space beside the body and do not assume that killing the wizard clears the room. Removed in deathmatch.
+keys:
+- key: origin
+  type: vector
+  default: 0 0 0
+  desc: Base of the monster, just above solid ground.
+- key: angle
+  type: float
+  default: '0'
+  desc: Initial facing in degrees. 90 faces north, 270 south.
+- key: health
+  type: float
+  default: '150'
+  desc: Fixed in Hexen II. Portal of Praevus accepts a nonzero override.
+- key: experience_value
+  type: float
+  default: '90'
+  desc: Base experience set at spawn in Hexen II.
+- key: target
+  type: string
+  default: ''
+  desc: First path_corner for a patrol. The same name is fired on death.
+- key: targetname
+  type: string
+  default: ''
+  desc: Fire this name with a player trigger to alert the monster. It can also spot the player on its
+    own.
+spawnflags:
+- bit: '0'
+  value: '1'
+  name: AMBUSH
+  desc: Does not prevent sighting the player or require a trigger.
+related:
+- monster_skull_wizard_lord
+- monster_spider_yellow_small
+example: |
+  {
+  "classname" "monster_skull_wizard"
+  "origin" "256 -488 -224"
+  "angle" "0"
+  }
+games:
+- Hexen II
+- Portal of Praevus
+- HexenWorld
+ravenMaps:
+- map: demo1.bsp
+  count: 3
+- map: keep1.bsp
+  count: 3
+- map: keep3.bsp
+  count: 3
+- map: keep2.bsp
+  count: 2
+- map: keep4.bsp
+  count: 2
+- map: meso4.bsp
+  count: 2
+- map: demo2.bsp
+  count: 1
+- map: romeric4.bsp
+  count: 1
