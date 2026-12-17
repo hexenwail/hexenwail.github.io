@@ -122,7 +122,7 @@ entries:
 
   - id: trenchbroom
     category: tools
-    name: TrenchBroom
+    name: TrenchBroom — Windows x86-64
     version: "2026.2"
     author: kduske et al.
     date: "2026-08-21"
@@ -130,8 +130,7 @@ entries:
     license: GPL-3.0
     essential: true
     desc: >
-      A 3D map editor. Choose a Hexen II game configuration before you start.
-      The download and checksum are for the Windows 64-bit ZIP; Linux and
+      Extract the ZIP and select Hexen 2 in the editor's game preferences.
       macOS builds are on the release page.
     sha256: "dd2c5491851275a805110ce465eee3deb45be98e80b00e7b21bb6d250de57fe6"
     primary: "https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.2/TrenchBroom-Win64-AMD64-v2026.2-Release.zip"
@@ -140,23 +139,54 @@ entries:
       - {file: true, label: "Mirror: SourceForge (Win64)", url: "https://downloads.sourceforge.net/project/trenchbroom.mirror/v2026.2/TrenchBroom-Win64-AMD64-v2026.2-Release.zip"}
       - {label: "GitHub release page", url: "https://github.com/TrenchBroom/TrenchBroom/releases/tag/v2026.2"}
       - {label: "Project site", url: "https://trenchbroom.github.io/"}
+  - id: trenchbroom-linux
+    category: tools
+    name: TrenchBroom — Linux x86-64
+    version: "2026.2"
+    author: kduske et al.
+    date: "2026-08-21"
+    bytes: 60775187
+    license: GPL-3.0
+    essential: false
+    desc: >
+      Unzip TrenchBroom.AppImage and make it executable. Includes the Hexen 2
+      game configuration and entity definitions. Requires glibc 2.33 or newer.
+    sha256: "721fe0ad3d7ea5bdfd81c38526105c584fd20abefcbf57d60f843ad751f41ef6"
+    primary: "https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.2/TrenchBroom-Linux-x86_64-v2026.2-Release.zip"
+    mirrors:
+      - {file: true, label: "Mirror: Internet Archive (Linux)", url: "https://archive.org/download/trench-broom-2026.2/TrenchBroom-Linux-x86_64-v2026.2-Release.zip"}
+      - {label: "GitHub release page", url: "https://github.com/TrenchBroom/TrenchBroom/releases/tag/v2026.2"}
   - id: ericw-tools
     category: tools
-    name: ericw-tools
+    name: ericw-tools — Windows x86-64
     version: "2.0.0-alpha11"
     author: Eric Wasylishen et al.
     date: "2026-06-05"
     bytes: 27503991
-    license: GPL-2.0
+    license: GPL-3.0-or-later (Embree build)
     essential: true
     desc: >
-      qbsp, vis and light: the compiler chain TrenchBroom drives. The 2.0 series is
-      published as alpha pre-releases; the last stable release is 0.18.1 (2018). Checksum is
-      for the Windows 64-bit zip; Linux and macOS builds are on the release page.
+      Map compilers for BSP geometry, visibility and lighting. Keep the DLLs
+      beside the executables. macOS builds are on the release page.
     sha256: "4e5ea11be2194a1c4acac6d6da9d5b5b9f65324fda2d67efa0731d1fd8e0745f"
     primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-win64.zip"
-    mirrors:
+    mirrors: &ericw_sources
       - {label: "GitHub release page", url: "https://github.com/ericwa/ericw-tools/releases/tag/2.0.0-alpha11"}
+  - id: ericw-tools-linux
+    category: tools
+    name: ericw-tools — Linux x86-64
+    version: "2.0.0-alpha11"
+    author: Eric Wasylishen et al.
+    date: "2026-06-05"
+    bytes: 18730440
+    license: GPL-3.0-or-later (Embree build)
+    essential: false
+    desc: >
+      Extract the whole ZIP into its own directory. The compilers look for
+      the bundled Embree and TBB shared libraries beside the executables.
+    sha256: "166109ab47657d291142992070bcb661e3029708916e152c690473dfb0f74f15"
+    primary: "https://github.com/ericwa/ericw-tools/releases/download/2.0.0-alpha11/ericw-tools-2.0.0-alpha11-Linux.zip"
+    mirrors: *ericw_sources
   - id: mapsearch
     category: tools
     name: MapSearch
