@@ -12,6 +12,7 @@ We can do the git part. Include the name you want credited and:
 - **Correction:** the page URL, what should change and your source.
 - **Map or mod:** the title, author, release date, engine requirements and a download
   link. For a lost release, send a link to the announcement instead.
+  If you tried it, include [what you tested](#playtest).
 - **[Screenshot](#screenshot):** the JPEG, map name, a description of the scene,
   credit and [permission to publish](#licensing).
 - **News:** what happened, when, and a link to the announcement.
@@ -102,6 +103,26 @@ describe the scene and `caption` for location or credit. The first screenshot
 also appears in link previews. Omit `screenshots` if you do not have an
 image you may publish. With permission, use `readme: |` followed by indented
 lines for verbatim text. Otherwise link the author's readme.
+
+### Report a playtest {#playtest}
+
+Give the test date, engine version, operating system and how far you got.
+If the game stopped, include the error. For example, the
+[first Rino pack](/maps/mission-pack-by-rino/) was checked like this:
+
+```yaml
+verified: "2026-12-17"
+verifiedAgainst: >-
+  Hexenwail 0.8.1.6 Linux ZIP,
+  retail Hexen II 1.11:
+  loaded rinoxxx and returned
+  to Blackmarsh. Later maps
+  not tested.
+```
+
+Put both fields beside `released`, not inside `download`. Keep `released`
+as the original release date. If you only checked the file’s checksum,
+leave both test fields out.
 
 ### Get the byte count and SHA-256 {#archive}
 

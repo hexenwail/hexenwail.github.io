@@ -44,6 +44,9 @@ primary link or any mirror downloads a file, supply its `download.sha256`
 and exact `download.size`, e.g. `"359,696 bytes"`. Use `file: true` on
 mirrors only for byte-identical copies. `make check` rejects conflicting
 sizes or checksums for one URL, even across the catalogue and map pages.
+For a [map or mod playtest](content/contribute.md#playtest), include both
+`verified` (test date, `YYYY-MM-DD`) and `verifiedAgainst` (build, system,
+what worked or failed). Omit both for an untested release.
 In news, leave `release` blank or use the map's
 filename without `.md`. Tutorials need `verified` and `verifiedAgainst`.
 

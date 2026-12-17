@@ -6,6 +6,7 @@
       <p class="kicker">{{ .Params.releaseType }}</p>
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+      {{ partial "meta.html" . }}
     </header>
 
     <div class="split">

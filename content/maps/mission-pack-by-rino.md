@@ -26,7 +26,7 @@ sources:
 A teleporting fountain, a courtyard with a guillotine and a wizard’s throne room are
 among the landmarks. Rino built these maps in Hexmaker in 1998 and 1999.
 
-The date is for the web release. Rino also credits an earlier appearance on the CD with
+The web release was in 2010. Rino also credits an earlier appearance on the CD with
 issue 70 of the Italian magazine *TGM* in 1999.
 
 ## Install and play {#install-and-play}
