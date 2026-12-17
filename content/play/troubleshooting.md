@@ -4,7 +4,7 @@ description: "Recover missing saves and fix startup errors, missing game files, 
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II: save, load and restore into a fresh user directory, Bundled vs Pak on demo1, level change and save reload; jsHexen2 on demo1 with and without -portals. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
+verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II and the free demo: F6 and F9; retail: quicksave overwrite, restart and missing-save recovery, save, load and restore into a fresh user directory, Bundled vs Pak on demo1, level change and save reload; jsHexen2 on demo1 with and without -portals. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -109,6 +109,22 @@ copy it back under the matching game folder with the game closed. If
 `s0` already exists, move it somewhere safe first. Check for
 `s0/info.dat`, not `s0/s0/info.dat`. Restart, load with **F3** and check
 your progress before discarding any copies.
+
+### How do I quicksave and quickload? {#quick-save}
+
+In single player, press **F6** to quicksave. Each press replaces the
+previous quicksave without asking. In the base game it's `data1/quick/`
+under your user directory. Your **F2** slots stay intact. You won't see
+the quicksave in the **F3** list.
+Press **F9** to load it, even from the main menu after a restart.
+
+**Save before trying F9.** If there's no quicksave, **F9** ends the
+current game and leaves you at the console with `couldn't open savefile`.
+Press **Esc**, then **F3** to load a numbered save instead.
+
+Keys changed? In a level, open the console with `~` and enter `bind F6`
+and `bind F9` separately to check them. The defaults run `save quick`
+and `load quick` in both the full game and the demo.
 
 ## No music
 
