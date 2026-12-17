@@ -23,6 +23,11 @@ client. Keep the port number: these games share an address. Hexenwail uses
 Each date records a successful join with the **client and map shown**,
 not a check of every client, mod version or class.
 
-To [list a public server](/contribute/), send its name, public hostname and port,
-game, region, any required mod, and the client, map and date of your last successful join.
-Check that the operator wants it listed. Do not post a private game address or password.
+## List a public server {#submit-server}
+
+Check that the operator wants it listed. [Send us](/contribute/) the link
+to the public list advertising the game, its name, hostname and port, game,
+region and any required mod. Include the client, map and date of your last
+successful join. Never post a private game address or password.
+
+## Join commands
