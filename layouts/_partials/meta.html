@@ -1,7 +1,20 @@
+{{ if eq .Section "modding" }}
+  {{ range $key := slice "updated" "verified" }}
+    {{ $date := index $.Params $key }}
+    {{ if not $date }}
+      {{ errorf "%s: missing %s date" $.File.Path $key }}
+    {{ else if ne (time.Format "2006-01-02" $date) (string $date) }}
+      {{ errorf "%s: use YYYY-MM-DD for %s" $.File.Path $key }}
+    {{ end }}
+  {{ end }}
+  {{ if not (strings.TrimSpace (.Params.verifiedAgainst | default "")) }}
+    {{ errorf "%s: verifiedAgainst must name what was checked" .File.Path }}
+  {{ end }}
+{{ end }}
 {{ if or .Params.verified .Params.authors .Params.updated }}
 <p class="pagemeta small">
   {{ with .Params.authors }}<span>by {{ delimit . ", " }}</span>{{ end }}
   {{ with .Params.updated }}<span>updated <time datetime="{{ . }}">{{ . }}</time></span>{{ end }}
-  {{ with .Params.verified }}<span class="badge badge-ok">verified against {{ $.Params.verifiedAgainst | default "Hexenwail 0.7.9" }} on {{ . }}</span>{{ end }}
+  {{ with .Params.verified }}<span class="badge badge-ok">verified{{ with $.Params.verifiedAgainst }} against {{ . }}{{ end }} on {{ . }}</span>{{ end }}
 </p>
 {{ end }}

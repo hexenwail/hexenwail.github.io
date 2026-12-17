@@ -6,7 +6,7 @@ updated: "2026-12-11"
 verified: "2026-12-11"
 verifiedAgainst: "the Hexen II game code in Hexenwail, TrenchBroom 2026.2 and ericw-tools 2.0.0-alpha11 sources (no test compile)"
 authors: ["Editor"]
-entities: ["func_door", "func_door_rotating", "func_door_secret", "trigger_once"]
+entities: ["trigger_changelevel", "info_player_start", "puzzle_piece", "func_door"]
 tags: ["mapping-academy", "hubs"]
 ---
 
