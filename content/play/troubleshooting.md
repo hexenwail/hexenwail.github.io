@@ -4,7 +4,7 @@ description: "Fix startup errors, missing game files, sound, display and mouse p
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Audio: Hexenwail 0.8.1.4 Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output. Window recovery: 0.8.1.3 Linux ZIP with the free demo"
+verifiedAgainst: "Hexenwail 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
 
 ## "Unable to find a proper Hexen II installation"
@@ -129,6 +129,27 @@ Some virtual machines, remote desktops and older laptops lack the required
 OpenGL support. Try the [browser version](https://hexenwail.github.io/hexenwail/),
 which needs only WebGL2, or an engine with an older renderer such as uHexen2.
 
+### Windows: `glCompressedTexImage2D not found in GL library` {#gl-library}
+
+On an older build, try the [current Windows ZIP](/files/#hexenwail) first.
+If you added `-gllibrary`, remove it and its filename for this test.
+If you're on Remote Desktop, try the same installation at the PC itself.
+
+Read the **first line** of the error and the `GL_VERSION`, `GL_VENDOR`
+and `GL_RENDERER` lines in the dialog or [startup log](#startup-log).
+
+- **The OpenGL context is too old**: the driver in this session supplied
+  less than OpenGL 4.3. Check which GPU the renderer line actually names.
+- **4.3 or newer, but a function is missing**: the version check passed.
+  Record the exact function name. The message alone doesn't tell you
+  that the GPU is too old. Don't download a replacement `opengl32.dll`.
+- **Couldn't create gl context**: there may be no version lines yet.
+  Save the full error, including the text after the colon.
+
+For [the Windows startup report](https://github.com/hexenwail/hexenwail/issues/833),
+include the game build, GPU driver version, those lines and whether the
+session was local, remote or in a virtual machine.
+
 ## Black screen, or the wrong monitor mode
 
 If you just tested a [new window size](/play/configuration/#try-a-size-with-a-five-second-countdown)
@@ -174,13 +195,39 @@ system does not apply. It does smooth the mouse by default; turn that off with
 `m_filter 0`. If it does not look up and down at all, turn on **Options → Game → Mouse
 Look** (`freelook 1`). See [Mouse](/play/configuration/#mouse).
 
+### Right or middle mouse button does nothing {#mouse-buttons}
+
+1. Check [Key Setup](/play/configuration/#mouse) on a current build.
+   In a level, type `bind mouse2` and `bind mouse3` in the console.
+   If either says **is not bound**, assign it before testing. Use
+   `bind2 mouse2` or `bind2 mouse3` to check double-tap actions separately.
+2. If the binding looks right, type `in_debugkeys 1`, close the console
+   and click each button once in the game. Reopen the console and type
+   `in_debugkeys 0` right away. **The trace includes typed text.**
+3. In the [startup log](#startup-log), search for `mouse button`.
+   Look for `mouse button 3 -> MOUSE2` (right) and
+   `mouse button 2 -> MOUSE3` (middle). The numbers are supposed to differ.
+   No lines? Check that the game window has focus. If the press shows
+   `captured 0` during play, the game didn't have the mouse.
+
+For [the Windows button report](https://github.com/hexenwail/hexenwail/issues/856),
+share only the two binding results and the `mouse button` lines after
+checking them for private information. Don't upload the whole trace.
+
 ## A crash, or something that looks wrong
 
-Report it on the engine's bug tracker or the [Discord](/community/), with:
+Report it on the [engine's bug tracker](https://github.com/hexenwail/hexenwail/issues)
+or the [Discord](/community/), with:
 
 - the engine and its version: type `version` in the console;
 - the map: its name is shown when it loads;
 - what you did just before it happened.
 
-`condump` writes everything currently in the console to a text file in your user
-directory, which is the most useful thing to attach.
+### Where is the startup log? {#startup-log}
+
+Hexenwail 0.8.1.4 writes `qconsole.log` automatically in the
+[parent directory for saves](/play/installing-mods/#where-your-saves-go),
+not inside a save slot. **Copy it before launching again**: the next run
+replaces it. If the game is still running, `condump` saves the current
+console text separately. Share only the relevant lines. Remove private
+paths, addresses, command-line arguments and typed text first.
