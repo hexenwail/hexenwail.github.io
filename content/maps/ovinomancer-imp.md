@@ -2,6 +2,9 @@
 title: "Ovinomancer Imp"
 description: "The Imp Lord summoned by a Summoning Stone gains a third attack: turning enemies into sheep."
 authors: ["Brian “The Tick” Waak"]
+updated: "2026-12-17"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.8 on Linux: ovinoimp.zip checksum, OvinoImp.txt, imp.hc and sheep.hc, Stone pickup and Imp Lord polymorph in retail Plaza of the Sun"
 released: "1997-10-23"
 version: "1.0"
 releaseType: "Mod"
@@ -23,8 +26,28 @@ sources:
   - {label: "Readme at Quaddicted", url: "https://www.quaddicted.com/files/idgames2/hexen2/hexenc/monsters/ovinoimp.txt"}
 ---
 
-The summon now chooses between fire, ice and a polymorph volley with equal odds. It
-casts the new attack itself, so you do not need to equip another artifact.
+## Summon the Imp Lord in the Plaza of the Sun {#summon-the-imp}
 
-Unpack into `OvinoImp/` and launch with `-game OvinoImp`. Waak includes the edited
-HexenC files as well as the compiled mod.
+1. Extract `ovinoimp.zip` into a new `OvinoImp/` folder beside `data1/`.
+   Check for `OvinoImp/progs.dat`. The two `.hc` files are source code;
+   you don't need to compile them.
+2. Start Hexenwail with `-noportals -game OvinoImp +skill 1 +playerclass 1 +map meso2`.
+3. Open the console with the key below **Esc**. Enter `notarget` so the
+   monsters leave you alone, then `setpos -192 1760 0 0 90 0`. Close the
+   console. You should have picked up the **Stone of Summoning**. Look
+   for its gold icon in the centre of the status bar.
+4. Face the mask between the two doorways and press **Enter** once.
+   The Stone lands on the floor and the icon disappears.
+   Watch the red, winged Imp Lord fight the were-jaguars. Let it do the
+   shooting. You don't need a Seal of the Ovinomancer.
+
+I saw the Imp Lord fire five shots in a fan and turn a were-jaguar into
+a sheep. **It isn't every third attack.** Waak's `imp.hc` gives each
+ranged attack roughly a one-in-three chance of polymorph; the other
+choices are fire and ice. If the enemies die first, enter `map meso2`
+and repeat from step 3.
+
+Enter `notarget` again to let monsters see you.
+
+**Back to Hexen II:** quit and restart without `-game OvinoImp`. To
+uninstall, remove only the `OvinoImp/` folder you extracted.
