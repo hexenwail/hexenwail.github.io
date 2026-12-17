@@ -65,6 +65,10 @@ It must end `no failures`. Then open the pull request against `main` of
 merging does not publish anything, since the site is published by running the **publish**
 workflow by hand.
 
+`make check` follows links to headings as well as pages. If you change a heading,
+keep the old anchor with `{#old-heading}` or update its links. A page has a 200 KB
+budget before compression, including its local stylesheets and scripts but not images.
+
 ## Style
 
 - Plain sentences. This is documentation, not marketing.
