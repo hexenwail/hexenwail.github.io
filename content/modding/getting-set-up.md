@@ -5,7 +5,7 @@ aliases: ["/modding/entity-lab/"]
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1 on Linux (starter map); TrenchBroom 2026.2 manual and Hexen 2 game config (editor steps)"
+verifiedAgainst: "TrenchBroom 2026.2, ericw-tools 2.0.0-alpha11 and Hexenwail 0.8.1.4 on Linux x86-64"
 authors: ["Editor"]
 entities:
   - worldspawn
@@ -36,11 +36,17 @@ tags: ["setup", "trenchbroom"]
 
 ## What you need
 
-1. Hexen II, installed, with its retail `data1` folder.
-2. [TrenchBroom](/files/#trenchbroom) — the editor.
-3. [ericw-tools](/files/#ericw-tools) — extract the whole archive. Add the directory
-   containing `qbsp`, `vis` and `light` to your `PATH` and open a new terminal.
-4. [Hexenwail](/play/engines/) to run the result.
+This guide uses [Hexenwail](/play/engines/) with the retail `data1` folder.
+Download the editor and compilers for your system:
+
+| System | Editor | Compilers |
+| --- | --- | --- |
+| Windows x86-64 | [TrenchBroom](/files/#trenchbroom) | [ericw-tools](/files/#ericw-tools) |
+| Linux x86-64 | [TrenchBroom](/files/#trenchbroom-linux) | [ericw-tools](/files/#ericw-tools-linux) |
+
+Extract each ZIP into its own folder. Leave the libraries beside `qbsp`,
+`vis` and `light`. On Linux, run `chmod +x TrenchBroom.AppImage` in the
+editor folder, then `./TrenchBroom.AppImage`.
 
 Create an empty working folder **outside** the game. Right-click these two links
 and save both files there, keeping their names (no extra `.txt`):
@@ -54,24 +60,19 @@ These are original practice materials. You can edit and reuse them in your maps.
 ## Configuring TrenchBroom for Hexen II
 
 TrenchBroom ships the game configuration and entity definitions (`Hexen2.fgd`).
-In Preferences, select **Hexen 2** and browse to your game folder. If you type
-the path instead, press Enter to apply it. For example:
+Open `mymap.map` in TrenchBroom. If asked, choose **Hexen 2** and map
+format **Hexen2**. If the room shows a plain grid instead of brick walls:
 
-```
-Preferences ▸ Hexen 2
-  Game Path:  C:\Games\Hexen2
-```
+1. Press **Ctrl+N** to bring up **Select Game**, then **Open preferences**.
+2. In **Games**, select **Hexen 2**. Next to **Game Path**, click **…** and
+   choose the folder **containing** `data1`, not `data1` itself.
+3. Click **OK** to save. Cancel **Select Game** to return to `mymap.map`,
+   then press **F5** to reload the textures.
 
-Open `mymap.map` with **Browse**. If asked, pick the game **Hexen 2** and map
-format **Hexen2**. The map's `worldspawn` has a `wad` property set to `room.wad`.
+The map's `worldspawn` has a `wad` property set to `room.wad`.
 Both TrenchBroom and `qbsp` use that property to find the textures. If they are
 missing in the editor, select `wad` in the entity properties and use **+** to
 locate the file. Choose a path relative to the map so the folder stays portable.
-
-{{< note >}}
-Set the game path to the folder **containing** `data1`. If you select `data1`
-itself, TrenchBroom looks for `data1/data1`.
-{{< /note >}}
 
 ## What's in the room?
 
@@ -87,10 +88,16 @@ entities above. Save under a new name so you still have the example to compare.
 
 ## Compiling
 
-Open a terminal **in the folder with both files**. Run these commands in order,
-stopping if a tool reports an error. `-hexen2` chooses the Hexen II collision
-hulls. `vis` calculates visibility, then `light` bakes the lighting; `-extra4`
-samples a 4×4 grid per point for smoother shadows.
+Open a terminal **in the folder with both files**. Add the directory
+containing `qbsp`, `vis` and `light` to this terminal's search path.
+Replace the example directory with the one you extracted:
+
+- **Windows PowerShell:** `$env:Path = "C:\ericw-tools;$env:Path"`
+- **Linux:** `export PATH="$HOME/ericw-tools:$PATH"`
+
+Run these commands in order. Stop if a tool reports an error. `-hexen2`
+selects the game's collision hulls. `vis` calculates visibility and `light`
+bakes the lighting into the BSP.
 
 ```sh
 qbsp  -hexen2 mymap.map
@@ -106,6 +113,12 @@ the example is `C:\Games\Hexen2\data1\maps\mymap.bsp`.
 
 Launch Hexenwail with `-noportals +map mymap`. If you're already playing Hexen II,
 open the console with the key below Esc, type `map mymap` and press Enter.
+
+To check that you're loading your own build, select the `light` in
+TrenchBroom and change its `origin` from `0 0 128` to `96 0 128`. Save,
+rerun all three commands and replace the BSP in `data1/maps`. Reload with
+`map mymap`. Facing north from the start, the wall on your right should
+now be brighter than the one on your left.
 
 ## Troubleshooting
 
