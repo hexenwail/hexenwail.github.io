@@ -1,12 +1,12 @@
 ---
 title: "Building progs.dat and progs2.dat"
-description: "Compile HexenC, change gravity and the jump sound, light a barrel in Blackmarsh, make another drop blue mana, change helmet repairs and check which program each map loads."
+description: "Compile HexenC, change gravity and the jump sound, light a barrel, chain two barrel breaks with a delay, drop mana, change helmet repairs and check which program each map loads."
 weight: 60
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Jump sound (SDL disk capture), reward drop and helmet repairs: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
+verifiedAgainst: "Linux x86-64: Hexenwail 0.8.1.6 client (ZIP with NixOS loader and libraries) and h2ded, jsHexen2-hcc 1.0.6, retail Hexen II. Jump sound (SDL disk capture), reward drop, two-second barrel chain and helmet repairs: 0.8.1.6 sources with the 0.8.1.8 Linux client (Nix). Windows: jsHexen2-hcc 1.0.6 under Wine 11.0, Hexenwail 0.8.1.4 sources and Windows ZIP; compile only."
 authors: ["Editor"]
-entities: ["worldspawn", "func_button", "obj_barrel", "item_mana_blue", "item_armor_helmet"]
+entities: ["worldspawn", "func_button", "obj_barrel", "item_mana_blue", "obj_barrel_indestructible", "item_mana_green", "item_armor_helmet"]
 tags: ["hexenc", "setup"]
 ---
 
@@ -17,7 +17,8 @@ To build just the two programs without Nix or retail data, skip to
 [the Windows compiler](#windows).
 In the same lab, [give jumps a two-note sound](#jump-sound),
 [light one of two identical barrels](#model-light),
-[make a barrel drop blue mana](#reward-drop) or
+[make a barrel drop blue mana](#reward-drop),
+[break two barrels two seconds apart with one punch](#event-chain) or
 [change how helmets repair armor](#helmet-repairs).
 
 ## Set up a private game directory
@@ -137,7 +138,7 @@ the second program loaded: both builds include `world.hc`.
 ## Change the rule
 
 Open `$lab/src/world.hc` in your editor (use the temporary path printed
-above). `worldspawn` runs as the map starts. Find the special case for
+above). [`worldspawn`](/reference/worldspawn/) runs as the map starts. Find the special case for
 `maps/mgtowers.bsp` that sets gravity to `100`. **Between its closing brace
 and the `else` that sets gravity to `800`**, insert these two lines:
 
@@ -299,6 +300,68 @@ with **Ctrl**. Watch for the blue crystal, then walk through it. Look for
 `000` to `015` on a fresh Paladin. Quit, remove both functions and run
 `compile` to undo.
 
+## Break two barrels with one punch {#event-chain}
+
+Give a [wooden barrel](/reference/obj_barrel/) a two-second fuse leading
+to an [indestructible barrel](/reference/obj_barrel_indestructible/).
+Punching the second barrel won't break it, but our code can. Append this
+standalone block to `$lab/src/barrel.hc` in the Linux lab:
+
+```c
+.entity fuse_end;
+
+void fuse_finish()
+{
+    LooseDropOne(LOOSE_MANA_GREEN, 15, 0, 0);
+    chunk_death();
+}
+
+void fuse_start()
+{
+    entity second;
+    second = self.fuse_end;
+    second.think = fuse_finish;
+    thinktime second : 2;
+    chunk_death();
+}
+
+void fuse_pair()
+{
+    entity first;
+    setorigin(self, '-876 -1992 8');
+    obj_barrel();
+    self.health = 1;
+    self.th_die = fuse_start;
+
+    first = self;
+    first.fuse_end = spawn();
+    self = first.fuse_end;
+    setorigin(self, '-808 -1986 8');
+    obj_barrel_indestructible();
+    self = first;
+}
+```
+
+1. Run `compile && playmoon`. Stay at the Blackmarsh start, facing
+   straight ahead. Enter `create fuse_pair` in the console and close it.
+   Wait a few seconds. Both barrels should stay intact.
+2. As the Paladin, tap **Ctrl** once. The near barrel breaks immediately.
+   Keep still: **two seconds later** the banded barrel on the right breaks
+   and a [green mana crystal](/reference/item_mana_green/) pops out.
+3. Walk through the crystal. Expect **You have the Green Mana** and
+   `015` on the green counter.
+
+The dot in `.entity fuse_end` gives each first barrel a field to remember
+its partner. `fuse_pair` switches `self` to that partner just to set it up,
+then restores it. The punch calls `fuse_start` on the first barrel.
+Schedule `fuse_finish` on **the second** before `chunk_death()` removes
+the first. When the timer fires, `self` is the second barrel, so the mana
+appears there. Breaking it ends the chain.
+
+To undo, quit, remove the whole block including `.entity fuse_end;` and
+run `compile && playmoon`. Now `create fuse_pair` should report
+`Could not find spawn function`.
+
 ## Make a helmet repair up to 12 points {#helmet-repairs}
 
 Run `compile && playmoon` **before editing**. At the Blackmarsh start,
@@ -308,8 +371,9 @@ Back up to the start without turning and repeat twice. All three helmets
 disappear, each says **You have the Helmet** and the number stays at
 **+20** after the first pickup. Quit.
 
-In `$lab/src/items.hc`, find `armor_touch`. In the `item_armor_helmet`
-branch, replace just `other.armor_helmet = 20;` with:
+In `$lab/src/items.hc`, find `armor_touch`. In the
+branch for [`item_armor_helmet`](/reference/item_armor_helmet/), replace
+just `other.armor_helmet = 20;` with:
 
 ```c
 if (other.armor_helmet >= 20)
