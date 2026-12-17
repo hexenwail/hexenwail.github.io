@@ -1,10 +1,10 @@
 ---
 title: "Walkthroughs"
-description: "Hexen II walkthroughs from Blackmarsh onward, with puzzle solutions, hub routes and guides to both parts of Portal of Praevus."
+description: "Hexen II walkthroughs from Blackmarsh to Eidolon, with puzzle solutions, hub routes and guides to both parts of Portal of Praevus."
 weight: 70
 updated: "2026-12-17"
 verified: "2026-12-17"
-verifiedAgainst: "Castle Key through Septimus: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4 and clues in Strings.txt; not a playthrough"
+verifiedAgainst: "Castle Key through Eidolon: retail Hexen II map items, triggers and exits (pak0.pak and pak1.pak), the underwater passages in meso3, the floor plates in egypt2, the hedge maze in romeric1, the bridge buttons in romeric4, the Tower gate in castle4 and tower, the switches in castle5, puzzles.txt, Strings.txt and Eidolon's gamecode; not a playthrough"
 ---
 
 A hub is a group of levels you can travel between. If a door asks for something
@@ -14,7 +14,8 @@ portals in the game to keep your progress.
 
 Jump to [the castle gates](#blackmarsh-getting-into-the-castle),
 [inside the castle](#blackmarsh-inside-the-castle), [Mazaera](#mazaera),
-[Thysis](#thysis), [Septimus](#septimus), [guides by hub](#hexen-ii-by-hub) or
+[Thysis](#thysis), [Septimus](#septimus), [the return to Blackmarsh](#return-to-blackmarsh),
+[Eidolon](#eidolon), [guides by hub](#hexen-ii-by-hub) or
 [Portal of Praevus](#portal-of-praevus).
 
 ## Blackmarsh: getting into the castle
@@ -513,7 +514,144 @@ There, two switches make the blades safer and three stones open the way to
    approaching the stone wall on the left. Back off as it breaks. Keep
    out of the horse's path and use the pauses between axe volleys to
    attack. After War falls, press Fire at the ending message to return
-   to Blackmarsh in the **Cathedral (`cath`)**.
+   to Blackmarsh in the [Cathedral (`cath`)](#return-to-blackmarsh).
+
+## Return to Blackmarsh: the Cathedral and Eidolon {#return-to-blackmarsh}
+
+Visit the Tower of the Dark Mage **twice**. First bring back the sheet music
+to reach the [Holy Relic](#holy-relic). The [Underhalls](#underhalls) open
+the upper floor of the Tower, where you can get the [Gold Sphere and the
+Mage's Tome](#mages-tome). The Tome gets you into [Eidolon's Ordeal](#ordeal).
+You'll need the [Soul Key](#soul-key) to enter [his lair](#eidolon).
+
+### The Sheet of Music
+
+1. **Cathedral (`cath`).** Facing Tyranith's message, turn around. Go past
+   the teleporter on your right and through the doors straight ahead.
+2. **Tower of the Dark Mage (`tower`).** Turn left and climb the spiral
+   stairs. Take the first door **above** the passage you came in by.
+   Cross the courtyard and go up the ramp to the room with the open book.
+3. **Laboratory.** Break through the tapestry with the golden lions. Step
+   back to let the lift come down, then ride it up. Take the **Sheet of
+   Music** from the desk. Leave the unpowered teleporter for later and
+   retrace your steps to the Cathedral.
+
+### The organ and the Holy Relic {#holy-relic}
+
+1. **Bell tower.** Facing Tyranith's message again, go left up the steps.
+   Approach the organ to play the music. Break the stained glass on the
+   right and take the newly opened doorway outside. Climb the ramp, drop
+   through the hole under the bell and go past Tyranith's body.
+2. **Balcony.** Save before the teleporter. Step in slowly and **stop**
+   on the balcony. Take the **Defiled Holy Relic** beside you before
+   dropping down. The teleporter under the balcony takes you back to the
+   starting area.
+3. **Crypt.** Facing the message, take the right passage past the barred
+   door and down to the storerooms. Smash the crates at the back left of
+   the second room and crouch through the opening. Drop through the floor
+   and step on the second plank to fall into shallow water.
+4. **Holy water.** Press the inverted triangle on the raised coffin.
+   Crouch into the crypt that opens to your right and drop into the water.
+   Take the underwater teleporter to Tyranith's bedroom. Turn around,
+   leave the bedroom and step into the font on the left. **Pick up the
+   Restored Holy Relic** after the blessing message.
+5. **Altar.** Go through the door beyond the font and turn right. Back at
+   the start, take the side teleporter, not the Tower doors. Approach the
+   altar and drop into the tunnel beneath it. Drop through the next hole
+   and walk up to the mural opposite the teleporter. In the shallow water
+   beyond, take the left channel and turn left again for the Underhalls.
+
+### The Underhalls: opening the Tower {#underhalls}
+
+1. **Upper sewer (`castle4`).** Go downstairs and turn right at the junction.
+   From the ledge, note the barred tunnel on the right. Cross the bridge on
+   the left, go down the steps and follow the open channel to four pipes.
+2. **Two wheels.** Turn the wheel at the far end and enter the pipe it
+   unbars. Drop down, turn around and wade into the flooded room. Turn
+   the wheel on the left wall to open the tunnel back at the upper sewer.
+   Leave through the low arch and climb the spiral stairs around the lava.
+3. **Three wooden doors.** Follow the hall to a room with a pedestal.
+   You'll bring the Tome here later. Take the passage with the Tome of
+   Power. At the dead end, hit the left wall. Go up the hidden stairs,
+   turn left and return to the upper sewer.
+4. **Tower entrance.** Take the newly opened tunnel to the two ledges.
+   Climb the steps on the left. You can jump across for the **Pry Bar**
+   if you want to open the jammed door in the lab. It's the passage on
+   the **left ledge**, not the bar, that opens the upper Tower. Follow it
+   until you see the message about the second floor, then enter the Tower.
+
+### The Gold Sphere and the Mage's Tome {#mages-tome}
+
+1. **Timed bridge.** Climb the spiral stairs past the laboratory route
+   to the upper doorway. At the chasm, smash the planks on the left.
+   Hit the gear and sprint across the bridge before it retracts.
+2. **Bedroom.** Follow the stairs and ramps up to the bed. Break the red
+   dragon tapestry for the **Gold Sphere**. Retrace your steps, using the
+   button on this side of the chasm to extend the bridge again.
+3. **Laboratory.** Go down one doorway on the spiral stairs and return
+   to the lab. Crouch behind the chair to place the sphere between the
+   two electrodes. Use the teleporter across the desk. Descend into the
+   courtyard and kill the Bronze Golem to open the far door.
+4. **Statue.** In the next courtyard, break the damaged corner of the
+   statue's base and stand clear as it falls. Take the Ring of Flight
+   and fly up to the **Mage's Tome** on the high ledge. Fly into the red
+   mural above the entrance. Take the passage at the bottom of the spiral
+   stairs back to the Underhalls.
+5. **Pedestal.** Back at the ledges, turn left along the channel and drop
+   into the flooded room. Swim up through the opening nearest the wheel.
+   Go through the torture chamber and upstairs to the three wooden doors.
+   Place the Tome on the pedestal and go through the mural it opens.
+
+### Eidolon's Ordeal: the jumps {#ordeal}
+
+1. **Eidolon's Ordeal (`castle5`).** Facing the locked double doors, turn
+   right. Break the middle stained glass window and climb the stairs.
+   Go straight at the junction and sprint across the trapped lava bridge.
+   Note the high openings in the next room. Go downstairs to the cage room.
+2. **Balcony.** Climb to the balcony and press the switch on the left.
+   Drop down and press the switch in the right-hand alcove below it.
+   Return to the balcony and climb the narrow stairs on the right.
+3. **Spiral stairs.** Save before jumping to the next opening. Follow
+   the passage to the round room. Press the switch by the Mystic Urn.
+   If the floor drops you among the spiders, take the stairs back up.
+   Climb the rearranged steps and **stand on the plate at the top**.
+4. **Tightrope.** Return to the high opening. Jump across the two pillars
+   flanking the bridge entrance to the opening on the far side. Run across
+   the rope, press the switch by the Shadow Sphere and run back.
+5. **Cage.** Jump to the ledge on the left and go upstairs. Press the
+   switch behind the metal cube and get on top as it descends. Jump from
+   the cube to the switch where the cage was. **This opens the way to the
+   Soul Key.** Drop down and go back across the trapped bridge.
+
+### The two lava pools and the Soul Key {#soul-key}
+
+1. **First pool.** Turn left at the junction. Climb around the central
+   pillar and go through the first doorway. Climb the stairs on the right
+   and look down from the balcony. Step off onto the lower ledge. Press
+   the switch under the stairs to raise two ramps. Cross to the Tome of
+   Power, press the switch there and go back up to the unbarred exit.
+2. **Second pool.** Turn left up the stairs and approach the bars. Circle
+   the lava to the far switch and press it. Jump onto the **center** of the
+   moving platform to clear the ceiling and step off at the top.
+3. **Soul Key.** Follow the hall to the bars. Wait for the central pillar
+   to descend, then jump onto it for the key. Drop down, return to the
+   start and unlock the double doors.
+
+### Eidolon's Lair and the Chaos Sphere {#eidolon}
+
+1. **Eidolon's Lair (`eidolon`).** Stock up in the first room and save
+   before taking the red teleporter. Approach the far wall of the courtyard
+   and back off as Eidolon breaks through. Use the pillars for cover and
+   keep firing until he falls. **The fight isn't over.**
+2. **Chaos Sphere.** Keep both Eidolon and the center of the courtyard
+   in view as the sky darkens. Wait for him to finish growing, then
+   attack the sphere that rose between the pillars. While it's intact,
+   [Eidolon regains the health he loses](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/gamecode/hc/h2/eidolon.hc#L795-L816).
+3. **Final attack.** Once the sphere explodes, turn your fire back on
+   Eidolon. Keep moving and stay out of melee range. If you need supplies,
+   climb a broken pillar to the outer ledge. Killing Eidolon starts the
+   ending of **Hexen II**. [Portal of Praevus](#portal-of-praevus) is a
+   separate campaign.
 
 ## Hexen II by hub
 
@@ -536,9 +674,11 @@ locations apply to all four classes. If a weapon or combat tactic doesn't match
   Mars. For silver before gold, see [Eegah's Hub #4](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/30008).
   [Lord Zero's guide, section 9.4.5](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176)
   covers War's attacks.
-- [Back to Blackmarsh](https://alexfung.info/favorite/game/hexen25.htm) — From
-  the Cathedral, take the Tower of the Dark Mage route for the sheet music and
-  gold sphere. The pry bar is in the Underhalls.
+- [Back to Blackmarsh](https://alexfung.info/favorite/game/hexen25.htm) — See
+  Alex Fung's Mage's Study for the optional Pry Bar route.
+  [Eegah's Hub #5](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/30008)
+  numbers the switches in the Ordeal. [Lord Zero's final boss guide](https://gamefaqs.gamespot.com/pc/39790-hexen-ii/faqs/47176)
+  covers the Chaos Sphere fight.
 
 ## Portal of Praevus
 
