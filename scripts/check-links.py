@@ -11,8 +11,9 @@ Checks:
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
      site is designed around; letting it go unmeasured defeats the point.
-  5. --external verifies primary and mirror files against size and SHA-256, checks
-     Discord invites via the API and probes other links with HEAD. Off by default.
+  5. --external verifies catalogue and map downloads against SHA-256 and known
+     byte counts, probes map landing pages, checks Discord invites via the API
+     and probes other links with HEAD. Off by default.
   6. Every built page has a redirect stub under /blog/ (the site's address
      before it moved to the root of hexenwail.github.io), and every stub lands
      on a page that exists. See layouts/_partials/blog-stubs.html.
@@ -32,6 +33,7 @@ from http.client import HTTPException
 from html.parser import HTMLParser
 import json
 import os
+from pathlib import Path
 import posixpath
 import re
 import sys
@@ -391,26 +393,93 @@ def _check_discord_invite(url: str, path: str) -> None:
             fail(f"{url}: Discord invite expired at {expires}")
 
 
-def check_external(community_yaml, files_yaml) -> int:
-    urls = set()
+def _map_downloads(directory):
+    """Read only the YAML front matter, not links or examples in the page body."""
+    try:
+        import yaml  # type: ignore
+    except ImportError:
+        warn(f"PyYAML not installed — skipped data checks on {directory}")
+        return
+    for path in sorted(Path(directory).glob("*.md")):
+        if path.name == "_index.md":
+            continue
+        with path.open(encoding="utf-8") as fh:
+            try:
+                page = next(yaml.safe_load_all(fh), None)
+            except yaml.YAMLError:
+                fail(f"{path}: invalid YAML front matter")
+                continue
+        if not isinstance(page, dict):
+            fail(f"{path}: expected YAML front matter")
+            continue
+        if page.get("draft") or not page.get("download"):
+            continue
+        download = page["download"]
+        if not isinstance(download, dict):
+            fail(f"{path}: expected a download record")
+            continue
+        url = download.get("primary")
+        if not isinstance(url, str) or not re.fullmatch(r"https?://[^/?#\s@]+(?:[/?#]\S*)?", url):
+            fail(f"{path}: download.primary must be an HTTP(S) URL without credentials")
+            continue
+        direct = download.get("file", True)
+        if not isinstance(direct, bool):
+            fail(f"{path}: download.file must be a boolean")
+            continue
+        if not direct:
+            yield url, None, None
+            continue
+        digest = download.get("sha256")
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
+            fail(f"{path}: download.sha256 must be 64 hex chars for a direct file")
+            continue
+        # Map sizes are display text. Only exact byte counts bound the read.
+        exact = re.fullmatch(r"([0-9]+(?:,[0-9]{3})*) bytes", str(download.get("size", "")))
+        size = int(exact[1].replace(",", "")) if exact else None
+        yield url, digest, size
+
+
+def check_external(community_yaml, files_yaml, map_downloads=()) -> int:
+    urls = {}
     downloads = {}
+
+    def add(url, digest=None, size=None, *, get=False):
+        # Fragments aren't sent over HTTP and can contain client-side keys.
+        url = url.partition("#")[0]
+        if get or digest is not None:
+            urls[url] = "GET"
+        else:
+            urls.setdefault(url, "HEAD")
+        if digest is None:
+            return
+        digest = digest.lower()
+        if url in downloads:
+            old_digest, old_size = downloads[url]
+            if digest != old_digest or (size is not None and old_size is not None and size != old_size):
+                fail(f"conflicting SHA-256 or byte counts for {url}")
+                return
+            if size is None:
+                return  # Keep the known byte count.
+        downloads[url] = digest, size
+
     for key in ("places", "projects", "people", "servers"):
         for rec in (community_yaml or {}).get(key, []):
             if rec.get("url"):
-                urls.add(rec["url"])
+                add(rec["url"])
     for e in (files_yaml or {}).get("entries", []):
         digest, size = e.get("sha256"), e.get("bytes")
         for link in [{"url": e.get("primary"), "file": True}, *e.get("mirrors", [])]:
             url = link.get("url")
             if not isinstance(url, str) or not url.startswith(("https://", "http://")):
                 continue  # check_downloads already reports invalid entries
-            url = url.partition("#")[0]
-            urls.add(url)
             if link.get("file") is True and isinstance(digest, str) and type(size) is int and size > 0:
-                expected = (digest.lower(), size)
-                if url in downloads and downloads[url] != expected:
-                    fail(f"conflicting SHA-256 or byte counts for {url}")
-                downloads[url] = expected
+                add(url, digest, size)
+            else:
+                add(url)
+    # Some landing pages (e.g. MEGA) never answer HEAD. Open them with GET
+    # like a browser, but read the body only for an actual file.
+    for url, digest, size in map_downloads:
+        add(url, digest, size, get=True)
     for u in sorted(urls):
         if "EXAMPLE" in u and u not in downloads:
             warn(f"placeholder URL still present: {u}")
@@ -425,7 +494,7 @@ def check_external(community_yaml, files_yaml) -> int:
                 continue
         # A 200 response can be a landing page, or a newer build under the
         # same filename. Landing pages do not promise a particular file.
-        method = "GET" if u in downloads else "HEAD"
+        method = urls[u]
         req = urllib.request.Request(u, method=method, headers={"User-Agent": "thyrion-linkcheck"})
         try:
             with urllib.request.urlopen(req, timeout=30) as response:
@@ -434,10 +503,11 @@ def check_external(community_yaml, files_yaml) -> int:
                     h = hashlib.sha256()
                     received = 0
                     # Stop at the first extra byte, even without Content-Length.
-                    while received <= size and (chunk := response.read(min(131072, size + 1 - received))):
+                    limit = size + 1 if size is not None else sys.maxsize
+                    while received < limit and (chunk := response.read(min(131072, limit - received))):
                         received += len(chunk)
                         h.update(chunk)
-                    if received != size:
+                    if size is not None and received != size:
                         qualifier = "at least " if received > size else ""
                         fail(f"{u}: expected {size} bytes, received {qualifier}{received}")
                     elif h.hexdigest() != digest:
@@ -486,7 +556,7 @@ def main() -> int:
     n_alias = check_aliases(oldlinks_yaml, routes)
     n_dl = check_downloads(files_yaml)
     n_ver = check_verified(community_yaml, args.max_age)
-    n_ext = check_external(community_yaml, files_yaml) if args.external else 0
+    n_ext = check_external(community_yaml, files_yaml, _map_downloads("content/maps")) if args.external else 0
 
     print(f"routes:            {len(routes)}")
     print(f"internal links:    {n_links}")

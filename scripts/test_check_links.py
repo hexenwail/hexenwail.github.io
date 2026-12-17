@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
 from io import BytesIO
 import os
+from pathlib import Path
 import tempfile
 import threading
 import unittest
@@ -347,6 +348,68 @@ class DownloadSweep(unittest.TestCase):
     def test_two_versions_cannot_share_a_url_with_different_hashes(self):
         cl.check_external(None, {"entries": [self.entry | {"sha256": "0" * 64}, self.entry]})
         self.assertIn("conflicting SHA-256", cl.fails[0])
+
+
+@unittest.skipUnless(importlib.util.find_spec("yaml"), "PyYAML required for map front matter")
+class MapSweep(unittest.TestCase):
+    def setUp(self):
+        cl.fails.clear()
+        cl.warns.clear()
+        self.addCleanup(cl.fails.clear)
+        self.addCleanup(cl.warns.clear)
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.maps = Path(temp.name)
+        self.url = "https://example.org/release"
+        self.digest = hashlib.sha256(b"archive").hexdigest()
+
+    def page(self, name, fields):
+        (self.maps / f"{name}.md").write_text(
+            f"---\ntitle: Release\n{fields}\n---\n# Heading\n[Not YAML](url)\n", encoding="utf-8")
+
+    def sweep(self, body=b"archive", files=None, community=None):
+        with patch.object(cl.urllib.request, "urlopen", return_value=BytesIO(body)) as fetch:
+            cl.check_external(community, files, cl._map_downloads(self.maps))
+        return [(c.args[0].get_method(), c.args[0].full_url) for c in fetch.call_args_list]
+
+    def test_shared_archive_keeps_file_checks_across_catalogues(self):
+        self.page("one", f"download:\n  primary: {self.url}\n  sha256: {self.digest}")
+        self.page("two", f"download:\n  primary: {self.url}#two\n  sha256: {self.digest.upper()}")
+        files = {"entries": [dict(primary=self.url, sha256=self.digest, bytes=7)]}
+        community = {"projects": [{"url": self.url + "#project"}]}
+        self.assertEqual(self.sweep(b"archive-extra", files, community), [("GET", self.url)])
+        self.assertIn("expected 7 bytes, received at least 8", cl.fails[0])
+
+    def test_direct_file_rejects_html_even_without_exact_size(self):
+        self.page("map", f"download:\n  primary: {self.url}\n  size: 1 MB\n  sha256: {self.digest}")
+        self.assertEqual(self.sweep(b"<html>moved</html>"), [("GET", self.url)])
+        self.assertIn("expected SHA-256", cl.fails[0])
+
+    def test_exact_sizes_must_agree_for_shared_archives(self):
+        for name, size in (("a", "1,000"), ("b", "2,000")):
+            self.page(name, f"download:\n  primary: {self.url}\n  sha256: {self.digest}\n  size: {size} bytes")
+        self.assertEqual(self.sweep(), [("GET", self.url)])
+        self.assertIn("conflicting SHA-256 or byte counts", cl.fails[0])
+        self.assertIn("expected 1000 bytes, received 7", cl.fails[1])
+
+    def test_landing_page_excludes_fragment_and_unpublished_downloads(self):
+        self.page("page", f"download:\n  primary: {self.url}#key\n  file: false\n  sha256: {self.digest}")
+        self.page("lost", "sources: [{url: https://example.org/source}]")
+        self.page("_index", "download: {primary: https://example.org/index}")
+        self.page("draft", "draft: true\ndownload: {primary: https://example.org/draft}")
+        self.assertEqual(self.sweep(b"<html>download here</html>"), [("GET", self.url)])
+        self.assertEqual(cl.fails, [])
+
+    def test_missing_digest_is_not_a_landing_page(self):
+        self.page("map", f"download:\n  primary: {self.url}")
+        self.assertEqual(self.sweep(), [])
+        self.assertIn("download.sha256", cl.fails[0])
+
+    def test_rejects_credentials_without_echoing_the_url(self):
+        self.page("map", "download:\n  primary: https://user@example.org/map\n  file: false")
+        self.assertEqual(self.sweep(), [])
+        self.assertIn("without credentials", cl.fails[0])
+        self.assertNotIn("user@", cl.fails[0])
 
 
 if __name__ == "__main__":
