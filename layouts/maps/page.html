@@ -33,6 +33,7 @@
 
       <aside class="factbox">
         {{ $maps := .CurrentSection.RelPermalink }}
+        {{ $play := partialCached "map-play.html" . .Path }}
         <h2 class="sec-head">Facts</h2>
         <dl>
           <dt>Author</dt>
@@ -54,8 +55,10 @@
           <dt>Engine</dt><dd><a href="{{ $maps }}#by-engine-{{ .Params.engine | anchorize }}">{{ .Params.engine }}</a></dd>
           <dt>Vanilla-compatible</dt><dd>{{ if .Params.vanilla }}Yes{{ else }}No{{ end }}</dd>
           <dt>Portal of Praevus</dt><dd>{{ if .Params.needsPraevus }}Required{{ else }}Not required{{ end }}</dd>
-          <dt>Modes</dt><dd>{{ delimit .Params.modes ", " }}</dd>
-          <dt>Classes</dt><dd>{{ if .Params.classes }}{{ delimit .Params.classes ", " }}{{ else }}All four{{ end }}</dd>
+          <dt>Modes</dt>
+          <dd>{{ range $i, $mode := $play.modes }}{{ if $i }}, {{ end }}<a href="{{ $maps }}#by-mode-{{ $mode | anchorize }}">{{ $mode }}</a>{{ end }}</dd>
+          <dt>Classes</dt>
+          <dd>{{ range $i, $class := $play.classes }}{{ if $i }}, {{ end }}<a href="{{ $maps }}#by-class-{{ $class | anchorize }}">{{ $class }}</a>{{ end }}</dd>
         </dl>
 
         <h3 class="sec-head">Download</h3>

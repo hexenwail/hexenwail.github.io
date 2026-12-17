@@ -24,8 +24,6 @@
   {{- with .Params.category }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.releaseType }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.engine   }}{{ $extra = $extra | append . }}{{ end -}}
-  {{- with .Params.classes  }}{{ $extra = $extra | append . }}{{ end -}}
-  {{- with .Params.modes    }}{{ $extra = $extra | append . }}{{ end -}}
   {{- with .Params.related  }}{{ $extra = $extra | append . }}{{ end -}}
   {{- /* Include the facts rendered by templates, not just the Markdown. */ -}}
   {{- with .Params.games }}{{ $extra = $extra | append . }}{{ end -}}
@@ -47,7 +45,8 @@
     {{- with .Params.version }}{{ $extra = $extra | append . }}{{ end -}}
     {{- if .Params.vanilla }}{{ $extra = $extra | append "vanilla-compatible" }}{{ end -}}
     {{- if .Params.needsPraevus }}{{ $extra = $extra | append "requires Portal of Praevus" }}{{ end -}}
-    {{- if not .Params.classes }}{{ $extra = $extra | append "Paladin Crusader Necromancer Assassin" }}{{ end -}}
+    {{- $play := partialCached "map-play.html" . .Path -}}
+    {{- $extra = $extra | append $play.classes | append $play.modes -}}
     {{- with .Params.download -}}
       {{- $extra = $extra | append .filename .sha256 -}}
       {{- range .mirrors }}{{ with .filename }}{{ $extra = $extra | append . }}{{ end }}{{ end -}}

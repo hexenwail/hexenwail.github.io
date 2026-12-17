@@ -1,6 +1,6 @@
 ---
 title: "Maps & Mods"
-description: "Browse Hexen II maps and mods by author, game, class or release date."
+description: "Browse Hexen II maps and mods by class, play mode, author, engine or release date."
 ---
 
 Check the **engine** and **Portal of Praevus** requirements before you
