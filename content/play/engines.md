@@ -30,6 +30,8 @@ The rest of this page installs Hexenwail. The other engines carry their own inst
 3. Run `hexenwail.exe`.
 
 No Hexen II yet? Run `get_demo.cmd`, in the same folder, for the free demo.
+If it finishes but the game still can't find the files, check for a
+[second data1 folder](/play/troubleshooting/#nested-demo).
 
 ## Linux
 

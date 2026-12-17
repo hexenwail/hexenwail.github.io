@@ -1,12 +1,12 @@
 ---
 title: "Downloads"
-description: "Engines, tools, mods and patches — every entry checksummed, every entry mirrored twice."
+description: "Engines, tools, mods and patches with SHA-256 checksums and source links."
 ---
 
-Every previous Hexen II file archive is now a page of dead links. The rules here exist to
-delay that outcome: **at least two links per entry** (ours plus an upstream or archive.org
-fallback), **a SHA-256 for everything**, and a link checker that fails the build rather
-than quietly serving a 404.
+Compare the **SHA-256** below with the file you downloaded. On Windows, run
+`Get-FileHash .\filename.zip` in PowerShell. On Linux, use `sha256sum filename.zip`.
+Check the exact version and platform: a different build has a different checksum.
 
-Large binaries are not in the site repository. The repo holds the metadata below; the bytes
-live on mirrors.
+Each entry links to the download and at least one other source of information,
+such as the author's page or an archive. These aren't always independent mirrors.
+Large files stay with their hosts, outside the site repository.

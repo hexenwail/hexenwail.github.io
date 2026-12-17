@@ -7,7 +7,7 @@ categories:
     name: Mapping & modding tools
     blurb: >
       Editors, compilers, model and archive utilities. Inky's toolbox, restated
-      with checksums and mirrors.
+      with checksums and source links.
   - id: mods
     name: Mods & total conversions
     blurb: >
@@ -21,21 +21,22 @@ entries:
   - id: hexenwail
     category: engines
     name: Hexenwail
-    version: "0.8.0-beta.r35"
+    version: "0.8.1.1"
     author: bobberb
-    date: "2026-11-22"
-    size: "9.3 MB"
-    license: GPL-2.0
+    date: "2026-12-17"
+    size: "10.3 MB"
+    license: GPL-2.0-or-later
     essential: true
     desc: >
       A GL 4.3 / SDL3 modernization of uHexen2 for current PCs and the Steam Deck: render
       scale, display presets, gamepads, and a browser build. Checksum is for the Windows
       64-bit zip; the Linux zip, AppImage and Flatpak are on the release page, each listed
       in its SHA256SUMS.
-    sha256: "5bf2f315293aa46bbdc5ef505f544141cf47b21807ff878b5a92385faaca781a"
-    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.0-beta.r35/hexenwail-0.8.0-beta.r35-windows-x86_64.zip"
+    sha256: "f0b0d76c3c5e12210cb287136c4ff0d4e639cd98fc145c0090d00ab80eb40041"
+    primary: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.1/hexenwail-0.8.1.1-windows-x86_64.zip"
     mirrors:
-      - {label: "GitHub release page", url: "https://github.com/hexenwail/hexenwail/releases/tag/0.8.0-beta.r35"}
+      - {label: "GitHub release page", url: "https://github.com/hexenwail/hexenwail/releases/tag/0.8.1.1"}
+      - {label: "SHA256SUMS", url: "https://github.com/hexenwail/hexenwail/releases/download/0.8.1.1/SHA256SUMS"}
   - id: uhexen2
     category: engines
     name: "uHexen2 (Hammer of Thyrion)"

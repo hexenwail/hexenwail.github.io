@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for check-links.py's /blog/ stub and reserved-path checks: one valid
-site, then one breakage per rule.
+"""Tests for check-links.py's redirects, reserved paths and download metadata.
 
 Run: python3 scripts/test_check_links.py
 """
@@ -130,6 +129,33 @@ class Reserved(unittest.TestCase):
         site["hexenwail-notes/index.html"] = PAGE
         site["blog/hexenwail-notes/index.html"] = redirect(f"{HOST}/hexenwail-notes/")
         self.assertEqual(run(site), [])
+
+
+class Downloads(unittest.TestCase):
+    def setUp(self):
+        cl.fails.clear()
+        self.addCleanup(cl.fails.clear)
+        self.entry = dict(name="Engine", sha256="aB12" * 16, primary=HOST + "/game.zip",
+                          mirrors=[{"url": HOST + "/releases/"}])
+
+    def check(self, **changes):
+        cl.fails.clear()
+        cl.check_downloads({"entries": [self.entry | changes]})
+        return cl.fails
+
+    def test_release_page_on_same_host_is_distinct(self):
+        self.assertEqual(self.check(), [])
+
+    def test_non_hex_digest(self):
+        self.assertIn("sha256", self.check(sha256="z" * 64)[0])
+
+    def test_two_mirrors_do_not_replace_the_primary(self):
+        self.assertTrue(self.check(primary="", mirrors=[{"url": HOST + "/a"}, {"url": HOST + "/b"}]))
+
+    def test_duplicate_and_fragment_are_not_fallbacks(self):
+        for suffix in ("", "#download"):
+            with self.subTest(suffix=suffix):
+                self.assertTrue(self.check(mirrors=[{"url": self.entry["primary"] + suffix}]))
 
 
 if __name__ == "__main__":

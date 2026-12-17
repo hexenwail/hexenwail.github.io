@@ -259,13 +259,16 @@ def check_downloads(files_yaml) -> int:
     for e in files_yaml.get("entries", []):
         n += 1
         name = e.get("name", "<unnamed>")
-        sha = str(e.get("sha256", ""))
-        if len(sha) != 64:
+        sha = e.get("sha256")
+        if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", sha):
             fail(f"download '{name}': sha256 must be 64 hex chars")
-        links = [e.get("primary")] + [m.get("url") for m in e.get("mirrors", [])]
-        links = [u for u in links if u]
-        if len(links) < 2:
-            fail(f"download '{name}': needs a primary plus at least one mirror")
+        primary = e.get("primary")
+        mirrors = [m.get("url") for m in e.get("mirrors", [])]
+        if any(not isinstance(u, str) or not re.fullmatch(r"https?://[^/?#\s]+\S*", u)
+               for u in [primary, *mirrors]):
+            fail(f"download '{name}': primary and additional links must be HTTP(S) URLs")
+        elif not any(u.partition("#")[0] != primary.partition("#")[0] for u in mirrors):
+            fail(f"download '{name}': needs a distinct link in addition to the primary")
     return n
 
 
