@@ -1,72 +1,116 @@
 ---
 title: "Installing mods and map packs"
-description: "Where files go, what -game does, and why a mod that 'does nothing' is in the wrong folder."
+description: "Where to put a BSP, a map pack or a mod with its own pak0.pak, how to start it and how to back up your saves."
 weight: 50
 updated: "2026-12-17"
-verified: "2026-12-11"
+verified: "2026-12-17"
+verifiedAgainst: "Hexenwail 0.8.1.3 Linux x86-64 ZIP with retail Hexen II"
 ---
 
-A mod is a folder next to `data1`, in your Hexen II folder. It holds the mod's own maps,
-models, sounds and usually its own `progs.dat` (the game code).
-
-```
-Hexen II/
-├── data1/             ← complete base game, including loose files
-├── portals/           ← complete Portal of Praevus installation
-└── privhold/          ← a mod
-    ├── maps/
-    └── progs.dat
-```
-
-There are two ways to start it:
-
-- **From the menus** (Hexenwail): **Mods**, on the main menu, lists every mod folder it
-  finds and switches to the one you pick.
-- **From the command line**, which works in every engine:
-
-```sh
-hexenwail -game privhold
-```
-
-`-mod privhold` means the same in Hexenwail. When a mod is loaded, Hexenwail also loads
-Portal of Praevus underneath it if you have it, because many mods were built on it; add
-`-noportals` to leave it out.
+Start with a working [retail installation](/play/engines/#where-the-files-go).
+Open the archive **before** extracting it. A mod's `pak0.pak` or `progs.dat`
+can have exactly the same name as a game file. **Never replace the originals
+in `data1`.**
 
 ## A single map
 
-Many downloads are one map, not a whole mod: a `.bsp` file, sometimes with a `.lit` beside
-it. Put it in `data1/maps/` (or in a mod's `maps/` folder, if it was made for that mod) and
-start it from the console:
+[Privateer's Hold](/maps/privateers-hold/) contains two files with the same
+name but different extensions. Copy `PrivateersHold.bsp` to `data1/maps/`
+(create `maps` if needed). The `.map` is the editor source. Start Hexen II,
+open the console with the key below Esc and type:
 
 ```
-map mapname
+map PrivateersHold
 ```
 
-In Hexenwail it also appears in the map browser, which lists every map the engine can find
-with its title: type `menu_maps` in the console, or, in builds from December 2026 on, pick
-**Single Player → Levels**.
+Leave off `.bsp`. If another map includes a matching `.lit` file, keep it
+beside the BSP. Maps made for a specific mod go in **that mod's** `maps/`
+folder instead. To browse the active game's maps, use `menu_maps`.
+
+## A pack or mod
+
+Look at the first level of the archive:
+
+- [Fortress of Four Doors](/maps/fortress-of-four-doors/) already contains
+  `fo4d/`. Extract it **beside** `data1`. Keep `strings.txt` and the other
+  files with the maps. This pack uses the base game's code.
+- [Ahumado’s Skull](/maps/ahumados-skull/) has **no enclosing folder**.
+  Create `ahumado/` beside `data1` and extract the ZIP into it. Leave its
+  `pak0.pak` intact.
+
+With all three examples installed, the important paths are:
+
+```
+Hexen II/
+├── data1/
+│   ├── pak0.pak            ← retail game
+│   ├── pak1.pak
+│   └── maps/PrivateersHold.bsp
+├── fo4d/
+│   ├── strings.txt
+│   └── maps/hexn1.bsp
+└── ahumado/
+    ├── pak0.pak            ← the mod's own archive
+    ├── progs.dat
+    └── strings.txt
+```
+
+## Starting the first level
+
+Selecting a folder and starting a map are separate steps. Save your game
+before switching. In Hexenwail, select the folder under **Mods**, then
+open the console and enter `map hexn1` for Fortress or `map map1` for
+Ahumado. If the menu is still over the level, press **Esc** to close it.
+
+Or open a terminal in the folder containing `data1`. Run **one** of these
+lines to select the folder and start its first map in one go.
+
+**Windows (PowerShell)**
+
+```powershell
+.\hexenwail.exe -noportals -game fo4d +map hexn1
+.\hexenwail.exe -noportals -game ahumado +map map1
+```
+
+**Linux (ZIP)**
+
+```sh
+./linux-x86_64/bin/hexenwail -noportals -game fo4d +map hexn1
+./linux-x86_64/bin/hexenwail -noportals -game ahumado +map map1
+```
+
+`-game` takes a folder name, not a path. `-mod` is a synonym in Hexenwail.
+These two packs use the base game. Omit `-noportals` for a mod that needs
+[Portal of Praevus](/play/get-the-game/); Hexenwail then loads the expansion
+underneath the mod if installed.
 
 ## Why nothing happened
 
-- **You extracted into `data1` instead of beside it.** The mod's folder must sit next to
-  `data1`, not inside it.
-- **The archive had a folder inside a folder**, so you have `privhold/privhold/maps/`. Move
-  the inner folder up a level.
-- **The mod is a single map**, which needs `map <name>` from the console rather than `-game`;
-  see above.
-- **The mod needs Portal of Praevus** and you do not have `portals/pak3.pak`.
-- **The mod needs the full game.** The free 1997 demo cannot run mods; the engine says so:
-  "You must have the full version of Hexen II to play modified games".
+1. Type `game` by itself in the console. If it prints `data1` instead of
+   `fo4d`, the pack isn't active. Check for an extra folder such as
+   `fo4d/fo4d/maps/` or `data1/fo4d/`. Move the inner `fo4d` beside `data1`.
+2. Type `path` to see where Hexenwail looks for files. For Ahumado’s Skull,
+   look for `ahumado/pak0.pak` above the retail files.
+3. If the right folder is active but you see the original campaign, enter
+   `map hexn1` for Fortress or `map map1` for Ahumado. Use `game data1` to
+   switch back to the base game.
+
+The free demo refuses `-game` with “You must have the full version of
+Hexen II to play modified games”. Moving the folder won't fix that.
 
 ## Where your saves go
 
-Saves, `config.cfg` and screenshots go to your user directory. On
-[Windows](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/engine/hexen2/sys_win.c)
-that's usually the game folder itself:
+Hexenwail keeps saves and `config.cfg` in a subfolder named for the active
+game (`data1`, `fo4d`, `ahumado`, etc.). The startup log's `userdir is:`
+line gives the parent directory.
 
-| System | User directory |
+| System | Parent directory |
 |---|---|
-| Linux | `~/.local/share/hexen2/`, or `~/.hexen2/` if you already have one |
-| Windows | the folder you start it from, normally the one `hexenwail.exe` is in |
+| Windows | Normally the folder you start `hexenwail.exe` from |
+| Linux ZIP or AppImage | `~/.hexen2/` if it exists; otherwise `$XDG_DATA_HOME/hexen2/`, normally `~/.local/share/hexen2/` |
+| Flatpak | `~/.var/app/io.github.hexenwail.hexenwail/.hexen2/` |
 
-Each mod gets its own subfolder there, so a mod's saves never mix with the base game's.
+For example, `save castle` in Fortress creates `fo4d/castle/`. To back it
+up, copy the **whole save folder**, including `info.dat` and the `.gip`
+files. Restore it under the same mod and enter `load castle` with that mod
+active. A loose BSP played from `data1` shares the base game's save slots.
