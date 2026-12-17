@@ -100,6 +100,9 @@ Hexen II to play modified games”. Moving the folder won't fix that.
 
 ## Where your saves go
 
+Playing in a browser? [Back up or restore your slots](#browser-saves)
+instead of looking for a desktop folder.
+
 Look for `userdir is:` in the startup log. Under that directory, find the
 folder for the active game or mod. **Portal of Praevus saves go in `portals`**,
 even when playing the original campaign through the expansion. The two
@@ -116,6 +119,40 @@ For example, `save castle` in Fortress creates `fo4d/castle/`. To back it
 up, copy the **whole save folder**, including `info.dat` and the `.gip`
 files. Restore it under the same mod and enter `load castle` with that mod
 active. A loose BSP played from `data1` shares the base game's save slots.
+
+## Back up and restore browser saves {#browser-saves}
+
+In [browser Hexenwail](/play/get-the-game/#browser), **sync** writes to
+this site's storage in this browser profile, not to a cloud account.
+Clearing site data or choosing **remove all files & saves** erases the
+local copy. The keyboard icon below the game opens **keys and settings**.
+Under **Storage and diagnostics**, “best-effort” means the browser can
+also discard data when space runs low.
+
+1. Press **F2**, select an unused slot and press **Enter**. Release the
+   mouse with **Esc** if needed. Choose **files → stop & sync** and wait
+   for the launcher to return.
+2. Open the keyboard icon → **Saves → export saves**. Keep the downloaded
+   `.hexenwail-save.zip` intact. It contains numbered slots (`s0`, `s1`,
+   etc.), **not** a console save named `castle`, settings or game files.
+3. **Back up any saves at the destination separately first.** Install the
+   same game data there. For a mod, use the keyboard icon → **Game →
+   Import mod folder** or **Import mod .zip** and keep the same mod name.
+4. Before starting the game, go to **Saves**. Choose the mode **before**
+   clicking **import saves** and selecting the original ZIP:
+   - **merge** adds new slots and keeps unrelated slots. If both copies
+     have `data1/s0`, the incoming slot replaces the whole local `s0`,
+     even if it's older.
+   - **replace** removes all numbered slots not in the backup, even for
+     other games and mods.
+5. Check the date and mode. Cancel on missing or different game data and
+   fix that first. After **Imported**, reload, start the same game or mod
+   and press **F3** to load the slot. Keep both backups until you've
+   checked your progress.
+
+**Manifest missing** or **hash mismatch**? Use an unedited export, not
+a ZIP of a desktop save folder or a game download. Save imports allow
+512 save files, 64 MiB each and 256 MiB total (ZIP and unpacked).
 
 ## Import a jsHexen2 save {#jshexen2-saves}
 

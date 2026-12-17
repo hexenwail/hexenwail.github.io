@@ -30,8 +30,8 @@ engine on every platform: buy on either store, then copy the files out.
 Raven's November 1997 demo includes the first three levels. The
 [Windows ZIP](/play/engines/#windows-demo), [Linux ZIP](/play/engines/#linux-zip-demo)
 and [AppImage](/play/engines/#appimage-demo) include installers that download
-and verify the data. The [browser version](https://hexenwail.github.io/hexenwail/)
-fetches it on the first visit. The demo cannot run mods.
+and verify the data. You can also [play in your browser](#browser).
+The demo cannot run mods.
 
 ### Install the demo by hand
 
@@ -72,6 +72,29 @@ You should now have `data1/pak0.pak` and `data1/progs.dat`, not
 `data1/data1/pak0.pak`. Double-click `hexenwail.exe` on Windows or run
 `./linux-x86_64/bin/hexenwail` from the same folder on Linux, then
 [start a new game](/play/engines/#first-game).
+
+## Play in your browser {#browser}
+
+Open [Hexenwail](https://hexenwail.github.io/hexenwail/) in a browser with
+WebGL2. Use a normal window, not private browsing. Wait for the first
+download to finish.
+
+- **Free demo:** with no game data installed, Hexenwail fetches the demo
+  automatically. If the download fails, try **files → Get the free demo**.
+  At the play prompt, press **Enter**, then choose **Single Player → New
+  Game → Paladin → Apprentice** to reach Blackmarsh.
+- **Full game:** before starting, open **files → add a folder** and pick
+  your [complete retail `data1` folder](#what-you-actually-need), including
+  **both** `pak0.pak` and `pak1.pak`. Don't just add `pak1.pak` to the demo.
+  Or use **add files** to select a ZIP containing `data1/pak0.pak`,
+  `data1/pak1.pak` and the loose files. Include `portals/` alongside
+  `data1/` for the expansion. Wait for **Imported**, then choose the game
+  if prompted and click the view to play.
+
+Imports stay in this browser and replace matching files. Use a clean copy
+without old save folders. If you're already playing, [back up your browser
+saves](/play/installing-mods/#browser-saves) before switching. You don't
+need to use **remove all files & saves** to upgrade.
 
 ## What you actually need
 
