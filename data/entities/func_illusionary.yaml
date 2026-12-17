@@ -6,8 +6,12 @@ games:
 - HexenWorld
 summary: A brush that looks solid but can be walked through.
 body: |
-  Drawn but never collided with. Like every brush entity it does not seal the map: a leak can pass straight through it (see [Fixing a leak](/modding/fixing-leaks/)).
-keys: []
+  Use an opaque brush to disguise a passage or set `TRANSLUCENT` for a curtain you can walk through. For a pane that blocks the player, use `func_wall` instead. Neither brush seals the map (see [Fixing a leak](/modding/fixing-leaks/)).
+keys:
+- key: abslight
+  type: float
+  default: '0'
+  desc: A nonzero value sets a fixed brightness for the brush even without the LIGHT flag.
 spawnflags:
 - bit: '0'
   value: '1'
@@ -16,7 +20,7 @@ spawnflags:
 - bit: '1'
   value: '2'
   name: LIGHT
-  desc: Drawn at a fixed light level.
+  desc: Use fixed brightness even when abslight is zero. This does not light the room.
 related:
 - func_wall
 example: |
