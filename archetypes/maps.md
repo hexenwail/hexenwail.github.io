@@ -18,7 +18,7 @@ download:                        # for a lost release, remove this block and fil
   # file: false                  # uncomment if primary opens a page instead of a file
   size: ""                       # e.g. "359,696 bytes"
   sha256: ""                     # required for direct files
-  mirrors: []                    # e.g. [{label: "Internet Archive", url: "…"}]
+  mirrors: []                    # e.g. [{label: "Mirror: Internet Archive", url: "…", file: true}]
 sources: []                      # e.g. [{label: "Release thread", url: "…"}]
 # Include the author's verbatim readme only with permission to republish it.
 readme: ""

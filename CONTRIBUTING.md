@@ -39,7 +39,10 @@ hugo new content modding/my-tutorial.md    # a tutorial
 Edit the new file under `content/` before previewing. The
 [contribution guide](content/contribute.md) shows how to fill in the fields.
 Maps need `authors` and a `download.primary` URL (omit the whole `download`
-block for a lost release). In news, leave `release` blank or use the map's
+block for a lost release). Under `download.mirrors`, use `file: true` only
+for copies matching `download.sha256` and the exact byte count. The weekly
+sweep opens other links as pages without comparing their contents.
+In news, leave `release` blank or use the map's
 filename without `.md`. Tutorials need `verified` and `verifiedAgainst`.
 
 Use short, lowercase names with hyphens. Keep dates in the metadata and file

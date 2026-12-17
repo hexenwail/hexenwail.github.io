@@ -15,6 +15,8 @@ download:
   primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/siege.tgz/download"
   size: "8,616,438 bytes"
   sha256: "00e0fe0cc41ed26c2af230f3cfb36d38a577fffc42436a597703827f9548c004"
+  mirrors:
+    - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/siege.tgz"}
 sources:
   - {label: "Archived siege/siege.htm", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/siege%2Fsiege.htm"}
   - {label: "Hammer of Thyrion downloads", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/"}

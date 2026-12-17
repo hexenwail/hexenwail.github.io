@@ -16,6 +16,8 @@ download:
   primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexen2%20mods/hcbots-1.0.4.tgz/download"
   size: "457,545 bytes"
   sha256: "9ff0bca1837851f497588ffaac9b9b34c279953d9d7a01f61cb2650cc4a36eaf"
+  mirrors:
+    - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/hcbots-1.0.4.tgz"}
 sources:
   - {label: "Archived hcbots/cronosbot.txt", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/hcbots%2Fcronosbot.txt"}
   - {label: "Hammer of Thyrion downloads", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexen2%20mods/"}

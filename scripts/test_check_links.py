@@ -368,7 +368,7 @@ class MapSweep(unittest.TestCase):
             f"---\ntitle: Release\n{fields}\n---\n# Heading\n[Not YAML](url)\n", encoding="utf-8")
 
     def sweep(self, body=b"archive", files=None, community=None):
-        with patch.object(cl.urllib.request, "urlopen", return_value=BytesIO(body)) as fetch:
+        with patch.object(cl.urllib.request, "urlopen", side_effect=lambda *a, **kw: BytesIO(body)) as fetch:
             cl.check_external(community, files, cl._map_downloads(self.maps))
         return [(c.args[0].get_method(), c.args[0].full_url) for c in fetch.call_args_list]
 
@@ -379,6 +379,33 @@ class MapSweep(unittest.TestCase):
         community = {"projects": [{"url": self.url + "#project"}]}
         self.assertEqual(self.sweep(b"archive-extra", files, community), [("GET", self.url)])
         self.assertIn("expected 7 bytes, received at least 8", cl.fails[0])
+
+    def test_map_copy_is_checked_even_when_primary_is_a_landing_page(self):
+        self.page("map", f"""download:
+  primary: {self.url}
+  file: false
+  sha256: {self.digest}
+  size: 7 bytes
+  mirrors:
+    - {{url: {self.url}/copy, file: true}}
+    - {{url: {self.url}/guide}}""")
+        for body, error in ((b"changed", "expected SHA-256"), (b"short", "expected 7 bytes")):
+            with self.subTest(body=body):
+                cl.fails.clear()
+                self.assertEqual(len(self.sweep(body)), 3)
+                self.assertEqual(len(cl.fails), 1)
+                self.assertIn(f"{self.url}/copy: {error}", cl.fails[0])
+
+    def test_invalid_mirror_cannot_silently_skip_verification(self):
+        for link, error in (("{url: https://user@example.org/copy}", "without credentials"),
+                            ("{url: https://example.org/copy, file: 'true'}", "boolean"),
+                            ("{url: https://example.org/copy, file: true}", "download.sha256")):
+            with self.subTest(link=link):
+                cl.fails.clear()
+                self.page("map", f"download:\n  primary: {self.url}\n  file: false\n  mirrors: [{link}]")
+                self.assertEqual(self.sweep(), [("GET", self.url)])
+                self.assertIn(error, cl.fails[0])
+                self.assertNotIn("user@", cl.fails[0])
 
     def test_direct_file_rejects_html_even_without_exact_size(self):
         self.page("map", f"download:\n  primary: {self.url}\n  size: 1 MB\n  sha256: {self.digest}")

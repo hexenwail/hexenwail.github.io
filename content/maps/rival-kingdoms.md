@@ -15,6 +15,8 @@ download:
   primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/rivalkingdoms.tgz/download"
   size: "12,026,172 bytes"
   sha256: "c87c8e4dba2aa410fbe37766303659081bd226932b2ecc9b754d4e481d92e1e2"
+  mirrors:
+    - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/rivalkingdoms.tgz"}
 sources:
   - {label: "Archived rk/help/rkhelp.htm", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/rk%2Fhelp%2Frkhelp.htm"}
   - {label: "Hammer of Thyrion downloads", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/"}

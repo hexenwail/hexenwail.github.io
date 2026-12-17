@@ -16,6 +16,8 @@ download:
   primary: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/hwctf.tgz/download"
   size: "9,171,004 bytes"
   sha256: "fdd42d88a2f9fbda1dc0c237251112d1be222801f4c4c71a64073af7b28a85b2"
+  mirrors:
+    - {file: true, label: "Mirror: FreeBSD", url: "https://pkg.freebsd.org/ports-distfiles/uhexen2/hwctf.tgz"}
 sources:
   - {label: "Archived hwctf/readme.txt", url: "https://archive.org/download/h2_hexenworld_dot_org_mods/h2_hexenworld_dot_org_mods.zip/hwctf%2Freadme.txt"}
   - {label: "Hammer of Thyrion downloads", url: "https://sourceforge.net/projects/uhexen2/files/HoT%20-%20Other%20content/hexenworld%20mods/"}
