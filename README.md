@@ -139,11 +139,13 @@ Check `/`, `/files/`, `/reference/` and a legacy path at `http://127.0.0.1:8000/
 If the old host is gone, serve `restored/` at the root of a static server.
 `/hexenwail/` is a different project.
 
-Every quarter review owner and mirror access, repeat the restore and check the
-[Wayback calendar](https://web.archive.org/web/*/https://hexenwail.github.io/).
-Open the capture and follow a guide, not just the calendar marker. Use
-[Save Page Now](https://web.archive.org/save/) while signed in and record the
-resulting URL. A [captured home page](https://web.archive.org/web/20261213194342/https://hexenwail.github.io/)
+The **Wayback capture** workflow submits the live homepage every quarter or
+on manual dispatch. It requires a replay URL dated within the last day.
+Review the run summary and [Wayback calendar](https://web.archive.org/web/*/https://hexenwail.github.io/):
+open the capture and follow a guide, not just the calendar marker. If submission
+fails, use [Save Page Now](https://web.archive.org/save/) while signed in and
+record the resulting URL. Review owner and mirror access and repeat the restore
+each quarter as well. A [captured home page](https://web.archive.org/web/20261213194342/https://hexenwail.github.io/)
 does **not** preserve the whole tree. Uploading a complete snapshot to an
 Internet Archive item requires an authorised account and redistribution rights.
 

@@ -1,0 +1,40 @@
+name: Wayback capture
+
+on:
+  schedule:
+    - cron: "31 14 5 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  capture:
+    if: github.repository == 'hexenwail/hexenwail.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Submit the public homepage to Save Page Now
+        id: save
+        shell: bash
+        run: |
+          url=$(curl --silent --show-error --fail --max-time 270 --output /dev/null \
+            --write-out '%{redirect_url}' https://web.archive.org/save/https://hexenwail.github.io/)
+          # A sign-in page or a redirect to an old capture isn't success.
+          if [[ ! $url =~ ^https://web\.archive\.org/web/([0-9]{14})/https://hexenwail\.github\.io/$ ]]; then
+            echo '::error::No capture URL. Check Save Page Now manually.'
+            exit 1
+          fi
+          echo "timestamp=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          echo "[Wayback replay]($url)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require a recent capture
+        shell: bash
+        env:
+          CAPTURE: ${{ steps.save.outputs.timestamp }}
+        run: |
+          timestamp=$(date -u -d "${CAPTURE:0:8} ${CAPTURE:8:2}:${CAPTURE:10:2}:${CAPTURE:12:2}" +%s)
+          age=$(( $(date -u +%s) - timestamp ))
+          if (( age < -300 || age > 86400 )); then
+            echo "::error::Unexpected Wayback capture time: $CAPTURE UTC"
+            exit 1
+          fi
