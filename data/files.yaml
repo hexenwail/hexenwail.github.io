@@ -371,6 +371,7 @@ entries:
   - id: q1mv
     category: tools
     name: "Quake 1 Model Viewer"
+    filename: "q1mv.zip" # The primary URL ends in download.php, not the attachment name.
     version: "0.50 alpha"
     author: "Unkle Mike, based on Mete Ciragan's MD2V"
     date: "2018-11-01"
