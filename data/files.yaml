@@ -47,6 +47,14 @@ from_maps:
     category: mods
     guide: trade-health-for-mana-in-blackmarsh
     license: "Include xability.txt unchanged; get prior consent for sales, CDs or commercial distribution"
+  - map: spiders
+    category: mods
+    guide: see-a-bigger-spider-in-blackmarsh
+    license: "No redistribution terms in SPIDERS.TXT"
+  - map: arachnophobia
+    category: mods
+    guide: summon-a-spider-in-blackmarsh
+    license: "Include Spiders.txt unchanged; notify the author of reuse and ask before sales, CDs or commercial distribution"
   - map: supernecro
     category: mods
     guide: try-rapid-fire-in-blackmarsh
