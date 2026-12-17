@@ -48,10 +48,18 @@ tags: ["setup", "trenchbroom"]
 This guide uses [Hexenwail](/play/engines/) with the retail `data1` folder.
 Download the editor and compilers for your system:
 
-| System | Editor | Compilers |
-| --- | --- | --- |
-| Windows x86-64 | [TrenchBroom](/files/#trenchbroom) | [ericw-tools](/files/#ericw-tools) |
-| Linux x86-64 | [TrenchBroom](/files/#trenchbroom-linux) | [ericw-tools](/files/#ericw-tools-linux) |
+- **Windows x86-64:** [TrenchBroom](/files/#trenchbroom) and
+  [ericw-tools](/files/#ericw-tools).
+- **Linux x86-64:** [TrenchBroom](/files/#trenchbroom-linux) and
+  [ericw-tools](/files/#ericw-tools-linux).
+- **macOS 13 or later:** TrenchBroom for [Apple silicon](/files/#trenchbroom-mac-arm64)
+  or [Intel](/files/#trenchbroom-mac-intel), plus [ericw-tools (Intel)](/files/#ericw-tools-mac).
+
+**On a Mac**, check **Apple menu → About This Mac**. Choose the Apple
+silicon editor for **Chip** or the Intel editor for **Processor**.
+The Darwin compiler ZIP has only Intel executables, so Apple silicon
+requires Rosetta to run them. We checked the packages, not a Mac build
+of the room. The playtest steps below use Hexenwail on Windows or Linux.
 
 Extract each ZIP into its own folder. Leave the libraries beside `qbsp`,
 `vis` and `light`. On Linux, run `chmod +x TrenchBroom.AppImage` in the
@@ -102,7 +110,7 @@ containing `qbsp`, `vis` and `light` to this terminal's search path.
 Replace the example directory with the one you extracted:
 
 - **Windows PowerShell:** `$env:Path = "C:\ericw-tools;$env:Path"`
-- **Linux:** `export PATH="$HOME/ericw-tools:$PATH"`
+- **Linux or macOS:** `export PATH="$HOME/ericw-tools:$PATH"`
 
 Run these commands in order. Stop if a tool reports an error. `-hexen2`
 selects the game's collision hulls. `vis` calculates visibility and `light`
