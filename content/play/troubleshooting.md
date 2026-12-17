@@ -29,6 +29,8 @@ can read the result even if the double-clicked window closed.
 - **`tar.exe not found`** or PowerShell unavailable: the helper needs both.
   You can [play in the browser](https://hexenwail.github.io/hexenwail/)
   without installing them.
+- **Download failed:** if your browser can reach SourceForge, you can
+  [download and verify the demo by hand](/play/get-the-game/#install-the-demo-by-hand).
 - **`checksum mismatch`**: the download didn't match the expected demo.
   Don't use that file. The [helper](https://github.com/hexenwail/hexenwail/blob/0.8.1.3/scripts/get_demo.ps1)
   checks the download before extracting it.

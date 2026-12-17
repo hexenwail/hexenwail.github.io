@@ -119,6 +119,7 @@ The first command installs `data1` beside `linux-x86_64`. Next time, run
 only the second command from the same folder.
 
 Both demo installers need `curl` or `wget`, `tar` and `sha256sum` or `shasum`.
+If the download fails, [install the demo by hand](/play/get-the-game/#install-the-demo-by-hand).
 After launch, [start a new game](#first-game).
 
 ## macOS

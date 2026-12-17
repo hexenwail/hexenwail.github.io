@@ -1,6 +1,6 @@
 ---
 title: "Get the game"
-description: "Where to buy Hexen II and Portal of Praevus, and what each package actually contains."
+description: "How to install the free Hexen II demo, where to buy the full game and what you need for Portal of Praevus."
 weight: 10
 updated: "2026-12-17"
 verified: "2026-12-11"
@@ -32,6 +32,46 @@ Raven's November 1997 demo includes the first three levels. The
 and [AppImage](/play/engines/#appimage-demo) include installers that download
 and verify the data. The [browser version](https://hexenwail.github.io/hexenwail/)
 fetches it on the first visit. The demo cannot run mods.
+
+### Install the demo by hand
+
+If the installer can't download the demo, extract the [Windows ZIP](/files/#hexenwail)
+or [Linux ZIP](/files/#hexenwail-linux) into a **new folder**, separate from
+any retail game. The Windows ZIP already has a `data1` folder with a readme.
+If you see `pak0.pak` or `pak1.pak` there, stop and use a fresh folder.
+
+Save the [demo TGZ](/files/#hexen2-demo) in that folder, **beside**
+`hexenwail.exe` on Windows or `linux-x86_64` on Linux. If you use the
+SourceForge folder link, choose `hexen2demo_nov1997-linux-i586.tgz` even
+on 64-bit Windows. The `i586` label describes the bundled Linux engine.
+You only need the data.
+
+**Windows 10 (1803 or later) or 11:** open PowerShell in that folder and run:
+
+```powershell
+$demo = "hexen2demo_nov1997-linux-i586.tgz"
+(Get-FileHash $demo).Hash
+```
+
+**Linux:** open a terminal in that folder and run:
+
+```sh
+demo="hexen2demo_nov1997-linux-i586.tgz"
+sha256sum "$demo"
+```
+
+Compare the result with the [demo SHA-256](/files/#hexen2-demo). Ignore
+upper and lower case, but **stop if any character differs**. In the same
+window on either system, extract just the demo's `data1` folder:
+
+```
+tar -xzkf "$demo" --strip-components=1 hexen2demo_nov1997/data1
+```
+
+You should now have `data1/pak0.pak` and `data1/progs.dat`, not
+`data1/data1/pak0.pak`. Double-click `hexenwail.exe` on Windows or run
+`./linux-x86_64/bin/hexenwail` from the same folder on Linux, then
+[start a new game](/play/engines/#first-game).
 
 ## What you actually need
 
