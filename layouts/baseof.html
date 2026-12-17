@@ -63,9 +63,9 @@
 {{/* Two frames, as the old site had them: a left column that stays put and a
      right column that scrolls. One <div> deep so the whole thing collapses to a
      stacked top bar on narrow screens with a single display change. */}}
-<div class="frameset">
+<div class="frameset" id="site-home">
 
-  <aside class="sidebar" aria-label="Site">
+  <aside class="sidebar" id="site-menu" tabindex="-1" aria-label="Site">
     <a class="brand" href="{{ "/" | relURL }}">
       <img class="brand-logo" src="{{ "images/hex2logo.jpg" | relURL }}" alt="Hexen II" width="174" height="61">
       <span class="brand-text">
@@ -73,6 +73,8 @@
         <em>{{ .Site.Params.subtitle }}</em>
       </span>
     </a>
+    <a class="menu-open" href="#site-menu">Menu</a>
+    <a class="menu-close" href="#site-home" aria-label="Close menu">Close</a>
     {{/* Three groups, menus defined in hugo.toml: the engine's own links,
          the Hexen II community sections, and the Hammer of Thyrion home
          page's entries. */}}
