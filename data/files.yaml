@@ -11,11 +11,27 @@ categories:
   - id: mods
     name: Mods & total conversions
     blurb: >
-      Gameplay modifications. Individual map packs live in the Maps & Mods database.
+      Gameplay modifications and the hexenworld.org collection.
+  - id: map-packs
+    name: Map packs
+    blurb: >
+      Standalone packs for retail Hexen II. Extract each into its own folder
+      beside data1, never over the game's pak0.pak.
   - id: patches
     name: Game data, patches & utilities
     blurb: >
       The free Hexen II demo, HexenWorld data, small fixes, soundfonts and config bundles.
+
+packs:
+  - map: fortress-of-four-doors
+    guide: "maps/fortress-of-four-doors/#install-and-play"
+    license: "Keep the unmodified readme; ask first for compilations or CDs"
+  - map: ahumados-skull
+    guide: "play/installing-mods/#a-pack-or-mod"
+    license: "BSP sharing online allowed; no derivative levels; CD terms in readme"
+  - map: dm-pak
+    guide: "maps/dm-pak/#install-and-play"
+    license: "No redistribution terms in h2ndm.txt"
 
 entries:
   - id: hexenwail

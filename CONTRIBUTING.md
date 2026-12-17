@@ -69,6 +69,11 @@ a URL ending in `/download`, give the actual filename, not a path. Direct
 map downloads are included too. Two entries with the same filename must
 refer to identical bytes.
 
+To list a standalone map pack under [Map packs](https://hexenwail.github.io/files/#map-packs),
+add its map slug, `guide` and `license` under `packs` in `data/files.yaml`.
+Keep its direct download, exact size (e.g. `751,872 bytes`), SHA-256 and
+mirrors on the map page. Don't add a second copy under `entries`.
+
 For `data/community.yaml`, record `verified:` on the day you checked the
 destination, not the day you edited the file. Review at least quarterly:
 open invites, check project activity and confirm server joins. A HEAD response
