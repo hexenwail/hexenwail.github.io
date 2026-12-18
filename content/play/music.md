@@ -2,7 +2,7 @@
 title: "Music from your CDs"
 description: "Set up named CD rips, numbered music packs and startup music, or find out why Hexenwail picked the wrong song."
 weight: 35
-updated: "2026-12-17"
+updated: "2026-12-18"
 verified: "2026-12-17"
 verifiedAgainst: "Hexenwail 0.8.1.4 Linux ZIP with Portal of Praevus: startup MP3, numbered Ogg tracks on tower and tibet4, named fallback and FluidSynth MIDI."
 ---
@@ -285,7 +285,7 @@ The numbered column covers CD ONLY and the ALL CODECS fallback.
 | Unreal music | `.umx` | yes | no |
 | MIDI | `.mid`, in `midi/` | yes | no |
 
-The Windows and Linux releases have every format. The browser version is built without
+The Windows and Linux releases have every format in the table. The browser version is built without
 Ogg Vorbis, Opus, FLAC and tracker support, so it plays MP3 and WAV rips only (and the
 original MIDI). The engine lists what it can play at startup:
 
@@ -293,6 +293,32 @@ original MIDI). The engine lists what it can play at startup:
 BGM: MIDI driver: midiStream for Windows
 BGM: stream codecs: ogg opus mp3 flac wav it s3m xm mod umx
 ```
+
+### My rips are M4A, AAC, AC-3 or WMA
+
+Check `BGM: stream codecs` above. If your extension is missing, changing the filename
+won't convert the audio. For example, to play track 2 from the original Hexen II CD
+in the Windows or Linux release, run [FFmpeg](https://ffmpeg.org/download.html) in the
+folder holding the rip:
+
+```sh
+ffmpeg -i "Track 02.m4a" -vn -ac 2 -c:a flac casa1.flac
+```
+
+Replace `Track 02.m4a` with your filename. Move `casa1.flac` to `data1/music/`,
+then type `music casa1.flac` in the game console. Use **ALL CODECS** for automatic
+playback. For other tracks, use the [name for your disc](#what-to-name-the-files).
+FLAC avoids another lossy encode, but it can't restore quality lost in the first rip.
+
+For **MUSIC PACK**, use MP3 instead. Put the result in `data1/music/hexen2/`:
+
+```sh
+ffmpeg -i "Track 02.m4a" -vn -ac 2 -c:a libmp3lame -q:a 2 track02.mp3
+```
+
+If you build from source, the [optional FFmpeg build](https://github.com/hexenwail/hexenwail/blob/master/docs/README.music)
+plays AAC (`.m4a` or `.aac`), `.ac3` and `.wma` directly as named songs and numbered
+rips. It doesn't change what MUSIC PACK or startup music accepts.
 
 ## Console commands
 
@@ -350,7 +376,8 @@ On `keep1` to `keep5`, Hexen II songs are normal by name. Otherwise:
 - The files are still named `track02` and so on. ALL CODECS tries the song first.
   For a [music pack](#music-pack), select MUSIC PACK and check the campaign subfolder.
 - The rip is in a lower priority folder than the MIDI (see above).
-- The format is missing from the `BGM: stream codecs` line.
+- The format is missing from the `BGM: stream codecs` line. [Convert the rip](#my-rips-are-m4a-aac-ac-3-or-wma)
+  rather than changing its extension.
 
 While playing, type `music casa1.ogg` or `music tulku1.ogg` in the console, using your
 file's actual extension. If it plays, check the settings and folder priority above.
