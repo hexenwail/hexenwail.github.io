@@ -17,47 +17,83 @@
       link.href = entry.href;
       link.textContent = entry.textContent;
     }
-    result.replaceChildren('Size and SHA-256 match: ', link);
+    result.replaceChildren('Matches ', link);
+  }
+
+  // A row check can start while the catalogue is checking a selection.
+  let pending = Promise.resolve();
+  async function hashFile(file) {
+    try {
+      const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+    } catch {
+      return null;
+    }
+  }
+
+  async function check(file, result, expected) {
+    // Web Crypto needs the entire file in memory. Reject wrong sizes first.
+    const candidates = expected ? null : document.querySelectorAll(`[data-bytes="${file.size}"]`);
+    if (candidates && !candidates.length) {
+      result.textContent = 'Unknown size. Check that the download finished.';
+      return;
+    }
+    const bytes = expected && Number(expected.dataset.bytes);
+    if (expected && file.size !== bytes) {
+      result.textContent = `Wrong size: ${file.size.toLocaleString()} bytes. Expected ${bytes.toLocaleString()}. Check the version and platform.`;
+      return;
+    }
+    result.textContent = 'Checking SHA-256…';
+    pending = pending.then(() => hashFile(file));
+    const actual = await pending;
+    if (!actual) {
+      result.textContent = 'Could not read or hash this file. Compare the SHA-256 manually.';
+      return;
+    }
+    if (expected) {
+      result.textContent = actual === digest(expected) ? 'Size and SHA-256 match this download.' :
+        'SHA-256 mismatch. Don’t open this file. Try another copy.';
+      return;
+    }
+    for (const entry of candidates) {
+      if (digest(entry) === actual) {
+        showMatch(result, entry);
+        return true;
+      }
+    }
+    result.textContent = 'SHA-256 mismatch. Don’t open this file.';
   }
 
   for (const picker of document.querySelectorAll('#identify, .download-check details')) {
     const input = picker.querySelector('input');
     const result = picker.querySelector('output');
-    const identify = picker.id === 'identify';
-    const bytes = Number(picker.dataset.bytes);
+    const list = picker.querySelector('ol');
     input.addEventListener('change', async function () {
-      const file = input.files[0];
+      const files = input.files;
       result.value = '';
-      if (!file) return;
-      // Web Crypto needs the entire file in memory. Reject wrong sizes first.
-      const candidates = identify ? document.querySelectorAll(`[data-bytes="${file.size}"]`) : null;
-      if (identify && !candidates.length) {
-        result.value = 'No listed download has this size. Check that the download finished.';
-        return;
+      if (list) {
+        list.replaceChildren();
+        list.hidden = !files.length;
       }
-      if (!identify && file.size !== bytes) {
-        result.value = `Wrong size: ${file.size.toLocaleString()} bytes. Expected ${bytes.toLocaleString()}. Check the version and platform.`;
-        return;
-      }
+      if (!files.length) return;
       input.disabled = true;
-      result.value = 'Checking SHA-256…';
       try {
-        const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-        const actual = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
-        if (identify) {
-          for (const entry of candidates) {
-            if (digest(entry) === actual) {
-              showMatch(result, entry);
-              return;
-            }
-          }
-          result.value = 'No SHA-256 match. Don’t open this file. Check its source and version.';
-        } else {
-          result.value = actual === digest(picker) ? 'Size and SHA-256 match this download.' :
-            'SHA-256 mismatch. Don’t open this file. Try another copy.';
+        if (!list) {
+          await check(files[0], result, picker);
+          return;
         }
-      } catch {
-        result.value = 'Could not check the file. Compare the SHA-256 manually.';
+        let count = 0, matches = 0;
+        for (const file of files) {
+          result.value = `Checking ${++count} of ${files.length}…`;
+          const item = document.createElement('li');
+          const name = document.createElement('bdi');
+          name.textContent = file.name;
+          const message = document.createElement('span');
+          item.append(name, ': ', message);
+          list.append(item);
+          if (await check(file, message)) matches++;
+        }
+        result.value = `${matches} of ${count} matched by size and SHA-256.`;
       } finally {
         input.disabled = false;
       }
