@@ -52,6 +52,7 @@ USER_AGENT = "hexenwail-site-wayback (+https://github.com/hexenwail/hexenwail.gi
 NEVER = datetime(1970, 1, 1, tzinfo=timezone.utc)
 LOOKUP_STREAK = 5    # this many failed lookups in a row ends the lookups
 LOOKUP_PAUSE = 120   # seconds to wait before the last try of a failing streak
+LOOKUP_TIMEOUT = 30  # seconds for one CDX lookup
 
 
 @dataclass
@@ -106,12 +107,20 @@ def parse_sitemap(data: bytes, fetch: Optional[Fetch] = None) -> list[str]:
     return sorted(set(locs))
 
 
-def last_capture(url: str, fetch: Fetch) -> Optional[datetime]:
-    """Latest HTTP 200 capture of exactly this URL. NEVER if there is none; None on error."""
+def last_capture(url: str, fetch: Fetch, why: Optional[list[str]] = None) -> Optional[datetime]:
+    """Latest HTTP 200 capture of exactly this URL. NEVER if there is none; None on error.
+
+    On error the reason is appended to why, so the warning says whether the
+    lookup was refused, throttled or timed out."""
     q = urllib.parse.urlencode({"url": url, "output": "json", "fl": "timestamp",
                                 "filter": "statuscode:200", "limit": "-1"})
-    r = fetch(f"{CDX}?{q}", 60)
+    # 30 s, not 60: a lookup that slow has failed, and on a flaky CDX every
+    # failure costing a minute stretched a dry run past the job timeout.
+    r = fetch(f"{CDX}?{q}", LOOKUP_TIMEOUT)
     if r.status != 200:
+        if why is not None:
+            why.append(f"HTTP {r.status}" if r.status else
+                       "connection failed: " + r.body.decode("utf-8", "replace")[:120])
         return None
     text = r.body.decode("utf-8", "replace").strip()
     if not text:
@@ -119,12 +128,16 @@ def last_capture(url: str, fetch: Fetch) -> Optional[datetime]:
     try:
         rows = json.loads(text)
     except ValueError:
+        if why is not None:
+            why.append("not JSON")
         return None
     if len(rows) < 2:  # header row only
         return NEVER
     try:
         return parse_timestamp(rows[-1][0])
     except (ValueError, IndexError, TypeError):
+        if why is not None:
+            why.append("unexpected CDX row")
         return None
 
 
@@ -209,20 +222,32 @@ class Report:
 
 def run(urls: list[str], fetch: Fetch, *, now: Callable[[], datetime], sleep: Callable[[float], None],
         clock: Callable[[], float], max_age: timedelta, limit: int, interval: float,
-        lookup_interval: float, budget: float, dry_run: bool, log=print) -> Report:
+        lookup_interval: float, budget: float, dry_run: bool, log=print,
+        lookup_budget: float = float("inf")) -> Report:
     rep = Report(pages=len(urls))
     captures: dict[str, datetime] = {}
     streak = 0
+    lookup_start = clock()
     for i, url in enumerate(urls):
         if i:
             sleep(lookup_interval)
-        ts = last_capture(url, fetch)
+        # A CDX that answers slowly but not always wrongly never trips the
+        # streak below, and once stretched a dry run past the job timeout,
+        # killed before it printed anything.  The budget ends the lookups so
+        # the summary, and the submissions, always run.
+        if clock() - lookup_start >= lookup_budget:
+            rep.lookup_errors.extend(urls[i:])
+            rep.lookups_stopped = f"lookup time budget reached at {url}"
+            log(f"::warning::Lookup time budget reached; {len(urls) - i} pages wait for the next run")
+            break
+        why: list[str] = []
+        ts = last_capture(url, fetch, why)
         if ts is None and streak == LOOKUP_STREAK - 1:
             sleep(LOOKUP_PAUSE)  # throttled or down: one long pause, then one more try
-            ts = last_capture(url, fetch)
+            ts = last_capture(url, fetch, why)
         if ts is None:
             rep.lookup_errors.append(url)
-            log(f"::warning::Could not look up captures of {url}")
+            log(f"::warning::Could not look up captures of {url} ({'; '.join(why)})")
             streak += 1
             if streak >= LOOKUP_STREAK:
                 rep.lookup_errors.extend(urls[i + 1:])
@@ -276,12 +301,16 @@ def main(argv=None) -> int:
     ap.add_argument("--lookup-interval", type=float, default=4,
                     help="seconds between CDX lookups; faster runs got the connection refused")
     ap.add_argument("--budget-minutes", type=float, default=120, help="no new submissions after this")
+    ap.add_argument("--lookup-budget-minutes", type=float, default=50,
+                    help="no new capture lookups after this; the rest wait for the next run")
     ap.add_argument("--dry-run", action="store_true", help="look up captures, submit nothing")
     a = ap.parse_args(argv)
     if a.lookup_interval < 2:
         ap.error("--lookup-interval below 2 s gets the connection refused by the Wayback Machine")
     if a.interval < 20:
         ap.error("--interval below 20 s would exceed the 3 captures a minute allowed without an account")
+    if a.lookup_budget_minutes <= 0:
+        ap.error("--lookup-budget-minutes must be positive")
     if not 0 < a.limit <= 200:
         ap.error("--limit must be 1..200, the daily allowance without an account")
 
@@ -300,9 +329,13 @@ def main(argv=None) -> int:
     rep = run(urls, http_fetch, now=lambda: datetime.now(timezone.utc), sleep=time.sleep,
               clock=time.monotonic, max_age=timedelta(days=a.max_age_days), limit=a.limit,
               interval=a.interval, lookup_interval=a.lookup_interval,
-              budget=a.budget_minutes * 60, dry_run=a.dry_run)
+              budget=a.budget_minutes * 60, dry_run=a.dry_run,
+              lookup_budget=a.lookup_budget_minutes * 60,
+              # Flushed: a run killed by the job timeout must still show
+              # how far it got.
+              log=lambda *m: print(*m, flush=True))
     summary = rep.markdown()
-    print(summary)
+    print(summary, flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(summary)
