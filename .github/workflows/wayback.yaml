@@ -35,8 +35,8 @@ jobs:
   capture:
     if: github.repository == 'hexenwail/hexenwail.github.io'
     runs-on: ubuntu-latest
-    # About 45 min of capture lookups (one every 4 s) + a 120 min
-    # submission budget + slack.
+    # At most 50 min of capture lookups (--lookup-budget-minutes) + a
+    # 120 min submission budget + slack, so the summary always prints.
     timeout-minutes: 190
     steps:
       - name: Submit the public homepage to Save Page Now
@@ -81,6 +81,7 @@ jobs:
           LIMIT: ${{ inputs.limit || '100' }}
           MAX_AGE_DAYS: ${{ inputs.max_age_days || '90' }}
           DRY_RUN: ${{ inputs.dry_run && 'yes' || '' }}
+          PYTHONUNBUFFERED: "1"
         run: |
           extra=()
           [[ -n $DRY_RUN ]] && extra+=(--dry-run)
@@ -89,4 +90,4 @@ jobs:
             --sitemap https://hexenwail.github.io/sitemap.xml \
             --skip https://hexenwail.github.io/ \
             --limit "$LIMIT" --max-age-days "$MAX_AGE_DAYS" \
-            --interval 25 --budget-minutes 120 "${extra[@]}"
+            --interval 25 --budget-minutes 120 --lookup-budget-minutes 50 "${extra[@]}"
