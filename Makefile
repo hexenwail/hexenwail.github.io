@@ -37,6 +37,7 @@ check: build
 	python3 scripts/test_check_feeds.py
 	python3 scripts/test_check_links.py
 	python3 scripts/test_entity_facts.py
+	python3 scripts/test_wayback_sitemap.py
 
 # HTML5 validation of every built page with the Nu validator (validator.w3.org's
 # engine).  Needs `vnu` on PATH: nixpkgs#validator-nu, or the vnu-jar npm package
