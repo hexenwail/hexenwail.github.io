@@ -12,6 +12,7 @@ Checks:
   3. Every download in data/files.yaml has a byte count, checksum and >= 2 links.
      Direct map downloads also require a checksum and exact byte count.
      Shared download URLs must agree on both.
+     Each filename and its sha256: digest find the same Files or Maps result.
   4. Every outbound link record carries a `verified:` date, and none is older
      than --max-age days (default 180). Link rot is the failure mode this whole
      site is designed around; letting it go unmeasured defeats the point.
@@ -207,7 +208,23 @@ def _check_fragment(page, href, resolved, fragment, anchors):
         fail(f"broken fragment: {page} -> {href} (no #{fragment} in {resolved})")
 
 
-def _check_search_links(public: str, anchors: dict) -> int:
+def _search_downloads(doc):
+    # Search lowercases descriptions, but expects keywords already in lowercase.
+    keywords = doc.get("x")
+    if not isinstance(keywords, str):
+        return
+    if doc.get("s") == "files" and isinstance(doc.get("d"), str):
+        names = doc["d"].lower().split(" / ")
+    elif doc.get("s") == "maps":
+        names = keywords.splitlines()
+    else:
+        return
+    for match in re.finditer(r"(?<!\S)sha256:([0-9a-f]{64})(?!\S)", keywords):
+        for name in names:
+            yield name, match[1]
+
+
+def _check_search_links(public: str, anchors: dict, sums) -> int:
     index = "search-index.json"
     try:
         with open(os.path.join(public, index), encoding="utf-8") as fh:
@@ -221,6 +238,7 @@ def _check_search_links(public: str, anchors: dict) -> int:
         return 0
 
     seen = set()
+    missing = {(name.lower(), digest): name for name, digest in sums.items()} if sums else {}
     for i, doc in enumerate(docs):
         source = f"{index} docs[{i}]"
         href = doc.get("u") if isinstance(doc, dict) else None
@@ -257,10 +275,15 @@ def _check_search_links(public: str, anchors: dict) -> int:
             _check_fragment(source, href, resolved, fragment, anchors)
         elif "#" in href:
             fail(f"{source}: empty fragment in {href}")
+        if missing:
+            for pair in _search_downloads(doc):
+                missing.pop(pair, None)
+    for (_, digest), name in missing.items():
+        fail(f"{index}: no Files or Maps result for {name} and sha256:{digest} together")
     return len(docs)
 
 
-def check_internal_links(public: str, routes: set[str], base) -> int:
+def check_internal_links(public: str, routes: set[str], base, expected_sums=None) -> int:
     checked = 0
     anchors = {}
     fragments = []
@@ -326,8 +349,13 @@ def check_internal_links(public: str, routes: set[str], base) -> int:
     # A link can point into a page we hadn't visited yet.
     for page, href, resolved, fragment in fragments:
         _check_fragment(page, href, resolved, fragment, anchors)
+    sums = None
+    if expected_sums is not None or "/files/sha256sums.txt" in routes:
+        sums = _check_site_sums(public, expected_sums)
     if "/search-index.json" in routes:
-        checked += _check_search_links(public, anchors)
+        checked += _check_search_links(public, anchors, sums)
+    elif sums:
+        fail("search-index.json: missing search index for files/sha256sums.txt")
     return checked
 
 
@@ -795,7 +823,7 @@ def _check_hexenwail_release(files_yaml):
         return manifest, expected
 
 
-def _check_site_sums(public, files_yaml, records):
+def _expected_site_sums(files_yaml, records):
     expected = {}
 
     def include(entry):
@@ -822,11 +850,14 @@ def _check_site_sums(public, files_yaml, records):
     for _, entry in records:
         if entry.get("file", True) is True:
             include(entry)
+    return expected
 
+
+def _check_site_sums(public, expected):
     path = Path(public) / "files/sha256sums.txt"
     try:
         with path.open("rb") as fh:
-            _check_sums(path, fh, expected, exact=True)
+            return _check_sums(path, fh, expected or {}, exact=expected is not None)
     except OSError as exc:
         fail(f"{path}: {exc.strerror}")
 
@@ -859,6 +890,7 @@ def _check_sums(url, response, expected, *, exact=False):
             fail(f"{url}: missing checksum for {name}")
         elif sums[name] != digest:
             fail(f"{url}: incorrect SHA-256 for {name}")
+    return sums
 
 
 def _check_server_list(url, response, servers):
@@ -1009,7 +1041,6 @@ def main() -> int:
         return 2
 
     routes = build_route_set(args.public)
-    n_links = check_internal_links(args.public, routes, base)
     n_redir = check_redirects(args.public, routes, base.path)
     n_stubs = check_blog_stubs(args.public, routes, base.path)
     check_reserved(routes)
@@ -1021,8 +1052,8 @@ def main() -> int:
     n_alias = check_aliases(args.public, oldlinks_yaml, base.path)
     n_dl = check_downloads(files_yaml)
     records = list(_map_records("content/maps"))
-    if files_yaml:
-        _check_site_sums(args.public, files_yaml, records)
+    expected_sums = _expected_site_sums(files_yaml, records) if files_yaml else None
+    n_links = check_internal_links(args.public, routes, base, expected_sums)
     n_ver = check_verified(community_yaml, args.max_age)
     n_ext = 0
     if args.external:

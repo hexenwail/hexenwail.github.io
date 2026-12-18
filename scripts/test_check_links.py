@@ -270,6 +270,47 @@ class SearchLinks(unittest.TestCase):
                 self.assertEqual(len(fails), 1, fails)
                 self.assertIn("search-index.json", fails[0])
 
+    def test_checksum_names_and_digests_share_a_download_result(self):
+        site = good_site()
+        digest = "ab" * 32
+        other = "cd" * 32
+        site["files/sha256sums.txt"] = (
+            f"{digest}  Game.zip\n{digest}  Old Game.zip\n{digest}  Pack.zip\n{other}  Map+1.zip\n")
+        docs = [
+            {"u": "news/", "s": "files", "d": "Game.zip / Old Game.zip", "x": f"engine sha256:{digest}"},
+            {"u": "moved/walk/", "s": "maps", "x": f"author\npack.zip\nsha256:{digest}\nreadme"},
+            {"u": "./", "s": "maps", "x": f"map+1.zip\nsha256:{other}"},
+        ]
+        site["search-index.json"] = json.dumps({"docs": docs})
+        self.assertEqual(run(site), [])
+
+        # The right digest in another record doesn't help a combined query.
+        docs[1]["x"] = f"pack.zip\nsha256:{other}"
+        site["search-index.json"] = json.dumps({"docs": docs})
+        fails = run(site)
+        self.assertEqual(len(fails), 1, fails)
+        self.assertIn("Pack.zip", fails[0])
+        self.assertIn(f"sha256:{digest}", fails[0])
+
+    def test_checksum_requires_exact_search_metadata(self):
+        site = good_site()
+        digest = "a" * 64
+        site["files/sha256sums.txt"] = f"{digest}  map.zip\n"
+        for doc in [
+            {"s": "maps", "x": f"map.zip\n{digest}"},
+            {"s": "maps", "x": f"map.zip\nsha256:{digest}0"},
+            {"s": "maps", "x": f"old map.zip\nsha256:{digest}"},
+            {"s": "files", "d": "map.zip.bak", "x": f"sha256:{digest}"},
+            {"s": "news", "x": f"map.zip\nsha256:{digest}"},
+            {"s": "maps", "t": "map.zip", "b": f"sha256:{digest}"},
+        ]:
+            with self.subTest(doc=doc):
+                site["search-index.json"] = json.dumps({"docs": [dict(doc, u="news/")]})
+                fails = run(site)
+                self.assertEqual(len(fails), 1, fails)
+                self.assertIn("map.zip", fails[0])
+                self.assertIn(f"sha256:{digest}", fails[0])
+
 
 class BlogStubs(unittest.TestCase):
     def test_good_site_passes(self):
@@ -442,7 +483,7 @@ class Downloads(unittest.TestCase):
             def check(*names):
                 cl.fails.clear()
                 path.write_text("".join(f"{digest}  {name}\n" for name in names), encoding="utf-8")
-                cl._check_site_sums(public, files, maps)
+                cl._check_site_sums(public, cl._expected_site_sums(files, maps))
                 return cl.fails
 
             names = ["game.zip", "second pack.zip", "old.zip", "map.zip"]
