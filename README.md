@@ -283,6 +283,8 @@ description. `layouts/robots.txt` says so, at length, to whoever tries.
   download URL with conflicting checksums or byte counts
 - a missing, extra, duplicate or incorrect checksum in `files/sha256sums.txt`
   (one per distinct filename for direct downloads, including maps)
+- a filename and its `sha256:` checksum that can't be found together in a
+  single Downloads or Maps & Mods search result
 - a missing, future or stale community verification date (`--max-age`, default 180 days)
 - a community destination without a public URL, or a GitHub project missing
   its last commit date or checked before that commit

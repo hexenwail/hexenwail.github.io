@@ -6,6 +6,7 @@
   {{- $section := .Section | default "page" -}}
   {{- $url := strings.TrimPrefix site.Home.RelPermalink .RelPermalink -}}
   {{- $extra := slice -}}
+  {{- $separator := " " -}}
   {{- if eq $section "moved" -}}
     {{- range hugo.Data.oldlinks -}}
       {{- $old := print .host .from -}}
@@ -48,8 +49,15 @@
     {{- $play := partialCached "map-play.html" . .Path -}}
     {{- $extra = $extra | append $play.classes | append $play.modes -}}
     {{- with .Params.download -}}
-      {{- $extra = $extra | append .filename .sha256 -}}
-      {{- range .mirrors }}{{ with .filename }}{{ $extra = $extra | append . }}{{ end }}{{ end -}}
+      {{- if ne .file false -}}
+        {{- /* Keep each filename intact, including spaces, for the checksum check. */ -}}
+        {{- $separator = "\n" -}}
+        {{- $extra = $extra | append (partial "download-filenames.html" .) -}}
+      {{- else -}}
+        {{- with .filename }}{{ $extra = $extra | append . }}{{ end -}}
+        {{- range .mirrors }}{{ with .filename }}{{ $extra = $extra | append . }}{{ end }}{{ end -}}
+      {{- end -}}
+      {{- with .sha256 }}{{ $extra = $extra | append (print "sha256:" .) }}{{ end -}}
     {{- end -}}
     {{- range .Params.screenshots }}{{ $extra = $extra | append .caption }}{{ end -}}
     {{- with .Params.readme }}{{ $extra = $extra | append . }}{{ end -}}
@@ -126,7 +134,7 @@
         "s" $section
         "d" (.Description | default "")
         "h" (delimit $headings " " | lower)
-        "x" (delimit $extra " " | lower)
+        "x" (delimit $extra $separator | lower)
         "b" (.Plain | htmlUnescape | lower)
       ) -}}
 {{- end -}}
