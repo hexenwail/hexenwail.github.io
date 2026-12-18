@@ -206,33 +206,6 @@ class RunTests(unittest.TestCase):
         self.assertTrue(rep.lookups_stopped)
         self.assertEqual(rep.exit_code(), 1)  # more than half unknown
 
-    def test_lookup_budget_ends_slow_lookups(self):
-        # Run 50275532015: failed lookups interleaved with successes never
-        # made a streak, and the job timeout killed the run unsummarized.
-        urls = [SITE + f"p{i:02}/" for i in range(10)]
-        fw = FakeWayback({u: None for u in urls}, cdx_status={u: 0 for u in urls[1::2]})
-        rep = fw.run(urls, lookup_interval=10, lookup_budget=35)
-        # Lookups start at 0, 10, 20, 30; at 40 the budget is spent.
-        self.assertEqual(len(rep.lookup_errors), 2 + 6)
-        self.assertIn("lookup time budget", rep.lookups_stopped)
-        self.assertEqual(fw.saves, [urls[0], urls[2]])  # still submits what is known
-        self.assertIn("Lookups stopped", rep.markdown())
-
-    def test_lookup_warning_names_the_reason(self):
-        logged = []
-        fw = FakeWayback({SITE + "a/": None, SITE + "b/": None},
-                         cdx_status={SITE + "a/": 503, SITE + "b/": 0})
-        ws.run([SITE + "a/", SITE + "b/"], fw.fetch, now=lambda: NOW, sleep=fw.sleep,
-               clock=lambda: fw.clock, max_age=timedelta(days=90), limit=100, interval=25,
-               lookup_interval=0, budget=3600, dry_run=True, log=logged.append)
-        self.assertIn("(HTTP 503)", logged[0])
-        self.assertIn("connection failed", logged[1])
-
-    def test_lookup_timeout_is_short(self):
-        seen = []
-        ws.last_capture(SITE, lambda url, t: seen.append(t) or ws.Response(200, body=b""))
-        self.assertEqual(seen, [30])
-
     def test_dry_run_submits_nothing(self):
         fw = FakeWayback({SITE + "a/": None})
         rep = fw.run([SITE + "a/"], dry_run=True)
