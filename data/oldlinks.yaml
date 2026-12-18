@@ -61,6 +61,13 @@
   wayback: "https://web.archive.org/web/2001/http://www.hexenworld.com/mappersshrine2/"
   note: "Mapper's Shrine II — level releases and download index."
 
+- from: /stables/edit.htm
+  host: hexenworld.com
+  to: /modding/getting-set-up/
+  wayback: "https://web.archive.org/web/20030905112814/http://www.hexenworld.com:80/stables/edit.htm"
+  note: "The Stables’ editing downloads: HexenC, HexenWorld and Siege source, Raven’s map utilities, the palette and a texture WAD."
+  # Listed before /stables/ so its redirect wins over the /stables/* rule.
+
 - from: /stables/
   host: hexenworld.com
   to: /files/
@@ -84,6 +91,12 @@
   to: /maps/rival-kingdoms/
   wayback: "https://web.archive.org/web/20010108092200/http://www.hexenworld.com/kingdoms/"
   note: "Rival Kingdoms releases and patches."
+
+- from: /nikz/hexenc/
+  host: hexenworld.com
+  to: /modding/hexenc/
+  wayback: "https://web.archive.org/web/20010731055708/http://www.hexenworld.com:80/nikz/hexenc/"
+  note: "Phoenikz’s HexenC tips page. The capture holds only a list of planned topics, such as a grappling hook and a built-in function list."
 
 - from: /nikz/ghost.html
   host: hexenworld.com
