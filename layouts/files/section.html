@@ -14,11 +14,12 @@
     {{ end }}
   </nav>
   <div id="identify" class="download-check callout callout-link break" hidden>
-    <label><strong>Identify a download</strong> by size and SHA-256, even if renamed.
-      <input type="file" aria-describedby="identify-help">
+    <label><strong>Identify downloads</strong> by size and SHA-256, even if renamed.
+      <input type="file" multiple aria-describedby="identify-help">
     </label>
-    <p id="identify-help" class="small">Choose the original file before unpacking. Your browser checks it against Downloads and Maps &amp; Mods. Nothing is uploaded.</p>
+    <p id="identify-help" class="small">Choose one or more original files before unpacking. Your browser checks each against Downloads and Maps &amp; Mods. Nothing is uploaded.</p>
     <output></output>
+    <ol class="tight" hidden></ol>
   </div>
   <div class="prose">{{ .Content }}</div>
 

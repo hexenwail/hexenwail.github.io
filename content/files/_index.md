@@ -3,7 +3,8 @@ title: "Downloads"
 description: "Download Hexen II engines, tools, maps, mods and patches. Check your file against its size and SHA-256 before installing."
 ---
 
-[Search by filename or checksum](/search/), or use **Find** in your browser on this page.
+[Search by filename or checksum](/search/) across Downloads and Maps & Mods.
+Without JavaScript, use **Find** in the [checksum list](/files/sha256sums.txt).
 
 ## Check a download {#checksums}
 
