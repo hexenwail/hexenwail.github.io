@@ -2,7 +2,7 @@
 title: "Troubleshooting"
 description: "Recover missing saves and fix startup errors, missing game files, sound, display and mouse problems in Hexenwail."
 weight: 60
-updated: "2026-12-17"
+updated: "2026-12-19"
 verified: "2026-12-17"
 verifiedAgainst: "Hexenwail 0.8.1.6 on Linux: log locations and version banner; Linux ZIP with retail Hexen II and the free demo: F6 and F9, recording Blackmarsh and replaying after restart; retail: missing replay, quicksave overwrite, restart and missing-save recovery, save, load and restore into a fresh user directory, Bundled vs Pak on demo1, level change and save reload; jsHexen2 on demo1 with and without -portals. 0.8.1.4 on Linux: mouse bindings and OpenGL startup log; Linux ZIP with Portal of Praevus, FluidSynth and SDL disk output for audio. Window recovery: 0.8.1.3 Linux ZIP with the free demo. No native Windows test."
 ---
@@ -43,7 +43,7 @@ keep the demo separate from a retail installation.
 - **Demo:** the small PAK archive for Hammer of Thyrion lacks `progs.dat`.
   [Extract the full demo](/play/get-the-game/#install-the-demo-by-hand)
   into a fresh install.
-- **Retail 1.11:** in Hexenwail 0.8.1.8, select **Options → Game → Gamecode
+- **Retail 1.11:** in Hexenwail 0.8.1.9, select **Options → Game → Gamecode
   from → Bundled** and start a new game. Keep the ZIP's `gamecode` folder
   beside the executable on Windows or `linux-x86_64/share` beside `bin` on
   Linux. With this setting you don't need a separate `PROGS.DAT` in `data1`.
@@ -151,7 +151,7 @@ Linux ZIP and the AppImage use the same executable. Switching between them or
 downloading the demo again won't fix it. Don't replace the system C library.
 
 Run `getconf GNU_LIBC_VERSION`. If it says **2.41 or later**, get the
-[0.8.1.8 Linux ZIP](/files/#hexenwail-linux) or
+[0.8.1.9 Linux ZIP](/files/#hexenwail-linux) or
 [AppImage](/files/#hexenwail-appimage). These builds target glibc 2.41
 (Debian 13), so you can keep your existing game data.
 
@@ -161,7 +161,7 @@ for the runtime, download the [Flatpak bundle](/files/#hexenwail-flatpak) and ru
 these commands in your download folder (adjust the version if necessary):
 
 ```sh
-flatpak install --user ./hexenwail-0.8.1.8.flatpak
+flatpak install --user ./hexenwail-0.8.1.9.flatpak
 flatpak run io.github.hexenwail.hexenwail
 ```
 
