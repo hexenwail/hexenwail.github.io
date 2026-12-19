@@ -2,9 +2,9 @@
 title: "Pick an engine"
 description: "Hexenwail, uHexen2, FTEQW and the browser ports — what each is for, and how to install it."
 weight: 20
-updated: "2026-12-17"
-verified: "2026-12-17"
-verifiedAgainst: "Hexenwail 0.8.1.8: Windows ZIP demo under Wine 11, PowerShell 7 on Linux, no native Windows test. Linux ZIP with NixOS loader and libraries: retail demo1 and expansion keep1 with just the paks. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc test. Mac Source Ports 1.5.10-20261120: bundle and instructions checked, not run on macOS"
+updated: "2026-12-19"
+verified: "2026-12-19"
+verifiedAgainst: "Hexenwail 0.8.1.9 Linux ZIP with NixOS loader and libraries: retail demo1 and expansion keep1 with just the paks. Hexenwail 0.8.1.8 Windows ZIP: demo under Wine 11, PowerShell 7 on Linux, no native Windows test; the 0.8.1.9 Windows ZIP has the same file list and was not rerun. Hammer of Thyrion 1.5.9 on Linux: h2patch on retail 1.11, damaged, missing and demo files; no 1.03 disc test. Mac Source Ports 1.5.10-20261120: bundle and instructions checked, not run on macOS"
 ---
 
 The 1997 executable does not work well on modern systems. These engines read
@@ -117,7 +117,7 @@ For Raven's original gamecode, [keep the loose files too](#where-the-files-go).
 
 ## Linux
 
-Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.8** ZIP and
+Run `getconf GNU_LIBC_VERSION` in a terminal. The **0.8.1.9** ZIP and
 AppImage target glibc 2.41 (Debian 13) or newer. On older systems use the
 [Flatpak or browser version](/play/troubleshooting/#glibc).
 
@@ -202,7 +202,7 @@ or `Hexen II.app`. Neither package was playtested here on macOS.
 
 ## Where the files go
 
-For Hexenwail 0.8.1.8 with **Bundled** gamecode and retail 1.11, you need
+For Hexenwail 0.8.1.9 with **Bundled** gamecode and retail 1.11, you need
 only the two `data1` paks below. For Portal of Praevus, add `portals/pak3.pak`
 and launch with `-portals`. For Raven's original gamecode, keep the other
 files too. Copy the **contents** of each folder into its counterpart,

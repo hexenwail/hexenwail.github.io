@@ -2,7 +2,7 @@
 title: "Get the game"
 description: "How to install the free Hexen II demo, where to buy the full game and what you need for Portal of Praevus."
 weight: 10
-updated: "2026-12-17"
+updated: "2026-12-19"
 verified: "2026-12-11"
 ---
 
@@ -101,7 +101,7 @@ need to use **remove all files & saves** to upgrade.
 
 ## What you actually need
 
-- **Hexenwail 0.8.1.8, Bundled gamecode:** for retail Hexen II 1.11,
+- **Hexenwail 0.8.1.9, Bundled gamecode:** for retail Hexen II 1.11,
   copy `data1/pak0.pak` and `data1/pak1.pak`. For Portal of Praevus,
   add `portals/pak3.pak` and launch with `-portals`. If you use a ZIP,
   keep `gamecode/` on Windows or `linux-x86_64/share/` on Linux.
