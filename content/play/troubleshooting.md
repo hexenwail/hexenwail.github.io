@@ -256,9 +256,11 @@ Look** (`freelook 1`). See [Mouse](/play/configuration/#mouse).
    In a level, type `bind mouse2` and `bind mouse3` in the console.
    If either says **is not bound**, assign it before testing. Use
    `bind2 mouse2` or `bind2 mouse3` to check double-tap actions separately.
-2. If the binding looks right, type `in_debugkeys 1`, close the console
-   and click each button once in the game. Reopen the console and type
-   `in_debugkeys 0` right away. **The trace includes typed text.**
+2. If the binding looks right, enter `in_debugkeys 0`, then
+   `in_debugmouse 1`. Close the console and click each button once in the
+   game. Reopen the console and enter `in_debugmouse 0` to stop the trace.
+   If your build says `in_debugmouse` is unknown, report the build version
+   and the binding results instead. Leave `in_debugkeys` off: it logs typed text.
 3. In the [startup log](#startup-log), search for `mouse button`.
    Look for `mouse button 3 -> MOUSE2` (right) and
    `mouse button 2 -> MOUSE3` (middle). The numbers are supposed to differ.
