@@ -47,7 +47,9 @@
     for (const file of artifacts) {
       if (file.expired || file.workflow_run?.id !== run.id || !Number.isSafeInteger(file.id)) continue;
       const match = /^hexenwail-(nightly|pr-\d+)-(linux|windows)-([a-f0-9]{12})\.zip$/.exec(file.name);
-      if (!match || match[1] !== channel) continue;
+      // Merged and fork runs can lose their PR association. The exact CI
+      // run ID above still identifies the build; never accept a nightly here.
+      if (!match || (channel ? match[1] !== channel : !match[1].startsWith('pr-'))) continue;
       const platform = match[2] === 'linux' ? 'Linux' : 'Windows';
       const a = link(`actions/runs/${run.id}/artifacts/${file.id}`, `${platform} ZIP`);
       a.title = `Sign in to download ${file.name}`;
@@ -114,7 +116,7 @@
     const { artifacts } = await get('actions/artifacts?per_page=100');
     pulls.forEach((run, index) => {
       const number = run.pull_requests[0]?.number;
-      if (Number.isSafeInteger(number)) downloads(items[index], run, artifacts, `pr-${number}`);
+      downloads(items[index], run, artifacts, Number.isSafeInteger(number) ? `pr-${number}` : null);
     });
   }
 
