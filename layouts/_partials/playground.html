@@ -1,0 +1,30 @@
+<section id="playground">
+  <h2 class="sec-head">PR playground</h2>
+  <p>Try a pull request in your browser. Maintainers choose which builds to share.
+    Check the commit before playing: <strong>only run code you trust</strong>.
+    Don’t enter personal information in a preview.</p>
+  <p>Play downloads the WebGL 2 engine and the
+    <a href="https://archive.org/details/hexen2demo_nov1997-linux-x86_64">November 1997 demo</a>
+    (13 MB from archive.org; <a href="https://github.com/hexenwail/hexenwail/blob/master/assets/demo/HEXEN2_DEMO_LICENSE.txt">demo licence</a>).
+    It starts on <code>demo1</code> in an isolated frame. No installation or GitHub login.
+    Your regular saves stay separate. Stopping the preview discards its saves.</p>
+  <noscript>JavaScript is required to play a preview.</noscript>
+  <ul id="playground-builds" class="listing" hidden></ul>
+  <p id="playground-status" role="status" class="small muted"></p>
+  <div id="playground-session" hidden>
+    <p><button type="button" id="playground-stop">Stop preview</button>
+      Click the game for mouse look. Arrows move and turn, Ctrl attacks, / jumps. Esc releases the mouse.</p>
+    <div id="playground-screen"></div>
+  </div>
+  <details>
+    <summary>How to share a preview</summary>
+    <p>Maintainers: review the open PR, then go to
+      <a href="https://github.com/hexenwail/hexenwail/actions/workflows/playground.yml">Actions → PR playground</a>.
+      Choose <strong>Run workflow</strong> on <code>master</code> and enter the PR number.
+      The run builds the head commit, not the merge. Check the SHA in the summary before sharing.
+      Allow a few minutes for GitHub’s cache to refresh.</p>
+    <p>The last three distinct PRs stay listed. New commits need another manual run.
+      This previews engine changes with the original demo gamecode, not the full game or web launcher.</p>
+  </details>
+</section>
+<script src="{{ "playground.js" | relURL }}" defer></script>

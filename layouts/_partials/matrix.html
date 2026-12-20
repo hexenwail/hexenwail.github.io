@@ -1,0 +1,78 @@
+{{ $actions := "https://github.com/hexenwail/hexenwail/actions/workflows" }}
+{{/* Match the step, not the whole run: builds, map loads and image comparisons
+     can have different outcomes. The browser job in ci.yml is PR-only. */}}
+{{ $gpu := "SDL_GPU validation (lavapipe, synthetic data)" }}
+{{ $checks := slice
+  (dict "platform" "Linux" "renderer" "OpenGL" "scope" "Load two synthetic maps" "job" $gpu "step" "GL renderer map-load smoke on synthetic content")
+  (dict "platform" "Linux" "renderer" "OpenGL ES" "scope" "Compare synthetic scenes with desktop GL" "job" $gpu "step" "GL and GLES render alike on synthetic content")
+  (dict "platform" "Linux" "renderer" "SDL_GPU · Vulkan" "scope" "Validate synthetic scenes with lavapipe" "job" $gpu "step" "Validation gate on synthetic content")
+  (dict "platform" "Linux" "renderer" "—" "scope" "Raven and jsHexen2 protocol 19" "job" "compatibility / compatibility" "step" "Raven and jsHexen2 protocol 19 demo and peer framing")
+  (dict "platform" "Windows" "renderer" "—" "scope" "Cross-build Win64, tools and gamecode on Linux" "job" "Windows, tools and gamecode" "step" "Build Windows, tools and gamecode")
+  (dict "platform" "Browser" "renderer" "WebGL 2" "scope" "Build the WebAssembly client and web app" "workflow" "pages" "job" "build" "step" "Build WebAssembly client + assemble PWA artifact")
+}}
+<section id="matrix">
+  <h2 class="sec-head" id="matrix-title">Compatibility matrix</h2>
+  <p>Each result covers one step in the latest completed push run on <code>master</code>.
+    A build does not test gameplay. The renderer checks use software rendering and synthetic maps, not the releases below.</p>
+  <ul class="bare tight small" aria-live="polite">
+    <li><a href="{{ $actions }}/ci.yml?query=event%3Apush+branch%3Amaster">Native CI history</a> <span data-workflow="ci"></span></li>
+    <li><a href="{{ $actions }}/pages.yml?query=event%3Apush+branch%3Amaster">Browser build history</a> <span data-workflow="pages"></span></li>
+  </ul>
+  <noscript>For current results, open the workflow histories above.</noscript>
+  <div class="db-table-wrap" role="region" aria-labelledby="matrix-title" tabindex="0">
+    <table class="db-table">
+      <thead><tr><th scope="col">Target</th><th scope="col">Renderer</th><th scope="col">Check</th><th scope="col">Step result</th></tr></thead>
+      <tbody>
+        {{ range $checks }}
+          <tr data-source="{{ .workflow | default "ci" }}" data-job="{{ .job }}" data-step="{{ .step }}">
+            <th scope="row">{{ .platform }}</th><td>{{ .renderer }}</td><td>{{ .scope }}</td><td>Unknown</td>
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+
+  {{ with site.GetPage "/maps" }}
+    {{ $all := .RegularPages.ByTitle }}
+    {{ $reports := where $all "Params.verified" "ne" nil }}
+    <details>
+      <summary id="matrix-releases">Maps and mods · {{ len $reports }} of {{ len $all }} releases have dated playtest notes</summary>
+      <p>Requirements come from the <a href="{{ .RelPermalink }}#by-engine">release catalogue</a>.
+        Notes include failures and partial tests. An unreported platform or renderer is unknown.</p>
+      <div id="matrix-filters" hidden>
+        <div class="searchbox">
+          <label>Search titles, requirements and playtest notes
+            <input type="search" id="matrix-query" placeholder="Try Linux, HexenWorld or Blackmarsh">
+          </label>
+        </div>
+        <div class="filters">
+          <label>Type <select id="matrix-type">
+            <option value="">All releases</option>
+            {{ range $all.GroupByParam "releaseType" }}<option>{{ .Key }}</option>{{ end }}
+          </select></label>
+          <label>Playtest <select id="matrix-evidence">
+            <option value="">Any</option>
+            <option value="dated">Dated notes</option>
+            <option value="missing">No notes</option>
+          </select></label>
+          <span class="small muted" role="status" id="matrix-count"></span>
+        </div>
+      </div>
+      <div class="db-table-wrap" role="region" aria-labelledby="matrix-releases" tabindex="0">
+        <table class="db-table">
+          <thead><tr><th scope="col">Map or mod</th><th scope="col">Requires</th><th scope="col">Playtest notes</th></tr></thead>
+          <tbody id="matrix-catalogue">
+            {{ range $all }}
+              <tr data-type="{{ .Params.releaseType }}" data-evidence="{{ if .Params.verified }}dated{{ else }}missing{{ end }}">
+                <th scope="row"><a href="{{ .RelPermalink }}">{{ .Title }}</a><br><span class="small muted">{{ .Params.releaseType }}</span></th>
+                <td>{{ .Params.engine }}{{ if .Params.needsPraevus }} · Portal of Praevus required{{ end }}</td>
+                <td>{{ with .Params.verified }}<time datetime="{{ . }}">{{ . }}</time> · {{ else }}<span class="muted">No notes</span>{{ end }}{{ .Params.verifiedAgainst }}</td>
+              </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  {{ end }}
+</section>
+<script src="{{ "matrix.js" | relURL }}" defer></script>
