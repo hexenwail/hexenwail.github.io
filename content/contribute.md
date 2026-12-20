@@ -1,7 +1,15 @@
 ---
 title: "Contribute"
-description: "Add a map, a news post, a tutorial, or a correction — with or without git."
+description: "Test a Hexenwail build, choose a first engine issue or help with this site — with or without git."
 ---
+
+## Help with the engine
+
+Use the [development dashboard](/development/) to
+[test a nightly or pull request](/development/#builds),
+[report a bug](/development/#report) or
+[choose a first contribution](/development/#contribute).
+The instructions below are for **this website**.
 
 ## Fix a page in your browser {#browser}
 

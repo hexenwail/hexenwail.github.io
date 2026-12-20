@@ -63,6 +63,10 @@ uglyURLs = false
     url = "https://github.com/hexenwail/hexenwail/releases/latest"
     weight = 20
   [[menus.engine]]
+    name = "Development"
+    pageRef = "/development"
+    weight = 25
+  [[menus.engine]]
     name = "Source"
     url = "https://github.com/hexenwail/hexenwail"
     weight = 30

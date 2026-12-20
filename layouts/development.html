@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{ $repo := "https://github.com/hexenwail/hexenwail" }}
+{{ $workflows := printf "%s/actions/workflows" $repo }}
+<div class="wrap doc">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+    <nav class="filters" aria-label="Development sections">
+      <a href="#builds">Test builds</a>
+      <a href="#changes">Changes</a>
+      <a href="#results">Renderer tests</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#report">Report a bug</a>
+      <a href="#contribute">Get involved</a>
+    </nav>
+    <p id="github-status" role="status" class="small muted"></p>
+  </header>
+  <div class="dev-grid">
+    <section>
+      <h2 class="sec-head" id="builds">Test builds</h2>
+      <p>For regular play, use the <a href="{{ $repo }}/releases/latest">latest release</a>.
+        Test builds are temporary. Run only code you trust, especially from pull requests.</p>
+      <h3>Nightly <span class="muted small">· 14 days</span></h3>
+      <p>From <code>master</code>. Look for <code>hexenwail-nightly-linux-SHA.zip</code>
+        or the <code>windows</code> equivalent.</p>
+      <ul class="listing" id="nightly"></ul>
+      <a href="{{ $workflows }}/tester-build.yml?query=event%3Aschedule+branch%3Amaster">All nightly runs</a>
+      <h3>Pull request previews <span class="muted small">· 3 days</span></h3>
+      <p>Check the PR number and tested merge commit in
+        <code>hexenwail-pr-N-linux-SHA.zip</code> or its <code>windows</code> equivalent.</p>
+      <ul class="listing" id="previews"></ul>
+      <a href="{{ $workflows }}/ci.yml?query=event%3Apull_request">All pull request runs</a>
+      <p><strong>To download:</strong> sign in to GitHub and choose a ZIP. Open the run
+        summary for SHA-256 checksums and the full list of artifacts. Extract it in a new folder. Bring your own
+        <a href="{{ "play/get-the-game/" | relURL }}">demo or retail data</a>.
+        Unfinished, failed or expired runs may have no download.</p>
+    </section>
+
+    <section>
+      <h2 class="sec-head" id="changes">Recent changes</h2>
+      <p><a href="{{ $repo }}/commits/master/">All commits on master</a> ·
+        <a href="{{ $repo }}/releases">Release notes</a></p>
+      <ul class="listing" id="commits"></ul>
+      <h3 id="results">Renderer tests</h3>
+      <p>Choose a commit in the
+        <a href="{{ $workflows }}/ci.yml?query=branch%3Amaster+event%3Apush">CI history on master</a> and open its run summary.
+        The renderer comparison reports image differences, FPS, frame time and
+        memory measurements. Download <code>renderer-comparison</code> for the images and full results.</p>
+      <p class="muted small">These tests compare two revisions on the same runner with synthetic scenes, not Raven game data.
+        Software rendering speed is not your GPU’s speed. Tracked allocations are not total GPU memory use.</p>
+    </section>
+
+    <section>
+      <h2 class="sec-head" id="roadmap">Roadmap</h2>
+      <p><a href="https://github.com/orgs/hexenwail/projects/1">View the project board</a> ·
+        <a href="{{ $repo }}/milestones">All milestones</a></p>
+      <ul class="listing" id="milestones"></ul>
+      <p>Browse <a href="https://github.com/orgs/hexenwail/projects/1/views/10">features ranked by votes</a>.
+        To vote, open the original issue and give the first post a thumbs-up.
+        Missing something? <a href="{{ $repo }}/issues/new?template=05_feature_request.yml">Suggest a feature</a>.</p>
+    </section>
+
+    <section>
+      <h2 class="sec-head" id="compatibility">Compatibility</h2>
+      <p><a href="{{ "play/engines/" | relURL }}#windows">Windows</a> and
+        <a href="{{ "play/engines/" | relURL }}#linux">Linux</a> support 64-bit OpenGL 4.3.
+        The <a href="https://hexenwail.github.io/hexenwail/">browser build</a> supports WebGL 2.
+        <a href="{{ $repo }}/blob/master/docs/SDL_GPU_PLAN.md">SDL_GPU</a> is experimental.</p>
+      <p><a href="{{ $repo }}/blob/master/.github/workflows/compatibility.yml">Automated compatibility checks</a>
+        cover protocols, gamecode and assets. See the compatibility job in each
+        <a href="{{ $workflows }}/ci.yml">CI run</a>.</p>
+      {{ with site.GetPage "/maps" }}
+        {{ $tested := where .RegularPages "Params.verified" "ne" nil }}
+        <p><strong>{{ len $tested }} of {{ len .RegularPages }}</strong>
+          <a href="{{ .RelPermalink }}#by-engine">maps and mods</a> have dated playtest notes.
+          These describe what was tried, not a guarantee of a complete playthrough.</p>
+        <ul class="bare tight small">
+          {{ range first 3 (sort $tested "Params.verified" "desc") }}
+            <li><time class="muted" datetime="{{ .Params.verified }}">{{ .Params.verified }}</time> · <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </section>
+  </div>
+  <div class="prose">{{ .Content }}</div>
+</div>
+<script src="{{ "development.js" | relURL }}" defer></script>
+{{ end }}

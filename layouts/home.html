@@ -28,6 +28,8 @@
       Nothing to install — the browser launcher fetches Raven's free 1997 three-level
       demo, or imports your own <code>data1</code>. Plays offline after the first load.
     </p>
+    <p><a href="{{ "development/" | relURL }}">Development dashboard</a> —
+      try a nightly build, see what changed or vote on the roadmap.</p>
 
     <figure>
       {{ partial "screenshot.html" .Params.ogImage }}
@@ -145,10 +147,10 @@
 
     <h2>Contributing</h2>
     <p>
-      Bug reports, code cleanup, and documentation are all welcome.
-      <a href="https://github.com/hexenwail/hexenwail/issues/new/choose">File an issue</a> — the
-      forms ask for your <code>qconsole.log</code>, GPU, and driver, which is what makes a report
-      fixable. Building from source needs OpenGL&nbsp;4.3, SDL3, and a C compiler; see
+      <a href="{{ "development/" | relURL }}#contribute">Choose a first contribution</a>
+      or ask a question in <a href="https://github.com/hexenwail/hexenwail/discussions">GitHub Discussions</a>.
+      Found a bug? <a href="{{ "development/" | relURL }}#report">Collect diagnostics and file a report</a>.
+      Building from source needs OpenGL&nbsp;4.3, SDL3, and a C compiler; see
       <a href="https://github.com/hexenwail/hexenwail/blob/master/docs/COMPILE">docs/COMPILE</a>,
       or use the <a href="https://github.com/hexenwail/hexenwail/blob/master/flake.nix">Nix flake</a>
       for reproducible builds and Windows cross-compilation.

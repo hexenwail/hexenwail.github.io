@@ -90,6 +90,8 @@ beside `data1`, not inside it. Open a terminal there and use
   needs glibc 2.38 or newer and the OpenSSL 3 libraries.
 
 The Windows and Linux instructions below are for **Hexenwail**.
+Use the release packages for regular play. To try an unreleased fix, see
+[nightly and pull request builds](/development/#builds).
 
 ## Windows
 

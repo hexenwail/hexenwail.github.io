@@ -277,6 +277,11 @@ it still happens on the [latest release](https://github.com/hexenwail/hexenwail/
 for the error or map name. Add details to a matching report rather than
 opening a second one.
 
+If the game still runs, open the console with `~` and enter `bugreport`.
+[Review the diagnostics before sharing them](/development/#report).
+If the command is unknown on your build or the game won't start, use the
+[startup log](#startup-log) instead.
+
 For a new report, choose the form that fits:
 
 - [Crash, freeze or failure to start](https://github.com/hexenwail/hexenwail/issues/new?template=02_crash_report.yml):
@@ -290,7 +295,8 @@ For a new report, choose the form that fits:
 
 Include the Hexenwail version (type `version` in the console or look for
 `Hexenwail` just below `Command line:` in `qconsole.log`), operating system and steps to reproduce.
-Not sure it's a bug? Ask in the [Hexen II Discord](/community/#hexen-ii-discord).
+Not sure it's a bug? Ask in [GitHub Discussions](https://github.com/hexenwail/hexenwail/discussions/categories/q-a)
+or the [Hexen II Discord](/community/#hexen-ii-discord).
 
 ### Where is the startup log? {#startup-log}
 

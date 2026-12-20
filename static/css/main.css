@@ -396,6 +396,21 @@ pre code { background: none; padding: 0; }
 .lineage strong { color: var(--ink); }
 .lineage .now { color: var(--gold); }
 
+/* --- development ---------------------------------------------------------- */
+
+.dev-grid {
+  display: grid; column-gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+}
+.dev-grid .sec-head { margin-top: 1rem; }
+.dev-grid p { margin: .6rem 0; }
+.dev-grid h3 { margin: 1rem 0 .2rem; font-size: 1.1rem; }
+.dev-grid .listing { margin: .4rem 0 1rem; }
+.dev-grid .listing:empty, #github-status:empty { display: none; }
+.dev-grid .listing a { text-decoration-thickness: 1px; }
+.dev-grid .pagemeta { margin: .15rem 0 0; gap: .2rem .7rem; }
+.dev-grid .badge { font-size: inherit; }
+
 /* --- utilities ------------------------------------------------------------- */
 
 .muted { color: var(--ink-2); }
