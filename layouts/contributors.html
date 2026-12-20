@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="wrap doc">
+  {{ partial "breadcrumb.html" . }}
+  <header class="doc-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  <div class="dev-grid">
+    {{ range slice (dict "repo" "hexenwail" "title" "Engine") (dict "repo" "hexenwail.github.io" "title" "Website") }}
+      <section>
+        <h2 class="sec-head">{{ .title }}</h2>
+        <ul class="listing" data-contributors="{{ .repo }}"></ul>
+        <a href="https://github.com/hexenwail/{{ .repo }}/graphs/contributors">{{ .title }} contribution history on GitHub</a>
+      </section>
+    {{ end }}
+  </div>
+</div>
+<script src="{{ "contributors.js" | relURL }}" defer></script>
+{{ end }}

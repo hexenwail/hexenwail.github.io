@@ -5,8 +5,8 @@
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
 
-  async function get(path) {
-    const response = await fetch(`https://api.github.com/repos/${repo}/${path}`, {
+  async function get(path, base = `repos/${repo}`) {
+    const response = await fetch(`https://api.github.com/${base}/${path}`, {
       credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: controller.signal
     });
     if (!response.ok) throw new Error(`GitHub: ${response.status}`);
@@ -53,7 +53,17 @@
       const platform = match[2] === 'linux' ? 'Linux' : 'Windows';
       const a = link(`actions/runs/${run.id}/artifacts/${file.id}`, `${platform} ZIP`);
       a.title = `Sign in to download ${file.name}`;
-      item.querySelector('.pagemeta').append(a);
+      const meta = item.querySelector('.pagemeta');
+      if (channel === 'nightly') {
+        const mirror = document.createElement('a');
+        mirror.href = `https://nightly.link/${repo}/actions/artifacts/${file.id}.zip`;
+        mirror.textContent = `${platform} ZIP`;
+        mirror.title = `Download ${file.name} via nightly.link`;
+        mirror.referrerPolicy = 'no-referrer';
+        a.textContent = `${platform} on GitHub`;
+        meta.append(mirror);
+      }
+      meta.append(a);
     }
   }
 
@@ -81,6 +91,11 @@
 
   async function changes() {
     const pushes = await runs('ci', 'event=push&branch=master', 4);
+    if (pushes.length) {
+      const latest = pushes[0];
+      document.getElementById('release-ci').replaceChildren('Latest master run · ',
+        link(`commit/${latest.head_sha}`, latest.head_sha.slice(0, 8)), ' ', runLink(latest));
+    }
     for (const run of pushes) {
       const title = run.head_commit?.message.split('\n', 1)[0] || run.display_title;
       document.getElementById('commits').append(row(link(`commit/${run.head_sha}`, title),
@@ -121,16 +136,77 @@
   }
 
   async function milestones() {
-    const open = await get('milestones?state=open&per_page=3');
+    const list = document.getElementById('milestones');
+    const open = await get('milestones?state=open&per_page=100');
+    if (!open.length) list.append(row('No open milestones'));
     for (const milestone of open) {
       if (!Number.isSafeInteger(milestone.number)) continue;
-      document.getElementById('milestones').append(row(link(`milestone/${milestone.number}`, milestone.title),
-        `${milestone.open_issues} open · ${milestone.closed_issues} closed`));
+      const total = milestone.open_issues + milestone.closed_issues;
+      const item = row(link(`milestone/${milestone.number}`, milestone.title),
+        `${milestone.closed_issues} of ${total} closed · ${milestone.open_issues} open`);
+      if (total) {
+        const progress = document.createElement('progress');
+        progress.max = total;
+        progress.value = milestone.closed_issues;
+        progress.setAttribute('aria-label', milestone.title);
+        item.append(progress);
+      }
+      list.append(item);
+    }
+  }
+
+  async function issues(label, name) {
+    const q = encodeURIComponent(`repo:${repo} is:issue is:open label:${label}`);
+    const result = await get(`issues?q=${q}&per_page=5`, 'search');
+    if (result.incomplete_results) throw new Error('Incomplete issue search');
+    const list = document.getElementById('release-issues');
+    const item = row(link(`issues?q=${q}`, `${name}: ${result.total_count} open`));
+    for (const issue of result.items) {
+      if (!Number.isSafeInteger(issue.number)) continue;
+      const line = document.createElement('div');
+      line.append(link(`issues/${issue.number}`, `#${issue.number} ${issue.title}`));
+      item.append(line);
+    }
+    if (label === 'P0') list.prepend(item);
+    else list.append(item);
+  }
+
+  async function changelog() {
+    const { tag_name: tag } = await get('releases/latest');
+    const compare = `compare/${encodeURIComponent(tag)}...master`;
+    const delta = document.getElementById('release-delta');
+    delta.replaceChildren(link(compare, `Compare ${tag} with master`));
+    // The unpaginated compare API returns the most recent 250, oldest first.
+    const { commits, total_commits: total } = await get(compare);
+    delta.append(` · ${total} commit${total === 1 ? '' : 's'}`);
+    if (total > commits.length) delta.append(` (showing the latest ${commits.length})`);
+    const groups = { feat: [], fix: [], perf: [], other: [] };
+    for (const { sha, commit } of commits.reverse()) {
+      if (!/^[a-f0-9]{40}$/.test(sha)) continue;
+      const title = commit.message.split('\n', 1)[0];
+      const kind = /^(feat|fix|perf)(?:\([^)]*\))?!?:/.exec(title)?.[1] || 'other';
+      const item = document.createElement('li');
+      item.append(link(`commit/${sha}`, title));
+      groups[kind].push(item);
+    }
+    for (const [kind, title] of Object.entries({
+      feat: 'Features', fix: 'Fixes', perf: 'Performance', other: 'Other changes'
+    })) {
+      const entries = groups[kind];
+      if (!entries.length) continue;
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = `${title} (${entries.length})`;
+      const list = document.createElement('ul');
+      list.append(...entries);
+      details.append(summary, list);
+      document.getElementById('change-groups').append(details);
     }
   }
 
   notice.textContent = 'Checking GitHub…';
-  Promise.allSettled([nightly(), changes(), previews(), milestones()]).then(results => {
+  Promise.allSettled([nightly(), changes(), previews(), milestones(), changelog(),
+    issues('P0', 'P0 blockers'), issues('regression', 'Regressions')]).then(results => {
     clearTimeout(timeout);
     notice.textContent = results.some(result => result.status === 'rejected')
       ? 'Some GitHub updates are unavailable. Use the links below to check directly.'

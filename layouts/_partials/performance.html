@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="{{ "css/performance.css" | relURL }}">
+<section id="performance">
+  <h2 class="sec-head">Renderer performance history</h2>
+  <p>Each <code>master</code> commit is compared with its first parent on the same CI runner.
+    Compare <strong>changes within a row</strong>, not speeds across machines.
+    The test uses software OpenGL (llvmpipe), not your GPU.</p>
+  <p class="small"><a href="https://github.com/hexenwail/hexenwail/actions/workflows/ci.yml?query=branch%3Amaster+event%3Apush">CI runs on master</a> ·
+    <a id="renderer-data" href="https://raw.githubusercontent.com/hexenwail/hexenwail/refs/heads/renderer-history/history.json">Public results (JSON)</a> ·
+    <a href="https://github.com/hexenwail/hexenwail/blob/master/tools/README.md#comparing-renderer-commits">Test method</a></p>
+  <noscript>Enable JavaScript to browse comparisons here, or use the links above.</noscript>
+  <p id="renderer-status" role="status" class="small muted"></p>
+  <div id="renderer-results" hidden>
+    <div class="db-table-wrap">
+      <table class="db-table" aria-label="Changes from the first parent, newest first">
+        <thead><tr><th>Compare</th><th>CI run (UTC)</th><th>FPS</th><th>ms/frame</th><th>Texture MiB</th><th>Particle KiB</th><th>Images</th></tr></thead>
+        <tbody id="renderer-runs"></tbody>
+      </table>
+    </div>
+    <div class="comparison">
+      <div>
+        <h3>Before and after</h3>
+        <p id="renderer-pair" aria-live="polite"></p>
+        <div class="db-table-wrap">
+          <table class="db-table" aria-label="Selected comparison, synthetic room">
+            <thead><tr><th>Room test</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+            <tbody id="renderer-metrics"></tbody>
+          </table>
+        </div>
+        <p class="small muted">Median of three 128-frame sweeps after warmup in the synthetic room.
+          Texture size is estimated; the particle buffer is a separate allocation.
+          Neither is total GPU memory. Timing warnings are advisory.</p>
+      </div>
+      <div>
+        <label>Scene <select id="renderer-scene">
+          <option value="synth1-room">Synthetic room</option>
+          <option value="synth2-spawn">Synthetic spawn</option>
+        </select></label>
+        <p id="renderer-score" class="small" aria-live="polite"></p>
+        <div id="renderer-frames" hidden>
+          <div id="renderer-split"></div>
+          <label class="small">Before (left) / after (right)
+            <input type="range" id="renderer-slider" min="0" max="100" value="50">
+          </label>
+        </div>
+        <p id="renderer-loading" role="status" class="small muted"></p>
+        <p class="small">Open PNG: <a id="renderer-before">Before</a> · <a id="renderer-after">After</a> ·
+          <a id="renderer-diff">8× difference</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ "performance.js" | relURL }}" defer></script>
