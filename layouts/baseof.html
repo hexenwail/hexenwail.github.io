@@ -106,6 +106,21 @@
   <div class="content">
     <main id="main" tabindex="-1">
       {{ block "main" . }}{{ end }}
+      {{ if ne .Kind "404" }}
+        <nav class="wrap" aria-label="Contribute to this page">
+          <p>
+            <a href="{{ site.Params.repo }}/issues/new?template=site.yml&amp;url={{ $url }}">Suggest a correction</a>
+            {{ with .File }}
+              {{ if eq .Ext "md" }}
+                {{ $path := path.Join "content" .Path }}
+                · <a href="{{ site.Params.repo }}/blob/main/{{ $path }}">View page source</a>
+                · <a href="{{ site.Params.repo }}/edit/main/{{ $path }}">Edit this page on GitHub</a>
+              {{ end }}
+            {{ end }}
+            · <a href="{{ "contribute/" | relURL }}#browser">How to contribute</a>
+          </p>
+        </nav>
+      {{ end }}
     </main>
 
     <footer class="site-foot">

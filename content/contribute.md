@@ -3,6 +3,32 @@ title: "Contribute"
 description: "Add a map, a news post, a tutorial, or a correction — with or without git."
 ---
 
+## Fix a page in your browser {#browser}
+
+At the bottom of the page you want to fix, choose **Suggest a correction**
+to send us a note on GitHub. The form includes the page address. No GitHub
+account? Send the address and your suggested wording on [Discord](/community/).
+
+To propose the exact wording yourself, sign in to GitHub:
+
+1. Choose **Edit this page on GitHub**. If GitHub asks you to fork the
+   repository, accept. This gives you a copy to edit.
+2. Change the text and select **Preview** to check the formatting. For
+   example, `[Brian Raffel](URL)` makes his name a link. Change the words
+   after the closing parenthesis to update the interview summary.
+3. Select **Commit changes**, describe the fix, then **Propose changes**.
+   Choose **Create pull request** and submit it for review. The site updates
+   after we merge and publish the change.
+
+**View page source** opens the latest Markdown on `main` in
+`hexenwail/hexenwail.github.io`. If a bookmark takes you to `hexenwail/blog`,
+that’s the read-only archive. Open the page on this site and choose
+**View page source** instead. For example, here’s the
+[current Interviews file](https://github.com/hexenwail/hexenwail.github.io/blob/main/content/archive/interviews.md).
+
+GitHub’s preview won’t show the site’s layout. If the text you want is
+missing or there’s no edit link, use **Suggest a correction**.
+
 ## If you do not use git
 
 Send a message on [Discord](/community/) or
