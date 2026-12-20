@@ -110,12 +110,13 @@
         <nav class="wrap" aria-label="Contribute to this page">
           <p>
             <a href="{{ site.Params.repo }}/issues/new?template=site.yml&amp;url={{ $url }}">Suggest a correction</a>
+            {{ $path := .Params.sourceFile }}
             {{ with .File }}
-              {{ if eq .Ext "md" }}
-                {{ $path := path.Join "content" .Path }}
-                · <a href="{{ site.Params.repo }}/blob/main/{{ $path }}">View page source</a>
-                · <a href="{{ site.Params.repo }}/edit/main/{{ $path }}">Edit this page on GitHub</a>
-              {{ end }}
+              {{ if eq .Ext "md" }}{{ $path = path.Join "content" .Path }}{{ end }}
+            {{ end }}
+            {{ with $path }}
+              · <a href="{{ site.Params.repo }}/blob/main/{{ . }}">View page source</a>
+              · <a href="{{ site.Params.repo }}/edit/main/{{ . }}">Edit this page on GitHub</a>
             {{ end }}
             · <a href="{{ "contribute/" | relURL }}#browser">How to contribute</a>
           </p>

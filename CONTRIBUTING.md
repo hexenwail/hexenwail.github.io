@@ -1,13 +1,13 @@
 # Contributing
 
 This repository is the whole of <https://hexenwail.github.io/>: the Hexenwail landing
-page and the Hexen II community site behind it. (The community site used to be the
-separate `hexenwail/blog` repository, served from `/blog/`; old links there redirect.)
+page and the Hexen II community site behind it. Old `/blog/` website links
+redirect, but the old GitHub repository no longer exists.
 
 Corrections, news, maps for the database and tutorials are all welcome. If you do not use
-git, open an issue or say so on the Discord and someone will do the git part: that is a
-normal way to contribute here. The page for readers is
-[/contribute/](content/contribute.md); this file is the working detail.
+git, [send a correction](https://github.com/hexenwail/hexenwail.github.io/issues/new?template=site.yml)
+or ask on Discord. To edit a page without installing anything, follow the
+[browser instructions](https://hexenwail.github.io/contribute/#browser).
 
 ## What you need
 

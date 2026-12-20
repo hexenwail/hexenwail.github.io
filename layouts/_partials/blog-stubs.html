@@ -15,10 +15,6 @@
   reason the alias pages are: GitHub Pages reads no redirect rules, and a stub
   works on any host. scripts/check-links.py asserts that every page has its
   stub and that every stub lands on a page that exists.
-
-  Nothing here may depend on /blog/ being served by this site: while the old
-  hexenwail/blog repository still has Pages enabled, GitHub serves that
-  repository at /blog/ instead, and these files are simply shadowed.
 */ -}}
 {{- $url := .url -}}
 {{- with .page -}}

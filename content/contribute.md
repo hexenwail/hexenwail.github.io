@@ -20,11 +20,17 @@ To propose the exact wording yourself, sign in to GitHub:
    Choose **Create pull request** and submit it for review. The site updates
    after we merge and publish the change.
 
-**View page source** opens the latest Markdown on `main` in
-`hexenwail/hexenwail.github.io`. If a bookmark takes you to `hexenwail/blog`,
-that’s the read-only archive. Open the page on this site and choose
-**View page source** instead. For example, here’s the
+**View page source** opens the current file on `main`. The old GitHub
+repository `hexenwail/blog` was deleted. To repair a bookmarked GitHub file
+link, replace `hexenwail/blog` with `hexenwail/hexenwail.github.io` and
+keep the rest of the path. For example, here’s the
 [current Interviews file](https://github.com/hexenwail/hexenwail.github.io/blob/main/content/archive/interviews.md).
+Old **website** links under `/blog/` still redirect.
+
+On [entity reference pages](/reference/), the source is a YAML file.
+Edit the short description under `summary` or the article under `body`,
+keeping the indentation. For a change to several pages, send a correction
+instead and list the pages affected.
 
 GitHub’s preview won’t show the site’s layout. If the text you want is
 missing or there’s no edit link, use **Suggest a correction**.
